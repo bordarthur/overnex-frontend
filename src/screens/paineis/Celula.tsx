@@ -4,6 +4,7 @@ import { formatarExibicao, formatarRotulo } from '../../format';
 import { LinkParaTela } from './LinkParaTela';
 import './Bcg.css';
 import './Estoque.css';
+import './Segmentos.css';
 
 /**
  * O que vai dentro de uma célula: seta, número formatado, etiqueta, pílula, a Classe BCG, o atalho,
@@ -15,6 +16,7 @@ export function ConteudoCelula({ celula: c, curto = false }: { celula: Celula; c
   return (
     <>
       {c.marca && <span className="tag-marca">{c.marca}</span>}
+      {c.amostra && <i className={`seg-amostra seg-${c.amostra}`} aria-hidden="true" />}
       {c.quadrante && (
         <span className={`cel-quadrante q-${c.quadrante.id}`}>
           <i className="qd" aria-hidden="true" />

@@ -94,6 +94,7 @@ export function RealIdealCartao({ cartao }: { cartao: CartaoRealIdeal }) {
               <span className="ri-valor">
                 <b>{fmt(item.real)}</b>
                 <span className={`t-${classe}`}>{item.diferenca}</span>
+                {item.quantidade && <span className="ri-qtd">{item.quantidade}</span>}
                 <span className="visualmente-oculto">, ideal {fmt(item.ideal)}</span>
               </span>
             </>

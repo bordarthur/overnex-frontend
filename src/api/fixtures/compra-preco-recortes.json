@@ -1,0 +1,3780 @@
+{
+  "bovinos": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Bovinos · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
+    "chamada": {
+      "status": "critico",
+      "texto": [
+        {
+          "texto": "Bovinos: custo "
+        },
+        {
+          "texto": "+13,0%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+6,0%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 32,9% para 28,5% (a média de 12 meses é 31,9%)."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Alta do custo não repassada",
+        "marca": "area-alta"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "variacao",
+          "unidade": "pct",
+          "casas": 1,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 31.9,
+            "rotulo": "média de 12 meses: 31,9%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 0,
+              "custo": 0,
+              "margem": 32.9
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 0.5,
+              "custo": 0.7,
+              "margem": 32.8
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 1.2,
+              "custo": 1.2,
+              "margem": 32.9
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 2.1,
+              "custo": 2,
+              "margem": 33
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 2.5,
+              "custo": 3,
+              "margem": 32.6
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 3.1,
+              "custo": 4.2,
+              "margem": 32.2
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 4.3,
+              "custo": 5.2,
+              "margem": 32.3
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 4.5,
+              "custo": 6.2,
+              "margem": 31.8
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 5,
+              "custo": 7.5,
+              "margem": 31.3
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 5.8,
+              "custo": 8.8,
+              "margem": 31
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 6.2,
+              "custo": 10.1,
+              "margem": 30.4
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 6.6,
+              "custo": 11.6,
+              "margem": 29.8
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 6,
+              "custo": 13,
+              "margem": 28.5,
+              "parcial": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "aves": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Aves · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
+    "chamada": {
+      "status": "saudavel",
+      "texto": [
+        {
+          "texto": "Aves: custo "
+        },
+        {
+          "texto": "+5,6%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+4,3%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 34,8% para 34,0% . O preço acompanhou o custo."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Alta do custo não repassada",
+        "marca": "area-alta"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "variacao",
+          "unidade": "pct",
+          "casas": 1,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 34.1,
+            "rotulo": "média de 12 meses: 34,1%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 0,
+              "custo": 0,
+              "margem": 34.8
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 0.1,
+              "custo": 0.3,
+              "margem": 34.7
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 0.4,
+              "custo": 0.6,
+              "margem": 34.7
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 0.4,
+              "custo": 0.9,
+              "margem": 34.5
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 0.5,
+              "custo": 1.3,
+              "margem": 34.3
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 0.8,
+              "custo": 1.7,
+              "margem": 34.2
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 1,
+              "custo": 2.2,
+              "margem": 34
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 1.3,
+              "custo": 2.7,
+              "margem": 33.9
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 1.7,
+              "custo": 3.2,
+              "margem": 33.8
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 2.1,
+              "custo": 3.8,
+              "margem": 33.7
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 2.5,
+              "custo": 4.4,
+              "margem": 33.6
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 2.9,
+              "custo": 5,
+              "margem": 33.5
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 4.3,
+              "custo": 5.6,
+              "margem": 34,
+              "parcial": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "embutidos": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Embutidos · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
+    "chamada": {
+      "status": "saudavel",
+      "texto": [
+        {
+          "texto": "Embutidos: custo "
+        },
+        {
+          "texto": "+4,2%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+3,5%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 40,2% para 39,8% . O preço acompanhou o custo."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Alta do custo não repassada",
+        "marca": "area-alta"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "variacao",
+          "unidade": "pct",
+          "casas": 1,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 39.9,
+            "rotulo": "média de 12 meses: 39,9%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 0,
+              "custo": 0,
+              "margem": 40.2
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 0.2,
+              "custo": 0.2,
+              "margem": 40.2
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 0.3,
+              "custo": 0.4,
+              "margem": 40.1
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 0.5,
+              "custo": 0.7,
+              "margem": 40.1
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 0.6,
+              "custo": 1,
+              "margem": 40
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 1,
+              "custo": 1.3,
+              "margem": 40
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 1.2,
+              "custo": 1.7,
+              "margem": 39.9
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 1.4,
+              "custo": 2.1,
+              "margem": 39.8
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 1.6,
+              "custo": 2.4,
+              "margem": 39.7
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 2,
+              "custo": 2.9,
+              "margem": 39.7
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 2.3,
+              "custo": 3.3,
+              "margem": 39.6
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 2.5,
+              "custo": 3.7,
+              "margem": 39.5
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 3.5,
+              "custo": 4.2,
+              "margem": 39.8,
+              "parcial": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "suinos": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Suínos · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
+    "chamada": {
+      "status": "atencao",
+      "texto": [
+        {
+          "texto": "Suínos: custo "
+        },
+        {
+          "texto": "+9,4%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+6,2%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 33,2% para 31,2% (a média de 12 meses é 32,5%)."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Alta do custo não repassada",
+        "marca": "area-alta"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "variacao",
+          "unidade": "pct",
+          "casas": 1,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 32.5,
+            "rotulo": "média de 12 meses: 32,5%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 0,
+              "custo": 0,
+              "margem": 33.2
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 0.3,
+              "custo": 0.5,
+              "margem": 33.1
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 0.6,
+              "custo": 0.9,
+              "margem": 33
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 1.1,
+              "custo": 1.5,
+              "margem": 32.9
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 1.4,
+              "custo": 2.2,
+              "margem": 32.7
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 2,
+              "custo": 2.9,
+              "margem": 32.6
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 2.5,
+              "custo": 3.8,
+              "margem": 32.4
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 3.2,
+              "custo": 4.6,
+              "margem": 32.3
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 3.7,
+              "custo": 5.5,
+              "margem": 32.1
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 4.5,
+              "custo": 6.4,
+              "margem": 32
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 5.1,
+              "custo": 7.3,
+              "margem": 31.8
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 5.8,
+              "custo": 8.4,
+              "margem": 31.6
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 6.2,
+              "custo": 9.4,
+              "margem": 31.2,
+              "parcial": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "peixes": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Peixes · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
+    "chamada": {
+      "status": "saudavel",
+      "texto": [
+        {
+          "texto": "Peixes: custo "
+        },
+        {
+          "texto": "+3,0%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+3,5%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 38,2% para 38,5% . O preço acompanhou o custo."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Alta do custo não repassada",
+        "marca": "area-alta"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "variacao",
+          "unidade": "pct",
+          "casas": 1,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 38.2,
+            "rotulo": "média de 12 meses: 38,2%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 0,
+              "custo": 0,
+              "margem": 38.2
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 0.3,
+              "custo": 0.2,
+              "margem": 38.3
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 0.3,
+              "custo": 0.3,
+              "margem": 38.2
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 0.6,
+              "custo": 0.5,
+              "margem": 38.3
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 0.7,
+              "custo": 0.7,
+              "margem": 38.2
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 1.1,
+              "custo": 0.9,
+              "margem": 38.3
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 1.2,
+              "custo": 1.2,
+              "margem": 38.2
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 1.6,
+              "custo": 1.5,
+              "margem": 38.3
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 1.7,
+              "custo": 1.7,
+              "margem": 38.2
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 2,
+              "custo": 2,
+              "margem": 38.2
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 2.3,
+              "custo": 2.3,
+              "margem": 38.2
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 2.7,
+              "custo": 2.7,
+              "margem": 38.2
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 3.5,
+              "custo": 3,
+              "margem": 38.5,
+              "parcial": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "laticinios": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Laticínios · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
+    "chamada": {
+      "status": "saudavel",
+      "texto": [
+        {
+          "texto": "Laticínios: custo "
+        },
+        {
+          "texto": "+6,2%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+5,0%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 36,8% para 36,1% . O preço acompanhou o custo."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Alta do custo não repassada",
+        "marca": "area-alta"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "variacao",
+          "unidade": "pct",
+          "casas": 1,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 36.4,
+            "rotulo": "média de 12 meses: 36,4%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 0,
+              "custo": 0,
+              "margem": 36.8
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 0.2,
+              "custo": 0.3,
+              "margem": 36.7
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 0.5,
+              "custo": 0.6,
+              "margem": 36.7
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 0.7,
+              "custo": 1,
+              "margem": 36.6
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 0.9,
+              "custo": 1.4,
+              "margem": 36.5
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 1.3,
+              "custo": 1.9,
+              "margem": 36.4
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 1.7,
+              "custo": 2.5,
+              "margem": 36.3
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 2.1,
+              "custo": 3,
+              "margem": 36.2
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 2.5,
+              "custo": 3.6,
+              "margem": 36.1
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 2.9,
+              "custo": 4.2,
+              "margem": 36
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 3.5,
+              "custo": 4.8,
+              "margem": 36
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 4.2,
+              "custo": 5.5,
+              "margem": 36
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 5,
+              "custo": 6.2,
+              "margem": 36.1,
+              "parcial": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "peito": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Peito de frango · Aves · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "saudavel",
+      "texto": [
+        {
+          "texto": "Peito de frango: custo "
+        },
+        {
+          "texto": "+5,0%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+6,4%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 30,5% para 31,4%. O principal fornecedor é o Avícola Sertão: R$ 2,20 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 30.3,
+            "rotulo": "média de 12 meses: 30,3%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 14.94,
+              "custo": 10.39,
+              "margem": 30.5
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 14.97,
+              "custo": 10.41,
+              "margem": 30.4
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 15.03,
+              "custo": 10.44,
+              "margem": 30.6
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 15.04,
+              "custo": 10.47,
+              "margem": 30.4
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 15.06,
+              "custo": 10.51,
+              "margem": 30.2
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 15.12,
+              "custo": 10.55,
+              "margem": 30.2
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 15.17,
+              "custo": 10.6,
+              "margem": 30.1
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 15.24,
+              "custo": 10.64,
+              "margem": 30.2
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 15.32,
+              "custo": 10.69,
+              "margem": 30.2
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 15.41,
+              "custo": 10.74,
+              "margem": 30.3
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 15.49,
+              "custo": 10.79,
+              "margem": 30.3
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 15.59,
+              "custo": 10.85,
+              "margem": 30.4
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 15.9,
+              "custo": 10.91,
+              "margem": 31.4,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "contrafile": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Contrafilé · Bovinos · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "critico",
+      "texto": [
+        {
+          "texto": "Contrafilé: custo "
+        },
+        {
+          "texto": "+12,8%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+6,8%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 25,1% para 20,9%. O principal fornecedor é o Frigorífico Boi Bom: R$ 2,40 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 24.3,
+            "rotulo": "média de 12 meses: 24,3%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 43.91,
+              "custo": 32.89,
+              "margem": 25.1
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 44.16,
+              "custo": 33.1,
+              "margem": 25
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 44.49,
+              "custo": 33.31,
+              "margem": 25.1
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 44.95,
+              "custo": 33.56,
+              "margem": 25.3
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 45.16,
+              "custo": 33.86,
+              "margem": 25
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 45.44,
+              "custo": 34.19,
+              "margem": 24.7
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 46.02,
+              "custo": 34.57,
+              "margem": 24.9
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 46.15,
+              "custo": 34.95,
+              "margem": 24.3
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 46.4,
+              "custo": 35.33,
+              "margem": 23.9
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 46.8,
+              "custo": 35.75,
+              "margem": 23.6
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 46.9,
+              "custo": 36.17,
+              "margem": 22.9
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 46.9,
+              "custo": 36.63,
+              "margem": 21.9
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 46.9,
+              "custo": 37.1,
+              "margem": 20.9,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "picanha": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Picanha · Bovinos · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "critico",
+      "texto": [
+        {
+          "texto": "Picanha: custo "
+        },
+        {
+          "texto": "+12,2%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+6,4%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 37,0% para 33,6%. O principal fornecedor é o Frigorífico Boi Bom: R$ 1,60 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 36.4,
+            "rotulo": "média de 12 meses: 36,4%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 75.09,
+              "custo": 47.28,
+              "margem": 37
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 75.49,
+              "custo": 47.57,
+              "margem": 37
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 76.02,
+              "custo": 47.86,
+              "margem": 37
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 76.76,
+              "custo": 48.21,
+              "margem": 37.2
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 77.11,
+              "custo": 48.61,
+              "margem": 37
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 77.55,
+              "custo": 49.07,
+              "margem": 36.7
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 78.49,
+              "custo": 49.59,
+              "margem": 36.8
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 78.69,
+              "custo": 50.11,
+              "margem": 36.3
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 79.1,
+              "custo": 50.63,
+              "margem": 36
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 79.74,
+              "custo": 51.21,
+              "margem": 35.8
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 79.9,
+              "custo": 51.78,
+              "margem": 35.2
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 79.9,
+              "custo": 52.42,
+              "margem": 34.4
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 79.9,
+              "custo": 53.05,
+              "margem": 33.6,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "coxa": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Coxa e sobrecoxa · Aves · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "saudavel",
+      "texto": [
+        {
+          "texto": "Coxa e sobrecoxa: custo "
+        },
+        {
+          "texto": "+4,6%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+5,6%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 30,3% para 31,0%. O principal fornecedor é o Avícola Sertão: R$ 1,40 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 30.1,
+            "rotulo": "média de 12 meses: 30,1%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 10.8,
+              "custo": 7.52,
+              "margem": 30.3
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 10.81,
+              "custo": 7.54,
+              "margem": 30.3
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 10.85,
+              "custo": 7.55,
+              "margem": 30.4
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 10.86,
+              "custo": 7.58,
+              "margem": 30.2
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 10.87,
+              "custo": 7.6,
+              "margem": 30.1
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 10.91,
+              "custo": 7.63,
+              "margem": 30.1
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 10.94,
+              "custo": 7.66,
+              "margem": 30
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 10.98,
+              "custo": 7.69,
+              "margem": 30
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 11.03,
+              "custo": 7.72,
+              "margem": 30
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 11.09,
+              "custo": 7.76,
+              "margem": 30.1
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 11.14,
+              "custo": 7.79,
+              "margem": 30.1
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 11.21,
+              "custo": 7.83,
+              "margem": 30.1
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 11.4,
+              "custo": 7.87,
+              "margem": 31,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "alcatra": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Alcatra · Bovinos · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "critico",
+      "texto": [
+        {
+          "texto": "Alcatra: custo "
+        },
+        {
+          "texto": "+12,6%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+6,5%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 29,8% para 25,8%. O principal fornecedor é o Frigorífico Norte: R$ 1,10 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 29,
+            "rotulo": "média de 12 meses: 29,0%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 46.85,
+              "custo": 32.88,
+              "margem": 29.8
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 47.11,
+              "custo": 33.09,
+              "margem": 29.8
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 47.44,
+              "custo": 33.3,
+              "margem": 29.8
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 47.91,
+              "custo": 33.55,
+              "margem": 30
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 48.13,
+              "custo": 33.84,
+              "margem": 29.7
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 48.41,
+              "custo": 34.17,
+              "margem": 29.4
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 49,
+              "custo": 34.54,
+              "margem": 29.5
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 49.13,
+              "custo": 34.91,
+              "margem": 28.9
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 49.39,
+              "custo": 35.29,
+              "margem": 28.6
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 49.8,
+              "custo": 35.7,
+              "margem": 28.3
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 49.9,
+              "custo": 36.11,
+              "margem": 27.6
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 49.9,
+              "custo": 36.57,
+              "margem": 26.7
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 49.9,
+              "custo": 37.03,
+              "margem": 25.8,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "patinho": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Patinho · Bovinos · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "critico",
+      "texto": [
+        {
+          "texto": "Patinho: custo "
+        },
+        {
+          "texto": "+12,4%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+6,9%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 27,2% para 23,5%. O principal fornecedor é o Frigorífico Boi Bom: R$ 0,98 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 26.6,
+            "rotulo": "média de 12 meses: 26,6%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 40.13,
+              "custo": 29.2,
+              "margem": 27.2
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 40.36,
+              "custo": 29.38,
+              "margem": 27.2
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 40.67,
+              "custo": 29.56,
+              "margem": 27.3
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 41.09,
+              "custo": 29.78,
+              "margem": 27.5
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 41.29,
+              "custo": 30.03,
+              "margem": 27.3
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 41.54,
+              "custo": 30.32,
+              "margem": 27
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 42.09,
+              "custo": 30.65,
+              "margem": 27.2
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 42.2,
+              "custo": 30.97,
+              "margem": 26.6
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 42.44,
+              "custo": 31.3,
+              "margem": 26.2
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 42.81,
+              "custo": 31.66,
+              "margem": 26
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 42.9,
+              "custo": 32.02,
+              "margem": 25.4
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 42.9,
+              "custo": 32.42,
+              "margem": 24.4
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 42.9,
+              "custo": 32.82,
+              "margem": 23.5,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "frango-inteiro": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Frango inteiro · Aves · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "saudavel",
+      "texto": [
+        {
+          "texto": "Frango inteiro: custo "
+        },
+        {
+          "texto": "+6,0%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+4,8%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 26,8% para 26,0%. O principal fornecedor é o Granja Feliz: R$ 0,90 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 26.1,
+            "rotulo": "média de 12 meses: 26,1%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 9.45,
+              "custo": 6.91,
+              "margem": 26.8
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 9.46,
+              "custo": 6.93,
+              "margem": 26.7
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 9.49,
+              "custo": 6.95,
+              "margem": 26.7
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 9.49,
+              "custo": 6.98,
+              "margem": 26.5
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 9.5,
+              "custo": 7.01,
+              "margem": 26.3
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 9.53,
+              "custo": 7.04,
+              "margem": 26.1
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 9.55,
+              "custo": 7.08,
+              "margem": 25.9
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 9.59,
+              "custo": 7.11,
+              "margem": 25.8
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 9.62,
+              "custo": 7.15,
+              "margem": 25.7
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 9.67,
+              "custo": 7.19,
+              "margem": 25.6
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 9.71,
+              "custo": 7.23,
+              "margem": 25.5
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 9.75,
+              "custo": 7.28,
+              "margem": 25.4
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 9.9,
+              "custo": 7.33,
+              "margem": 26,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "mucarela": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Muçarela · Laticínios · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "critico",
+      "texto": [
+        {
+          "texto": "Muçarela: custo "
+        },
+        {
+          "texto": "+7,4%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+4,4%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 32,5% para 30,6%. O principal fornecedor é o Laticínios Serra: R$ 1,05 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 31.6,
+            "rotulo": "média de 12 meses: 31,6%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 31.51,
+              "custo": 21.26,
+              "margem": 32.5
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 31.56,
+              "custo": 21.34,
+              "margem": 32.4
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 31.64,
+              "custo": 21.42,
+              "margem": 32.3
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 31.7,
+              "custo": 21.51,
+              "margem": 32.1
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 31.77,
+              "custo": 21.62,
+              "margem": 32
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 31.87,
+              "custo": 21.75,
+              "margem": 31.8
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 31.97,
+              "custo": 21.89,
+              "margem": 31.5
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 32.08,
+              "custo": 22.03,
+              "margem": 31.3
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 32.19,
+              "custo": 22.17,
+              "margem": 31.1
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 32.32,
+              "custo": 22.33,
+              "margem": 30.9
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 32.48,
+              "custo": 22.49,
+              "margem": 30.8
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 32.67,
+              "custo": 22.66,
+              "margem": 30.6
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 32.9,
+              "custo": 22.83,
+              "margem": 30.6,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "pernil": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Pernil · Suínos · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "critico",
+      "texto": [
+        {
+          "texto": "Pernil: custo "
+        },
+        {
+          "texto": "+10,2%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+6,1%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 28,2% para 25,4%. O principal fornecedor é o Suínos Cariri: R$ 0,45 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 27.1,
+            "rotulo": "média de 12 meses: 27,1%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 16.87,
+              "custo": 12.12,
+              "margem": 28.2
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 16.92,
+              "custo": 12.18,
+              "margem": 28
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 16.98,
+              "custo": 12.24,
+              "margem": 27.9
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 17.04,
+              "custo": 12.32,
+              "margem": 27.7
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 17.1,
+              "custo": 12.4,
+              "margem": 27.5
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 17.2,
+              "custo": 12.5,
+              "margem": 27.3
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 17.29,
+              "custo": 12.61,
+              "margem": 27.1
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 17.4,
+              "custo": 12.72,
+              "margem": 26.9
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 17.49,
+              "custo": 12.83,
+              "margem": 26.6
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 17.62,
+              "custo": 12.96,
+              "margem": 26.5
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 17.72,
+              "custo": 13.08,
+              "margem": 26.2
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 17.84,
+              "custo": 13.22,
+              "margem": 25.9
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 17.9,
+              "custo": 13.35,
+              "margem": 25.4,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "acem": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Acém · Bovinos · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "critico",
+      "texto": [
+        {
+          "texto": "Acém: custo "
+        },
+        {
+          "texto": "+13,5%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+7,4%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 23,9% para 19,6%. O principal fornecedor é o Frigorífico Norte: R$ 0,74 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 23.2,
+            "rotulo": "média de 12 meses: 23,2%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 27.84,
+              "custo": 21.18,
+              "margem": 23.9
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 28.01,
+              "custo": 21.32,
+              "margem": 23.9
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 28.24,
+              "custo": 21.47,
+              "margem": 24
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 28.56,
+              "custo": 21.64,
+              "margem": 24.2
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 28.7,
+              "custo": 21.84,
+              "margem": 23.9
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 28.89,
+              "custo": 22.07,
+              "margem": 23.6
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 29.29,
+              "custo": 22.32,
+              "margem": 23.8
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 29.38,
+              "custo": 22.58,
+              "margem": 23.1
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 29.56,
+              "custo": 22.84,
+              "margem": 22.7
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 29.83,
+              "custo": 23.12,
+              "margem": 22.5
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 29.9,
+              "custo": 23.41,
+              "margem": 21.7
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 29.9,
+              "custo": 23.73,
+              "margem": 20.7
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 29.9,
+              "custo": 24.04,
+              "margem": 19.6,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "costela": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Costela bovina · Bovinos · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "critico",
+      "texto": [
+        {
+          "texto": "Costela bovina: custo "
+        },
+        {
+          "texto": "+11,0%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+7,5%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 26,4% para 24,0%. O principal fornecedor é o Carnes Sertanejas: R$ 0,38 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 26.4,
+            "rotulo": "média de 12 meses: 26,4%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 25.95,
+              "custo": 19.1,
+              "margem": 26.4
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 26.11,
+              "custo": 19.21,
+              "margem": 26.4
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 26.33,
+              "custo": 19.31,
+              "margem": 26.7
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 26.63,
+              "custo": 19.44,
+              "margem": 27
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 26.77,
+              "custo": 19.59,
+              "margem": 26.8
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 26.95,
+              "custo": 19.75,
+              "margem": 26.7
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 27.33,
+              "custo": 19.94,
+              "margem": 27
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 27.41,
+              "custo": 20.13,
+              "margem": 26.6
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 27.57,
+              "custo": 20.32,
+              "margem": 26.3
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 27.83,
+              "custo": 20.53,
+              "margem": 26.2
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 27.9,
+              "custo": 20.74,
+              "margem": 25.7
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 27.9,
+              "custo": 20.97,
+              "margem": 24.8
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 27.9,
+              "custo": 21.2,
+              "margem": 24,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "linguica": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Linguiça toscana · Embutidos · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "saudavel",
+      "texto": [
+        {
+          "texto": "Linguiça toscana: custo "
+        },
+        {
+          "texto": "+4,4%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+3,9%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 40,8% para 40,5%. O principal fornecedor é o Embutidos Real: R$ 0,62 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 40.5,
+            "rotulo": "média de 12 meses: 40,5%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 18.19,
+              "custo": 10.77,
+              "margem": 40.8
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 18.23,
+              "custo": 10.8,
+              "margem": 40.8
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 18.24,
+              "custo": 10.82,
+              "margem": 40.7
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 18.29,
+              "custo": 10.85,
+              "margem": 40.7
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 18.32,
+              "custo": 10.88,
+              "margem": 40.6
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 18.39,
+              "custo": 10.92,
+              "margem": 40.6
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 18.43,
+              "custo": 10.96,
+              "margem": 40.5
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 18.47,
+              "custo": 11,
+              "margem": 40.4
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 18.51,
+              "custo": 11.05,
+              "margem": 40.3
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 18.6,
+              "custo": 11.09,
+              "margem": 40.3
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 18.65,
+              "custo": 11.14,
+              "margem": 40.2
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 18.7,
+              "custo": 11.19,
+              "margem": 40.2
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 18.9,
+              "custo": 11.25,
+              "margem": 40.5,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "fraldinha": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Fraldinha · Bovinos · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "critico",
+      "texto": [
+        {
+          "texto": "Fraldinha: custo "
+        },
+        {
+          "texto": "+10,8%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+7,0%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 32,6% para 30,2%. O principal fornecedor é o Frigorífico Norte: R$ 0,52 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 32.5,
+            "rotulo": "média de 12 meses: 32,5%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 49.44,
+              "custo": 33.33,
+              "margem": 32.6
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 49.73,
+              "custo": 33.51,
+              "margem": 32.6
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 50.11,
+              "custo": 33.69,
+              "margem": 32.8
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 50.64,
+              "custo": 33.9,
+              "margem": 33.1
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 50.89,
+              "custo": 34.15,
+              "margem": 32.9
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 51.2,
+              "custo": 34.44,
+              "margem": 32.7
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 51.88,
+              "custo": 34.76,
+              "margem": 33
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 52.03,
+              "custo": 35.09,
+              "margem": 32.6
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 52.32,
+              "custo": 35.41,
+              "margem": 32.3
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 52.78,
+              "custo": 35.77,
+              "margem": 32.2
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 52.9,
+              "custo": 36.13,
+              "margem": 31.7
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 52.9,
+              "custo": 36.53,
+              "margem": 30.9
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 52.9,
+              "custo": 36.92,
+              "margem": 30.2,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "tilapia": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Filé de tilápia · Peixes · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "saudavel",
+      "texto": [
+        {
+          "texto": "Filé de tilápia: custo "
+        },
+        {
+          "texto": "+3,2%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+3,8%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 37,4% para 37,8%. O principal fornecedor é o Pescados do Mar: R$ 0,85 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 37.5,
+            "rotulo": "média de 12 meses: 37,5%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 33.62,
+              "custo": 21.03,
+              "margem": 37.4
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 33.74,
+              "custo": 21.07,
+              "margem": 37.5
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 33.73,
+              "custo": 21.1,
+              "margem": 37.4
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 33.86,
+              "custo": 21.14,
+              "margem": 37.6
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 33.87,
+              "custo": 21.19,
+              "margem": 37.4
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 34.02,
+              "custo": 21.24,
+              "margem": 37.6
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 34.06,
+              "custo": 21.3,
+              "margem": 37.5
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 34.22,
+              "custo": 21.36,
+              "margem": 37.6
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 34.26,
+              "custo": 21.43,
+              "margem": 37.5
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 34.37,
+              "custo": 21.49,
+              "margem": 37.5
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 34.48,
+              "custo": 21.56,
+              "margem": 37.5
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 34.6,
+              "custo": 21.63,
+              "margem": 37.5
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 34.9,
+              "custo": 21.71,
+              "margem": 37.8,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "queijo-coalho": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Queijo coalho · Laticínios · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "saudavel",
+      "texto": [
+        {
+          "texto": "Queijo coalho: custo "
+        },
+        {
+          "texto": "+6,0%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+4,8%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 35,9% para 35,2%. O principal fornecedor é o Queijaria Jaguaribe: R$ 0,40 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 35.5,
+            "rotulo": "média de 12 meses: 35,5%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 37.12,
+              "custo": 23.78,
+              "margem": 35.9
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 37.17,
+              "custo": 23.85,
+              "margem": 35.8
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 37.28,
+              "custo": 23.92,
+              "margem": 35.8
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 37.36,
+              "custo": 24.01,
+              "margem": 35.7
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 37.45,
+              "custo": 24.11,
+              "margem": 35.6
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 37.57,
+              "custo": 24.22,
+              "margem": 35.5
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 37.71,
+              "custo": 24.35,
+              "margem": 35.4
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 37.85,
+              "custo": 24.48,
+              "margem": 35.3
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 37.99,
+              "custo": 24.61,
+              "margem": 35.2
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 38.15,
+              "custo": 24.75,
+              "margem": 35.1
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 38.37,
+              "custo": 24.89,
+              "margem": 35.1
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 38.6,
+              "custo": 25.05,
+              "margem": 35.1
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 38.9,
+              "custo": 25.21,
+              "margem": 35.2,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  },
+  "costelinha": {
+    "id": "preco-custo",
+    "largura": 12,
+    "titulo": "Preço e custo, mês a mês",
+    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "subtitulo": "Costelinha suína · Suínos · preço médio e custo médio por kg, em reais",
+    "chamada": {
+      "status": "critico",
+      "texto": [
+        {
+          "texto": "Costelinha suína: custo "
+        },
+        {
+          "texto": "+8,8%",
+          "destaque": true
+        },
+        {
+          "texto": " e preço "
+        },
+        {
+          "texto": "+6,0%",
+          "destaque": true
+        },
+        {
+          "texto": " em 12 meses; margem de 31,9% para 30,1%. O principal fornecedor é o Frigorífico Norte: R$ 0,30 mi comprados em 12 meses."
+        }
+      ]
+    },
+    "tipo": "graficos",
+    "legenda": [
+      {
+        "nome": "Preço médio",
+        "marca": "linha-azul"
+      },
+      {
+        "nome": "Custo médio",
+        "marca": "linha-laranja"
+      },
+      {
+        "nome": "Margem por kg",
+        "marca": "area-margem"
+      },
+      {
+        "nome": "Margem bruta",
+        "marca": "linha"
+      },
+      {
+        "nome": "Mês aberto, até 12/10",
+        "marca": "linha-tracejada"
+      }
+    ],
+    "graficos": [
+      {
+        "alto": true,
+        "grafico": {
+          "tipo": "preco-custo",
+          "modo": "reais",
+          "unidade": "brl",
+          "casas": 2,
+          "nomes": {
+            "preco": "Preço médio",
+            "custo": "Custo médio",
+            "margem": "Margem bruta"
+          },
+          "escalaMargem": {
+            "unidade": "pct",
+            "casas": 1
+          },
+          "referenciaMargem": {
+            "valor": 31.3,
+            "rotulo": "média de 12 meses: 31,3%"
+          },
+          "parcial": "até 12/10",
+          "pontos": [
+            {
+              "rotulo": "out-25",
+              "titulo": "out-25",
+              "preco": 23.49,
+              "custo": 16,
+              "margem": 31.9
+            },
+            {
+              "rotulo": "nov-25",
+              "titulo": "nov-25",
+              "preco": 23.56,
+              "custo": 16.07,
+              "margem": 31.8
+            },
+            {
+              "rotulo": "dez-25",
+              "titulo": "dez-25",
+              "preco": 23.64,
+              "custo": 16.14,
+              "margem": 31.7
+            },
+            {
+              "rotulo": "jan-26",
+              "titulo": "jan-26",
+              "preco": 23.73,
+              "custo": 16.22,
+              "margem": 31.6
+            },
+            {
+              "rotulo": "fev-26",
+              "titulo": "fev-26",
+              "preco": 23.81,
+              "custo": 16.32,
+              "margem": 31.4
+            },
+            {
+              "rotulo": "mar-26",
+              "titulo": "mar-26",
+              "preco": 23.94,
+              "custo": 16.43,
+              "margem": 31.4
+            },
+            {
+              "rotulo": "abr-26",
+              "titulo": "abr-26",
+              "preco": 24.06,
+              "custo": 16.56,
+              "margem": 31.2
+            },
+            {
+              "rotulo": "mai-26",
+              "titulo": "mai-26",
+              "preco": 24.22,
+              "custo": 16.69,
+              "margem": 31.1
+            },
+            {
+              "rotulo": "jun-26",
+              "titulo": "jun-26",
+              "preco": 24.34,
+              "custo": 16.81,
+              "margem": 30.9
+            },
+            {
+              "rotulo": "jul-26",
+              "titulo": "jul-26",
+              "preco": 24.51,
+              "custo": 16.95,
+              "margem": 30.8
+            },
+            {
+              "rotulo": "ago-26",
+              "titulo": "ago-26",
+              "preco": 24.65,
+              "custo": 17.1,
+              "margem": 30.7
+            },
+            {
+              "rotulo": "set-26",
+              "titulo": "set-26",
+              "preco": 24.81,
+              "custo": 17.25,
+              "margem": 30.5
+            },
+            {
+              "rotulo": "out-26",
+              "titulo": "out-26, até 12/10",
+              "preco": 24.9,
+              "custo": 17.41,
+              "margem": 30.1,
+              "parcial": true
+            }
+          ],
+          "sufixo": "por kg"
+        }
+      }
+    ]
+  }
+}

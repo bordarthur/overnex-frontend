@@ -6,7 +6,8 @@ import { Segmentado } from '../../components/Segmentado';
 import { Trechos } from '../../components/Trechos';
 import type { Cartao } from '../../contracts/painel';
 import { STATUS } from '../../theme/status';
-import { useChaveDoCartao } from './consultaPainel';
+import { useChavesDoCartao, type ChaveDoCartao } from './consultaPainel';
+import { SeletorCartao } from './SeletorCartao';
 import './CaixaCartao.css';
 
 interface Props {
@@ -22,8 +23,9 @@ interface Props {
 export function CaixaCartao({ cartao, controle, semCabecalho = false, children }: Props) {
   const idTitulo = useId();
   const { legenda = [] } = cartao;
-  // filtro da tela que mora neste cartão ("Só lançados" e "Lançados + provisões")
-  const chave = useChaveDoCartao(cartao.id);
+  // filtros da tela que moram neste cartão ("Só lançados" e "Lançados + provisões"); com mais de
+  // um (Horizonte e Simular faturamento), cada chave leva o nome dela na frente
+  const chaves = useChavesDoCartao(cartao.id);
   return (
     <article className={`card s${cartao.largura}`} aria-labelledby={idTitulo}>
       <div className={semCabecalho ? 'visualmente-oculto' : 'card-h'}>
@@ -46,13 +48,18 @@ export function CaixaCartao({ cartao, controle, semCabecalho = false, children }
             ))}
           </div>
         )}
-        {chave && (
-          <Segmentado
-            rotulo={chave.rotulo}
-            opcoes={chave.opcoes}
-            valor={chave.valor}
-            onMudar={chave.onMudar}
-          />
+        {chaves.length === 1 && <ControleDaChave chave={chaves[0]!} />}
+        {chaves.length > 1 && (
+          <div className="card-chaves">
+            {chaves.map((c) => (
+              <div key={c.id} className="card-chave">
+                <span className="card-chave-rotulo" aria-hidden="true">
+                  {c.rotulo}
+                </span>
+                <ControleDaChave chave={c} />
+              </div>
+            ))}
+          </div>
         )}
         {controle}
       </div>
@@ -65,5 +72,13 @@ export function CaixaCartao({ cartao, controle, semCabecalho = false, children }
       {cartao.nota && <p className="note">{cartao.nota}</p>}
       <MarcaDagua variante="cartao" />
     </article>
+  );
+}
+
+/** A chave do cartão: botões lado a lado ou, com muitas opções (`seletor`), o seletor com busca. */
+function ControleDaChave({ chave }: { chave: ChaveDoCartao }) {
+  if (chave.seletor) return <SeletorCartao chave={chave} />;
+  return (
+    <Segmentado rotulo={chave.rotulo} opcoes={chave.opcoes} valor={chave.valor} onMudar={chave.onMudar} />
   );
 }

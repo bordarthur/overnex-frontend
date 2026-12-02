@@ -41,6 +41,14 @@ const ICONES: Record<TelaApp, ReactNode> = {
       <path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.8c1.9.7 3.1 2.4 3.5 5.2" />
     </>
   ),
+  // agenda de contatos (mockup M3.2.0)
+  carteira: (
+    <>
+      <path d="M7 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+      <path d="M12.5 11.5a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8z" />
+      <path d="M8.8 16.8c.6-1.8 2-2.8 3.7-2.8s3.1 1 3.7 2.8M3 8h3M3 12h3M3 16h3" />
+    </>
+  ),
   resultado: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   'receber-pagar': <path d="M4 8h14l-3-3M20 16H6l3 3" />,
   'fluxo-caixa': (
@@ -61,6 +69,22 @@ const ICONES: Record<TelaApp, ReactNode> = {
     <>
       <path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z" />
       <path d="M3 7.5l9 4.5 9-4.5M12 12v9" />
+    </>
+  ),
+  // etiqueta de preço com a seta de alta (mockup M3.2.0)
+  'compra-preco': (
+    <>
+      <path d="M3 11.6V4.2A1.2 1.2 0 0 1 4.2 3h7.4c.3 0 .6.1.8.4l7.6 7.6a1.2 1.2 0 0 1 0 1.7l-7.4 7.4a1.2 1.2 0 0 1-1.7 0L3.4 12.4a1.2 1.2 0 0 1-.4-.8z" />
+      <circle cx="7.6" cy="7.6" r="1.5" />
+      <path d="M10.5 15.5l4-4M12 11.5h2.5V14" />
+    </>
+  ),
+  // carrinho (mockup M3.2.0)
+  compras: (
+    <>
+      <path d="M3 4h2.2l2.3 10.4a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L21 8H6.1" />
+      <circle cx="9" cy="20" r="1.5" />
+      <circle cx="17" cy="20" r="1.5" />
     </>
   ),
 };

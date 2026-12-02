@@ -1,5 +1,5 @@
-// Contrato dos painéis por cartões: Vendas, Equipe comercial, Clientes e atendimentos, Resultado,
-// Receber e pagar, Fluxo de caixa, Pessoas e Estoque.
+// Contrato dos painéis por cartões: Vendas, Equipe comercial, Clientes e atendimentos, Carteira de
+// clientes, Resultado, Receber e pagar, Fluxo de caixa, Pessoas, Estoque, Compras e Compra × preço.
 // Hoje escrito à mão; no futuro estes tipos serão gerados do OpenAPI da API.
 // Como na Visão geral, o front só desenha: todo número, status, texto, rótulo, média, projeção
 // e diferença vem pronto. O front formata os números pela unidade e calcula só geometria
@@ -15,11 +15,14 @@ export type TelaPainel =
   | 'vendas'
   | 'equipe-comercial'
   | 'clientes'
+  | 'carteira'
   | 'resultado'
   | 'receber-pagar'
   | 'fluxo-caixa'
   | 'pessoas'
-  | 'estoque';
+  | 'estoque'
+  | 'compras'
+  | 'compra-preco';
 
 /** Número a formatar pela unidade, ou texto já pronto quando não é um número só ("2 de 6"). */
 export type Exibicao = Valor | string;
@@ -38,16 +41,32 @@ export interface ItemValor {
 }
 
 /** Filtro próprio da tela (Canal, Supervisor...). O valor escolhido vai na consulta: ?{id}={opcao.id}. */
+/** Opção de um filtro da tela. `grupo`, `sub` e `curvaA` só valem no seletor com busca. */
+export interface OpcaoFiltro {
+  id: string;
+  rotulo: string;
+  // seções em pílulas, itens em lista (o seletor do Compra × preço)
+  grupo?: 'secao' | 'item' | null;
+  // ao lado do rótulo, menor ("Bovinos", a seção do item)
+  sub?: string | null;
+  // o item está entre os que fazem 80% da receita (a chave "só os 80%" do seletor)
+  curvaA?: boolean | null;
+}
+
 export interface FiltroPainel {
   id: string;
   rotulo: string;
-  opcoes: { id: string; rotulo: string }[];
+  opcoes: OpcaoFiltro[];
   // id da opção padrão ("todos"); com ela escolhida, o parâmetro não vai na consulta
   padrao: string;
   // id do cartão que mostra este filtro como chave no cabeçalho ("Só lançados" e "Lançados +
   // provisões", no saldo projetado); sem ele, o chip fica na barra de filtros. Trocar refaz a
-  // consulta da tela inteira, como qualquer filtro.
+  // consulta da tela inteira, como qualquer filtro. Mais de um filtro pode morar no mesmo cartão
+  // (Horizonte e Simular faturamento, na sugestão de compras): as chaves ficam lado a lado, na ordem.
   cartao?: string | null;
+  // com `cartao`: a chave vira um seletor com busca, para muitas opções (a seção ou o item, no Compra ×
+  // preço), com a chave opcional "só os itens da curva A"
+  seletor?: { curvaA?: { rotulo: string; itens: number; total: number } | null } | null;
 }
 
 export interface Aviso {
@@ -218,14 +237,52 @@ export interface GraficoDegraus extends Escala {
   falta?: { de: number; ate: number };
 }
 
+/**
+ * Quem entrou e quem saiu, mês a mês (clientes da carteira): `entraram` para cima, `sairam` para baixo
+ * (vem positivo; o desenho põe para baixo) e a linha do `saldo`, pronto da API. As cores são as das
+ * admissões e dos desligamentos (azul e laranja, fora de status); o saldo em grafite.
+ */
+export interface GraficoEntraSai extends Escala {
+  tipo: 'entra-sai';
+  nomes: { entraram: string; sairam: string; saldo: string };
+  pontos: { rotulo: string; titulo?: string; entraram: number; sairam: number; saldo: number }[];
+}
+
+/**
+ * Preço e custo mês a mês, com a faixa da margem embaixo, em escala própria. `variacao`: % acumulado
+ * desde o primeiro ponto (a seção, a empresa), com a área da alta do custo que não foi para o preço;
+ * `reais`: R$ (o item), com a área da margem por kg entre as linhas. O ponto `parcial` (o mês aberto)
+ * fica tracejado. Preço em azul e custo em laranja, cores de série; a margem em grafite.
+ */
+export interface GraficoPrecoCusto extends Escala {
+  tipo: 'preco-custo';
+  modo: 'variacao' | 'reais';
+  nomes: { preco: string; custo: string; margem: string };
+  escalaMargem: Escala;
+  // linha tracejada na faixa da margem ("média de 12 meses: 34,7%")
+  referenciaMargem?: { valor: number; rotulo: string } | null;
+  // embaixo do último rótulo, quando ele é o mês aberto ("até 12/10")
+  parcial?: string | null;
+  pontos: {
+    rotulo: string;
+    titulo?: string;
+    preco: number;
+    custo: number;
+    margem: number;
+    parcial?: boolean | null;
+  }[];
+}
+
 export type Grafico =
+  | GraficoPrecoCusto
   | GraficoBarras
   | GraficoCombo
   | GraficoLinhas
   | GraficoEmpilhado
   | GraficoDispersao
   | GraficoDegraus
-  | GraficoCascata;
+  | GraficoCascata
+  | GraficoEntraSai;
 
 export type MarcaLegenda =
   | 'linha'
@@ -244,7 +301,19 @@ export type MarcaLegenda =
   | 'quadrado-saudavel'
   | 'quadrado-atencao'
   | 'quadrado-critico'
-  | 'traco';
+  | 'traco'
+  // as bolhas da dispersão: sem status (grafite) e em atenção
+  | 'ponto'
+  | 'ponto-atencao'
+  | 'ponto-critico'
+  | 'ponto-saudavel'
+  // preço (azul) e custo (laranja), cores de série; o mês aberto, tracejado
+  | 'linha-azul'
+  | 'linha-laranja'
+  | 'linha-tracejada'
+  // a alta do custo não repassada (laranja claro) e a margem por kg (cinza)
+  | 'area-alta'
+  | 'area-margem';
 
 /**
  * Tons das faixas de saúde do estoque, que também pintam a barra pequena das listas: o vermelho
@@ -359,6 +428,8 @@ export interface Celula {
   link?: LinkTela | null;
   // valor para ordenar a coluna (só nas colunas `ordenavel`): número ou texto, sem formatar
   ordem?: number | string | null;
+  // quadradinho antes do texto, na cor de um segmento da Matriz RFV ("Campeões")
+  amostra?: EstiloSegmento | null;
 }
 
 export interface CartaoTabela extends CartaoBase {
@@ -403,6 +474,8 @@ export interface ItemRealIdeal {
   status: Status;
   // a linha "Outros produtos da seção": apagada e sem abrir
   outros?: boolean | null;
+  // embaixo do valor, só quando tudo no item é vendido a peso ("57.060 kg"); null: sem a linha
+  quantidade?: string | null;
   // o nível de baixo (as famílias da seção, os produtos da família); null: não abre
   itens: ItemRealIdeal[] | null;
   // o subtítulo do cartão com este item aberto
@@ -792,7 +865,10 @@ export interface CartaoProvisoes extends CartaoBase {
 /** O id do quadrante é também o id da opção do filtro `classe`. A cor fica no front, pelo id. */
 export type IdQuadranteBcg = 'estrela' | 'vaca-leiteira' | 'interrogacao' | 'abacaxi';
 
-/** Uma bolha: família (primeiro nível) ou produto (dentro da família aberta). */
+/**
+ * Uma bolha: família (primeiro nível) ou produto (dentro da família aberta). Com o filtro Classe BCG,
+ * o primeiro nível já são os produtos da classe (sem `produtos`, não abrem).
+ */
 export interface PontoBcg {
   // família: "familia-cortes-nobres"; produto: o código do ERP
   id: string;
@@ -804,7 +880,8 @@ export interface PontoBcg {
   y: number;
   // faturamento de 12 meses, em reais (área da bolha)
   tamanho: number;
-  // fora dos filtros Seção ou Classe BCG: bolha esmaecida (não sai da matriz)
+  // esmaecida. Desde o M3.2.0 os filtros tiram as bolhas de fora (a API manda false); fica para
+  // compatibilidade
   apagado: boolean;
   // escreve o nome ao lado (os maiores do nível)
   rotular: boolean;
@@ -826,9 +903,10 @@ export interface CartaoBcg extends CartaoBase {
   corteY: { valor: number; rotulo: string };
   // na ordem: Estrela, Vaca leiteira, Interrogação, Abacaxi
   quadrantes: { id: IdQuadranteBcg; rotulo: string }[];
-  // primeiro nível: as famílias, da maior para a menor
+  // primeiro nível: as famílias, da maior para a menor, só as dos filtros Seção e Classe BCG; com a
+  // Classe BCG, os produtos dela
   pontos: PontoBcg[];
-  // "15 famílias · 38 principais produtos · clique numa bolha para abrir"
+  // "15 famílias · 38 principais produtos · clique numa bolha para abrir", "6 produtos Abacaxi"
   trilha: string;
   // "Todas as famílias"
   rotuloVoltar: string;
@@ -853,7 +931,196 @@ export interface CartaoAcoesBcg extends CartaoBase {
   }[];
 }
 
+// ---------- Carteira de clientes (COM-04) ----------
+
+/**
+ * Cor de um segmento da Matriz RFV, numa escala do status: os bons em azul (do mais forte ao contorno,
+ * o dos novos), os que pedem atenção em âmbar, o crítico em vermelho e os que já saíram em cinza.
+ */
+export type EstiloSegmento =
+  | 'saudavel-forte'
+  | 'saudavel'
+  | 'saudavel-claro'
+  | 'saudavel-contorno'
+  | 'atencao-claro'
+  | 'atencao'
+  | 'critico'
+  | 'neutro-claro'
+  | 'neutro';
+
+/**
+ * Matriz RFV 5×5 (frequência e valor nas linhas, recência nas colunas) e a lista dos segmentos com o
+ * que fazer. Escolher um segmento (no quadro ou na lista) filtra as listas da tela ligadas a este
+ * cartão (`segmento.cartao` da lista); escolher de novo tira o filtro. A escolha não vai para a API.
+ */
+export interface CartaoRfv extends CartaoBase {
+  tipo: 'rfv';
+  eixos: {
+    // "Frequência e valor": a linha de cima é a maior
+    linhas: string;
+    // "Recência": a coluna da esquerda comprou há mais tempo
+    colunas: string;
+    // embaixo, nas pontas: "compraram há mais tempo", "compraram há pouco"
+    inicio: string;
+    fim: string;
+  };
+  // na ordem da API
+  segmentos: {
+    id: string;
+    nome: string;
+    estilo: EstiloSegmento;
+    clientes: Valor;
+    receita: Valor;
+    // da receita de 12 meses
+    participacao: Valor;
+    acao: string;
+  }[];
+  // 5 linhas de 5 quadros: o id do segmento e quantos clientes caem ali
+  grade: { segmento: string; clientes: Valor }[][];
+  // "Limpar seleção"
+  rotuloLimpar: string;
+}
+
+/** Coluna de um cartão `lista`. */
+export interface ColunaLista {
+  rotulo: string;
+  alinhar?: 'esquerda' | 'direita' | 'centro' | null;
+  ocultarNoCelular?: boolean;
+  // false: a linha de baixo da célula (`sub`) some no celular
+  subNoCelular?: boolean | null;
+  // o cabeçalho ordena pelo `ordem` das células desta coluna (clicar de novo inverte)
+  ordenavel?: boolean | null;
+}
+
+/** Um bloco de linhas rótulo e valor na abertura da lista ("A conta", "O pedido"). */
+export interface BlocoAbertura {
+  titulo: string;
+  linhas: {
+    rotulo: string;
+    valor: Exibicao;
+    // antes do rótulo ("×", "=", "−"): a conta escrita, sem o front calcular nada
+    operador?: string | null;
+    // a linha do resultado, em negrito e com o traço em cima
+    forte?: boolean | null;
+    // linha de baixo, menor ("68 t · custo +13,4%")
+    sub?: string | null;
+    // a cor do valor; com `sub`, a da linha de baixo
+    tom?: Status | null;
+  }[];
+  // texto pequeno embaixo ("Produto novo: sem 3 meses de venda.")
+  nota?: string | null;
+  // aviso com o ícone de atenção ("Vence quando o caixa está mais apertado.")
+  alerta?: string | null;
+}
+
+/**
+ * O que abre embaixo de uma linha da lista: um gráfico com os números ao lado (o cliente sem comprar)
+ * ou blocos de rótulo e valor lado a lado (a conta e o pedido da sugestão de compra), e os atalhos.
+ */
+export interface AberturaLista {
+  titulo?: string | null;
+  subtitulo?: string | null;
+  legenda?: { nome: string; marca: MarcaLegenda }[] | null;
+  grafico?: Grafico | null;
+  // "Última compra", "Compra média por mês"; o status pinta o número
+  numeros?: ItemValor[] | null;
+  // embaixo dos números ("O que fazer: o gestor liga pessoalmente")
+  acao?: Trecho[] | null;
+  blocos?: BlocoAbertura[] | null;
+  // "Ver no Estoque →", com a regra de `LinkTela`
+  links?: LinkTela[] | null;
+}
+
+/** Um total com o texto que o explica ("R$ 611 mil em 71 produtos; …"). */
+export interface ResumoLista {
+  valor: Valor;
+  texto: Trecho[];
+}
+
+export interface LinhaLista {
+  id: string;
+  celulas: Celula[];
+  // o id de cada filtro da lista e do segmento da matriz ({ segmento: "camp", vendedor: "Ana" })
+  chaves?: Record<string, string> | null;
+  // o texto em que a busca procura ("Atacadão Nordeste Fortaleza")
+  busca?: string | null;
+  // null: a linha não abre
+  abre?: AberturaLista | null;
+}
+
+/**
+ * Lista com ordenação, busca, filtros e linha que abre na própria tabela (uma por vez). O front só
+ * filtra, procura e ordena as linhas que vieram; `total` e `segmento.totais` dizem quantas existem
+ * ("Mostrando 24 de 2.180 clientes").
+ */
+export interface CartaoLista extends CartaoBase {
+  tipo: 'lista';
+  colunas: ColunaLista[];
+  // na ordem da API (a prioridade dela)
+  linhas: LinhaLista[];
+  // a ordem de início; null: a da API
+  ordenacao?: { coluna: number; direcao: 'asc' | 'desc' } | null;
+  // mostra só as primeiras, com o botão "Mostrar mais"
+  limite?: number | null;
+  busca?: { rotulo: string } | null;
+  // listas suspensas, pelo `chaves` das linhas
+  filtros?: { id: string; rotulo: string; todos: string; opcoes: { id: string; rotulo: string }[] }[] | null;
+  // "clientes", "itens"
+  rotuloTotal: string;
+  // quantas linhas existem, sem filtro (quando vem só uma parte)
+  total?: number | null;
+  // a lista que a Matriz RFV filtra: a chave das linhas, o id do cartão `rfv` e quantas linhas existem
+  // em cada segmento (sem filtro)
+  segmento?: { chave: string; cartao: string; totais: Record<string, number> } | null;
+  vazio?: string | null;
+  // o total em cima da lista; com `secoes`, troca pelo da seção escolhida
+  resumo?: ResumoLista | null;
+  // aviso logo abaixo do total, antes da lista (o aperto de caixa da sugestão de compra)
+  alerta?: { status: Status; texto: Trecho[] } | null;
+  // botões de seção com o total de cada uma ("Todas R$ 611 mil", "Bovinos R$ 284 mil"), pelo `chaves`
+  secoes?: {
+    chave: string;
+    rotuloTodas: string;
+    opcoes: { id: string; rotulo: string; resumo: ResumoLista }[];
+  } | null;
+}
+
+/**
+ * Concentração (Pareto): os itens do maior para o menor, com a barra, a participação e o acumulado, a
+ * linha de corte (onde o acumulado passa de 80%), a soma dos outros e a busca em todos.
+ */
+export interface CartaoPareto extends CartaoBase {
+  tipo: 'pareto';
+  escala: Escala;
+  // "52% das compras com os 3 maiores; 10 fornecedores fazem 80%"
+  destaque?: ResumoLista | null;
+  // todos, do maior para o menor; sem busca, aparecem só os `limite` primeiros
+  itens: {
+    id: string;
+    posicao: number;
+    nome: string;
+    // o que fornece, na dica do nome
+    sub?: string | null;
+    valor: number;
+    participacao: Valor;
+    acumulado: Valor;
+  }[];
+  limite: number;
+  // a linha tracejada depois do item desta posição
+  corte?: { posicao: number; rotulo: string } | null;
+  // a soma dos que ficaram fora dos `limite` primeiros
+  outros?: { rotulo: string; valor: number; participacao: Valor } | null;
+  // "acumulado"
+  rotuloAcumulado: string;
+  busca?: { rotulo: string } | null;
+  vazio?: string | null;
+  link?: LinkTela | null;
+}
+
 export type Cartao =
+  | CartaoRfv
+  | CartaoLista
+  | CartaoPareto
   | CartaoAndamentoMes
   | CartaoFatores
   | CartaoContraMeta

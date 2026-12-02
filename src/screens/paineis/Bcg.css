@@ -115,7 +115,9 @@
   padding: 13px 10px;
   border-top: 1px solid var(--line-soft);
   border-radius: 10px;
-  transition: background 0.15s;
+  transition:
+    background 0.15s,
+    opacity 0.15s;
 }
 .es-q:first-child {
   border-top: 0;
@@ -191,4 +193,60 @@
 }
 :root[data-theme='dark'] .es-q .qic {
   color: var(--grafite-3);
+}
+
+/* "Abrir família": um botão por família embaixo da matriz (mockup M3.2.0), para quem não acerta a
+   bolha pequena no toque */
+.bcg-familias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.bcg-familias-r {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-right: 4px;
+}
+.bcg-chip {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.bcg-chip .qd {
+  margin-right: 6px;
+}
+.bcg-chip:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.bcg-chip[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--surface-2);
+}
+.bcg-chip:focus-visible {
+  outline: 2px solid var(--ok);
+  outline-offset: 2px;
+}
+
+/* com um quadrante escolhido, os outros ficam apagados (mockup M3.2.0) */
+.es-quads.com-escolha .es-q[aria-pressed='false'] {
+  opacity: 0.5;
+}
+.es-quads.com-escolha .es-q[aria-pressed='false']:hover,
+.es-quads.com-escolha .es-q[aria-pressed='false']:focus-visible {
+  opacity: 1;
+}
+.es-q-todos {
+  margin: 10px 0 0 10px;
 }

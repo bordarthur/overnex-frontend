@@ -256,3 +256,8 @@
     display: none;
   }
 }
+
+/* quilos embaixo do valor, só nos itens vendidos a peso (mockup M3.2.0) */
+.ri-valor > .ri-qtd {
+  color: var(--ink-3);
+}

@@ -138,7 +138,7 @@
       "titulo": "Matriz BCG: giro contra margem",
       "subtitulo": "Famílias dos principais produtos (curva A do faturamento de 12 meses). Os cortes são as medianas dos produtos.",
       "nota": "1 produto sem estoque hoje fica na borda direita, como giro alto.",
-      "explicacao": "Cada bolha é uma família dos principais produtos (os que fazem 80% do faturamento de 12 meses); clique para ver os produtos dela. Para a direita, mais giro: o custo vendido por mês dividido pelo estoque de hoje a custo. Para cima, mais margem bruta. O tamanho é o faturamento de 12 meses. As linhas tracejadas são as medianas dos produtos e não mudam com os filtros. Produto sem estoque hoje fica na borda direita.",
+      "explicacao": "Cada bolha é uma família dos principais produtos (os que fazem 80% do faturamento de 12 meses); clique para ver os produtos dela. Para a direita, mais giro: o custo vendido por mês dividido pelo estoque de hoje a custo. Para cima, mais margem bruta. O tamanho é o faturamento de 12 meses. As linhas tracejadas são as medianas de todos os principais produtos e não mudam com os filtros. Com a Seção, só as famílias dela; com a Classe BCG, os produtos da classe. Produto sem estoque hoje fica na borda direita.",
       "tipo": "bcg",
       "eixoX": {
         "unidade": "vezes",
@@ -3205,7 +3205,7 @@
       "largura": 7,
       "titulo": "Estoque real contra ideal",
       "subtitulo": "Por seção, do maior desvio para o menor. Clique para abrir as famílias e os produtos.",
-      "explicacao": "A barra é o estoque de hoje, a custo. O traço preto é o ideal: a venda média por dia (custo vendido em 12 meses ÷ 365) vezes os dias de estoque ideais da empresa. Azul até o ideal; laranja até 1,5 vez o ideal; vermelho acima disso ou abaixo do mínimo (metade do ideal).",
+      "explicacao": "A barra é o estoque de hoje, a custo. O traço preto é o ideal: a venda média por dia (custo vendido em 12 meses ÷ 365) vezes os dias de estoque ideais da empresa. Azul até o ideal; laranja até 1,5 vez o ideal; vermelho acima disso ou abaixo do mínimo (metade do ideal). Quando tudo na linha é vendido a peso, os quilos em estoque vêm embaixo do valor.",
       "legenda": [
         {
           "nome": "Até o ideal",
@@ -3465,7 +3465,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.890 kg"
                 },
                 {
                   "id": "1025",
@@ -3477,7 +3478,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "2.400 kg"
                 },
                 {
                   "id": "1023",
@@ -3489,7 +3491,8 @@
                   "status": "atencao",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "3.550 kg"
                 },
                 {
                   "id": "1024",
@@ -3501,12 +3504,14 @@
                   "status": "atencao",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "2.670 kg"
                 }
               ],
               "subtituloAberto": "Produtos da família Cortes de frango, do maior desvio para o menor.",
               "diferenca": "+R$ 36 mil · 1,4×",
-              "status": "atencao"
+              "status": "atencao",
+              "quantidade": "10.510 kg"
             },
             {
               "id": "familia-1027",
@@ -3526,7 +3531,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "2.170 kg"
                 },
                 {
                   "id": "1028",
@@ -3538,12 +3544,14 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.860 kg"
                 }
               ],
               "subtituloAberto": "Produtos da família Empanados, do maior desvio para o menor.",
               "diferenca": "+R$ 22 mil · 1,8×",
-              "status": "critico"
+              "status": "critico",
+              "quantidade": "4.030 kg"
             },
             {
               "id": "familia-1021",
@@ -3563,7 +3571,8 @@
                   "status": "atencao",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "3.920 kg"
                 },
                 {
                   "id": "1022",
@@ -3575,12 +3584,14 @@
                   "status": "atencao",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "2.460 kg"
                 }
               ],
               "subtituloAberto": "Produtos da família Frango inteiro, do maior desvio para o menor.",
               "diferenca": "+R$ 10 mil · 1,1×",
-              "status": "atencao"
+              "status": "atencao",
+              "quantidade": "6.390 kg"
             },
             {
               "id": "outros-aves",
@@ -3592,12 +3603,14 @@
               "itens": null,
               "subtituloAberto": null,
               "diferenca": "+R$ 24 mil · 1,4×",
-              "status": "atencao"
+              "status": "atencao",
+              "quantidade": "6.280 kg"
             }
           ],
           "subtituloAberto": "Famílias da seção Aves, do maior desvio para o menor. Clique para abrir os produtos.",
           "diferenca": "+R$ 91 mil · 1,4×",
-          "status": "atencao"
+          "status": "atencao",
+          "quantidade": "27.210 kg"
         },
         {
           "id": "suinos",
@@ -3625,7 +3638,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "2.020 kg"
                 },
                 {
                   "id": "1015",
@@ -3637,7 +3651,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.790 kg"
                 },
                 {
                   "id": "1013",
@@ -3649,12 +3664,14 @@
                   "status": "atencao",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "2.010 kg"
                 }
               ],
               "subtituloAberto": "Produtos da família Cortes suínos, do maior desvio para o menor.",
               "diferenca": "+R$ 31 mil · 1,5×",
-              "status": "atencao"
+              "status": "atencao",
+              "quantidade": "5.830 kg"
             },
             {
               "id": "familia-1019",
@@ -3674,7 +3691,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.640 kg"
                 },
                 {
                   "id": "1020",
@@ -3686,12 +3704,14 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.350 kg"
                 }
               ],
               "subtituloAberto": "Produtos da família Bacon e defumados, do maior desvio para o menor.",
               "diferenca": "+R$ 22 mil · 1,7×",
-              "status": "critico"
+              "status": "critico",
+              "quantidade": "2.990 kg"
             },
             {
               "id": "familia-1016",
@@ -3711,7 +3731,8 @@
                   "status": "atencao",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.200 kg"
                 },
                 {
                   "id": "1017",
@@ -3723,7 +3744,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.740 kg"
                 },
                 {
                   "id": "1016",
@@ -3735,12 +3757,14 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.960 kg"
                 }
               ],
               "subtituloAberto": "Produtos da família Embutidos, do maior desvio para o menor.",
               "diferenca": "−R$ 70 mil · 0,5×",
-              "status": "saudavel"
+              "status": "saudavel",
+              "quantidade": "4.890 kg"
             },
             {
               "id": "outros-suinos",
@@ -3752,12 +3776,14 @@
               "itens": null,
               "subtituloAberto": null,
               "diferenca": "−R$ 182 · 1,0×",
-              "status": "saudavel"
+              "status": "saudavel",
+              "quantidade": "4.110 kg"
             }
           ],
           "subtituloAberto": "Famílias da seção Suínos, do maior desvio para o menor. Clique para abrir os produtos.",
           "diferenca": "−R$ 17 mil · 0,9×",
-          "status": "saudavel"
+          "status": "saudavel",
+          "quantidade": "17.820 kg"
         },
         {
           "id": "bovinos",
@@ -3785,7 +3811,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "733 kg"
                 },
                 {
                   "id": "1012",
@@ -3797,12 +3824,14 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "640 kg"
                 }
               ],
               "subtituloAberto": "Produtos da família Miúdos, do maior desvio para o menor.",
               "diferenca": "+R$ 29 mil · 2,2×",
-              "status": "critico"
+              "status": "critico",
+              "quantidade": "1.370 kg"
             },
             {
               "id": "familia-1006",
@@ -3822,7 +3851,8 @@
                   "status": "atencao",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.010 kg"
                 },
                 {
                   "id": "1007",
@@ -3834,7 +3864,8 @@
                   "status": "atencao",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "932 kg"
                 },
                 {
                   "id": "1008",
@@ -3846,12 +3877,14 @@
                   "status": "atencao",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "814 kg"
                 }
               ],
               "subtituloAberto": "Produtos da família Cortes dianteiros, do maior desvio para o menor.",
               "diferenca": "+R$ 10 mil · 1,1×",
-              "status": "atencao"
+              "status": "atencao",
+              "quantidade": "2.750 kg"
             },
             {
               "id": "familia-1009",
@@ -3871,7 +3904,8 @@
                   "status": "atencao",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "539 kg"
                 },
                 {
                   "id": "1009",
@@ -3883,12 +3917,14 @@
                   "status": "atencao",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "554 kg"
                 }
               ],
               "subtituloAberto": "Produtos da família Moídas, do maior desvio para o menor.",
               "diferenca": "+R$ 4 mil · 1,1×",
-              "status": "atencao"
+              "status": "atencao",
+              "quantidade": "1.090 kg"
             },
             {
               "id": "familia-1001",
@@ -3908,7 +3944,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.750 kg"
                 },
                 {
                   "id": "1005",
@@ -3920,7 +3957,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "832 kg"
                 },
                 {
                   "id": "1002",
@@ -3932,7 +3970,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.300 kg"
                 },
                 {
                   "id": "1003",
@@ -3944,7 +3983,8 @@
                   "status": "critico",
                   "outros": null,
                   "itens": null,
-                  "subtituloAberto": null
+                  "subtituloAberto": null,
+                  "quantidade": "1.390 kg"
                 },
                 {
                   "id": "1001",
@@ -3961,7 +4001,8 @@
               ],
               "subtituloAberto": "Produtos da família Cortes nobres, do maior desvio para o menor.",
               "diferenca": "−R$ 132 mil · 0,6×",
-              "status": "saudavel"
+              "status": "saudavel",
+              "quantidade": "5.270 kg"
             },
             {
               "id": "outros-bovinos",
@@ -3973,12 +4014,14 @@
               "itens": null,
               "subtituloAberto": null,
               "diferenca": "−R$ 17 mil · 0,9×",
-              "status": "saudavel"
+              "status": "saudavel",
+              "quantidade": "3.150 kg"
             }
           ],
           "subtituloAberto": "Famílias da seção Bovinos, do maior desvio para o menor. Clique para abrir os produtos.",
           "diferenca": "−R$ 106 mil · 0,8×",
-          "status": "saudavel"
+          "status": "saudavel",
+          "quantidade": "13.640 kg"
         }
       ],
       "rotuloRaiz": "Todas as seções",
@@ -4207,6 +4250,7 @@
                 "valor": 0,
                 "unidade": "brl"
               },
+              "sub": "0 kg",
               "ordem": 0
             },
             {
@@ -4264,6 +4308,7 @@
                 "valor": 29554.26,
                 "unidade": "brl"
               },
+              "sub": "1.738 kg",
               "ordem": 29554.26
             },
             {
@@ -4321,6 +4366,7 @@
                 "valor": 33317.31,
                 "unidade": "brl"
               },
+              "sub": "1.960 kg",
               "ordem": 33317.31
             },
             {
@@ -4378,6 +4424,7 @@
                 "valor": 52708.33,
                 "unidade": "brl"
               },
+              "sub": "1.387 kg",
               "ordem": 52708.33
             },
             {
@@ -4435,6 +4482,7 @@
                 "valor": 49523.81,
                 "unidade": "brl"
               },
+              "sub": "1.303 kg",
               "ordem": 49523.81
             },
             {
@@ -4486,14 +4534,15 @@
       "link": {
         "rotulo": "Ver sugestão de compra em Compras →",
         "tela": "compras"
-      }
+      },
+      "nota": "Em trânsito: o DW ainda não tem os pedidos de compra sem recebimento."
     },
     {
       "id": "excesso-parados",
       "largura": 12,
       "titulo": "Excesso e parados: o dinheiro preso",
       "subtitulo": "Valor acima do ideal e produtos sem venda há 90 dias ou mais",
-      "explicacao": "Excesso: o que passa de 1,5 vez o ideal, em reais a custo. Parado: produto com estoque e sem venda há 90 dias ou mais (vale o estoque inteiro). A ação sai da Classe BCG do produto.",
+      "explicacao": "Excesso: principal produto com mais de 1,5 vez o ideal; o dinheiro preso é o que passa do ideal, em reais a custo. Parado: produto com estoque e sem venda há 90 dias ou mais (vale o estoque inteiro). A ação sai da Classe BCG do produto.",
       "tipo": "tabela",
       "colunas": [
         {
@@ -4546,6 +4595,7 @@
                 "valor": 212000,
                 "unidade": "brl"
               },
+              "sub": "5.579 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 1,
@@ -4730,6 +4780,7 @@
                 "valor": 27520.9,
                 "unidade": "brl"
               },
+              "sub": "724 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.13,
@@ -4820,6 +4871,7 @@
                 "valor": 15412.14,
                 "unidade": "brl"
               },
+              "sub": "406 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.073,
@@ -4910,6 +4962,7 @@
                 "valor": 14555.97,
                 "unidade": "brl"
               },
+              "sub": "856 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.069,
@@ -5000,6 +5053,7 @@
                 "valor": 13452.56,
                 "unidade": "brl"
               },
+              "sub": "354 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.063,
@@ -5045,6 +5099,7 @@
                 "valor": 13299.47,
                 "unidade": "brl"
               },
+              "sub": "1.064 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.063,
@@ -5090,6 +5145,7 @@
                 "valor": 13065.22,
                 "unidade": "brl"
               },
+              "sub": "344 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.062,
@@ -5135,6 +5191,7 @@
                 "valor": 13004.35,
                 "unidade": "brl"
               },
+              "sub": "1.040 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.061,
@@ -5180,6 +5237,7 @@
                 "valor": 12917.75,
                 "unidade": "brl"
               },
+              "sub": "760 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.061,
@@ -5270,6 +5328,7 @@
                 "valor": 11858.62,
                 "unidade": "brl"
               },
+              "sub": "698 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.056,
@@ -5315,6 +5374,7 @@
                 "valor": 11773.33,
                 "unidade": "brl"
               },
+              "sub": "942 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.056,
@@ -5405,6 +5465,7 @@
                 "valor": 10114,
                 "unidade": "brl"
               },
+              "sub": "809 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.048,
@@ -5450,6 +5511,7 @@
                 "valor": 9910.67,
                 "unidade": "brl"
               },
+              "sub": "583 kg",
               "negrito": true,
               "barra": {
                 "proporcao": 0.047,
@@ -5590,7 +5652,7 @@
         "texto": "Retrato do estoque de hoje, 12/10, a custo. "
       },
       {
-        "texto": "O DW ainda não guarda o estoque dia a dia, então tudo aqui se compara com o ideal da empresa."
+        "texto": "O sistema ainda não guarda o estoque dia a dia, então tudo aqui se compara com o ideal da empresa, e não com o mês passado."
       }
     ]
   }

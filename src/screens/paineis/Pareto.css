@@ -1,0 +1,114 @@
+/* Concentração (Pareto em lista), como no mockup M3.2.0 (Compras) */
+.par-topo {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+.par-topo > b {
+  font-family: 'Saira', sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.par-topo span {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.par-busca {
+  margin-bottom: 6px;
+}
+.par-busca .busca {
+  width: 100%;
+  box-sizing: border-box;
+}
+.pars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.par {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'pos nome v'
+    '. trilho pct';
+  align-items: center;
+  gap: 3px 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13.5px;
+}
+.par:first-child {
+  border-top: 0;
+}
+.par-pos {
+  grid-area: pos;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.par-nome {
+  grid-area: nome;
+  min-width: 0;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.par-v {
+  grid-area: v;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.par-trilho {
+  grid-area: trilho;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.par-trilho span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--series);
+}
+.par-pct {
+  grid-area: pct;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+.par.outros .par-nome,
+.par.outros .par-v {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.par.outros .par-trilho {
+  background: transparent;
+}
+.par-corte {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.par-corte::before,
+.par-corte::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed var(--ink-3);
+  opacity: 0.6;
+}
+.par-vazio {
+  padding: 10px 0;
+  font-size: 13px;
+}

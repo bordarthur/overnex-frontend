@@ -1,6 +1,8 @@
 import type {
   Cartao,
+  CartaoBcg,
   CartaoProvisoes,
+  IdQuadranteBcg,
   MudancaGrupoProvisao,
   PainelPayload,
   PontoBcg,
@@ -11,6 +13,7 @@ import type { PersonaFake } from '../auth/personasFake';
 import type { SessaoPayload } from '../contracts/sessao';
 import { CODIGO_DA_TELA, type TelaApp } from '../contracts/telas';
 import type { Indicador, Secao, VisaoGeralPayload } from '../contracts/visaoGeral';
+import { TELAS_PAINEL } from '../screens/paineis/telas';
 import { ApiErro, type ApiClient } from './client';
 import {
   MSG,
@@ -40,7 +43,13 @@ import {
   usuariosDoBanco,
   valoresNegociosDo,
 } from './mockGestao';
+import fixtureCarteira from './fixtures/carteira.json';
+import fixtureCarteiraAtivos from './fixtures/carteira-retencao-ativos.json';
 import fixtureClientes from './fixtures/clientes.json';
+import fixtureCompraPreco from './fixtures/compra-preco.json';
+import fixtureCompraPrecoRecortes from './fixtures/compra-preco-recortes.json';
+import fixtureCompras from './fixtures/compras.json';
+import fixtureComprasSugestao from './fixtures/compras-sugestao.json';
 import fixtureEquipe from './fixtures/equipe-comercial.json';
 import fixtureEstoque from './fixtures/estoque.json';
 import fixtureEstoqueExcesso from './fixtures/estoque-lista-excesso.json';
@@ -67,17 +76,24 @@ export const fixturesPainel: Record<TelaPainel, PainelPayload> = {
   vendas: fixtureVendas as unknown as PainelPayload,
   'equipe-comercial': fixtureEquipe as unknown as PainelPayload,
   clientes: fixtureClientes as unknown as PainelPayload,
+  // mockup M3.2.0 (01-carteira), convertido para o contrato
+  carteira: fixtureCarteira as unknown as PainelPayload,
   resultado: fixtureResultado as unknown as PainelPayload,
   'receber-pagar': fixtureReceberPagar as unknown as PainelPayload,
   'fluxo-caixa': fixtureFluxoCaixa as unknown as PainelPayload,
   pessoas: fixturePessoas as unknown as PainelPayload,
   // o demo do back (overnex-backend/api/app/telas/paineis/demo/estoque.json), com a regra provisória
   estoque: fixtureEstoque as unknown as PainelPayload,
+  // mockup M3.2.0 (03-compras), convertido para o contrato
+  compras: fixtureCompras as unknown as PainelPayload,
+  // mockup M3.2.0 (04-compra-preco), convertido para o contrato
+  'compra-preco': fixtureCompraPreco as unknown as PainelPayload,
 };
 
 /**
- * Filtros do Estoque, como a API: as opções precisam existir (senão, 422), a Classe BCG marca o item
- * do "O que fazer", e as bolhas fora da Seção ou da Classe ficam apagadas (não saem da matriz).
+ * Filtros do Estoque, como a API (mockup M3.2.0): as opções precisam existir (senão, 422), a Classe BCG
+ * marca o item do "O que fazer", e a matriz fica só com o que passa nos filtros: as famílias da Seção
+ * e, com a Classe BCG, os produtos dela no primeiro nível. Os outros números o mock não recalcula.
  */
 function aplicarFiltrosEstoque(painel: PainelPayload, filtros: Record<string, string>): PainelPayload {
   for (const f of painel.filtros) {
@@ -85,23 +101,46 @@ function aplicarFiltrosEstoque(painel: PainelPayload, filtros: Record<string, st
     if (valor !== undefined && !f.opcoes.some((o) => o.id === valor))
       throw new ApiErro(422, 'Filtro inválido.');
   }
-  const classe = filtros.classe;
-  const secao = painel.filtros
-    .find((f) => f.id === 'secao')
-    ?.opcoes.find((o) => o.id === filtros.secao)?.rotulo;
+  const rotuloDe = (filtro: string, id: string | undefined) =>
+    painel.filtros.find((f) => f.id === filtro)?.opcoes.find((o) => o.id === id)?.rotulo;
+  const classe = filtros.classe as IdQuadranteBcg | undefined;
+  const secao = rotuloDe('secao', filtros.secao);
   if (!classe && !secao) return painel;
-  const apagar = (p: PontoBcg): PontoBcg => ({
-    ...p,
-    apagado:
-      (classe !== undefined && p.quadrante !== classe) ||
-      (secao !== undefined && p.dica.find((d) => d.rotulo === 'Seção')?.valor !== secao),
-    produtos: p.produtos?.map(apagar) ?? null,
-  });
+
+  const daSecao = (p: PontoBcg) => !secao || p.dica.find((d) => d.rotulo === 'Seção')?.valor === secao;
+  // a nota do produto sem estoque só vale se ele estiver entre os mostrados
+  const semEstoque = (pontos: PontoBcg[]) =>
+    pontos.some((p) => p.dica.some((d) => d.valor === 'sem estoque hoje'));
+  const matriz = (c: CartaoBcg): CartaoBcg => {
+    const familias = c.pontos.filter(daSecao);
+    if (!classe) {
+      const produtos = familias.flatMap((p) => p.produtos ?? []);
+      return {
+        ...c,
+        pontos: familias,
+        trilha: `${familias.length} famílias · ${produtos.length} principais produtos · clique numa bolha para abrir`,
+        nota: semEstoque(produtos) ? c.nota : undefined,
+      };
+    }
+    const nome = rotuloDe('classe', classe);
+    const produtos = familias
+      .flatMap((p) => p.produtos ?? [])
+      .filter((p) => p.quadrante === classe)
+      .sort((a, b) => b.tamanho - a.tamanho)
+      .map((p, i) => ({ ...p, rotular: i < 8 }));
+    return {
+      ...c,
+      subtitulo: `Só os produtos ${nome}, 12 meses. Para voltar às famílias, toque de novo no quadrante escolhido.`,
+      pontos: produtos,
+      trilha: `${produtos.length} ${produtos.length === 1 ? 'produto' : 'produtos'} ${nome}`,
+      nota: semEstoque(produtos) ? c.nota : undefined,
+    };
+  };
   return {
     ...painel,
     cartoes: painel.cartoes.map((c) =>
       c.tipo === 'bcg'
-        ? { ...c, pontos: c.pontos.map(apagar) }
+        ? matriz(c)
         : c.tipo === 'acoes-bcg'
           ? { ...c, itens: c.itens.map((i) => ({ ...i, selecionado: i.quadrante === classe })) }
           : // com a Seção, o real contra ideal já começa nela
@@ -115,12 +154,23 @@ function aplicarFiltrosEstoque(painel: PainelPayload, filtros: Record<string, st
 /**
  * Cartões que mudam com um filtro, por `tela?filtro=opção`: no mock, os outros filtros não mudam os
  * números, mas a chave "Só lançados / Lançados + provisões" troca a projeção do Fluxo de caixa, e a
- * "Tudo / Excesso / Parados" troca a lista do Estoque.
+ * "Tudo / Excesso / Parados" troca a lista do Estoque, a "Safra / Ativos", a retenção da Carteira, e o
+ * "Simular faturamento" +10%, a sugestão de compras, e o seletor do Compra × preço, o preço e custo.
  */
 export const variantesPainel: Record<string, Cartao[]> = {
+  'carteira?retencao=ativos': fixtureCarteiraAtivos as unknown as Cartao[],
   'fluxo-caixa?projecao=provisoes': fixtureFluxoCaixaProvisoes as unknown as Cartao[],
   'estoque?lista=excesso': fixtureEstoqueExcesso as unknown as Cartao[],
   'estoque?lista=parados': fixtureEstoqueParados as unknown as Cartao[],
+  // das 12 combinações de Horizonte e Simular faturamento, o mock só tem a +10% em 15 dias
+  'compras?simular=mais10': [fixtureComprasSugestao['15-mais10'] as unknown as Cartao],
+  // o seletor de seção ou item troca o preço e custo
+  ...Object.fromEntries(
+    Object.entries(fixtureCompraPrecoRecortes).map(([id, c]) => [
+      `compra-preco?recorte=${id}`,
+      [c as unknown as Cartao],
+    ]),
+  ),
 };
 
 function aplicarVariantes(painel: PainelPayload, tela: TelaPainel, filtros: Record<string, string>) {
@@ -356,7 +406,7 @@ export function criarMockClient({
             tom: 'info',
             texto: [
               {
-                texto: 'Estoque é um painel da Distribuidora. Volta quando ela estiver marcada em Negócios.',
+                texto: `${TELAS_PAINEL[tela].titulo} é um painel da Distribuidora. Volta quando ela estiver marcada em Negócios.`,
               },
             ],
           },

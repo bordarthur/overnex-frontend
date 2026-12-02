@@ -1,0 +1,188 @@
+/* Matriz RFV e os segmentos (Carteira de clientes, mockup M3.2.0). As cores vêm de Segmentos.css. */
+.rfv {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.rfv-mtz {
+  display: grid;
+  grid-template-columns: 22px repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 74px;
+  gap: 5px;
+}
+.rfv-mtz-y {
+  grid-row: 1 / 6;
+  grid-column: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 11.5px;
+  color: var(--ink-3);
+  text-align: center;
+}
+.rfv-mtz-x {
+  grid-row: 6;
+  grid-column: 2 / 7;
+  height: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.rfv-mtz-x b {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.rfv-cel {
+  all: unset;
+  box-sizing: border-box;
+  min-width: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--seg-fundo);
+  color: var(--seg-texto);
+  box-shadow: var(--seg-borda, none);
+  font-size: 11.5px;
+  line-height: 1.2;
+  transition:
+    opacity 0.2s,
+    transform 0.15s;
+}
+.rfv-cel b {
+  font-family: 'Saira', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.rfv-cel-n {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.rfv-cel:hover {
+  transform: scale(1.03);
+}
+.rfv-cel.apagado {
+  opacity: 0.2;
+}
+.rfv-cel.escolhido {
+  box-shadow:
+    var(--seg-borda, 0 0 0 0 transparent),
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--ink);
+}
+.rfv-cel:focus-visible,
+.rfv-seg:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.rfv-segs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rfv-segs li + li {
+  border-top: 1px solid var(--line-soft);
+}
+.rfv-seg {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 11px minmax(0, 1fr) auto;
+  column-gap: 10px;
+  row-gap: 1px;
+  align-items: baseline;
+  padding: 7px 8px;
+  border-radius: 8px;
+  transition:
+    opacity 0.2s,
+    background 0.15s;
+}
+.rfv-seg .seg-amostra {
+  grid-row: 1 / 3;
+  align-self: start;
+  margin: 4px 0 0;
+}
+.rfv-seg-nome {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.rfv-seg-num {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.rfv-seg-num b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.rfv-seg-acao {
+  grid-column: 2 / 4;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.rfv-seg:hover,
+.rfv-seg.escolhido {
+  background: var(--surface-2);
+}
+.rfv-seg.escolhido {
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+.rfv-seg.apagado {
+  opacity: 0.45;
+}
+@media (max-width: 1100px) {
+  .rfv {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .rfv-mtz {
+    grid-template-columns: 18px repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 54px;
+    gap: 4px;
+  }
+  .rfv-cel {
+    padding: 6px;
+    justify-content: flex-end;
+  }
+  .rfv-cel-n {
+    display: none;
+  }
+  .rfv-cel b {
+    font-size: 17px;
+  }
+  .rfv-mtz-x {
+    font-size: 10.5px;
+  }
+  .rfv-mtz-x b {
+    display: none;
+  }
+  .rfv-mtz-x span {
+    white-space: nowrap;
+  }
+  .rfv-seg {
+    grid-template-columns: 11px minmax(0, 1fr);
+  }
+  .rfv-seg-num {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
+  }
+  .rfv-seg-acao {
+    grid-column: 2;
+  }
+}

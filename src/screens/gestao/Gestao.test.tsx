@@ -656,7 +656,9 @@ describe('Gestão: editar unidade', () => {
   it('trocar o setor muda a bandeja e os painéis por setor da empresa', async () => {
     const { api, user } = abrir('/gestao/empresas/leao-de-ouro?aba=unidades');
     await screen.findByRole('heading', { level: 1, name: 'Leão de Ouro' });
-    expect((await api.obterSessao('leao-de-ouro')).telas).not.toContain('EST-01');
+    const antes = (await api.obterSessao('leao-de-ouro')).telas;
+    expect(antes).not.toContain('EST-01');
+    expect(antes).not.toContain('COM-04');
 
     await user.click(screen.getByRole('button', { name: 'Editar Lupo 1' }));
     const gaveta = screen.getByRole('dialog', { name: 'Editar unidade' });
@@ -665,9 +667,14 @@ describe('Gestão: editar unidade', () => {
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Editar unidade' })).toBeNull());
 
     const sessao = await api.obterSessao('leao-de-ouro');
-    expect(sessao.telas).toContain('EST-01');
+    expect(sessao.telas).toEqual(expect.arrayContaining(['EST-01', 'COM-04', 'CMP-01', 'CMP-02']));
     expect(sessao.negocios?.setores.map((s) => s.rotulo)).toEqual(['Distribuidora', 'Varejo']);
-    expect(sessao.negocios?.telasPorSetor).toEqual({ 'EST-01': ['distribuidora'] });
+    expect(sessao.negocios?.telasPorSetor).toEqual({
+      'CMP-01': ['distribuidora'],
+      'CMP-02': ['distribuidora'],
+      'COM-04': ['distribuidora'],
+      'EST-01': ['distribuidora'],
+    });
   });
 
   it('o consultor só lê: sem o "Editar"', async () => {

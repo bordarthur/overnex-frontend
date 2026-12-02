@@ -81,12 +81,15 @@ describe('Estoque: Matriz BCG', () => {
     expect(
       within(screen.getByRole('group', { name: 'Filtros' })).getByRole('button', { name: /Classe BCG/ }),
     ).toHaveTextContent('Estrela');
-    // as famílias de fora ficam apagadas, sem sair da matriz
-    const vaca = within(matriz()).getByRole('button', { name: 'Cortes de frango: abrir os produtos' });
-    expect(vaca).toHaveClass('dim');
-    expect(
-      within(matriz()).getByRole('button', { name: 'Cortes nobres: abrir os produtos' }),
-    ).not.toHaveClass('dim');
+    // a matriz fica com os produtos da classe, que não abrem nada (mockup M3.2.0)
+    await waitFor(() => expect(within(matriz()).getByText(/^\d+ produtos Estrela$/)).toBeInTheDocument());
+    expect(within(matriz()).queryByRole('button', { name: /abrir os produtos/ })).toBeNull();
+    expect(within(matriz()).queryByRole('group', { name: 'Abrir uma família' })).toBeNull();
+    expect(within(matriz()).getByText('Picanha')).toBeInTheDocument();
+    // os outros quadrantes ficam apagados
+    expect(within(acoes()).getByRole('button', { name: /^Abacaxi/ }).parentElement).toHaveClass(
+      'com-escolha',
+    );
 
     await user.click(estrela());
     // de volta ao padrão: a resposta sem filtro já está no cache
@@ -94,6 +97,52 @@ describe('Estoque: Matriz BCG', () => {
     expect(
       within(screen.getByRole('group', { name: 'Filtros' })).getByRole('button', { name: /Classe BCG/ }),
     ).toHaveTextContent('Todas');
+  });
+
+  it('"Ver todos os quadrantes" volta a todas as classes', async () => {
+    const user = userEvent.setup();
+    abrir('/demo/estoque');
+    await screen.findByRole('heading', { level: 2, name: /O que fazer/ });
+    await user.click(within(acoes()).getByRole('button', { name: /^Abacaxi/ }));
+    const todos = await within(acoes()).findByRole('button', { name: 'Ver todos os quadrantes' });
+    await user.click(todos);
+    await waitFor(() =>
+      expect(within(acoes()).queryByRole('button', { name: 'Ver todos os quadrantes' })).toBeNull(),
+    );
+    expect(
+      within(matriz()).getByRole('button', { name: 'Cortes nobres: abrir os produtos' }),
+    ).toBeInTheDocument();
+  });
+
+  it('a família abre também pelo botão dela embaixo da matriz, e fecha pelo mesmo botão', async () => {
+    const user = userEvent.setup();
+    abrir();
+    await screen.findByRole('heading', { level: 2, name: /Matriz BCG/ });
+    const familias = () => within(matriz()).getByRole('group', { name: 'Abrir uma família' });
+    const botao = () => within(familias()).getByRole('button', { name: 'Cortes nobres' });
+    await user.click(botao());
+    expect(botao()).toHaveAttribute('aria-pressed', 'true');
+    expect(within(matriz()).getByText('Cortes nobres · 5 produtos')).toBeInTheDocument();
+    await user.click(botao());
+    expect(botao()).toHaveAttribute('aria-pressed', 'false');
+    expect(within(matriz()).getByText(/15 famílias/)).toBeInTheDocument();
+  });
+
+  it('com a Seção, a matriz fica só com as famílias dela', async () => {
+    const user = userEvent.setup();
+    abrir();
+    await screen.findByRole('heading', { level: 2, name: /Matriz BCG/ });
+    await user.click(
+      within(screen.getByRole('group', { name: 'Filtros' })).getByRole('button', { name: /Seção/ }),
+    );
+    await user.click(screen.getByRole('menuitemradio', { name: 'Aves' }));
+    await waitFor(() =>
+      expect(within(matriz()).queryByRole('button', { name: 'Cortes nobres: abrir os produtos' })).toBeNull(),
+    );
+    expect(
+      within(matriz()).getByRole('button', { name: 'Cortes de frango: abrir os produtos' }),
+    ).toBeInTheDocument();
+    expect(within(matriz()).getByText(/^3 famílias/)).toBeInTheDocument();
   });
 
   it('fica fora do menu da empresa sem unidade da Distribuidora, e a tela responde sem acesso', async () => {
@@ -142,6 +191,24 @@ describe('Estoque: o resto do painel', () => {
     expect(within(realIdeal()).queryByRole('button', { name: 'Todas as seções' })).toBeNull();
   });
 
+  it('mostra os quilos embaixo do valor só onde a API manda', async () => {
+    abrir();
+    await screen.findByRole('heading', { level: 2, name: /Estoque real contra ideal/ });
+    const cartao = cartaoDaFixture<CartaoRealIdeal>('real-ideal');
+    const comPeso = cartao.itens.find((i) => i.quantidade)!;
+    const semPeso = cartao.itens.find((i) => !i.quantidade)!;
+    const linha = (nome: string) => within(realIdeal()).getByRole('button', { name: new RegExp(`^${nome}`) });
+    expect(linha(comPeso.nome)).toHaveTextContent(comPeso.quantidade!);
+    expect(linha(semPeso.nome)).not.toHaveTextContent(/ kg/);
+
+    // nas tabelas, os quilos vêm no `sub` da célula de valor
+    const criticos = screen.getByRole('article', { name: /Críticos/ });
+    const comKg = cartaoDaFixture<CartaoTabela>('tabela', 'criticos').linhas.find((l) => l.celulas[2]?.sub)!;
+    const kg = comKg.celulas[2]?.sub ?? '';
+    expect(kg).toMatch(/ kg$/);
+    expect(within(criticos).getAllByText(kg).length).toBeGreaterThan(0);
+  });
+
   it('com o filtro Seção, o real contra ideal já começa nela', async () => {
     const user = userEvent.setup();
     abrir();
@@ -164,7 +231,7 @@ describe('Estoque: o resto do painel', () => {
     expect(zerado).toHaveTextContent('—');
   });
 
-  it('a lista de críticos ordena pelo cabeçalho e esconde o atalho para uma tela que não existe', async () => {
+  it('a lista de críticos ordena pelo cabeçalho e mostra os atalhos para o Compras', async () => {
     const user = userEvent.setup();
     abrir();
     const criticos = await screen.findByRole('article', { name: /Críticos: comprar já/ });
@@ -184,8 +251,13 @@ describe('Estoque: o resto do painel', () => {
     await user.click(within(criticos).getByRole('button', { name: /^Estoque/ }));
     expect(nomes()).toEqual([...porEstoque].reverse());
 
-    // o Compras ainda não existe no front: sem "Comprar →" e sem o atalho do cabeçalho
-    expect(within(criticos).queryByRole('link')).toBeNull();
+    // os atalhos para o Compras levam a escolha de Negócios junto
+    const comprar = within(criticos).getAllByRole('link', { name: 'Comprar →' });
+    expect(comprar.length).toBeGreaterThan(0);
+    expect(comprar[0]).toHaveAttribute('href', expect.stringMatching(/^\/demo\/compras/));
+    expect(
+      within(criticos).getByRole('link', { name: 'Ver sugestão de compra em Compras →' }),
+    ).toBeInTheDocument();
     expect(within(criticos).getByText(/fora dos principais/)).toBeInTheDocument();
   });
 
