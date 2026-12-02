@@ -55,6 +55,8 @@ import fixtureEstoque from './fixtures/estoque.json';
 import fixtureEstoqueExcesso from './fixtures/estoque-lista-excesso.json';
 import fixtureEstoqueParados from './fixtures/estoque-lista-parados.json';
 import fixtureFluxoCaixa from './fixtures/fluxo-caixa.json';
+import fixtureLogistica from './fixtures/logistica.json';
+import fixtureLogisticaMotoristas from './fixtures/logistica-devolucao-motoristas.json';
 import fixtureFluxoCaixaProvisoes from './fixtures/fluxo-caixa-provisoes.json';
 import fixturePessoas from './fixtures/pessoas.json';
 import fixturePessoasNomes from './fixtures/pessoas-cargos-salarios-nomes.json';
@@ -88,6 +90,8 @@ export const fixturesPainel: Record<TelaPainel, PainelPayload> = {
   compras: fixtureCompras as unknown as PainelPayload,
   // mockup M3.2.0 (04-compra-preco), convertido para o contrato
   'compra-preco': fixtureCompraPreco as unknown as PainelPayload,
+  // mockup M3.2.0 (05-logistica), convertido para o contrato
+  logistica: fixtureLogistica as unknown as PainelPayload,
 };
 
 /**
@@ -158,6 +162,7 @@ function aplicarFiltrosEstoque(painel: PainelPayload, filtros: Record<string, st
  * "Simular faturamento" +10%, a sugestão de compras, e o seletor do Compra × preço, o preço e custo.
  */
 export const variantesPainel: Record<string, Cartao[]> = {
+  'logistica?devolucao=motoristas': fixtureLogisticaMotoristas as unknown as Cartao[],
   'carteira?retencao=ativos': fixtureCarteiraAtivos as unknown as Cartao[],
   'fluxo-caixa?projecao=provisoes': fixtureFluxoCaixaProvisoes as unknown as Cartao[],
   'estoque?lista=excesso': fixtureEstoqueExcesso as unknown as Cartao[],

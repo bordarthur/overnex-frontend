@@ -67,4 +67,10 @@ export const TELAS_PAINEL: Record<
     semComparar: true,
     semPeriodo: true,
   },
+  // Mockup M3.2.0 (Módulo Distribuidora). As comparações são fixas (média de 3 meses, histórico).
+  logistica: {
+    titulo: 'Logística',
+    pergunta: 'As entregas saem no prazo, cheias e sem volta? Quanto custa entregar?',
+    semComparar: true,
+  },
 };

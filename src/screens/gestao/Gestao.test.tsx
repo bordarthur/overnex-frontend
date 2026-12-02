@@ -667,13 +667,14 @@ describe('Gestão: editar unidade', () => {
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Editar unidade' })).toBeNull());
 
     const sessao = await api.obterSessao('leao-de-ouro');
-    expect(sessao.telas).toEqual(expect.arrayContaining(['EST-01', 'COM-04', 'CMP-01', 'CMP-02']));
+    expect(sessao.telas).toEqual(expect.arrayContaining(['EST-01', 'COM-04', 'CMP-01', 'CMP-02', 'LOG-01']));
     expect(sessao.negocios?.setores.map((s) => s.rotulo)).toEqual(['Distribuidora', 'Varejo']);
     expect(sessao.negocios?.telasPorSetor).toEqual({
       'CMP-01': ['distribuidora'],
       'CMP-02': ['distribuidora'],
       'COM-04': ['distribuidora'],
       'EST-01': ['distribuidora'],
+      'LOG-01': ['distribuidora'],
     });
   });
 

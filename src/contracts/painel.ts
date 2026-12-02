@@ -1,5 +1,6 @@
 // Contrato dos painéis por cartões: Vendas, Equipe comercial, Clientes e atendimentos, Carteira de
-// clientes, Resultado, Receber e pagar, Fluxo de caixa, Pessoas, Estoque, Compras e Compra × preço.
+// clientes, Resultado, Receber e pagar, Fluxo de caixa, Pessoas, Estoque, Compras, Compra × preço e
+// Logística.
 // Hoje escrito à mão; no futuro estes tipos serão gerados do OpenAPI da API.
 // Como na Visão geral, o front só desenha: todo número, status, texto, rótulo, média, projeção
 // e diferença vem pronto. O front formata os números pela unidade e calcula só geometria
@@ -22,7 +23,8 @@ export type TelaPainel =
   | 'pessoas'
   | 'estoque'
   | 'compras'
-  | 'compra-preco';
+  | 'compra-preco'
+  | 'logistica';
 
 /** Número a formatar pela unidade, ou texto já pronto quando não é um número só ("2 de 6"). */
 export type Exibicao = Valor | string;
@@ -273,7 +275,34 @@ export interface GraficoPrecoCusto extends Escala {
   }[];
 }
 
+/**
+ * Prazo de entrega mês a mês: barras 100% empilhadas por faixa de prazo (de baixo para cima, na ordem
+ * de `faixas`), com a linha do "% no prazo" numa faixa própria em cima. O mês `parcial` fica claro e
+ * hachurado, com a `marca` embaixo do rótulo ("até 12/10").
+ */
+export interface GraficoPrazo extends Escala {
+  tipo: 'prazo';
+  // a cor de cada faixa: as do prazo em azul (forte e claro), depois âmbar e vermelho
+  faixas: { id: string; nome: string; estilo: 'saudavel' | 'saudavel-claro' | 'atencao' | 'critico' }[];
+  // "No prazo"
+  linha: { nome: string };
+  // o nome do número de entregas, na dica ("Entregas")
+  rotuloEntregas?: string | null;
+  pontos: {
+    rotulo: string;
+    titulo?: string;
+    // um por faixa, em %, somando 100
+    valores: number[];
+    // o % no prazo
+    linha: number;
+    entregas?: number | null;
+    parcial?: boolean | null;
+    marca?: string | null;
+  }[];
+}
+
 export type Grafico =
+  | GraficoPrazo
   | GraficoPrecoCusto
   | GraficoBarras
   | GraficoCombo
@@ -313,7 +342,10 @@ export type MarcaLegenda =
   | 'linha-tracejada'
   // a alta do custo não repassada (laranja claro) e a margem por kg (cinza)
   | 'area-alta'
-  | 'area-margem';
+  | 'area-margem'
+  // o azul claro (D+1 no prazo) e o mês parcial hachurado (o prazo de entrega)
+  | 'quadrado-saudavel-claro'
+  | 'hachura';
 
 /**
  * Tons das faixas de saúde do estoque, que também pintam a barra pequena das listas: o vermelho
@@ -1029,6 +1061,12 @@ export interface AberturaLista {
   blocos?: BlocoAbertura[] | null;
   // "Ver no Estoque →", com a regra de `LinkTela`
   links?: LinkTela[] | null;
+  // uma sublista no lugar do gráfico (as viagens da rota, os pedidos da viagem): as linhas abrem de
+  // novo, uma por vez, até dois níveis; sem busca, filtro nem ordenação, na ordem da API
+  colunas?: ColunaLista[] | null;
+  linhas?: LinhaLista[] | null;
+  // texto pequeno embaixo da sublista
+  rodape?: string | null;
 }
 
 /** Um total com o texto que o explica ("R$ 611 mil em 71 produtos; …"). */
@@ -1117,7 +1155,52 @@ export interface CartaoPareto extends CartaoBase {
   link?: LinkTela | null;
 }
 
+// ---------- Logística (LOG-01) ----------
+
+/**
+ * Uma barra por item (rota) dividida em etapas (separação e estrada), na mesma escala para todas, com a
+ * linha tracejada do prazo. As cores seguem a posição da etapa (categorias, não status).
+ */
+export interface CartaoEtapas extends CartaoBase {
+  tipo: 'etapas';
+  // { unidade: "dias", casas: 1 }
+  escala: Escala;
+  // da esquerda para a direita; o `detalhe` vai na legenda ("pedido → saída")
+  etapas: { id: string; nome: string; detalhe?: string | null }[];
+  // "prazo: 1 dia útil"
+  limite?: { valor: number; rotulo: string } | null;
+  // na ordem da API (o maior total primeiro); um valor por etapa
+  itens: { rotulo: string; sub?: string | null; valores: number[]; total: Valor; status?: Status | null }[];
+}
+
+/**
+ * Ocupação dos veículos: uma barra por veículo num trilho de escala fixa (de 0 a `escala.max`), com as
+ * marcas das faixas e a cor do status de cada um. A sobrecarga (acima da capacidade) fica hachurada.
+ */
+export interface CartaoOcupacao extends CartaoBase {
+  tipo: 'ocupacao';
+  // { unidade: "pct", max: 110 }
+  escala: { unidade: Unidade; max: number };
+  // em ordem; o `ate` de cada uma (menos a última) vira uma marca no trilho; elas fazem a legenda, e a
+  // última é a sobrecarga
+  faixas: { ate: number; status: Status; rotulo: string }[];
+  // na ordem da API (a maior ocupação primeiro)
+  itens: {
+    id: string;
+    rotulo: string;
+    // "RIX-2B41 · 1,6 t"
+    sub?: string | null;
+    valor: Valor;
+    // "46 viagens"
+    detalhe?: string | null;
+    status?: Status | null;
+    sobrecarga?: boolean | null;
+  }[];
+}
+
 export type Cartao =
+  | CartaoEtapas
+  | CartaoOcupacao
   | CartaoRfv
   | CartaoLista
   | CartaoPareto

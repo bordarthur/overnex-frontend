@@ -179,6 +179,7 @@ const SETORES = dados.setores as Rotulado[];
 const SETORES_DA_TELA: Record<string, string[]> = {
   'CMP-01': ['distribuidora'],
   'CMP-02': ['distribuidora'],
+  'LOG-01': ['distribuidora'],
   'COM-04': ['distribuidora'],
   'EST-01': ['distribuidora'],
 };
@@ -342,7 +343,7 @@ export function sessaoDoBanco(banco: BancoGestao, usuarioId: string, slug?: stri
   const liberadas = escolhido
     ? escolhido.ligados.filter((codigo) => admin || escolhido.acesso[u.perfil]?.includes(codigo))
     : [];
-  // O Estoque (EST-01), a Carteira de clientes (COM-04), o Compras (CMP-01) e o Compra × preço (CMP-02) ainda não
+  // O Estoque (EST-01), a Carteira de clientes (COM-04), o Compras (CMP-01), o Compra × preço (CMP-02) e a Logística (LOG-01) ainda não
   // estão no catálogo da Gestão do mock: vale para quem vê as Vendas,
   // nas empresas com alguma unidade de um setor dele (como SETORES_DA_TELA no back).
   const setores = escolhido ? new Set(setoresDo(escolhido).map((s) => s.id)) : new Set<string>();

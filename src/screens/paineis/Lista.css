@@ -347,3 +347,44 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* a sublista da abertura (viagens da rota, pedidos da viagem), um tom mais escura a cada nível */
+.lst-sub-h {
+  padding: 6px 0 4px;
+}
+.lst-sub-h h3 {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.lst-sub-h .r-sub {
+  display: block;
+  margin-top: 1px;
+}
+.lst-sub {
+  width: 100%;
+}
+.lst-sub thead th {
+  font-size: 11.5px;
+  white-space: normal;
+}
+.lst-tbl .lst-sub thead th:first-child {
+  width: auto;
+}
+.lst-sub > tbody > tr:not(.lst-det-linha) > :is(td, th) {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  background: var(--surface);
+}
+.lst-sub > tbody > .lst-abre:hover > :is(td, th),
+.lst-sub > tbody > .lst-abre.aberta > :is(td, th) {
+  background: color-mix(in srgb, var(--ink) 3%, var(--surface));
+}
+.lst-tbl .lst-sub tr.lst-det-linha > td {
+  padding: 2px 10px 14px 18px;
+  background: color-mix(in srgb, var(--ink) 7%, var(--surface));
+}
+@media (max-width: 760px) {
+  .lst-tbl .lst-sub tr.lst-det-linha > td {
+    padding: 2px 4px 12px 6px;
+  }
+}

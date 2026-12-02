@@ -295,6 +295,8 @@ function Linha({ linha, colunas, aberta, onAlternar }: PropsLinha) {
 }
 
 function Abertura({ abre }: { abre: AberturaLista }) {
+  if (abre.colunas && abre.linhas)
+    return <SubLista abre={abre} colunas={abre.colunas} linhas={abre.linhas} />;
   const links = (abre.links ?? []).map((k) => <LinkParaTela key={k.tela} link={k} />);
   const blocos = (abre.blocos ?? []).map((b) => <Bloco key={b.titulo} bloco={b} />);
   if (!abre.grafico)
@@ -382,6 +384,53 @@ function Bloco({ bloco: b }: { bloco: BlocoAbertura }) {
           {b.alerta}
         </p>
       )}
+    </div>
+  );
+}
+
+interface PropsSubLista {
+  abre: AberturaLista;
+  colunas: ColunaLista[];
+  linhas: LinhaLista[];
+}
+
+/**
+ * A sublista que abre embaixo da linha (as viagens da rota, os pedidos da viagem): na ordem da API, com
+ * uma linha aberta por vez, que pode abrir a próxima sublista.
+ */
+function SubLista({ abre, colunas, linhas }: PropsSubLista) {
+  const [aberta, setAberta] = useState<string | null>(null);
+  return (
+    <div className="lst-sublista">
+      {abre.titulo && (
+        <div className="lst-sub-h">
+          <h3>{abre.titulo}</h3>
+          {abre.subtitulo && <p className="r-sub">{abre.subtitulo}</p>}
+        </div>
+      )}
+      <table className="tbl tbl-compacta lst-tbl lst-sub">
+        <thead>
+          <tr>
+            {colunas.map((c, j) => (
+              <th key={j} className={classeColuna(c, j)} scope="col">
+                {c.rotulo}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {linhas.map((l) => (
+            <Linha
+              key={l.id}
+              linha={l}
+              colunas={colunas}
+              aberta={aberta === l.id}
+              onAlternar={() => setAberta((atual) => (atual === l.id ? null : l.id))}
+            />
+          ))}
+        </tbody>
+      </table>
+      {abre.rodape && <p className="note">{abre.rodape}</p>}
     </div>
   );
 }

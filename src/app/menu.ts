@@ -29,6 +29,7 @@ export const MENU: { grupo: string; telas: { rota: TelaApp; rotulo: string }[] }
       { rota: 'compra-preco', rotulo: 'Compra × preço' },
     ],
   },
+  { grupo: 'Logística', telas: [{ rota: 'logistica', rotulo: 'Logística' }] },
 ];
 
 /** Todos os códigos de tela: o menu inteiro, para quando a sessão não respondeu (a API barra do mesmo jeito). */

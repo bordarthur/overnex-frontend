@@ -79,6 +79,14 @@ const ICONES: Record<TelaApp, ReactNode> = {
       <path d="M10.5 15.5l4-4M12 11.5h2.5V14" />
     </>
   ),
+  // caminhão (mockup M3.2.0)
+  logistica: (
+    <>
+      <path d="M2 6h12v10H2zM14 9.5h4l3 3.5v3h-7" />
+      <circle cx="6" cy="18" r="1.8" />
+      <circle cx="17.5" cy="18" r="1.8" />
+    </>
+  ),
   // carrinho (mockup M3.2.0)
   compras: (
     <>

@@ -56,6 +56,7 @@ export function App() {
           <Route path="estoque" element={<PainelTela key="estoque" tela="estoque" />} />
           <Route path="compras" element={<PainelTela key="compras" tela="compras" />} />
           <Route path="compra-preco" element={<PainelTela key="compra-preco" tela="compra-preco" />} />
+          <Route path="logistica" element={<PainelTela key="logistica" tela="logistica" />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/inicio" replace />} />

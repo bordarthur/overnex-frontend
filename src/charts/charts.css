@@ -630,3 +630,67 @@
 .legend i.ponto-saudavel {
   background: var(--ok);
 }
+
+/* prazo de entrega (Logística): as faixas no prazo em azul, depois âmbar e vermelho */
+.pz-saudavel {
+  fill: var(--ok);
+}
+.pz-saudavel-claro {
+  fill: color-mix(in srgb, var(--ok) 40%, var(--surface));
+}
+.pz-atencao {
+  fill: var(--warn-mark);
+}
+.pz-critico {
+  fill: var(--crit);
+}
+.pz-parcial {
+  opacity: 0.55;
+}
+.pz-hachura {
+  stroke: color-mix(in srgb, var(--ink) 30%, transparent);
+  stroke-width: 1.4;
+}
+.pz-linha {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.pz-pt {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+.pz-pt.parcial {
+  stroke-dasharray: 2 1.6;
+}
+.pz-txt {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.pz-marca {
+  font-size: 10px;
+  fill: var(--ink-3);
+  font-style: italic;
+}
+.legend i.quadrado-saudavel-claro,
+.legend i.hachura {
+  width: 10px;
+  height: 10px;
+  border-top: 0;
+  border-radius: 2px;
+}
+.legend i.quadrado-saudavel-claro {
+  background: color-mix(in srgb, var(--ok) 40%, var(--surface));
+}
+.legend i.hachura {
+  background: color-mix(in srgb, var(--ok) 30%, var(--surface));
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 2px,
+    color-mix(in srgb, var(--ink) 35%, transparent) 2px 3px
+  );
+}

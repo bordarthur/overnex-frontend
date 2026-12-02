@@ -12,6 +12,7 @@ import { DestaquesCartao } from './DestaquesCartao';
 import { Desvios } from './Desvios';
 import { DoisLados } from './DoisLados';
 import { DreCartao } from './DreCartao';
+import { EtapasCartao } from './EtapasCartao';
 import { Faixas } from './Faixas';
 import { Fatores } from './Fatores';
 import { GraficosCartao } from './GraficosCartao';
@@ -20,6 +21,7 @@ import { ListaCartao } from './ListaCartao';
 import { ListaDetalhe } from './ListaDetalhe';
 import { Matriz } from './Matriz';
 import { NumeroGrafico } from './NumeroGrafico';
+import { OcupacaoCartao } from './OcupacaoCartao';
 import { OrigemProjecao } from './OrigemProjecao';
 import { ParetoCartao } from './ParetoCartao';
 import { Provisoes } from './Provisoes';
@@ -37,6 +39,10 @@ export function CartaoPainel({ cartao }: { cartao: Cartao }) {
       return <ListaCartao cartao={cartao} />;
     case 'pareto':
       return <ParetoCartao cartao={cartao} />;
+    case 'etapas':
+      return <EtapasCartao cartao={cartao} />;
+    case 'ocupacao':
+      return <OcupacaoCartao cartao={cartao} />;
     case 'andamento-mes':
       return <AndamentoMes cartao={cartao} />;
     case 'fatores':

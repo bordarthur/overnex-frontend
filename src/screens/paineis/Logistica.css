@@ -1,0 +1,208 @@
+/*
+ * Logística (mockup M3.2.0): etapas do prazo e ocupação dos veículos. As etapas têm cor pela posição
+ * (separação em grafite, estrada em cinza claro: categorias, não status); a ocupação usa as cores do
+ * status, e a sobrecarga é vermelho hachurado.
+ */
+.lo-et0 {
+  background: var(--c0);
+}
+.lo-et1 {
+  background: var(--c3);
+}
+.lo-st-ok {
+  background: var(--ok);
+}
+.lo-st-warn {
+  background: var(--warn-mark);
+}
+.lo-st-crit {
+  background: var(--crit);
+}
+.lo-st-neutro {
+  background: var(--series-2);
+}
+.lo-sobre {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 3px,
+    color-mix(in srgb, var(--surface) 55%, transparent) 3px 5px
+  );
+}
+.legend i.lo-sq {
+  width: 10px;
+  height: 10px;
+  border-top: 0;
+  border-radius: 2px;
+}
+.legend i.lo-mk-limite {
+  width: 0;
+  height: 12px;
+  border-top: 0;
+  border-left: 1.5px dashed var(--ink-2);
+  margin: 0 8px 0 4px;
+  vertical-align: -2px;
+}
+.lo-leg {
+  margin: 2px 0 12px;
+}
+.lo-leg-det {
+  color: var(--ink-3);
+}
+
+/* onde o prazo se perde */
+.lo-etapas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.lo-et-linha {
+  display: grid;
+  grid-template-columns: minmax(96px, 30%) minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.lo-et-nome {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.lo-et-trilho {
+  position: relative;
+  display: flex;
+  height: 20px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--surface));
+}
+.lo-et-seg {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2px;
+}
+.lo-et-seg:first-child {
+  border-radius: 3px 0 0 3px;
+}
+.lo-et-seg + .lo-et-seg {
+  border-left: 1px solid var(--surface);
+}
+.lo-et-seg:last-of-type {
+  border-radius: 0 3px 3px 0;
+}
+.lo-et-seg em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.lo-et0 em {
+  color: var(--surface);
+}
+.lo-et1 em {
+  color: var(--ink);
+}
+.lo-et-limite {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 0;
+  border-left: 1.5px dashed var(--ink-2);
+}
+.lo-et-total {
+  text-align: right;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ocupação dos veículos */
+.lo-oc {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lo-oc-escala,
+.lo-oc-linha {
+  display: grid;
+  grid-template-columns: minmax(120px, 26%) minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 14px;
+}
+.lo-oc-escala {
+  margin-bottom: -4px;
+}
+.lo-oc-regua {
+  position: relative;
+  height: 14px;
+}
+.lo-oc-regua em {
+  position: absolute;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+.lo-oc-nome {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.lo-oc-nome b {
+  font-weight: 600;
+}
+.lo-oc-trilho {
+  position: relative;
+  height: 14px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 5%, var(--surface));
+}
+.lo-oc-barra {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+.lo-oc-marca {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 0;
+  border-left: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  z-index: 1;
+}
+.lo-oc-valor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+.lo-oc-valor b {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.lo-oc-valor .r-sub {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .lo-et-linha {
+    grid-template-columns: minmax(84px, 32%) minmax(0, 1fr) 58px;
+    gap: 8px;
+  }
+  .lo-oc-escala,
+  .lo-oc-linha {
+    grid-template-columns: minmax(84px, 30%) minmax(0, 1fr) 72px;
+    gap: 10px;
+  }
+  .lo-leg-det {
+    display: none;
+  }
+}

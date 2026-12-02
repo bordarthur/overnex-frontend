@@ -23,6 +23,7 @@ export const CODIGO_DA_TELA: Record<TelaApp, string> = {
   // também só com a Distribuidora
   compras: 'CMP-01',
   'compra-preco': 'CMP-02',
+  logistica: 'LOG-01',
 };
 
 export const ehTelaApp = (rota: string | undefined): rota is TelaApp =>
