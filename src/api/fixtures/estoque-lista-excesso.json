@@ -4,7 +4,7 @@
     "largura": 12,
     "titulo": "Excesso e parados: o dinheiro preso",
     "subtitulo": "Valor acima do ideal e produtos sem venda há 90 dias ou mais",
-    "explicacao": "Excesso: o que passa de 1,5 vez o ideal, em reais a custo. Parado: produto com estoque e sem venda há 90 dias ou mais (vale o estoque inteiro). A ação sai da Classe BCG do produto.",
+    "explicacao": "Excesso: principal produto com mais de 1,5 vez o ideal; o dinheiro preso é o que passa do ideal, em reais a custo. Parado: produto com estoque e sem venda há 90 dias ou mais (vale o estoque inteiro). A ação sai da Classe BCG do produto.",
     "tipo": "tabela",
     "colunas": [
       {
@@ -57,6 +57,7 @@
               "valor": 27520.9,
               "unidade": "brl"
             },
+            "sub": "724 kg",
             "negrito": true,
             "barra": {
               "proporcao": 1,
@@ -147,6 +148,7 @@
               "valor": 15412.14,
               "unidade": "brl"
             },
+            "sub": "406 kg",
             "negrito": true,
             "barra": {
               "proporcao": 0.56,
@@ -237,6 +239,7 @@
               "valor": 14555.97,
               "unidade": "brl"
             },
+            "sub": "856 kg",
             "negrito": true,
             "barra": {
               "proporcao": 0.529,
@@ -327,6 +330,7 @@
               "valor": 13452.56,
               "unidade": "brl"
             },
+            "sub": "354 kg",
             "negrito": true,
             "barra": {
               "proporcao": 0.489,
@@ -372,6 +376,7 @@
               "valor": 13299.47,
               "unidade": "brl"
             },
+            "sub": "1.064 kg",
             "negrito": true,
             "barra": {
               "proporcao": 0.483,
@@ -417,6 +422,7 @@
               "valor": 13065.22,
               "unidade": "brl"
             },
+            "sub": "344 kg",
             "negrito": true,
             "barra": {
               "proporcao": 0.475,
@@ -462,6 +468,7 @@
               "valor": 13004.35,
               "unidade": "brl"
             },
+            "sub": "1.040 kg",
             "negrito": true,
             "barra": {
               "proporcao": 0.473,
@@ -507,6 +514,7 @@
               "valor": 12917.75,
               "unidade": "brl"
             },
+            "sub": "760 kg",
             "negrito": true,
             "barra": {
               "proporcao": 0.469,
@@ -597,6 +605,7 @@
               "valor": 11858.62,
               "unidade": "brl"
             },
+            "sub": "698 kg",
             "negrito": true,
             "barra": {
               "proporcao": 0.431,
@@ -642,6 +651,7 @@
               "valor": 11773.33,
               "unidade": "brl"
             },
+            "sub": "942 kg",
             "negrito": true,
             "barra": {
               "proporcao": 0.428,
@@ -732,6 +742,7 @@
               "valor": 10114,
               "unidade": "brl"
             },
+            "sub": "809 kg",
             "negrito": true,
             "barra": {
               "proporcao": 0.368,
@@ -777,6 +788,7 @@
               "valor": 9910.67,
               "unidade": "brl"
             },
+            "sub": "583 kg",
             "negrito": true,
             "barra": {
               "proporcao": 0.36,

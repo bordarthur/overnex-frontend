@@ -12,12 +12,18 @@ export const CODIGO_DA_TELA: Record<TelaApp, string> = {
   vendas: 'COM-01',
   'equipe-comercial': 'COM-02',
   clientes: 'COM-03',
+  // só vale em empresas com unidade do setor Distribuidora, como o Estoque
+  carteira: 'COM-04',
   resultado: 'FIN-02',
   'receber-pagar': 'FIN-03',
   'fluxo-caixa': 'FIN-04',
   pessoas: 'PES-01',
   // só vale em empresas com unidade do setor Distribuidora (a sessão não o manda nas outras)
   estoque: 'EST-01',
+  // também só com a Distribuidora
+  compras: 'CMP-01',
+  'compra-preco': 'CMP-02',
+  logistica: 'LOG-01',
 };
 
 export const ehTelaApp = (rota: string | undefined): rota is TelaApp =>

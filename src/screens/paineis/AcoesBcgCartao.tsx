@@ -10,14 +10,16 @@ import './Bcg.css';
 const FILTRO_CLASSE = 'classe';
 
 /**
- * O que fazer em cada quadrante: clicar num item filtra a tela pela Classe BCG dele (destaca o
- * quadrante na matriz); clicar de novo no item escolhido volta a todas.
+ * O que fazer em cada quadrante: clicar num item filtra a tela pela Classe BCG dele (a matriz fica com
+ * os produtos da classe); clicar de novo no item escolhido, ou em "Ver todos os quadrantes", volta a
+ * todas. Com um escolhido, os outros ficam apagados (mockup M3.2.0).
  */
 export function AcoesBcgCartao({ cartao }: { cartao: CartaoAcoesBcg }) {
   const mudarFiltro = useMudarFiltro();
+  const comEscolha = cartao.itens.some((i) => i.selecionado);
   return (
     <CaixaCartao cartao={cartao}>
-      <div className="es-quads">
+      <div className={comEscolha ? 'es-quads com-escolha' : 'es-quads'}>
         {cartao.itens.map((item) => (
           <button
             key={item.quadrante}
@@ -47,6 +49,11 @@ export function AcoesBcgCartao({ cartao }: { cartao: CartaoAcoesBcg }) {
           </button>
         ))}
       </div>
+      {comEscolha && (
+        <button type="button" className="link es-q-todos" onClick={() => mudarFiltro(FILTRO_CLASSE, null)}>
+          Ver todos os quadrantes
+        </button>
+      )}
     </CaixaCartao>
   );
 }

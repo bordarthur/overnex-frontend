@@ -17,7 +17,13 @@ import type { FiltroPainel, TelaPainel } from '../../contracts/painel';
 import { formatarAtualizacao } from '../../format';
 import { montarFiltros } from '../visao-geral/filtros';
 import { CartaoPainel } from './CartaoPainel';
-import { ChavesCartaoContext, ConsultaPainelContext, MudarFiltroContext } from './consultaPainel';
+import {
+  ChavesCartaoContext,
+  ConsultaPainelContext,
+  MudarFiltroContext,
+  SegmentosContext,
+  type SegmentoEscolhido,
+} from './consultaPainel';
 import { juntarFiltros } from './filtrosPainel';
 import { TELAS_PAINEL } from './telas';
 import './PainelTela.css';
@@ -25,7 +31,7 @@ import './PainelTela.css';
 const SEM_FILTROS: FiltroPainel[] = [];
 
 /**
- * Tela de painel por cartões (Vendas, Equipe comercial, Clientes, Resultado, Receber e pagar, Fluxo de caixa, Pessoas). Desenha só o que veio no
+ * Tela de painel por cartões (Vendas, Equipe comercial, Clientes, Carteira, Resultado, Receber e pagar, Fluxo de caixa, Pessoas, Estoque). Desenha só o que veio no
  * payload, na ordem em que veio. Use com `key={tela}` para os filtros não passarem de uma tela a outra.
  */
 export function PainelTela({ tela }: { tela: TelaPainel }) {
@@ -61,6 +67,16 @@ export function PainelTela({ tela }: { tela: TelaPainel }) {
       if (rotulo) setValores((atual) => ({ ...atual, [id]: rotulo }));
     },
     [filtrosDaTela],
+  );
+  // o segmento escolhido em cada Matriz RFV (Carteira de clientes): só da tela, não vai para a API
+  const [escolhidos, setEscolhidos] = useState<Record<string, SegmentoEscolhido | null>>({});
+  const segmentos = useMemo(
+    () => ({
+      escolhidos,
+      escolher: (cartao: string, s: SegmentoEscolhido | null) =>
+        setEscolhidos((atual) => ({ ...atual, [cartao]: s })),
+    }),
+    [escolhidos],
   );
   const consulta = usePainel(tela, filtrosConsulta);
   const dados = consulta.data;
@@ -105,11 +121,13 @@ export function PainelTela({ tela }: { tela: TelaPainel }) {
         <ConsultaPainelContext.Provider value={{ cliente, tela, filtros: filtrosConsulta }}>
           <ChavesCartaoContext.Provider value={chavesCartao}>
             <MudarFiltroContext.Provider value={mudarFiltro}>
-              <div className="grid">
-                {d.cartoes.map((c) => (
-                  <CartaoPainel key={c.id} cartao={c} />
-                ))}
-              </div>
+              <SegmentosContext.Provider value={segmentos}>
+                <div className="grid">
+                  {d.cartoes.map((c) => (
+                    <CartaoPainel key={c.id} cartao={c} />
+                  ))}
+                </div>
+              </SegmentosContext.Provider>
             </MudarFiltroContext.Provider>
           </ChavesCartaoContext.Provider>
         </ConsultaPainelContext.Provider>

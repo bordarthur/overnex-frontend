@@ -46,27 +46,23 @@ export function juntarFiltros(
     noCartao(
       valores: Record<string, string>,
       mudar: (id: string, rotulo: string) => void,
-    ): Record<string, ChaveDoCartao> {
-      return Object.fromEntries(
-        daTela.flatMap((f) =>
-          f.cartao
-            ? [
-                [
-                  f.cartao,
-                  {
-                    rotulo: f.rotulo,
-                    opcoes: f.opcoes,
-                    valor: f.opcoes.find((o) => o.rotulo === valores[f.id])?.id ?? f.padrao,
-                    onMudar: (id: string) => {
-                      const opcao = f.opcoes.find((o) => o.id === id);
-                      if (opcao) mudar(f.id, opcao.rotulo);
-                    },
-                  },
-                ],
-              ]
-            : [],
-        ),
-      );
+    ): Record<string, ChaveDoCartao[]> {
+      const porCartao: Record<string, ChaveDoCartao[]> = {};
+      for (const f of daTela) {
+        if (!f.cartao) continue;
+        (porCartao[f.cartao] ??= []).push({
+          id: f.id,
+          rotulo: f.rotulo,
+          opcoes: f.opcoes,
+          seletor: f.seletor,
+          valor: f.opcoes.find((o) => o.rotulo === valores[f.id])?.id ?? f.padrao,
+          onMudar: (id: string) => {
+            const opcao = f.opcoes.find((o) => o.id === id);
+            if (opcao) mudar(f.id, opcao.rotulo);
+          },
+        });
+      }
+      return porCartao;
     },
     /** Os valores sem os filtros da barra: "Limpar filtros" não mexe nas chaves dos cartões. */
     limpar(valores: Record<string, string>): Record<string, string> {

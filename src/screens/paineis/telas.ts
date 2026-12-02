@@ -21,6 +21,11 @@ export const TELAS_PAINEL: Record<
     titulo: 'Clientes e atendimentos',
     pergunta: 'Quantos atendimentos, de quanto, em que dias e o que eles compram?',
   },
+  // Mockup M3.2.0 (Módulo Distribuidora): a carteira cliente a cliente.
+  carteira: {
+    titulo: 'Carteira de clientes',
+    pergunta: 'Quem são os clientes, quais proteger, quem parou de comprar e para onde a carteira vai?',
+  },
   resultado: {
     titulo: 'Resultado',
     pergunta: 'Quanto sobra de cada real vendido e por que o resultado desviou?',
@@ -47,5 +52,25 @@ export const TELAS_PAINEL: Record<
       'Tenho o estoque certo? Onde o dinheiro está parado, o que falta e qual a qualidade do estoque?',
     semComparar: true,
     semPeriodo: true,
+  },
+  // Mockup M3.2.0 (Módulo Distribuidora). O retrato de hoje, como o Estoque: sem mês e sem comparação.
+  compras: {
+    titulo: 'Compras',
+    pergunta: 'O que comprar, de quem e quanto, sem estourar o caixa?',
+    semComparar: true,
+    semPeriodo: true,
+  },
+  // Também sem mês: vai do mesmo mês de um ano antes até o mês da carga.
+  'compra-preco': {
+    titulo: 'Compra × preço',
+    pergunta: 'Meu preço acompanha o custo, e com qual fornecedor negociar?',
+    semComparar: true,
+    semPeriodo: true,
+  },
+  // Mockup M3.2.0 (Módulo Distribuidora). As comparações são fixas (média de 3 meses, histórico).
+  logistica: {
+    titulo: 'Logística',
+    pergunta: 'As entregas saem no prazo, cheias e sem volta? Quanto custa entregar?',
+    semComparar: true,
   },
 };

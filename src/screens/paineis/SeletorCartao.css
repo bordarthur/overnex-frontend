@@ -1,0 +1,117 @@
+/* O seletor com busca no cabeçalho do cartão (a seção ou o item, no Compra × preço). */
+.sel-cartao {
+  position: relative;
+}
+.sel-cartao .chip .v {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sel-pop {
+  position: absolute;
+  /* o chip fica à esquerda do cabeçalho (embaixo do título): a caixa abre para a direita */
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 45;
+  width: 330px;
+  max-width: calc(100vw - 32px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sel-pop-busca {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.sel-pop-80 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding: 4px 2px 8px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13px;
+}
+.sel-pop-80-n {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.sel-pop-lista {
+  max-height: 330px;
+  overflow-y: auto;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+.sel-pop-g {
+  font-size: 12px;
+  color: var(--ink-3);
+  padding: 8px 8px 4px;
+}
+.sel-pop-secoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 4px 6px;
+}
+.sel-pilula {
+  all: unset;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.sel-pilula:hover {
+  background: var(--surface-2);
+}
+.sel-pilula[aria-selected='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+.sel-op {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.sel-op:hover,
+.sel-op:focus-visible {
+  background: var(--surface-2);
+}
+.sel-op[aria-selected='true'] {
+  font-weight: 600;
+  background: var(--surface-2);
+}
+.sel-op-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.sel-pilula:focus-visible,
+.sel-op:focus-visible {
+  outline: 2px solid var(--ok);
+  outline-offset: 2px;
+}
+.sel-pop-vazio {
+  font-size: 13px;
+  color: var(--ink-3);
+  padding: 8px;
+}

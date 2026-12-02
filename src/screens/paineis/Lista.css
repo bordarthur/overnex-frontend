@@ -1,0 +1,390 @@
+/* Cartão `lista` (Carteira de clientes, mockup M3.2.0): barra de busca e filtros, tabela que abre. */
+.lst-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 2px 0 12px;
+}
+.lst-barra .busca[type='search'] {
+  flex: 0 1 260px;
+  min-width: min(220px, 100%);
+}
+.lst-filtro {
+  flex: 0 0 auto;
+  min-width: 0;
+  cursor: pointer;
+}
+.lst-situacao {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.lst-chip {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 4px 10px 4px 9px;
+}
+.lst-chip .seg-amostra {
+  margin-right: 7px;
+}
+.lst-chip-x {
+  margin-left: 8px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--ink-3);
+}
+.lst-chip:hover .lst-chip-x {
+  color: var(--ink);
+}
+.lst-ordena {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.lst-seta {
+  font-size: 11px;
+  opacity: 0.3;
+}
+.lst-ordena:hover .lst-seta {
+  opacity: 0.8;
+}
+.lst-ordena.ativa {
+  color: var(--ink);
+  font-weight: 600;
+}
+.lst-ordena.ativa .lst-seta {
+  opacity: 1;
+}
+.lst-chip:focus-visible,
+.lst-ordena:focus-visible,
+.lst-abre-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.lst-tbl thead th {
+  vertical-align: bottom;
+}
+.lst-tbl thead th:first-child {
+  width: 26%;
+}
+.lst-tbl td.l {
+  white-space: normal;
+}
+.lst-tbl tbody th {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  text-align: left;
+  white-space: normal;
+  padding: 9px 10px 9px 0;
+  border-top: 1px solid var(--line-soft);
+}
+/* farol justo no conteúdo: a coluna não estica e o bloco de cor não pesa */
+.lst-tbl td[class*='cf-'] {
+  width: 1%;
+}
+.lst-tbl td[class*='cf-'] .cel-sub {
+  font-weight: 400;
+}
+.lst-abre {
+  cursor: pointer;
+}
+.lst-abre:hover > th,
+.lst-abre:hover > td:not([class*='cf-']),
+.lst-abre.aberta > th,
+.lst-abre.aberta > td:not([class*='cf-']) {
+  background: color-mix(in srgb, var(--ink) 4%, var(--surface));
+}
+.lst-abre-btn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-weight: 600;
+}
+.lst-abre-btn .cel-sub {
+  font-weight: 400;
+}
+.lst-chev {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 6px 0 0 2px;
+  border-right: 1.6px solid var(--ink-3);
+  border-bottom: 1.6px solid var(--ink-3);
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+.lst-abre.aberta .lst-chev {
+  transform: rotate(45deg);
+}
+.lst-tbl tr.lst-det-linha > td {
+  white-space: normal;
+  border-top: 0;
+  padding: 6px 16px 20px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--surface));
+}
+.lst-det {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(210px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.lst-det h3 {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.lst-det-leg {
+  margin-top: 8px;
+}
+.lst-det-lado {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+}
+.lst-det-num {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.lst-det-r {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.lst-det-num b {
+  font-family: 'Saira', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.lst-det-num b.t-crit {
+  color: var(--crit);
+}
+.lst-det-num b.t-warn {
+  color: var(--warn);
+}
+.lst-det-acao {
+  font-size: 13px;
+  line-height: 1.5;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.lst-mais {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+@media (max-width: 760px) {
+  .lst-barra .busca[type='search'] {
+    flex: 1 1 100%;
+  }
+  .lst-situacao {
+    margin-left: 0;
+    width: 100%;
+  }
+  .lst-tbl thead th {
+    white-space: normal;
+  }
+  .lst-tbl thead th:first-child {
+    width: auto;
+  }
+  .lst-sub-largo .cel-sub {
+    display: none;
+  }
+  .lst-det {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .lst-tbl tr.lst-det-linha > td {
+    padding: 6px 10px 16px;
+  }
+}
+
+/* sugestão de compras: o total, o aviso de caixa e os botões de seção */
+.lst-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 4px 0 10px;
+}
+.lst-resumo b {
+  font-family: 'Saira', sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+.lst-resumo span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.lst-alerta {
+  margin: 0 0 12px;
+}
+.lst-secoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.lst-secao {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12.5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.lst-secao em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.lst-secao:hover {
+  background: var(--surface-2);
+}
+.lst-secao[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+  font-weight: 600;
+}
+.lst-secao[aria-pressed='true'] em {
+  color: inherit;
+  opacity: 0.8;
+}
+.lst-secao:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* a abertura em blocos: a conta e o pedido lado a lado, e os atalhos */
+.lst-blocos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+  align-items: start;
+}
+.lst-bloco h3 {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.lst-bloco dl {
+  margin: 0;
+}
+.lst-bloco dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 13px;
+}
+.lst-bloco dt {
+  color: var(--ink-2);
+}
+.lst-bloco dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.lst-bloco dl > div.forte {
+  border-top: 1px solid var(--line);
+  margin-top: 2px;
+  padding-top: 6px;
+  font-weight: 600;
+}
+.lst-bloco dl > div.forte dt {
+  color: var(--ink);
+}
+.lst-op {
+  display: inline-block;
+  width: 14px;
+  color: var(--ink-3);
+}
+.lst-bloco-alerta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--warn);
+}
+.lst-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .lst-blocos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* a sublista da abertura (viagens da rota, pedidos da viagem), um tom mais escura a cada nível */
+.lst-sub-h {
+  padding: 6px 0 4px;
+}
+.lst-sub-h h3 {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.lst-sub-h .r-sub {
+  display: block;
+  margin-top: 1px;
+}
+.lst-sub {
+  width: 100%;
+}
+.lst-sub thead th {
+  font-size: 11.5px;
+  white-space: normal;
+}
+.lst-tbl .lst-sub thead th:first-child {
+  width: auto;
+}
+.lst-sub > tbody > tr:not(.lst-det-linha) > :is(td, th) {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  background: var(--surface);
+}
+.lst-sub > tbody > .lst-abre:hover > :is(td, th),
+.lst-sub > tbody > .lst-abre.aberta > :is(td, th) {
+  background: color-mix(in srgb, var(--ink) 3%, var(--surface));
+}
+.lst-tbl .lst-sub tr.lst-det-linha > td {
+  padding: 2px 10px 14px 18px;
+  background: color-mix(in srgb, var(--ink) 7%, var(--surface));
+}
+@media (max-width: 760px) {
+  .lst-tbl .lst-sub tr.lst-det-linha > td {
+    padding: 2px 4px 12px 6px;
+  }
+}
