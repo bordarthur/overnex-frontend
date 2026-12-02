@@ -9,6 +9,7 @@ export const MENU: { grupo: string; telas: { rota: TelaApp; rotulo: string }[] }
       { rota: 'vendas', rotulo: 'Vendas' },
       { rota: 'equipe-comercial', rotulo: 'Equipe comercial' },
       { rota: 'clientes', rotulo: 'Clientes' },
+      { rota: 'carteira', rotulo: 'Carteira de clientes' },
     ],
   },
   {
@@ -21,6 +22,14 @@ export const MENU: { grupo: string; telas: { rota: TelaApp; rotulo: string }[] }
   },
   { grupo: 'Pessoas', telas: [{ rota: 'pessoas', rotulo: 'Pessoas' }] },
   { grupo: 'Estoque', telas: [{ rota: 'estoque', rotulo: 'Estoque' }] },
+  {
+    grupo: 'Compras',
+    telas: [
+      { rota: 'compras', rotulo: 'Compras' },
+      { rota: 'compra-preco', rotulo: 'Compra × preço' },
+    ],
+  },
+  { grupo: 'Logística', telas: [{ rota: 'logistica', rotulo: 'Logística' }] },
 ];
 
 /** Todos os códigos de tela: o menu inteiro, para quando a sessão não respondeu (a API barra do mesmo jeito). */

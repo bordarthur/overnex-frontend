@@ -16,5 +16,8 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    // os testes de tela renderizam o app inteiro com as fixtures; com a suíte toda em paralelo, os mais
+    // longos (a DRE) passavam dos 5 s padrão nesta máquina, embora passem sozinhos
+    testTimeout: 15_000,
   },
 });

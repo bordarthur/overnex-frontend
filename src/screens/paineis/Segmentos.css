@@ -1,0 +1,64 @@
+/*
+ * Cores dos segmentos da Matriz RFV (`EstiloSegmento`), na escala do status: azul para os bons, âmbar
+ * para atenção, vermelho para o crítico e cinza para os que já saíram. Valem no quadro da matriz, na
+ * lista de segmentos e no quadradinho (`amostra`) das células das listas.
+ */
+.seg-saudavel-forte {
+  --seg-fundo: color-mix(in srgb, var(--ok) 88%, var(--surface));
+  --seg-texto: #fff;
+}
+.seg-saudavel {
+  --seg-fundo: color-mix(in srgb, var(--ok) 58%, var(--surface));
+  --seg-texto: #fff;
+}
+.seg-saudavel-claro {
+  --seg-fundo: color-mix(in srgb, var(--ok) 24%, var(--surface));
+  --seg-texto: var(--ink);
+}
+.seg-saudavel-contorno {
+  --seg-fundo: var(--surface);
+  --seg-texto: var(--ink);
+  --seg-borda: inset 0 0 0 1.5px color-mix(in srgb, var(--ok) 70%, var(--surface));
+}
+.seg-atencao-claro {
+  --seg-fundo: color-mix(in srgb, var(--warn-mark) 36%, var(--surface));
+  --seg-texto: var(--ink);
+}
+.seg-atencao {
+  --seg-fundo: color-mix(in srgb, var(--warn-mark) 78%, var(--surface));
+  --seg-texto: #2f2f2f;
+}
+.seg-critico {
+  --seg-fundo: color-mix(in srgb, var(--crit) 82%, var(--surface));
+  --seg-texto: #fff;
+}
+.seg-neutro-claro {
+  --seg-fundo: color-mix(in srgb, var(--c2) 42%, var(--surface));
+  --seg-texto: var(--ink);
+}
+.seg-neutro {
+  --seg-fundo: color-mix(in srgb, var(--c1) 72%, var(--surface));
+  --seg-texto: #fff;
+}
+/* no escuro, os fundos fortes clareiam: o texto passa a escuro */
+:root[data-theme='dark'] :is(.seg-saudavel-forte, .seg-saudavel, .seg-critico, .seg-neutro) {
+  --seg-texto: #1a1a1a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) :is(.seg-saudavel-forte, .seg-saudavel, .seg-critico, .seg-neutro) {
+    --seg-texto: #1a1a1a;
+  }
+}
+
+/* o quadradinho do segmento (lista de segmentos, chip e células) */
+.seg-amostra {
+  display: inline-block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--seg-fundo);
+  box-shadow: var(--seg-borda, none);
+  margin-right: 8px;
+  vertical-align: -1px;
+}

@@ -48,11 +48,15 @@ export function App() {
             element={<PainelTela key="equipe-comercial" tela="equipe-comercial" />}
           />
           <Route path="clientes" element={<PainelTela key="clientes" tela="clientes" />} />
+          <Route path="carteira" element={<PainelTela key="carteira" tela="carteira" />} />
           <Route path="resultado" element={<PainelTela key="resultado" tela="resultado" />} />
           <Route path="receber-pagar" element={<PainelTela key="receber-pagar" tela="receber-pagar" />} />
           <Route path="fluxo-caixa" element={<PainelTela key="fluxo-caixa" tela="fluxo-caixa" />} />
           <Route path="pessoas" element={<PainelTela key="pessoas" tela="pessoas" />} />
           <Route path="estoque" element={<PainelTela key="estoque" tela="estoque" />} />
+          <Route path="compras" element={<PainelTela key="compras" tela="compras" />} />
+          <Route path="compra-preco" element={<PainelTela key="compra-preco" tela="compra-preco" />} />
+          <Route path="logistica" element={<PainelTela key="logistica" tela="logistica" />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/inicio" replace />} />

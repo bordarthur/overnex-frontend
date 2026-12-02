@@ -89,8 +89,13 @@ function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: 
   });
   // os rótulos das medianas também (Poppins 10,5px, cerca de 5,9px por letra)
   const larguraMediana = (texto: string) => texto.length * 5.9;
+  // o rótulo da mediana do giro vai à direita do traço; se ali ele encostar no canto da Vaca leiteira
+  // (mediana perto da borda, como num recorte só de Abacaxi), vai para a esquerda
+  const wx = larguraMediana(corteX.rotulo);
+  const cantoDireito = cantos.find((c) => c.id === 'vaca-leiteira')?.caixa;
+  const medXEsquerda = cantoDireito != null && xm + 5 + wx + 6 > cantoDireito.x;
   const medianas: Caixa[] = [
-    { x: xm + 5, y: P.t + ih - 6 - 11, w: larguraMediana(corteX.rotulo), h: 13 },
+    { x: medXEsquerda ? xm - 5 - wx : xm + 5, y: P.t + ih - 6 - 11, w: wx, h: 13 },
     {
       x: W - P.r - 4 - larguraMediana(corteY.rotulo),
       y: ym - 6 - 11,
@@ -177,7 +182,12 @@ function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: 
           </text>
           <line className="med" x1={xm} x2={xm} y1={P.t} y2={P.t + ih} />
           <line className="med" x1={P.l} x2={W - P.r} y1={ym} y2={ym} />
-          <text className="medl" x={xm + 5} y={P.t + ih - 6}>
+          <text
+            className="medl"
+            x={medXEsquerda ? xm - 5 : xm + 5}
+            y={P.t + ih - 6}
+            textAnchor={medXEsquerda ? 'end' : undefined}
+          >
             {corteX.rotulo}
           </text>
           <text className="medl" x={W - P.r - 4} y={ym - 6} textAnchor="end">
