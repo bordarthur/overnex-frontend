@@ -144,18 +144,41 @@ export interface PerfilDaMatriz {
   fixo: boolean;
 }
 
+/** Uma pessoa de perfil com acesso por pessoa (o Cliente usuário): uma coluna só dela na matriz. */
+export interface PessoaDaMatriz {
+  // o id da pessoa (o de UsuarioGestao)
+  id: string;
+  nome: string;
+  // o que vai embaixo do nome, já em texto: a situação quando não está ativa ("Desativado",
+  // "Convite enviado"); null quando está ativa
+  sub: string | null;
+}
+
+/**
+ * As colunas por pessoa (decisão de 04/12/2026): o perfil que vem aqui não aparece em `perfis`, e o
+ * que cada pessoa dele vê nesta empresa é marcado pessoa a pessoa.
+ */
+export interface PessoasDaMatriz {
+  // o perfil ("Cliente usuário"), o título do grupo de colunas
+  rotulo: string;
+  // as pessoas do perfil ligadas à empresa, por nome; vazio = ninguém com o perfil nesta empresa
+  itens: PessoaDaMatriz[];
+}
+
 export interface LinhaDaMatriz {
   codigo: string;
   nome: string;
-  // por `PerfilDaMatriz.id`
+  // por `PerfilDaMatriz.id` e por `PessoaDaMatriz.id`
   ve: Record<string, boolean>;
-  // a chave "vê nomes", por `PerfilDaMatriz.id`; null nos painéis sem a chave. Só vale onde `ve` é
-  // true (onde não é, vem false); o Admin BORD vem sempre true.
+  // a chave "vê nomes", por `PerfilDaMatriz.id` e por `PessoaDaMatriz.id`; null nos painéis sem a
+  // chave. Só vale onde `ve` é true (onde não é, vem false); o Admin BORD vem sempre true.
   nomes: Record<string, boolean> | null;
 }
 
 export interface MatrizDeAcesso {
   perfis: PerfilDaMatriz[];
+  // ausente ou null na API antiga, em que todo perfil é uma coluna de `perfis`
+  pessoas?: PessoasDaMatriz | null;
   // só os painéis ligados
   linhas: LinhaDaMatriz[];
 }

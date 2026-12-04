@@ -133,6 +133,18 @@ export function criarHttpClient({
           { veNomes },
         );
       },
+      salvarAcessoDaPessoa(slug, pessoa, codigo, ve) {
+        return gravar(
+          `${caminhoCliente(slug)}/pessoas/${encodeURIComponent(pessoa)}/paineis/${encodeURIComponent(codigo)}`,
+          { ve },
+        );
+      },
+      salvarNomesDaPessoa(slug, pessoa, codigo, veNomes) {
+        return gravar(
+          `${caminhoCliente(slug)}/pessoas/${encodeURIComponent(pessoa)}/paineis/${encodeURIComponent(codigo)}/nomes`,
+          { veNomes },
+        );
+      },
       salvarPreferencia(slug, id, valor) {
         return gravar(`${caminhoCliente(slug)}/preferencias/${encodeURIComponent(id)}`, { valor });
       },

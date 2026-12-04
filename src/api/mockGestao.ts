@@ -33,6 +33,8 @@ import dados from './fixtures/gestao.json';
 const ADMIN = 'admin';
 // o Consultor por carteira abre a Gestão só para ler, e só as empresas da carteira
 const CONSULTOR = 'consultor';
+// o perfil com acesso por pessoa (decisão de 04/12/2026): cada pessoa tem a sua coluna na matriz
+const POR_PESSOA = 'cliente_usuario';
 const SESSAO_MAXIMA_COMUM = 720;
 const DOMINIO_ADMIN = '@bord.com.br';
 
@@ -44,6 +46,9 @@ export const MSG = {
   perfilDaMatriz: 'Perfil não encontrado.',
   adminFixo: 'Admin BORD vê tudo e não pode ser alterado.',
   perfilNaoVe: 'Este perfil não vê o painel.',
+  pessoaNaoVe: 'Esta pessoa não vê o painel.',
+  porPessoa: 'O acesso deste perfil é marcado pessoa a pessoa.',
+  semPorPessoa: 'O acesso desta pessoa vem do perfil dela.',
   semNomes: 'Este painel não tem nomes para liberar.',
   semDado: 'Este painel ainda não tem dado nesta empresa.',
   preferencia: 'Preferência não encontrada.',
@@ -93,9 +98,10 @@ interface ClienteMock {
   // fontes sem carga, com erro ou inativas, pelo prefixo da tabela; as outras estão ok
   fontesFora: Record<string, FonteFora>;
   ligados: string[];
-  // perfil → códigos dos painéis que ele vê
+  // perfil (ou id da pessoa, no perfil por pessoa) → códigos dos painéis que ele vê
   acesso: Record<string, string[]>;
-  // perfil → códigos dos painéis em que ele vê os nomes (a chave "vê nomes"; só nos que ele vê)
+  // perfil (ou id da pessoa) → códigos dos painéis em que ele vê os nomes (a chave "vê nomes"; só nos
+  // que ele vê)
   nomes: Record<string, string[]>;
   feriados: { data: string; nome: string }[];
   // escolhas gravadas (a mesma do seletor da Visão geral), por id
@@ -150,15 +156,37 @@ export const usuarioDaPersona = (persona: PersonaFake) => USUARIO_DA_PERSONA[per
 /** Banco novo, no estado da fixture. */
 export function criarBancoGestao(): BancoGestao {
   const copia = structuredClone(dados);
-  return {
-    clientes: copia.clientes.map((c) => ({
-      ...c,
-      fontesFora: c.fontesFora as Record<string, FonteFora>,
-      nomes: c.nomes as Record<string, string[]>,
-      preferencias: {},
-    })),
-    usuarios: copia.usuarios,
-  };
+  const clientes: ClienteMock[] = copia.clientes.map((c) => ({
+    ...c,
+    fontesFora: c.fontesFora as Record<string, FonteFora>,
+    acesso: c.acesso as Record<string, string[]>,
+    nomes: c.nomes as Record<string, string[]>,
+    preferencias: {},
+  }));
+  // A fixture ainda marca o Cliente usuário como perfil: cada pessoa dele começa com o que o perfil
+  // via na empresa (o que a migração do back faz com quem já existe).
+  for (const c of clientes) {
+    for (const u of copia.usuarios) {
+      if (u.perfil !== POR_PESSOA || !u.clientes.includes(c.slug)) continue;
+      c.acesso[u.id] = [...(c.acesso[POR_PESSOA] ?? [])];
+      c.nomes[u.id] = [...(c.nomes[POR_PESSOA] ?? [])];
+    }
+    delete c.acesso[POR_PESSOA];
+    delete c.nomes[POR_PESSOA];
+  }
+  return { clientes, usuarios: copia.usuarios };
+}
+
+/** De quem são as marcas da pessoa na matriz: do perfil dela ou, no perfil por pessoa, dela mesma. */
+const donoDasMarcas = (u: { id: string; perfil: string }) => (u.perfil === POR_PESSOA ? u.id : u.perfil);
+
+/** Quem perde o perfil por pessoa ou sai da empresa perde as marcas dela ali: ao voltar, volta sem nada. */
+function limparMarcasDaPessoa(banco: BancoGestao, u: UsuarioMock) {
+  for (const c of banco.clientes) {
+    if (u.perfil === POR_PESSOA && u.clientes.includes(c.slug)) continue;
+    delete c.acesso[u.id];
+    delete c.nomes[u.id];
+  }
 }
 
 // Os CNPJs e os meses são os mesmos em toda empresa do mock: as fixtures das telas são uma só.
@@ -341,7 +369,7 @@ export function sessaoDoBanco(banco: BancoGestao, usuarioId: string, slug?: stri
   }
 
   const liberadas = escolhido
-    ? escolhido.ligados.filter((codigo) => admin || escolhido.acesso[u.perfil]?.includes(codigo))
+    ? escolhido.ligados.filter((codigo) => admin || escolhido.acesso[donoDasMarcas(u)]?.includes(codigo))
     : [];
   // O Estoque (EST-01), a Carteira de clientes (COM-04), o Compras (CMP-01), o Compra × preço (CMP-02) e a Logística (LOG-01) ainda não
   // estão no catálogo da Gestão do mock: vale para quem vê as Vendas,
@@ -588,7 +616,7 @@ export function clienteDoBanco(banco: BancoGestao, usuarioId: string, slug: stri
       permissoes: { editar: false, convidar: false, unidades: false },
       opcoesSetor: [],
       paineis: [],
-      acesso: { perfis: [], linhas: [] },
+      acesso: { perfis: [], pessoas: null, linhas: [] },
       usuarios: [],
       preferencias: [],
       feriados: [],
@@ -609,13 +637,20 @@ function clienteCompleto(banco: BancoGestao, c: ClienteMock, comUsuarios: boolea
   const pessoas = todosOsUsuarios(banco)
     .filter((u) => !u.todosOsClientes && u.clientes.some((k) => k.slug === slug))
     .map((u) => {
-      const vistos = noAr.filter((p) => ve(u.perfil.id, p.codigo)).length;
+      const vistos = noAr.filter((p) =>
+        ve(donoDasMarcas({ id: u.id, perfil: u.perfil.id }), p.codigo),
+      ).length;
       return {
         ...u,
         outrosClientes: u.clientes.filter((k) => k.slug !== slug),
         paineisQueVe: `${u.situacao.id === 'inativo' ? 0 : vistos} de ${noAr.length}`,
       };
     });
+
+  // a matriz: os perfis, menos o por pessoa, que vira uma coluna por pessoa dele na empresa
+  const perfisDaMatriz = dados.perfis.filter((p) => p.id !== POR_PESSOA);
+  const pessoasDaMatriz = pessoas.filter((u) => u.perfil.id === POR_PESSOA);
+  const colunas = [...perfisDaMatriz.map((p) => p.id), ...pessoasDaMatriz.map((u) => u.id)];
 
   const ativas = listaCamadas.filter((k) => k.estado === 'ativa').length;
   const ativos = pessoas.filter((u) => u.situacao.id !== 'inativo').length;
@@ -657,16 +692,24 @@ function clienteCompleto(banco: BancoGestao, c: ClienteMock, comUsuarios: boolea
     fontes: fontes(c),
     paineis: paineis(c),
     acesso: {
-      perfis: dados.perfis.map((p) => ({ id: p.id, rotulo: p.rotulo, fixo: p.id === ADMIN })),
+      perfis: perfisDaMatriz.map((p) => ({ id: p.id, rotulo: p.rotulo, fixo: p.id === ADMIN })),
+      pessoas: {
+        rotulo: rotuloPerfil(POR_PESSOA),
+        itens: pessoasDaMatriz.map((u) => ({
+          id: u.id,
+          nome: u.nome,
+          sub: u.situacao.id === 'ativo' ? null : u.situacao.rotulo,
+        })),
+      },
       linhas: noAr.map((p) => ({
         codigo: p.codigo,
         nome: p.nome,
-        ve: Object.fromEntries(dados.perfis.map((k) => [k.id, k.id === ADMIN || ve(k.id, p.codigo)])),
+        ve: Object.fromEntries(colunas.map((id) => [id, id === ADMIN || ve(id, p.codigo)])),
         nomes: p.temNomes
           ? Object.fromEntries(
-              dados.perfis.map((k) => [
-                k.id,
-                k.id === ADMIN || (ve(k.id, p.codigo) && (c.nomes[k.id]?.includes(p.codigo) ?? false)),
+              colunas.map((id) => [
+                id,
+                id === ADMIN || (ve(id, p.codigo) && (c.nomes[id]?.includes(p.codigo) ?? false)),
               ]),
             )
           : null,
@@ -731,7 +774,10 @@ export function mudarPainel(banco: BancoGestao, slug: string, codigo: string, li
   if (!temDado(c, p)) throw new ApiErro(422, MSG.semDado);
   c.ligados = [...c.ligados, codigo];
   const jaConfigurado = Object.values(c.acesso).some((codigos) => codigos.includes(codigo));
-  if (!jaConfigurado) for (const perfil of p.padrao) c.acesso[perfil] = [...(c.acesso[perfil] ?? []), codigo];
+  // as pessoas do perfil por pessoa não recebem o padrão: cada uma é marcada na matriz
+  if (!jaConfigurado)
+    for (const perfil of p.padrao.filter((x) => x !== POR_PESSOA))
+      c.acesso[perfil] = [...(c.acesso[perfil] ?? []), codigo];
 }
 
 export function mudarAcessoDoPerfil(
@@ -745,10 +791,58 @@ export function mudarAcessoDoPerfil(
   painelDoCodigo(codigo);
   if (perfil === ADMIN) throw new ApiErro(422, MSG.adminFixo);
   if (!perfilDe(perfil)) throw new ApiErro(404, MSG.perfilDaMatriz);
-  const atuais = (c.acesso[perfil] ?? []).filter((x) => x !== codigo);
-  c.acesso[perfil] = ve ? [...atuais, codigo] : atuais;
-  // tirar o painel do perfil apaga a marca de nomes: ao pôr de volta, volta sem nomes
-  if (!ve) c.nomes[perfil] = (c.nomes[perfil] ?? []).filter((x) => x !== codigo);
+  if (perfil === POR_PESSOA) throw new ApiErro(422, MSG.porPessoa);
+  marcarVe(c, perfil, codigo, ve);
+}
+
+function marcarVe(c: ClienteMock, dono: string, codigo: string, ve: boolean) {
+  const atuais = (c.acesso[dono] ?? []).filter((x) => x !== codigo);
+  c.acesso[dono] = ve ? [...atuais, codigo] : atuais;
+  // tirar o painel apaga a marca de nomes: ao pôr de volta, volta sem nomes
+  if (!ve) c.nomes[dono] = (c.nomes[dono] ?? []).filter((x) => x !== codigo);
+}
+
+function marcarNomes(c: ClienteMock, dono: string, codigo: string, veNomes: boolean) {
+  const atuais = (c.nomes[dono] ?? []).filter((x) => x !== codigo);
+  c.nomes[dono] = veNomes ? [...atuais, codigo] : atuais;
+}
+
+/** A pessoa de uma coluna da matriz: ligada à empresa e do perfil por pessoa. */
+function pessoaDaMatriz(banco: BancoGestao, c: ClienteMock, id: string): UsuarioMock {
+  const u = banco.usuarios.find((x) => x.id === id && x.clientes.includes(c.slug));
+  if (!u) throw new ApiErro(404, MSG.pessoa);
+  if (u.perfil !== POR_PESSOA) throw new ApiErro(422, MSG.semPorPessoa);
+  return u;
+}
+
+/** Como PUT …/pessoas/{id}/paineis/{codigo}: se a pessoa vê o painel na empresa. */
+export function mudarAcessoDaPessoa(
+  banco: BancoGestao,
+  slug: string,
+  pessoa: string,
+  codigo: string,
+  ve: boolean,
+) {
+  const c = clienteDoSlug(banco, slug);
+  painelDoCodigo(codigo);
+  pessoaDaMatriz(banco, c, pessoa);
+  marcarVe(c, pessoa, codigo, ve);
+}
+
+/** Como PUT …/pessoas/{id}/paineis/{codigo}/nomes: a chave "vê nomes" da pessoa no painel. */
+export function mudarNomesDaPessoa(
+  banco: BancoGestao,
+  slug: string,
+  pessoa: string,
+  codigo: string,
+  veNomes: boolean,
+) {
+  const c = clienteDoSlug(banco, slug);
+  const p = painelDoCodigo(codigo);
+  pessoaDaMatriz(banco, c, pessoa);
+  if (!p.temNomes) throw new ApiErro(422, MSG.semNomes);
+  if (!c.acesso[pessoa]?.includes(codigo)) throw new ApiErro(422, MSG.pessoaNaoVe);
+  marcarNomes(c, pessoa, codigo, veNomes);
 }
 
 /** Como PUT …/perfis/{perfil}/paineis/{codigo}/nomes: a chave "vê nomes" do perfil no painel. */
@@ -763,10 +857,10 @@ export function mudarNomesDoPerfil(
   const p = painelDoCodigo(codigo);
   if (perfil === ADMIN) throw new ApiErro(422, MSG.adminFixo);
   if (!perfilDe(perfil)) throw new ApiErro(404, MSG.perfilDaMatriz);
+  if (perfil === POR_PESSOA) throw new ApiErro(422, MSG.porPessoa);
   if (!p.temNomes) throw new ApiErro(422, MSG.semNomes);
   if (!c.acesso[perfil]?.includes(codigo)) throw new ApiErro(422, MSG.perfilNaoVe);
-  const atuais = (c.nomes[perfil] ?? []).filter((x) => x !== codigo);
-  c.nomes[perfil] = veNomes ? [...atuais, codigo] : atuais;
+  marcarNomes(c, perfil, codigo, veNomes);
 }
 
 export function mudarPreferencia(banco: BancoGestao, slug: string, id: string, valor: string) {
@@ -816,6 +910,7 @@ export function mudarUsuario(banco: BancoGestao, autor: string, id: string, m: M
   u.clientes = slugs;
   // igual ao padrão do perfil = sem valor próprio
   u.sessaoMinutos = m.sessaoMinutos === sessaoPadrao(m.perfil) ? null : m.sessaoMinutos;
+  limparMarcasDaPessoa(banco, u);
 }
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -861,6 +956,7 @@ export function apagarUsuario(banco: BancoGestao, autor: string, id: string) {
   if (id === autor) throw new ApiErro(422, MSG.proprio);
   if (u.ativo) throw new ApiErro(422, MSG.apagarAtivo);
   banco.usuarios = banco.usuarios.filter((x) => x.id !== id);
+  limparMarcasDaPessoa(banco, { ...u, clientes: [] });
 }
 
 /** Como PUT /api/admin/clientes/{slug}: troca o nome; o slug fica. */

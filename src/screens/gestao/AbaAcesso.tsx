@@ -5,7 +5,6 @@ import type {
   ClienteGestaoPayload,
   LinhaDaMatriz,
   MatrizDeAcesso,
-  PerfilDaMatriz,
   UsuarioDoCliente,
 } from '../../contracts/gestao';
 import { erroDaGravacao } from './apoio';
@@ -123,30 +122,65 @@ function QuemAcessa({ cliente, usuarios }: Pick<Props, 'cliente' | 'usuarios'>) 
   );
 }
 
-/** Uma marca da matriz: se o perfil vê o painel ou, nos painéis com a chave, se vê os nomes. */
+/** Uma coluna da matriz: um perfil (vale para todos dele) ou uma pessoa do perfil por pessoa. */
+interface ColunaDaMatriz {
+  id: string;
+  // quem aparece no rótulo da chave ("Cliente principal vê Vendas", "Ana Souza vê Vendas")
+  rotulo: string;
+  // embaixo do nome da pessoa: a situação quando não está ativa
+  sub: string | null;
+  fixo: boolean;
+  pessoa: boolean;
+}
+
+/** Uma marca da matriz: se a coluna vê o painel ou, nos painéis com a chave, se vê os nomes. */
 interface MarcaDaMatriz {
   chave: 've' | 'nomes';
-  perfil: string;
+  coluna: string;
+  pessoa: boolean;
   codigo: string;
   ligada: boolean;
 }
 
 function Matriz({ slug, acesso }: { slug: string; acesso: MatrizDeAcesso }) {
-  const gravar = useGravarGestao(
-    (gestao, m: MarcaDaMatriz) =>
-      m.chave === 've'
-        ? gestao.salvarAcessoDoPerfil(slug, m.perfil, m.codigo, m.ligada)
-        : gestao.salvarNomesDoPerfil(slug, m.perfil, m.codigo, m.ligada),
-    'acesso',
-  );
+  const gravar = useGravarGestao((gestao, m: MarcaDaMatriz) => {
+    if (m.pessoa) {
+      return m.chave === 've'
+        ? gestao.salvarAcessoDaPessoa(slug, m.coluna, m.codigo, m.ligada)
+        : gestao.salvarNomesDaPessoa(slug, m.coluna, m.codigo, m.ligada);
+    }
+    return m.chave === 've'
+      ? gestao.salvarAcessoDoPerfil(slug, m.coluna, m.codigo, m.ligada)
+      : gestao.salvarNomesDoPerfil(slug, m.coluna, m.codigo, m.ligada);
+  }, 'acesso');
   const gravando = gravar.isPending ? gravar.variables : undefined;
   // o valor que a chave mostra: o pedido em curso, se for dela; senão, o que veio da API
-  const valor = (chave: MarcaDaMatriz['chave'], p: PerfilDaMatriz, linha: LinhaDaMatriz) => {
-    if (gravando?.chave === chave && gravando.perfil === p.id && gravando.codigo === linha.codigo) {
+  const valor = (chave: MarcaDaMatriz['chave'], c: ColunaDaMatriz, linha: LinhaDaMatriz) => {
+    if (gravando?.chave === chave && gravando.coluna === c.id && gravando.codigo === linha.codigo) {
       return gravando.ligada;
     }
-    return (chave === 've' ? linha.ve : linha.nomes)?.[p.id] ?? false;
+    return (chave === 've' ? linha.ve : linha.nomes)?.[c.id] ?? false;
   };
+
+  // sem `pessoas` (a API antiga), todo perfil é uma coluna de `perfis`
+  const pessoas = acesso.pessoas ?? null;
+  const colunasPerfis: ColunaDaMatriz[] = acesso.perfis.map((p) => ({
+    id: p.id,
+    rotulo: p.rotulo,
+    sub: null,
+    fixo: p.fixo,
+    pessoa: false,
+  }));
+  const colunasPessoas: ColunaDaMatriz[] = (pessoas?.itens ?? []).map((p) => ({
+    id: p.id,
+    rotulo: p.nome,
+    sub: p.sub,
+    fixo: false,
+    pessoa: true,
+  }));
+  const colunas = [...colunasPerfis, ...colunasPessoas];
+  // com o grupo das pessoas, o cabeçalho tem duas linhas: os perfis ocupam as duas
+  const duasLinhas = colunasPessoas.length > 0;
   const temNomes = acesso.linhas.some((l) => l.nomes);
   const fixos = acesso.perfis
     .filter((p) => p.fixo)
@@ -155,10 +189,15 @@ function Matriz({ slug, acesso }: { slug: string; acesso: MatrizDeAcesso }) {
 
   return (
     <section className="gst-cartao" aria-labelledby="gst-matriz-titulo" aria-busy={gravar.isPending}>
-      <h2 id="gst-matriz-titulo">O que cada perfil enxerga nesta empresa</h2>
+      <h2 id="gst-matriz-titulo">
+        {pessoas
+          ? 'O que cada perfil e cada pessoa enxerga nesta empresa'
+          : 'O que cada perfil enxerga nesta empresa'}
+      </h2>
       <p className="sub">
         Os perfis são iguais para todas as empresas; aqui se define, para esta, quais painéis cada perfil vê.
-        Só aparecem os painéis ligados.
+        {pessoas && ` ${pessoas.rotulo} é marcado pessoa a pessoa: cada uma tem a sua coluna.`} Só aparecem os
+        painéis ligados.
       </p>
       {gravar.isError && (
         <p className="gst-erro" role="alert">
@@ -169,15 +208,35 @@ function Matriz({ slug, acesso }: { slug: string; acesso: MatrizDeAcesso }) {
         <table className="tbl gst-tbl gst-matriz">
           <thead>
             <tr>
-              <th scope="col" className="l">
+              <th scope="col" className="l" rowSpan={duasLinhas ? 2 : undefined}>
                 Painel
               </th>
-              {acesso.perfis.map((p) => (
-                <th key={p.id} scope="col" className="c">
-                  {p.rotulo}
+              {colunasPerfis.map((c) => (
+                <th key={c.id} scope="col" className="c" rowSpan={duasLinhas ? 2 : undefined}>
+                  {c.rotulo}
                 </th>
               ))}
+              {duasLinhas && (
+                <th scope="colgroup" colSpan={colunasPessoas.length} className="c gst-matriz-grupo">
+                  {pessoas?.rotulo}
+                </th>
+              )}
             </tr>
+            {duasLinhas && (
+              <tr>
+                {colunasPessoas.map((c) => (
+                  <th key={c.id} scope="col" className="c gst-matriz-pessoa">
+                    {c.rotulo}
+                    {c.sub && (
+                      <>
+                        {' '}
+                        <span className="gst-matriz-sub">{c.sub}</span>
+                      </>
+                    )}
+                  </th>
+                ))}
+              </tr>
+            )}
           </thead>
           <tbody>
             {acesso.linhas.map((linha) => (
@@ -186,15 +245,21 @@ function Matriz({ slug, acesso }: { slug: string; acesso: MatrizDeAcesso }) {
                   <th scope="row" className="l forte">
                     {linha.nome}
                   </th>
-                  {acesso.perfis.map((p) => (
-                    <td key={p.id} className="c">
+                  {colunas.map((c) => (
+                    <td key={c.id} className="c">
                       <Chave
-                        rotulo={`${p.rotulo} vê ${linha.nome}`}
+                        rotulo={`${c.rotulo} vê ${linha.nome}`}
                         ocultarRotulo
-                        ligada={valor('ve', p, linha)}
-                        desabilitada={p.fixo || gravar.isPending}
+                        ligada={valor('ve', c, linha)}
+                        desabilitada={c.fixo || gravar.isPending}
                         onMudar={(ligada) =>
-                          gravar.mutate({ chave: 've', perfil: p.id, codigo: linha.codigo, ligada })
+                          gravar.mutate({
+                            chave: 've',
+                            coluna: c.id,
+                            pessoa: c.pessoa,
+                            codigo: linha.codigo,
+                            ligada,
+                          })
                         }
                       />
                     </td>
@@ -205,17 +270,23 @@ function Matriz({ slug, acesso }: { slug: string; acesso: MatrizDeAcesso }) {
                     <th scope="row" className="l">
                       Vê os nomes
                     </th>
-                    {acesso.perfis.map((p) => (
-                      <td key={p.id} className="c">
-                        {/* a chave só existe onde o perfil vê o painel */}
-                        {valor('ve', p, linha) && (
+                    {colunas.map((c) => (
+                      <td key={c.id} className="c">
+                        {/* a chave só existe onde a coluna vê o painel */}
+                        {valor('ve', c, linha) && (
                           <Chave
-                            rotulo={`${p.rotulo} vê os nomes em ${linha.nome}`}
+                            rotulo={`${c.rotulo} vê os nomes em ${linha.nome}`}
                             ocultarRotulo
-                            ligada={valor('nomes', p, linha)}
-                            desabilitada={p.fixo || gravar.isPending}
+                            ligada={valor('nomes', c, linha)}
+                            desabilitada={c.fixo || gravar.isPending}
                             onMudar={(ligada) =>
-                              gravar.mutate({ chave: 'nomes', perfil: p.id, codigo: linha.codigo, ligada })
+                              gravar.mutate({
+                                chave: 'nomes',
+                                coluna: c.id,
+                                pessoa: c.pessoa,
+                                codigo: linha.codigo,
+                                ligada,
+                              })
                             }
                           />
                         )}
@@ -227,7 +298,7 @@ function Matriz({ slug, acesso }: { slug: string; acesso: MatrizDeAcesso }) {
             ))}
             {acesso.linhas.length === 0 && (
               <tr>
-                <td colSpan={acesso.perfis.length + 1} className="l gst-vazio">
+                <td colSpan={colunas.length + 1} className="l gst-vazio">
                   Nenhum painel ligado nesta empresa.
                 </td>
               </tr>
@@ -235,16 +306,24 @@ function Matriz({ slug, acesso }: { slug: string; acesso: MatrizDeAcesso }) {
           </tbody>
         </table>
       </div>
+      {pessoas && (
+        <p className="note">
+          {colunasPessoas.length === 0 && `Ninguém com o perfil ${pessoas.rotulo} nesta empresa. `}
+          Quem entrar como {pessoas.rotulo} ganha uma coluna aqui e começa sem nenhum painel. Trocar a pessoa
+          de perfil ou tirá-la da empresa apaga as marcas dela.
+        </p>
+      )}
       {fixos && (
         <p className="note">
-          {fixos} vê tudo e não pode ser alterado. Painel ligado sem nenhum outro perfil marcado só é visto
-          por {fixos}: serve para validar antes de liberar ao cliente.
+          {fixos} vê tudo e não pode ser alterado. Painel ligado sem nenhum outro perfil
+          {pessoas ? ' ou pessoa' : ''} marcado só é visto por {fixos}: serve para validar antes de liberar ao
+          cliente.
         </p>
       )}
       {temNomes && (
         <p className="note">
-          &quot;Vê os nomes&quot; libera os nomes das pessoas no painel. Tirar o painel do perfil apaga essa
-          marca: ao pôr de volta, o painel volta sem nomes.
+          &quot;Vê os nomes&quot; libera os nomes das pessoas no painel. Tirar o painel do perfil
+          {pessoas ? ' ou da pessoa' : ''} apaga essa marca: ao pôr de volta, o painel volta sem nomes.
         </p>
       )}
     </section>
