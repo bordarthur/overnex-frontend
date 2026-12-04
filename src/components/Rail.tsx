@@ -5,8 +5,6 @@ import { irAoTopo } from '../app/topo';
 import { useAuth } from '../auth/auth';
 import type { ClienteSessao } from '../contracts/sessao';
 import { CODIGO_DA_TELA, type TelaApp } from '../contracts/telas';
-import { ROTULO_TEMA } from '../theme/tema';
-import { useTema } from '../theme/useTema';
 import { Logotipo, Simbolo } from './Marca';
 import './Rail.css';
 
@@ -112,7 +110,6 @@ interface PropsRail {
 
 /** Coluna de navegação grafite. Vira barra inferior no celular. */
 export function Rail({ clienteSlug, dadosFicticios, telas, busca = '', clientes, gestao }: PropsRail) {
-  const { modo, alternar } = useTema();
   const { usuario, sair } = useAuth();
   const grupos = MENU.map((g) => ({
     ...g,
@@ -163,12 +160,7 @@ export function Rail({ clienteSlug, dadosFicticios, telas, busca = '', clientes,
           </>
         )}
       </nav>
-      <div className="rail-foot">
-        {dadosFicticios && <span>Dados fictícios</span>}
-        <button className="theme" type="button" onClick={alternar}>
-          Tema: {ROTULO_TEMA[modo]}
-        </button>
-      </div>
+      <div className="rail-foot">{dadosFicticios && <span>Dados fictícios</span>}</div>
       <div className="conta">
         {usuario && (
           <div className="conta-quem">

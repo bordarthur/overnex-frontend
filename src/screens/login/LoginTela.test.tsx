@@ -109,8 +109,6 @@ describe('Sessão encerrada', () => {
       saiu: false,
       sessaoEncerrada: { nome: 'Ana Souza', email: 'ana@cliente.com.br' },
       encerradaPorInatividade: porInatividade,
-      avisoInatividade: null,
-      continuarConectado: () => {},
       getToken: async () => null,
       renovarToken: async () => null,
       entrar,

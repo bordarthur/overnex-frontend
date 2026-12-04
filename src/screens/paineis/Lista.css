@@ -1,20 +1,5 @@
-/* Cartão `lista` (Carteira de clientes, mockup M3.2.0): barra de busca e filtros, tabela que abre. */
-.lst-barra {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  margin: 2px 0 12px;
-}
-.lst-barra .busca[type='search'] {
-  flex: 0 1 260px;
-  min-width: min(220px, 100%);
-}
-.lst-filtro {
-  flex: 0 0 auto;
-  min-width: 0;
-  cursor: pointer;
-}
+/* Cartão `lista` (Carteira de clientes, mockup M3.2.0): tabela que abre. A barra de busca e filtros e
+   o cabeçalho que ordena são os das outras tabelas (partesTabela.css). */
 .lst-situacao {
   margin-left: auto;
   display: flex;
@@ -48,29 +33,7 @@
 .lst-chip:hover .lst-chip-x {
   color: var(--ink);
 }
-.lst-ordena {
-  all: unset;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-}
-.lst-seta {
-  font-size: 11px;
-  opacity: 0.3;
-}
-.lst-ordena:hover .lst-seta {
-  opacity: 0.8;
-}
-.lst-ordena.ativa {
-  color: var(--ink);
-  font-weight: 600;
-}
-.lst-ordena.ativa .lst-seta {
-  opacity: 1;
-}
 .lst-chip:focus-visible,
-.lst-ordena:focus-visible,
 .lst-abre-btn:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
@@ -195,9 +158,6 @@
   border-top: 1px solid var(--line-soft);
 }
 @media (max-width: 760px) {
-  .lst-barra .busca[type='search'] {
-    flex: 1 1 100%;
-  }
   .lst-situacao {
     margin-left: 0;
     width: 100%;

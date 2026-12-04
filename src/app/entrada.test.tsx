@@ -2,7 +2,8 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { ApiClient } from '../api/client';
-import { criarMockClient, fixtureSessao } from '../api/mockClient';
+import { criarMockClient } from '../api/mockClient';
+import { fixtureSessao } from '../test/fixtures/sessao';
 import type { PersonaFake } from '../auth/personasFake';
 import { renderizarApp } from '../test/renderizar';
 

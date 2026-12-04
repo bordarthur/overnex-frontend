@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { anguloPonteiro, passoDosRotulos, quebrarRotulo, ticksRedondos, topoDoCaminho } from './geometria';
+import {
+  anguloPonteiro,
+  dominioComTicks,
+  passoDosRotulos,
+  quebrarRotulo,
+  ticksRedondos,
+  topoDoCaminho,
+} from './geometria';
 
 describe('topoDoCaminho', () => {
   // y para baixo, como no SVG: o topo é o menor y
@@ -75,5 +82,28 @@ describe('quebrarRotulo', () => {
     expect(quebrarRotulo('Custo da mercadoria')).toEqual(['Custo da', 'mercadoria']);
     expect(quebrarRotulo('Despesas variáveis')).toEqual(['Despesas', 'variáveis']);
     expect(quebrarRotulo('EBITDA')).toEqual(['EBITDA', '']);
+  });
+});
+
+describe('dominioComTicks', () => {
+  it('põe a folga, e os ticks redondos ficam dentro do domínio', () => {
+    // 0 a 100, com 10% em cima: até 110; os ticks, de 0 a 100
+    const { lo, hi, ticks } = dominioComTicks([0, 40, 100], { abaixo: 0, acima: 0.1 });
+    expect(lo).toBe(0);
+    expect(hi).toBeCloseTo(110);
+    expect(ticks[0]).toBe(0);
+    expect(ticks.every((t) => t >= lo && t <= hi)).toBe(true);
+  });
+
+  it('o piso desce o domínio antes da folga (o zero de quem nunca é negativo)', () => {
+    const semPiso = dominioComTicks([50, 60], { abaixo: 0, acima: 0 });
+    const comPiso = dominioComTicks([50, 60], { abaixo: 0, acima: 0, piso: 0 });
+    expect(semPiso.lo).toBeGreaterThan(0);
+    expect(comPiso.lo).toBe(0);
+  });
+
+  it('valores iguais não dão domínio vazio', () => {
+    const { lo, hi } = dominioComTicks([5, 5], { abaixo: 0.1, acima: 0.1 });
+    expect(hi).toBeGreaterThan(lo);
   });
 });

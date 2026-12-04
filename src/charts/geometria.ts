@@ -12,6 +12,26 @@ export function ticksRedondos(lo: number, hi: number, quantidade: number): numbe
   return out;
 }
 
+/**
+ * O domínio de um eixo de valores: do menor ao maior, com folga embaixo e em cima (`abaixo` e `acima`,
+ * em fração da amplitude) e os ticks redondos dentro dele (o domínio cobre o primeiro e o último,
+ * mesmo com arredondamento). `piso`: o domínio desce pelo menos até ele (o zero das séries que nunca
+ * ficam negativas) antes da folga.
+ */
+export function dominioComTicks(
+  valores: number[],
+  { abaixo, acima, piso }: { abaixo: number; acima: number; piso?: number },
+): { lo: number; hi: number; ticks: number[] } {
+  let lo = Math.min(...valores);
+  let hi = Math.max(...valores);
+  if (piso != null) lo = Math.min(lo, piso);
+  const sp = hi - lo || 1;
+  lo -= sp * abaixo;
+  hi += sp * acima;
+  const ticks = ticksRedondos(lo, hi, 4);
+  return { lo: Math.min(lo, ticks[0] ?? lo), hi: Math.max(hi, ticks[ticks.length - 1] ?? hi), ticks };
+}
+
 const prender = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
 /**

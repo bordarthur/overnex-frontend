@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { SessaoAuth, UsuarioAuth } from '../contracts/auth';
-import { AuthContext, type Auth, type EstadoAuth } from './auth';
+import { AuthContext, AvisoInatividadeContext, type Auth, type EstadoAuth } from './auth';
 import type { AuthClient } from './authClient';
 import { useInatividade } from './useInatividade';
 
@@ -94,12 +94,14 @@ export function AuthProvider({ client, limiteInatividadeMs, children }: PropsAut
   }, [client, aplicar]);
 
   const limiteMs = limiteInatividadeMs ?? limiteDaPessoaMs;
-  const { restanteS: avisoInatividade, continuar: continuarConectado } = useInatividade({
+  const { restanteS, continuar } = useInatividade({
     ativo: estado === 'autenticado',
     limiteMs,
     avisoMs: Math.min(AVISO_INATIVIDADE_MS, limiteMs / 2),
     onVencer: encerrarPorInatividade,
   });
+
+  const aviso = useMemo(() => ({ restanteS, continuar }), [restanteS, continuar]);
 
   const auth = useMemo<Auth>(
     () => ({
@@ -108,8 +110,6 @@ export function AuthProvider({ client, limiteInatividadeMs, children }: PropsAut
       saiu,
       sessaoEncerrada: encerrada?.usuario ?? null,
       encerradaPorInatividade: encerrada?.porInatividade ?? false,
-      avisoInatividade,
-      continuarConectado,
       getToken,
       renovarToken,
       async entrar(email, senha) {
@@ -133,21 +133,14 @@ export function AuthProvider({ client, limiteInatividadeMs, children }: PropsAut
         }
       },
     }),
-    [
-      estado,
-      usuario,
-      saiu,
-      encerrada,
-      avisoInatividade,
-      continuarConectado,
-      getToken,
-      renovarToken,
-      client,
-      aplicar,
-    ],
+    [estado, usuario, saiu, encerrada, getToken, renovarToken, client, aplicar],
   );
 
-  return <AuthContext.Provider value={auth}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={auth}>
+      <AvisoInatividadeContext.Provider value={aviso}>{children}</AvisoInatividadeContext.Provider>
+    </AuthContext.Provider>
+  );
 }
 
 // API que ainda não manda o campo (ou manda zero): vale o padrão.

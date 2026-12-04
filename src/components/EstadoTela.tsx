@@ -1,3 +1,4 @@
+import { semPermissao } from '../api/client';
 import { Simbolo } from './Marca';
 import './EstadoTela.css';
 
@@ -41,5 +42,25 @@ export function EstadoTela({ tipo, texto, onTentarDeNovo, onSair }: PropsEstadoT
         </button>
       )}
     </div>
+  );
+}
+
+/**
+ * A consulta que falhou: "sem acesso" quando falta permissão (com o Sair, se dado), senão o erro com o
+ * "Tentar de novo".
+ */
+export function EstadoDaFalha({
+  erro,
+  onTentarDeNovo,
+  onSair,
+}: {
+  erro: unknown;
+  onTentarDeNovo: () => void;
+  onSair?: () => void;
+}) {
+  return semPermissao(erro) ? (
+    <EstadoTela tipo="sem-permissao" onSair={onSair} />
+  ) : (
+    <EstadoTela tipo="erro" onTentarDeNovo={onTentarDeNovo} />
   );
 }

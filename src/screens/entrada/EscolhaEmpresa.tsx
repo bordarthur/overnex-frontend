@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useTituloDaAba } from '../../app/tituloDaAba';
 import { Link } from 'react-router';
 import { Logotipo } from '../../components/Marca';
 import type { ClienteSessao } from '../../contracts/sessao';
@@ -12,9 +12,7 @@ interface Props {
 
 /** Depois de entrar, para quem abre mais de uma empresa: escolher qual. Depois, a troca é pelo menu. */
 export function EscolhaEmpresa({ clientes, onSair }: Props) {
-  useEffect(() => {
-    document.title = 'Overnex · Escolha a empresa';
-  }, []);
+  useTituloDaAba('Escolha a empresa');
 
   return (
     <main className="escolha">

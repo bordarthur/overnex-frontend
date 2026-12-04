@@ -1,7 +1,7 @@
 import { ApiErro } from '../api/client';
 import type { SessaoAuth } from '../contracts/auth';
 import type { AuthClient } from './authClient';
-import { OBJECT_ID_PADRAO, PERSONAS_FAKE, personaDoEmail } from './personasFake';
+import { PERSONAS_FAKE, personaDoEmail } from './personasFake';
 import { atendeRequisitos } from './senha';
 
 // SÓ PARA DESENVOLVIMENTO (VITE_AUTH_MODO=fake): imita /api/auth/* sem API.
@@ -26,7 +26,6 @@ interface OpcoesAuthFake {
   /** Guarda só um indicador "logado" no sessionStorage (nunca o token), para o login sobreviver ao reload. */
   lembrar?: boolean;
   atrasoMs?: number;
-  objectId?: string;
 }
 
 /**
@@ -40,7 +39,6 @@ export function criarAuthFake({
   logado = false,
   lembrar = false,
   atrasoMs = 0,
-  objectId = OBJECT_ID_PADRAO,
 }: OpcoesAuthFake = {}): AuthClient {
   let email: string | null = logado ? EMAIL_PADRAO : lembrar ? lerLembrado() : null;
   let sessaoCurta = false;
@@ -53,8 +51,7 @@ export function criarAuthFake({
     const persona = personaDoEmail(novoEmail);
     const { nome, inatividadeSegundos } = PERSONAS_FAKE[persona];
     return {
-      // o usuário de desenvolvimento usa o `objectId` dado; as outras pessoas, o delas
-      accessToken: `fake:${persona === 'cliente' ? objectId : PERSONAS_FAKE[persona].objectId}`,
+      accessToken: `fake:${PERSONAS_FAKE[persona].objectId}`,
       expiraEm: new Date(Date.now() + validaPorMs).toISOString(),
       usuario: { nome, email: novoEmail },
       inatividadeSegundos,

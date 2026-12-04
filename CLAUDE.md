@@ -30,6 +30,7 @@ O CI (`.github/workflows/ci.yml`, job `verificar`) roda as mesmas checagens e mo
   - o access token fica só na memória, nunca em `localStorage` ou `sessionStorage`;
   - o slug do cliente na URL é só o pedido de quem navega: vai em `?cliente=` de toda chamada, e quem decide o acesso é a API, pelo token (slug que a pessoa não pode abrir responde 403).
 - **Cores:** seguem as do mockup, também fora de status (séries em azul ou laranja, chave ligada em verde, a receber em azul e a pagar em vermelho; decisão de 09/11/2026, no lugar da de 28/10/2026). Status continua só com `--ok` (azul), `--warn` e `--crit`, e as cores da marca (`--neon`, `--verde`) nunca indicam status. Cor fora de status usa token ou estilo próprio (`serie-azul`, `--fluxo-entra`), não a classe de status.
+- **Tema:** só o claro, por enquanto (decisão de 04/12/2026). O escuro e o automático saíram, com o botão "Tema"; não criar estilo de escuro (`prefers-color-scheme`, `data-theme`).
 - **Mockups de referência** (`overnex-mockup-parcial-G1-m1.6`, `overnex-mockup-login-m2_0_0`) não ficam no repositório. Quando o usuário traz um mockup, segue-se o mockup e avisa-se o que não encaixa nas regras ou no back, para ele decidir.
 
 ## Ambiente de desenvolvimento

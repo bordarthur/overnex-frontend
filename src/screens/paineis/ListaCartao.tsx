@@ -1,5 +1,5 @@
-import { useState, type MouseEvent } from 'react';
-import { CampoBusca } from '../../components/CampoBusca';
+import { Legenda } from '../../components/Legenda';
+import { useMemo, useState, type MouseEvent } from 'react';
 import { IconeStatus } from '../../components/Pill';
 import { Trechos } from '../../components/Trechos';
 import { Grafico } from '../../charts/Grafico';
@@ -14,40 +14,13 @@ import { formatarExibicao, formatarValor, semAcento } from '../../format';
 import { STATUS } from '../../theme/status';
 import { CaixaCartao } from './CaixaCartao';
 import { ConteudoCelula } from './Celula';
-import { classeCelula } from './classeCelula';
+import { classeCelula, classeColuna } from './classeCelula';
 import { useSegmento } from './consultaPainel';
 import { LinkParaTela } from './LinkParaTela';
+import { ordenarPor, proximaOrdem, type OrdemTabela } from './ordenarTabela';
+import { BarraTabela, CabecalhoOrdenavel } from './partesTabela';
 import './Lista.css';
 import './Segmentos.css';
-
-const ALINHAR = { esquerda: 'l', direita: '', centro: 'c' } as const;
-
-type Ordem = { coluna: number; direcao: 'asc' | 'desc' };
-
-const classeColuna = (c: ColunaLista | undefined, i: number) =>
-  [
-    ALINHAR[c?.alinhar ?? (i === 0 ? 'esquerda' : 'direita')],
-    c?.ocultarNoCelular ? 'so-largo' : '',
-    c?.subNoCelular === false ? 'lst-sub-largo' : '',
-  ]
-    .filter(Boolean)
-    .join(' ') || undefined;
-
-/** Ordena pelo `ordem` da célula da coluna; célula sem `ordem` vai para o fim; empate fica na ordem da API. */
-function ordenar(linhas: LinhaLista[], { coluna, direcao }: Ordem): LinhaLista[] {
-  const sinal = direcao === 'asc' ? 1 : -1;
-  return linhas
-    .map((linha, i) => ({ linha, i }))
-    .sort((a, b) => {
-      const x = a.linha.celulas[coluna]?.ordem;
-      const y = b.linha.celulas[coluna]?.ordem;
-      if (x == null || y == null) return x == null ? (y == null ? a.i - b.i : 1) : -1;
-      const d =
-        typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'pt-BR');
-      return sinal * d || a.i - b.i;
-    })
-    .map((v) => v.linha);
-}
 
 const contar = (n: number) => formatarValor({ valor: n, unidade: 'qtd' });
 
@@ -61,7 +34,12 @@ export function ListaCartao({ cartao }: { cartao: CartaoLista }) {
   const { escolhido, escolher } = useSegmento(cartao.segmento?.cartao);
   const [busca, setBusca] = useState('');
   const [filtros, setFiltros] = useState<Record<string, string>>({});
-  const [ordem, setOrdem] = useState<Ordem | null>(cartao.ordenacao ?? null);
+  // a ordem de início vem da API (o sentido em "asc"/"desc"); depois, a do cabeçalho
+  const [ordem, setOrdem] = useState<OrdemTabela | null>(() =>
+    cartao.ordenacao
+      ? { coluna: cartao.ordenacao.coluna, crescente: cartao.ordenacao.direcao === 'asc' }
+      : null,
+  );
   const [aberta, setAberta] = useState<string | null>(null);
   const [todas, setTodas] = useState(false);
   // o botão de seção escolhido (null: "Todas")
@@ -69,14 +47,19 @@ export function ListaCartao({ cartao }: { cartao: CartaoLista }) {
 
   const q = semAcento(busca.trim());
   const filtrando = q !== '' || Object.values(filtros).some(Boolean) || secao != null;
+  // o texto de busca de cada linha, sem acento, preparado uma vez (e não a cada tecla)
+  const textos = useMemo(
+    () => new Map(cartao.linhas.map((l) => [l, semAcento(l.busca ?? '')])),
+    [cartao.linhas],
+  );
   const passam = cartao.linhas.filter(
     (l) =>
       (!escolhido || !cartao.segmento || l.chaves?.[cartao.segmento.chave] === escolhido.id) &&
       (!secao || !cartao.secoes || l.chaves?.[cartao.secoes.chave] === secao) &&
       Object.entries(filtros).every(([k, v]) => !v || l.chaves?.[k] === v) &&
-      (!q || semAcento(l.busca ?? '').includes(q)),
+      (!q || (textos.get(l) ?? '').includes(q)),
   );
-  const ordenadas = ordem ? ordenar(passam, ordem) : passam;
+  const ordenadas = ordem ? ordenarPor(passam, (l) => l.celulas[ordem.coluna], ordem.crescente) : passam;
   const limite = cartao.limite ?? null;
   const corta = limite != null && !todas && ordenadas.length > limite;
   const visiveis = corta ? ordenadas.slice(0, limite) : ordenadas;
@@ -92,14 +75,15 @@ export function ListaCartao({ cartao }: { cartao: CartaoLista }) {
       ? `Mostrando ${contar(passam.length)} de ${contar(total)} ${rotuloTotal}`
       : `${contar(passam.length)} ${rotuloTotal}`;
 
-  // o primeiro clique: texto em ordem alfabética; número do maior para o menor
+  // o primeiro clique: texto em ordem alfabética; número do maior para o menor (ordenarTabela.ts)
   const clicarColuna = (j: number) =>
-    setOrdem((atual) => {
-      if (atual?.coluna === j) return { coluna: j, direcao: atual.direcao === 'asc' ? 'desc' : 'asc' };
-      const texto =
-        typeof cartao.linhas.find((l) => l.celulas[j]?.ordem != null)?.celulas[j]?.ordem === 'string';
-      return { coluna: j, direcao: texto ? 'asc' : 'desc' };
-    });
+    setOrdem((atual) =>
+      proximaOrdem(
+        atual,
+        j,
+        cartao.linhas.map((l) => l.celulas[j]),
+      ),
+    );
 
   const alternar = (id: string) => setAberta((atual) => (atual === id ? null : id));
   const resumo = (secao && cartao.secoes?.opcoes.find((o) => o.id === secao)?.resumo) || cartao.resumo;
@@ -141,24 +125,17 @@ export function ListaCartao({ cartao }: { cartao: CartaoLista }) {
           ))}
         </div>
       )}
-      <div className="lst-barra">
-        {cartao.busca && <CampoBusca rotulo={cartao.busca.rotulo} valor={busca} onMudar={setBusca} />}
-        {(cartao.filtros ?? []).map((f) => (
-          <select
-            key={f.id}
-            className="busca lst-filtro"
-            aria-label={f.rotulo}
-            value={filtros[f.id] ?? ''}
-            onChange={(e) => setFiltros((atual) => ({ ...atual, [f.id]: e.target.value }))}
-          >
-            <option value="">{f.todos}</option>
-            {f.opcoes.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.rotulo}
-              </option>
-            ))}
-          </select>
-        ))}
+      <BarraTabela
+        busca={cartao.busca ? { rotulo: cartao.busca.rotulo, valor: busca, onMudar: setBusca } : null}
+        listas={(cartao.filtros ?? []).map((f) => ({
+          chave: f.id,
+          rotulo: f.rotulo,
+          todos: f.todos,
+          opcoes: f.opcoes.map((o) => ({ valor: o.id, rotulo: o.rotulo })),
+          valor: filtros[f.id] ?? '',
+          onMudar: (valor) => setFiltros((atual) => ({ ...atual, [f.id]: valor })),
+        }))}
+      >
         <div className="lst-situacao">
           {escolhido && (
             <button
@@ -178,39 +155,15 @@ export function ListaCartao({ cartao }: { cartao: CartaoLista }) {
             {contagem}
           </span>
         </div>
-      </div>
+      </BarraTabela>
       <div className="scroll-x">
         <table className="tbl tbl-compacta lst-tbl">
-          <thead>
-            <tr>
-              {colunas.map((c, j) => {
-                const ativa = ordem?.coluna === j;
-                return (
-                  <th
-                    key={j}
-                    className={classeColuna(c, j)}
-                    scope="col"
-                    aria-sort={ativa ? (ordem.direcao === 'asc' ? 'ascending' : 'descending') : undefined}
-                  >
-                    {c.ordenavel ? (
-                      <button
-                        type="button"
-                        className={`lst-ordena${ativa ? ' ativa' : ''}`}
-                        onClick={() => clicarColuna(j)}
-                      >
-                        {c.rotulo}
-                        <span className="lst-seta" aria-hidden="true">
-                          {ativa ? (ordem.direcao === 'asc' ? '↑' : '↓') : '↕'}
-                        </span>
-                      </button>
-                    ) : (
-                      c.rotulo
-                    )}
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
+          <CabecalhoOrdenavel
+            colunas={colunas}
+            ordem={ordem}
+            ordena={(j) => colunas[j]?.ordenavel === true}
+            onOrdenar={clicarColuna}
+          />
           <tbody>
             {visiveis.length === 0 ? (
               <tr>
@@ -312,14 +265,7 @@ function Abertura({ abre }: { abre: AberturaLista }) {
         <h3>{abre.titulo}</h3>
         {abre.subtitulo && <p className="r-sub">{abre.subtitulo}</p>}
         {abre.legenda && abre.legenda.length > 0 && (
-          <div className="legend legend-grafico lst-det-leg">
-            {abre.legenda.map((l) => (
-              <span key={l.nome}>
-                <i className={l.marca} aria-hidden="true" />
-                {l.nome}
-              </span>
-            ))}
-          </div>
+          <Legenda className="legend-grafico lst-det-leg" itens={abre.legenda} />
         )}
         {/* o preço e o custo têm a faixa da margem embaixo: pedem mais altura */}
         <Grafico

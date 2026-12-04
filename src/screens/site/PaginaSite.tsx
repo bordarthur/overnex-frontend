@@ -18,7 +18,7 @@ export function PaginaSite({ titulo, canonico, children }: PropsPaginaSite) {
   }, [titulo]);
 
   return (
-    <div className="s-site tema-claro" ref={raiz}>
+    <div className="s-site" ref={raiz}>
       <link rel="canonical" href={canonico} />
       {children}
     </div>

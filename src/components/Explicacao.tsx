@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useFecharFora } from './foco';
 import './Explicacao.css';
 
 interface Posicao {
@@ -26,32 +27,19 @@ export function Explicacao({ titulo, texto }: { titulo: string; texto: string })
 
   useEffect(() => {
     if (!aberto) return;
-    const abertoEm = performance.now();
-    const fechar = () => setPosicao(null);
-    const foraDela = (e: PointerEvent) => {
-      const alvo = e.target as Node;
-      if (!caixa.current?.contains(alvo) && !botao.current?.contains(alvo)) fechar();
-    };
     const tecla = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      fechar();
+      setPosicao(null);
       botao.current?.focus();
     };
-    // a rolagem que o próprio clique pode causar logo ao abrir não fecha a caixa
-    const rolou = () => {
-      if (performance.now() - abertoEm > 250) fechar();
-    };
-    document.addEventListener('pointerdown', foraDela);
     document.addEventListener('keydown', tecla);
-    window.addEventListener('scroll', rolou, { passive: true });
-    window.addEventListener('resize', fechar);
-    return () => {
-      document.removeEventListener('pointerdown', foraDela);
-      document.removeEventListener('keydown', tecla);
-      window.removeEventListener('scroll', rolou);
-      window.removeEventListener('resize', fechar);
-    };
+    return () => document.removeEventListener('keydown', tecla);
   }, [aberto]);
+  useFecharFora(
+    aberto,
+    () => [caixa.current, botao.current],
+    () => setPosicao(null),
+  );
 
   return (
     <>

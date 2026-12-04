@@ -5,6 +5,7 @@ import { formatarValor } from '../format';
 import { useFoco } from './escala';
 import { passoDosRotulos } from './geometria';
 import { useLargura } from './useLargura';
+import { GradeY } from './GradeY';
 import './charts.css';
 
 interface Props {
@@ -72,14 +73,7 @@ function Desenho({ grafico, aria, altura = 280, largura }: Props & { largura: nu
             <line className="pz-hachura" x1={0} y1={0} x2={0} y2={6} />
           </pattern>
         </defs>
-        {[0, 50, 100].map((t) => (
-          <g key={t}>
-            <line className="gl" x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} />
-            <text className="ax" x={P.l - 8} y={y(t) + 4} textAnchor="end">
-              {t}%
-            </text>
-          </g>
-        ))}
+        <GradeY ticks={[0, 50, 100]} y={y} x1={P.l} x2={W - P.r} rotulo={(t) => `${t}%`} />
         {pontos.map((p, i) => {
           const x0 = cx(i) - bw / 2;
           let acc = 0;

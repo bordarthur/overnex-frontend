@@ -1,0 +1,13 @@
+.aviso-carregando {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.aviso-carregando-sym {
+  width: 26px;
+  height: 12px;
+  /* pulsar: EstadoTela.css */
+  animation: pulsar 1.2s ease-in-out infinite;
+}

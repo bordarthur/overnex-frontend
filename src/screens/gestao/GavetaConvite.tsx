@@ -2,7 +2,8 @@ import { useId, useState } from 'react';
 import { useGravarGestao, useUsuariosGestao } from '../../api/useGestao';
 import { Gaveta } from '../../components/Gaveta';
 import type { GestaoPayload, NovoUsuario } from '../../contracts/gestao';
-import { erroDaGravacao, useCamposDeAcesso } from './apoio';
+import { useCamposDeAcesso } from './apoio';
+import { CampoTexto, RodapeGravar } from './partesGaveta';
 import { CamposDeAcesso } from './CamposDeAcesso';
 import './GavetaUsuario.css';
 
@@ -90,62 +91,27 @@ export function GavetaConvite({ gestao, empresa, onFechar }: Props) {
       titulo="Convidar usuário"
       onFechar={onFechar}
       rodape={
-        <>
-          {convidar.isError && (
-            <p className="gst-erro gst-gaveta-erro" role="alert">
-              {erroDaGravacao(convidar.error)}
-            </p>
-          )}
-          <button type="button" className="btn fantasma" onClick={onFechar}>
-            Cancelar
-          </button>
-          <button type="button" className="btn" disabled={convidar.isPending} onClick={aoEnviar}>
-            Enviar convite
-          </button>
-        </>
+        <RodapeGravar gravacao={convidar} acao="Enviar convite" onGravar={aoEnviar} onCancelar={onFechar} />
       }
     >
       {geral && <p className="gst-dica">{geral.notaConvite}</p>}
-      <div className="gst-campo">
-        <label htmlFor={`${id}-email`}>E-mail</label>
-        <input
-          id={`${id}-email`}
-          type="email"
-          autoComplete="off"
-          maxLength={254}
-          value={email}
-          aria-invalid={semEmail || undefined}
-          aria-describedby={`${id}-email-${semEmail ? 'erro' : 'dica'}`}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        {semEmail ? (
-          <span id={`${id}-email-erro`} className="gst-campo-erro" role="alert">
-            Informe o e-mail.
-          </span>
-        ) : (
-          <span id={`${id}-email-dica`} className="gst-dica">
-            O e-mail é o login e não muda depois.
-          </span>
-        )}
-      </div>
-      <div className="gst-campo">
-        <label htmlFor={`${id}-nome`}>Nome</label>
-        <input
-          id={`${id}-nome`}
-          type="text"
-          autoComplete="off"
-          maxLength={120}
-          value={nome}
-          aria-invalid={semNome || undefined}
-          aria-describedby={semNome ? `${id}-nome-erro` : undefined}
-          onChange={(e) => setNome(e.target.value)}
-        />
-        {semNome && (
-          <span id={`${id}-nome-erro`} className="gst-campo-erro" role="alert">
-            Informe o nome.
-          </span>
-        )}
-      </div>
+      <CampoTexto
+        id={`${id}-email`}
+        rotulo="E-mail"
+        tipo="email"
+        maxLength={254}
+        valor={email}
+        onMudar={setEmail}
+        erro={semEmail ? 'Informe o e-mail.' : null}
+        dica="O e-mail é o login e não muda depois."
+      />
+      <CampoTexto
+        id={`${id}-nome`}
+        rotulo="Nome"
+        valor={nome}
+        onMudar={setNome}
+        erro={semNome ? 'Informe o nome.' : null}
+      />
       <CamposDeAcesso
         id={id}
         gestao={gestao}

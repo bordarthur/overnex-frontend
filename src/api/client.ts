@@ -42,6 +42,31 @@ export class ApiErro extends Error {
 export const semPermissao = (erro: unknown) =>
   erro instanceof ApiErro && (erro.status === 401 || erro.status === 403 || erro.status === 404);
 
+/**
+ * Nova tentativa das consultas: até `vezes` a mais, menos quando falta permissão (não muda tentando de
+ * novo). Todas as consultas da API usam esta regra.
+ */
+export const tentarDeNovo =
+  (vezes = 2) =>
+  (falhas: number, erro: unknown) =>
+    !semPermissao(erro) && falhas < vezes;
+
+/** Por quanto tempo uma tela (Visão geral, painel, valores da bandeja) vale no cache: o mesmo do cache da API. */
+export const VALIDADE_TELAS_MS = 15 * 60_000;
+
+/**
+ * Por quanto tempo o que nenhuma tela está mostrando (meses adiantados, a Visão geral pedida ao entrar,
+ * a tela de onde se saiu) continua guardado: um pouco mais que a validade, para ainda valer quando aberto.
+ */
+export const GUARDAR_TELAS_MS = 20 * 60_000;
+
+/**
+ * Chave dos filtros na query key: as entradas em ordem, para a mesma combinação cair no mesmo cache seja
+ * qual for a ordem em que os filtros foram montados.
+ */
+export const chaveDosFiltros = (filtros: Record<string, string>) =>
+  Object.entries(filtros).sort(([a], [b]) => a.localeCompare(b));
+
 /** Texto do ApiErro quando a resposta não traz `detail` em texto (corpo vazio, HTML, ou a lista do 422 de formato). */
 export const mensagemSemDetalhe = (status: number) => `Erro ${status} da API.`;
 

@@ -133,7 +133,7 @@
 .gst-previa h2 {
   font-size: 13px;
   font-weight: 600;
-  color: #bdbdbd;
+  color: var(--sobre-grafite-2);
   margin-bottom: 10px;
 }
 .gst-previa-grupo {

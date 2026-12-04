@@ -2,7 +2,8 @@ import { useId, useState } from 'react';
 import { useGravarGestao } from '../../api/useGestao';
 import { Gaveta } from '../../components/Gaveta';
 import type { ConvitePedido, GestaoPayload, MudancaUsuario, UsuarioGestao } from '../../contracts/gestao';
-import { erroDaGravacao, useCamposDeAcesso } from './apoio';
+import { useCamposDeAcesso } from './apoio';
+import { CampoTexto, ErroNaGaveta } from './partesGaveta';
 import { CamposDeAcesso } from './CamposDeAcesso';
 import './GavetaUsuario.css';
 
@@ -74,11 +75,7 @@ export function GavetaUsuario({ usuario, gestao, onFechar }: Props) {
       onFechar={onFechar}
       rodape={
         <>
-          {erro && (
-            <p className="gst-erro gst-gaveta-erro" role="alert">
-              {erroDaGravacao(erro)}
-            </p>
-          )}
+          {erro && <ErroNaGaveta erro={erro} />}
           <span className="gst-gaveta-acesso">
             {confirmandoApagar ? (
               <>
@@ -191,27 +188,16 @@ export function GavetaUsuario({ usuario, gestao, onFechar }: Props) {
           O e-mail é o login. Para trocar, convide o novo e desative este.
         </span>
       </div>
-      <div className="gst-campo">
-        <label htmlFor={`${id}-nome`}>Nome</label>
-        <input
-          id={`${id}-nome`}
-          type="text"
-          autoComplete="off"
-          maxLength={120}
-          value={nome}
-          aria-invalid={semNome || undefined}
-          aria-describedby={semNome ? `${id}-nome-erro` : undefined}
-          onChange={(e) => {
-            setNome(e.target.value);
-            setSemNome(false);
-          }}
-        />
-        {semNome && (
-          <span id={`${id}-nome-erro`} className="gst-campo-erro" role="alert">
-            Informe o nome.
-          </span>
-        )}
-      </div>
+      <CampoTexto
+        id={`${id}-nome`}
+        rotulo="Nome"
+        valor={nome}
+        onMudar={(valor) => {
+          setNome(valor);
+          setSemNome(false);
+        }}
+        erro={semNome ? 'Informe o nome.' : null}
+      />
       <CamposDeAcesso id={id} gestao={gestao} campos={campos} />
       <div className="gst-campo">
         <span className="gst-rotulo">Registro de acessos</span>

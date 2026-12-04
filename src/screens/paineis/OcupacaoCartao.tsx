@@ -1,3 +1,4 @@
+import { Legenda } from '../../components/Legenda';
 import type { CartaoOcupacao } from '../../contracts/painel';
 import { formatarValor } from '../../format';
 import { STATUS } from '../../theme/status';
@@ -17,17 +18,13 @@ export function OcupacaoCartao({ cartao }: { cartao: CartaoOcupacao }) {
     s ? `lo-st-${STATUS[s].classe}` : 'lo-st-neutro';
   return (
     <CaixaCartao cartao={cartao}>
-      <div className="legend legend-grafico lo-leg">
-        {faixas.map((f, j) => (
-          <span key={f.rotulo}>
-            <i
-              className={`lo-sq ${classe(f.status)}${j === faixas.length - 1 ? ' lo-sobre' : ''}`}
-              aria-hidden="true"
-            />
-            {f.rotulo}
-          </span>
-        ))}
-      </div>
+      <Legenda
+        className="legend-grafico lo-leg"
+        itens={faixas.map((f, j) => ({
+          marca: `lo-sq ${classe(f.status)}${j === faixas.length - 1 ? ' lo-sobre' : ''}`,
+          nome: f.rotulo,
+        }))}
+      />
       <div className="lo-oc">
         <div className="lo-oc-escala" aria-hidden="true">
           <span />

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { useGravarGestao } from '../../api/useGestao';
 import { Gaveta } from '../../components/Gaveta';
 import type { NovaEmpresa as CorpoNovaEmpresa } from '../../contracts/gestao';
-import { erroDaGravacao } from './apoio';
+import { CampoTexto, RodapeGravar } from './partesGaveta';
 import './GavetaUsuario.css';
 
 /**
@@ -78,41 +78,16 @@ function GavetaNovaEmpresa({ onFechar }: { onFechar: () => void }) {
     <Gaveta
       titulo="Nova empresa"
       onFechar={onFechar}
-      rodape={
-        <>
-          {criar.isError && (
-            <p className="gst-erro gst-gaveta-erro" role="alert">
-              {erroDaGravacao(criar.error)}
-            </p>
-          )}
-          <button type="button" className="btn fantasma" onClick={onFechar}>
-            Cancelar
-          </button>
-          <button type="button" className="btn" disabled={criar.isPending} onClick={aoCriar}>
-            Criar empresa
-          </button>
-        </>
-      }
+      rodape={<RodapeGravar gravacao={criar} acao="Criar empresa" onGravar={aoCriar} onCancelar={onFechar} />}
     >
       <p className="gst-dica">A empresa nasce com todas as camadas desligadas e sem pessoas.</p>
-      <div className="gst-campo">
-        <label htmlFor={`${id}-nome`}>Nome</label>
-        <input
-          id={`${id}-nome`}
-          type="text"
-          autoComplete="off"
-          maxLength={120}
-          value={nome}
-          aria-invalid={semNome || undefined}
-          aria-describedby={semNome ? `${id}-nome-erro` : undefined}
-          onChange={(e) => setNome(e.target.value)}
-        />
-        {semNome && (
-          <span id={`${id}-nome-erro`} className="gst-campo-erro" role="alert">
-            Informe o nome da empresa.
-          </span>
-        )}
-      </div>
+      <CampoTexto
+        id={`${id}-nome`}
+        rotulo="Nome"
+        valor={nome}
+        onMudar={setNome}
+        erro={semNome ? 'Informe o nome da empresa.' : null}
+      />
     </Gaveta>
   );
 }

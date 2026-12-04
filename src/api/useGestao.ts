@@ -1,5 +1,5 @@
 import { queryOptions, useMutation, useQuery, useQueryClient, type QueryKey } from '@tanstack/react-query';
-import { semPermissao, useApiClient, type ApiClient, type GestaoApi } from './client';
+import { tentarDeNovo, useApiClient, type ApiClient, type GestaoApi } from './client';
 import { CHAVE_PAINEL } from './usePainel';
 import { CHAVE_SESSAO } from './useSessao';
 import { CHAVE_VALORES_NEGOCIOS } from './useValoresNegocios';
@@ -7,8 +7,6 @@ import { CHAVE_VISAO_GERAL } from './useVisaoGeral';
 
 /** Começo da query key de tudo da Gestão (/api/admin/*). */
 export const CHAVE_GESTAO = 'gestao';
-
-const tentarDeNovo = (falhas: number, erro: unknown) => !semPermissao(erro) && falhas < 2;
 
 // Convite na fila vira "enviado" ou "não enviado" sozinho, em cerca de um minuto (o job do back):
 // enquanto houver alguém na fila, a lista é pedida de novo de tempos em tempos.
@@ -20,14 +18,14 @@ const opcoesGestao = (api: ApiClient) =>
   queryOptions({
     queryKey: [CHAVE_GESTAO, 'moldura'],
     queryFn: ({ signal }) => api.gestao.obterGestao({ signal }),
-    retry: tentarDeNovo,
+    retry: tentarDeNovo(),
   });
 
 const opcoesClienteGestao = (api: ApiClient, slug: string) =>
   queryOptions({
     queryKey: [CHAVE_GESTAO, 'cliente', slug],
     queryFn: ({ signal }) => api.gestao.obterCliente(slug, { signal }),
-    retry: tentarDeNovo,
+    retry: tentarDeNovo(),
     refetchInterval: (consulta) => enquantoHouverFila(consulta.state.data?.usuarios),
   });
 
@@ -35,7 +33,7 @@ const opcoesUsuariosGestao = (api: ApiClient) =>
   queryOptions({
     queryKey: [CHAVE_GESTAO, 'usuarios'],
     queryFn: ({ signal }) => api.gestao.obterUsuarios({ signal }),
-    retry: tentarDeNovo,
+    retry: tentarDeNovo(),
     refetchInterval: (consulta) => enquantoHouverFila(consulta.state.data?.usuarios),
   });
 

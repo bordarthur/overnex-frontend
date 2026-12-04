@@ -1,7 +1,8 @@
 import type { FiltroDef } from '../../components/BarraFiltros';
 
-// TODO(filtros): "Comparar com" ainda não vai para a API; só o rótulo do chip muda.
-// Período e Empresa já vêm de /api/sessao (ver filtros.ts).
+// "Comparar com": vai para a API (`?comparar=`) só nos painéis com `comparar` em telas.ts (ver
+// filtrosPainel.ts); na Visão geral e nos outros painéis, só o rótulo do chip muda.
+// Período e unidade vêm de /api/sessao (ver filtros.ts).
 export const FILTRO_COMPARAR: FiltroDef = {
   id: 'comparar',
   rotulo: 'Comparar com',

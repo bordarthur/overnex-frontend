@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { semPermissao } from '../../api/client';
+import { useCallback, useMemo, useState } from 'react';
+import { useTituloDaAba } from '../../app/tituloDaAba';
 import { useClienteSlug } from '../../api/useClienteSlug';
 import { usePainel } from '../../api/usePainel';
 import { useSessao } from '../../api/useSessao';
@@ -7,12 +7,12 @@ import { useNegocios } from '../../app/negocios';
 import { useAuth } from '../../auth/auth';
 import { Assinatura } from '../../components/Assinatura';
 import { Aviso } from '../../components/Aviso';
+import { AvisoCarregando } from '../../components/AvisoCarregando';
 import { BarraFiltros } from '../../components/BarraFiltros';
 import { Cabecalho } from '../../components/Cabecalho';
 import { Apoios, Destaques } from '../../components/Destaques';
-import { EstadoTela } from '../../components/EstadoTela';
+import { EstadoDaFalha, EstadoTela } from '../../components/EstadoTela';
 import { LinhaKpis } from '../../components/Kpi';
-import { Simbolo } from '../../components/Marca';
 import type { FiltroPainel, TelaPainel } from '../../contracts/painel';
 import { formatarAtualizacao } from '../../format';
 import { montarFiltros } from '../visao-geral/filtros';
@@ -54,7 +54,11 @@ export function PainelTela({ tela }: { tela: TelaPainel }) {
       }),
     [sessao.data, negocios.param, filtrosDaTela, comparar, semComparar, semPeriodo],
   );
-  const filtrosConsulta = filtros.consulta(valores);
+  const filtrosConsulta = useMemo(() => filtros.consulta(valores), [filtros, valores]);
+  const consultaPainel = useMemo(
+    () => ({ cliente, tela, filtros: filtrosConsulta }),
+    [cliente, tela, filtrosConsulta],
+  );
   const chavesCartao = useMemo(
     () => filtros.noCartao(valores, (id, rotulo) => setValores((atual) => ({ ...atual, [id]: rotulo }))),
     [filtros, valores],
@@ -78,22 +82,22 @@ export function PainelTela({ tela }: { tela: TelaPainel }) {
     }),
     [escolhidos],
   );
-  const consulta = usePainel(tela, filtrosConsulta);
+  const consulta = usePainel(tela, filtrosConsulta, negocios.pronta);
   const dados = consulta.data;
   // Ajuste durante a renderização (padrão do React para estado derivado de props), sem efeito.
   if (dados && dados.filtros !== filtrosDaTela) setFiltrosDaTela(dados.filtros);
 
-  useEffect(() => {
-    document.title = `Overnex · ${titulo}`;
-  }, [titulo]);
+  useTituloDaAba(titulo);
 
   let conteudo;
   if (consulta.isPending) conteudo = <EstadoTela tipo="carregando" />;
   else if (consulta.isError)
-    conteudo = semPermissao(consulta.error) ? (
-      <EstadoTela tipo="sem-permissao" onSair={() => void sair()} />
-    ) : (
-      <EstadoTela tipo="erro" onTentarDeNovo={() => void consulta.refetch()} />
+    conteudo = (
+      <EstadoDaFalha
+        erro={consulta.error}
+        onTentarDeNovo={() => void consulta.refetch()}
+        onSair={() => void sair()}
+      />
     );
   else {
     const d = consulta.data;
@@ -109,16 +113,13 @@ export function PainelTela({ tela }: { tela: TelaPainel }) {
     ) : (
       <>
         {consulta.isPlaceholderData && (
-          <span className="painel-carregando" role="status">
-            <Simbolo className="painel-carregando-sym" />
-            Carregando os filtros escolhidos…
-          </span>
+          <AvisoCarregando texto="Carregando os filtros escolhidos…" className="painel-carregando" />
         )}
         {d.aviso && <Aviso aviso={d.aviso} />}
         {d.destaques.length > 0 && <Destaques itens={d.destaques} />}
         {d.kpis.length > 0 && <LinhaKpis kpis={d.kpis} />}
         {d.apoios.length > 0 ? <Apoios itens={d.apoios} /> : <div className="painel-espaco" />}
-        <ConsultaPainelContext.Provider value={{ cliente, tela, filtros: filtrosConsulta }}>
+        <ConsultaPainelContext.Provider value={consultaPainel}>
           <ChavesCartaoContext.Provider value={chavesCartao}>
             <MudarFiltroContext.Provider value={mudarFiltro}>
               <SegmentosContext.Provider value={segmentos}>

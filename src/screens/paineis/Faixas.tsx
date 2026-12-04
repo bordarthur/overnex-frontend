@@ -1,3 +1,4 @@
+import { Legenda } from '../../components/Legenda';
 import { formatarEixo } from '../../charts/escala';
 import type { CartaoFaixas } from '../../contracts/painel';
 import { CaixaCartao } from './CaixaCartao';
@@ -10,16 +11,13 @@ export function Faixas({ cartao }: { cartao: CartaoFaixas }) {
   const maior = Math.max(...cartao.linhas.flatMap((l) => l.valores), 1);
   return (
     <CaixaCartao cartao={cartao}>
-      <div className="legend legend-grafico">
-        <span>
-          <i className="quadrado-claro" aria-hidden="true" />
-          {cartao.series[0]}
-        </span>
-        <span>
-          <i className="quadrado-escuro" aria-hidden="true" />
-          {cartao.series[1]}
-        </span>
-      </div>
+      <Legenda
+        className="legend-grafico"
+        itens={[
+          { marca: 'quadrado-claro', nome: cartao.series[0], chave: 'claro' },
+          { marca: 'quadrado-escuro', nome: cartao.series[1], chave: 'escuro' },
+        ]}
+      />
       <div className="faixas">
         {cartao.linhas.map((l) => (
           <div key={l.rotulo} className="fx">

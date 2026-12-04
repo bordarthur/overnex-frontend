@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Chip } from './Chip';
+import { useFecharFora } from './foco';
 import './BarraFiltros.css';
 
 export interface FiltroDef {
@@ -8,7 +9,6 @@ export interface FiltroDef {
   rotulo: string;
   opcoes: string[];
   padrao: string;
-  nota?: string;
 }
 
 interface PropsBarraFiltros {
@@ -107,26 +107,13 @@ function MenuSuspenso({ id, filtro, valor, posicao, obterChip, onEscolher, onFec
   // Foco no item marcado ao abrir; fecha com clique fora, rolagem ou redimensionamento (como o mockup).
   // O menu é montado de novo a cada abertura (key no pai), então este efeito roda uma vez por abertura.
   useEffect(() => {
-    const abertoEm = performance.now();
-    const el = ref.current;
-    el?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
-    const foraDoMenu = (e: PointerEvent) => {
-      const alvo = e.target as Node;
-      if (!el?.contains(alvo) && !atual.current.obterChip()?.contains(alvo)) atual.current.onFechar(false);
-    };
-    const rolou = () => {
-      if (performance.now() - abertoEm > 250) atual.current.onFechar(false);
-    };
-    const redimensionou = () => atual.current.onFechar(false);
-    document.addEventListener('pointerdown', foraDoMenu);
-    window.addEventListener('scroll', rolou, { passive: true });
-    window.addEventListener('resize', redimensionou);
-    return () => {
-      document.removeEventListener('pointerdown', foraDoMenu);
-      window.removeEventListener('scroll', rolou);
-      window.removeEventListener('resize', redimensionou);
-    };
+    ref.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
   }, []);
+  useFecharFora(
+    true,
+    () => [ref.current, atual.current.obterChip()],
+    () => atual.current.onFechar(false),
+  );
 
   const teclado = (e: KeyboardEvent<HTMLDivElement>) => {
     const itens = Array.from(
@@ -172,7 +159,6 @@ function MenuSuspenso({ id, filtro, valor, posicao, obterChip, onEscolher, onFec
           {o}
         </button>
       ))}
-      {filtro.nota && <div className="mnote">{filtro.nota}</div>}
     </div>,
     document.body,
   );
