@@ -5418,7 +5418,8 @@
           ]
         }
       ],
-      "nota": "Retenção em 3 meses: 66% na média das safras de janeiro a junho. As de janeiro a março ficaram em 68%; as de abril a junho, em 64%: as safras mais recentes retêm menos."
+      "nota": "Retenção em 3 meses: 66% na média das safras de janeiro a junho. As de janeiro a março ficaram em 68%; as de abril a junho, em 64%: as safras mais recentes retêm menos.",
+      "ordenar": false
     },
     {
       "id": "presenca-cidade",

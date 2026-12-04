@@ -23,7 +23,7 @@ O CI (`.github/workflows/ci.yml`, job `verificar`) roda as mesmas checagens e mo
 
 ## Regras do código
 
-- **O front não calcula.** Todo número, status, texto e rótulo de dado vem pronto da API; o front só formata e desenha.
+- **O front não calcula.** Todo número, status, texto e rótulo de dado vem pronto da API; o front só formata e desenha. Ordenar e filtrar o que veio não é calcular: as tabelas dos painéis ordenam pelo que a célula mostra, e a API desliga a tabela ou a coluna em que a ordem é o sentido (decisão de 04/12/2026).
 - **Nada fixo de seção ou indicador** no código: os nomes vêm do contrato.
 - **Segurança:**
   - CSP restritiva em `public/_headers` (cabeçalhos do Cloudflare): nada de domínio externo, `data:` URI, Google Fonts ou HTML cru;

@@ -464,7 +464,10 @@ describe('Painéis financeiros', () => {
     expect(ciclo).toHaveTextContent('Cada dia a menos libera cerca de R$ 230 mil');
     expect(within(ciclo).getByRole('img', { name: 'Ciclo de caixa: prazos mês a mês' })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Atraso/ }));
+    // o chip da barra (o cabeçalho "Atraso" do "Quem cobrar hoje" também é um botão, o de ordenar)
+    await user.click(
+      within(screen.getByRole('group', { name: 'Filtros' })).getByRole('button', { name: /Atraso/ }),
+    );
     await user.click(screen.getByRole('menuitemradio', { name: 'Mais de 90 dias' }));
     await waitFor(() =>
       expect(consultar).toHaveBeenCalledWith(

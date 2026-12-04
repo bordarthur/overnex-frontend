@@ -458,10 +458,22 @@ export interface Celula {
   barra?: { proporcao: number; estilo: EstiloFaixa } | null;
   // atalho depois do conteúdo ("Comprar →"), com a mesma regra de `LinkTela`
   link?: LinkTela | null;
-  // valor para ordenar a coluna (só nas colunas `ordenavel`): número ou texto, sem formatar
+  // valor para ordenar a coluna: número ou texto, sem formatar. Se alguma célula da coluna tem, a coluna
+  // ordena só por ele; sem ele, pelo número do `valor` ou pelo texto. Pílula sem número (farol,
+  // "Chance") só ordena com ele.
   ordem?: number | string | null;
   // quadradinho antes do texto, na cor de um segmento da Matriz RFV ("Campeões")
   amostra?: EstiloSegmento | null;
+}
+
+/** Um filtro de lista suspensa da tabela, pelo texto das células de uma coluna. */
+export interface FiltroTabela {
+  // a posição da coluna, a partir de 0
+  coluna: number;
+  // "Vendedor"
+  rotulo: string;
+  // a opção que mostra tudo ("Todos os vendedores")
+  todos: string;
 }
 
 export interface CartaoTabela extends CartaoBase {
@@ -474,11 +486,21 @@ export interface CartaoTabela extends CartaoBase {
     rotulo: string;
     alinhar?: 'esquerda' | 'direita' | 'centro';
     ocultarNoCelular?: boolean;
-    // o cabeçalho ordena a tabela pelo `ordem` das células desta coluna (clicar de novo inverte)
+    // false: o cabeçalho não ordena esta coluna. Sem ele, ordena quando as células têm o que ordenar
+    // (o `ordem`, o número do `valor` ou o texto; decisão de 04/12/2026). Clicar de novo inverte.
     ordenavel?: boolean | null;
   }[];
   // status da linha pinta o fundo dela; separar: traço grosso em cima (outro mês começa)
   linhas: { status?: Status; separar?: boolean | null; celulas: Celula[] }[];
+  // false: a tabela fica na ordem da API, sem ordenar pelo cabeçalho e sem busca (a ordem é o sentido
+  // dela: as safras, os indicadores fixos, o acumulado). As variantes `tendencia` e `listrada` já
+  // ficam assim.
+  ordenar?: boolean | null;
+  // o campo de busca ("Procurar cliente"); sem ele, a tabela com mais de 8 linhas ganha "Procurar na
+  // tabela". A busca olha o texto que as células mostram.
+  busca?: { rotulo: string } | null;
+  // listas suspensas pelo texto de uma coluna ("Vendedor"): as opções são os textos diferentes dela
+  filtros?: FiltroTabela[] | null;
   vazio?: string;
   // Chave "Mostrar nomes": a API só manda para quem pode ver dado nominal (perfil de RH). Ligada, o
   // front pede a tabela de uma linha por pessoa em GET /api/telas/{tela}/cartoes/{id}/nomes.
@@ -555,6 +577,9 @@ export interface TabelaNomes {
   colunas: CartaoTabela['colunas'];
   linhas: CartaoTabela['linhas'];
   vazio?: string | null;
+  // como no cartão `tabela`
+  busca?: CartaoTabela['busca'];
+  filtros?: CartaoTabela['filtros'];
 }
 
 /** Cartões de destaque lado a lado ("Mais vendas", "Precisa de apoio"). */
@@ -797,7 +822,14 @@ export interface CartaoNumeroGrafico extends CartaoBase {
  */
 export interface CartaoListaDetalhe extends CartaoBase {
   tipo: 'lista-detalhe';
-  colunas: { rotulo: string; alinhar?: 'esquerda' | 'direita' | 'centro'; ocultarNoCelular?: boolean }[];
+  // `ordenavel` e `ordenar` como no cartão `tabela`; a última coluna (a tendência) não ordena
+  colunas: {
+    rotulo: string;
+    alinhar?: 'esquerda' | 'direita' | 'centro';
+    ocultarNoCelular?: boolean;
+    ordenavel?: boolean | null;
+  }[];
+  ordenar?: boolean | null;
   itens: {
     id: string;
     // uma a menos que as colunas: a última é a tendência

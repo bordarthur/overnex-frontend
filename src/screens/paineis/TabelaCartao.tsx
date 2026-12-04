@@ -1,20 +1,31 @@
 import { useState } from 'react';
 import { ApiErro, type FiltrosPainel } from '../../api/client';
 import { useNomes } from '../../api/useNomes';
+import { CampoBusca } from '../../components/CampoBusca';
 import { Chave } from '../../components/Chave';
 import { Trechos } from '../../components/Trechos';
 import type { CartaoTabela, TelaPainel } from '../../contracts/painel';
+import { semAcento } from '../../format';
 import { STATUS } from '../../theme/status';
 import { CaixaCartao } from './CaixaCartao';
 import { ConteudoCelula } from './Celula';
 import { classeCelula } from './classeCelula';
 import { useConsultaPainel } from './consultaPainel';
 import { LinkParaTela } from './LinkParaTela';
+import {
+  colunaOrdena,
+  opcoesDaColuna,
+  ordenarPor,
+  proximaOrdem,
+  textoDaCelula,
+  textoDaLinha,
+  type OrdemTabela,
+} from './ordenarTabela';
 import './TabelaCartao.css';
 
 const ALINHAR = { esquerda: 'l', direita: '', centro: 'c' } as const;
 
-type Tabela = Pick<CartaoTabela, 'colunas' | 'linhas' | 'variante'>;
+type Tabela = Pick<CartaoTabela, 'colunas' | 'linhas' | 'variante' | 'ordenar' | 'busca' | 'filtros'>;
 
 /**
  * Tabela comprida (mais linhas que isto) num cartão que divide a linha com outro: rola por dentro,
@@ -23,7 +34,12 @@ type Tabela = Pick<CartaoTabela, 'colunas' | 'linhas' | 'variante'>;
  */
 const LINHAS_SEM_ROLAR = 12;
 
-/** Tabela com farol por célula e por linha (relatórios, atingimento mês a mês, linhas de produto). */
+/**
+ * Tabela com farol por célula e por linha (relatórios, atingimento mês a mês, linhas de produto). O
+ * cabeçalho ordena as colunas que têm o que ordenar, e a tabela comprida ganha a busca; os filtros de
+ * lista suspensa vêm da API. Com `ordenar: false` (e nas variantes tendencia e listrada), fica a
+ * ordem da API.
+ */
 export function TabelaCartao({ cartao }: { cartao: CartaoTabela }) {
   const consulta = useConsultaPainel();
   // "Mostrar nomes" só quando a API manda a chave (perfil que pode ver dado nominal) e há consulta
@@ -81,7 +97,7 @@ function TabelaComNomes({ cartao, rotulo, tela, filtros }: PropsComNomes) {
   return (
     <CaixaCartao cartao={{ ...cartao, subtitulo: nomes.subtitulo ?? cartao.subtitulo }} controle={chave}>
       <Grade
-        tabela={{ ...nomes, variante: cartao.variante }}
+        tabela={{ ...nomes, variante: cartao.variante, ordenar: cartao.ordenar }}
         cartao={cartao}
         aviso={nomes.vazio ?? 'Nada para mostrar com esses filtros.'}
       />
@@ -102,43 +118,47 @@ interface PropsGrade {
 
 type Linha = Tabela['linhas'][number];
 
-/** Ordena pelo `ordem` da célula da coluna; célula sem `ordem` vai para o fim. */
-function ordenar(linhas: Linha[], coluna: number, crescente: boolean): { linha: Linha; i: number }[] {
-  const comIndice = linhas.map((linha, i) => ({ linha, i }));
-  return comIndice.sort((a, b) => {
-    const x = a.linha.celulas[coluna]?.ordem;
-    const y = b.linha.celulas[coluna]?.ordem;
-    if (x == null || y == null) return x == null ? (y == null ? a.i - b.i : 1) : -1;
-    const d =
-      typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'pt-BR');
-    return (crescente ? d : -d) || a.i - b.i;
-  });
-}
+/** Acima disto, a tabela ganha a busca mesmo sem a API pedir. */
+const LINHAS_SEM_BUSCA = 8;
 
 function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
   const { colunas, variante = 'padrao' } = tabela;
   // a ordem escolhida no cabeçalho; sem ela, a ordem da API
-  const [ordem, setOrdem] = useState<{ coluna: number; crescente: boolean } | null>(null);
+  const [ordem, setOrdem] = useState<OrdemTabela | null>(null);
   const [todas, setTodas] = useState(false);
+  const [busca, setBusca] = useState('');
+  // o texto escolhido em cada filtro, pela coluna ('' ou ausente: todos)
+  const [filtros, setFiltros] = useState<Record<number, string>>({});
+
+  // a ordem da API é o sentido da tabela (as safras, os indicadores, a semana a semana)
+  const ordena = tabela.ordenar !== false && variante !== 'tendencia' && variante !== 'listrada';
+  const celulasDa = (j: number) => tabela.linhas.map((l) => l.celulas[j]);
+  const ordenaColuna = colunas.map((c, j) => ordena && c.ordenavel !== false && colunaOrdena(celulasDa(j)));
+  const rotuloBusca =
+    tabela.busca?.rotulo ?? (ordena && tabela.linhas.length > LINHAS_SEM_BUSCA ? 'Procurar na tabela' : null);
+  const listas = (tabela.filtros ?? [])
+    .filter((f) => f.coluna < colunas.length)
+    .map((f) => ({ ...f, opcoes: opcoesDaColuna(celulasDa(f.coluna)) }));
+  const temBarra = !soAviso && tabela.linhas.length > 0 && (rotuloBusca != null || listas.length > 0);
+
+  const q = semAcento(busca.trim());
+  const escolhidos = Object.entries(filtros).filter(([, v]) => v);
+  const filtrando = q !== '' || escolhidos.length > 0;
+  const passam = tabela.linhas
+    .map((linha, i) => ({ linha, i }))
+    .filter(
+      ({ linha }) =>
+        escolhidos.every(([j, v]) => textoDaCelula(linha.celulas[Number(j)]) === v) &&
+        (!q || textoDaLinha(linha.celulas).includes(q)),
+    );
   const ordenadas = ordem
-    ? ordenar(tabela.linhas, ordem.coluna, ordem.crescente)
-    : tabela.linhas.map((linha, i) => ({ linha, i }));
+    ? ordenarPor(passam, (v) => v.linha.celulas[ordem.coluna], ordem.crescente)
+    : passam;
   const corta = limite != null && !soAviso && ordenadas.length > limite;
   const visiveis = corta && !todas ? ordenadas.slice(0, limite) : ordenadas;
-  const linhas = visiveis.map((v) => v.linha);
-  const rola = !soAviso && cartao.largura < 12 && linhas.length > LINHAS_SEM_ROLAR;
-  // o primeiro clique: texto em ordem alfabética; número do maior para o menor
-  const clicarColuna = (coluna: number) =>
-    setOrdem((atual) =>
-      atual?.coluna === coluna
-        ? { coluna, crescente: !atual.crescente }
-        : {
-            coluna,
-            crescente:
-              typeof tabela.linhas.find((l) => l.celulas[coluna]?.ordem != null)?.celulas[coluna]?.ordem ===
-              'string',
-          },
-    );
+  const rola = !soAviso && cartao.largura < 12 && visiveis.length > LINHAS_SEM_ROLAR;
+  const avisoVazio = filtrando && tabela.linhas.length > 0 ? 'Nada encontrado com essa busca.' : aviso;
+
   // primeira coluna à esquerda; as outras, números à direita (ou o que a API pedir)
   const classeColuna = (i: number) => {
     const c = colunas[i];
@@ -151,6 +171,32 @@ function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
       .join(' ') || undefined;
   return (
     <>
+      {temBarra && (
+        <div className="tbl-barra">
+          {rotuloBusca != null && <CampoBusca rotulo={rotuloBusca} valor={busca} onMudar={setBusca} />}
+          {listas.map((f) => (
+            <select
+              key={f.coluna}
+              className="busca tbl-filtro"
+              aria-label={f.rotulo}
+              value={filtros[f.coluna] ?? ''}
+              onChange={(e) => setFiltros((atual) => ({ ...atual, [f.coluna]: e.target.value }))}
+            >
+              <option value="">{f.todos}</option>
+              {f.opcoes.map((o) => (
+                <option key={o} value={o}>
+                  {o}
+                </option>
+              ))}
+            </select>
+          ))}
+          {filtrando && (
+            <span className="tbl-conta" role="status">
+              {passam.length} de {tabela.linhas.length}
+            </span>
+          )}
+        </div>
+      )}
       <div
         className={`scroll-x${rola ? ' tbl-rola' : ''}`}
         // área de rolagem alcançável pelo teclado
@@ -166,8 +212,12 @@ function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
                   scope="col"
                   aria-sort={ordem?.coluna === i ? (ordem.crescente ? 'ascending' : 'descending') : undefined}
                 >
-                  {c.ordenavel ? (
-                    <button type="button" className="tbl-ordena" onClick={() => clicarColuna(i)}>
+                  {ordenaColuna[i] ? (
+                    <button
+                      type="button"
+                      className="tbl-ordena"
+                      onClick={() => setOrdem((atual) => proximaOrdem(atual, i, celulasDa(i)))}
+                    >
                       {c.rotulo}
                       <span className="tbl-seta" aria-hidden="true">
                         {ordem?.coluna === i ? (ordem.crescente ? '↑' : '↓') : ''}
@@ -181,10 +231,10 @@ function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
             </tr>
           </thead>
           <tbody>
-            {soAviso || linhas.length === 0 ? (
+            {soAviso || visiveis.length === 0 ? (
               <tr>
                 <td colSpan={colunas.length} className="l muted" role={soAviso ? 'status' : undefined}>
-                  {aviso}
+                  {avisoVazio}
                 </td>
               </tr>
             ) : (
