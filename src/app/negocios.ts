@@ -109,7 +109,7 @@ export interface Negocios {
 const SEM_UNIDADES: Empresa[] = [];
 
 /**
- * A escolha de unidades da tela. Sem a bandeja (cliente com um negócio só, ou sessão ainda sem
+ * A escolha de unidades da tela. Sem a bandeja (empresa sem unidade, API antiga ou sessão ainda sem
  * resposta), `arvore` vem null e o chip "Unidade" faz o papel dela.
  */
 export function useNegocios(): Negocios | { arvore: null; param: undefined } {

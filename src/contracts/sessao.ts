@@ -51,8 +51,8 @@ export interface SessaoPayload {
   papel: string | null;
   // unidades do vínculo do usuário no cliente escolhido
   empresas: Empresa[];
-  // setor › grupo › unidades, para a bandeja "Negócios"; null quando o cliente tem um negócio só
-  // (aí, com mais de uma unidade, a escolha é pelo chip "Unidade")
+  // setor › grupo › unidades, para a bandeja "Negócios", em toda empresa com alguma unidade; null sem
+  // unidade e na API antiga (aí, com mais de uma unidade, a escolha é pelo chip "Unidade")
   negocios: NegociosSessao | null;
   // códigos das telas ligadas no cliente e liberadas à pessoa (ex.: "VG-01")
   telas: string[];

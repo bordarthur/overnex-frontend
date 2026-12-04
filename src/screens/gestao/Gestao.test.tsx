@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { ApiErro } from '../../api/client';
 import { criarMockClient } from '../../api/mockClient';
+import type { MatrizDeAcesso } from '../../contracts/gestao';
 import { renderizarApp } from '../../test/renderizar';
 
 // A Gestão fica num arquivo à parte, carregado só quando a rota abre (ver App.tsx). Aqui ele é
@@ -192,15 +193,79 @@ describe('Gestão: empresa', () => {
 
     expect(chave('Admin BORD vê Pessoas')).toBeChecked();
     expect(chave('Admin BORD vê Pessoas')).toBeDisabled();
-    expect(chave('Cliente usuário vê Pessoas')).not.toBeChecked();
+    expect(chave('Consultor por carteira vê Pessoas')).not.toBeChecked();
 
-    await user.click(chave('Cliente usuário vê Pessoas'));
-    expect(gravar).toHaveBeenCalledWith('demo', 'cliente_usuario', 'PES-01', true);
-    await waitFor(() => expect(chave('Cliente usuário vê Pessoas')).toBeChecked());
+    await user.click(chave('Consultor por carteira vê Pessoas'));
+    expect(gravar).toHaveBeenCalledWith('demo', 'consultor', 'PES-01', true);
+    await waitFor(() => expect(chave('Consultor por carteira vê Pessoas')).toBeChecked());
     // quem acessa: o Admin BORD não aparece; o convite fica no cabeçalho da empresa e no cartão
     expect(screen.queryByText('dora@bord.com.br')).toBeNull();
     expect(screen.getByRole('button', { name: 'Convidar usuário' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Convidar para Cliente Demo' })).toBeInTheDocument();
+  });
+
+  it('matriz: o Cliente usuário vira uma coluna por pessoa, e cada uma grava a sua marca', async () => {
+    const { api, user } = abrir('/gestao/empresas/demo?aba=acesso');
+    const perfil = vi.spyOn(api.gestao, 'salvarAcessoDoPerfil');
+    const pessoa = vi.spyOn(api.gestao, 'salvarAcessoDaPessoa');
+    const nomes = vi.spyOn(api.gestao, 'salvarNomesDaPessoa');
+    await screen.findByRole('heading', {
+      level: 2,
+      name: 'O que cada perfil e cada pessoa enxerga nesta empresa',
+    });
+
+    // o perfil sai das colunas; ficam o grupo e as pessoas dele na empresa, com a situação de quem não está ativo
+    expect(screen.queryByRole('switch', { name: 'Cliente usuário vê Pessoas' })).toBeNull();
+    expect(screen.getByRole('columnheader', { name: 'Cliente usuário' })).toHaveAttribute('colspan', '3');
+    expect(screen.getByRole('columnheader', { name: 'Gerente comercial' })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'Antigo financeiro Desativado' })).toBeInTheDocument();
+
+    // cada pessoa começa com o que o perfil via (a migração) e muda sozinha
+    expect(chave('Gerente comercial vê Vendas')).toBeChecked();
+    expect(chave('TV da recepção vê Pessoas')).not.toBeChecked();
+    await user.click(chave('Gerente comercial vê Pessoas'));
+    expect(pessoa).toHaveBeenCalledWith('demo', '0d000000-0000-4000-8000-0000000001a2', 'PES-01', true);
+    expect(perfil).not.toHaveBeenCalled();
+    await waitFor(() => expect(chave('Gerente comercial vê Pessoas')).toBeChecked());
+    expect(chave('TV da recepção vê Pessoas')).not.toBeChecked();
+
+    // "vê os nomes" também é da pessoa, e só aparece onde ela vê o painel
+    expect(screen.queryByRole('switch', { name: 'TV da recepção vê os nomes em Pessoas' })).toBeNull();
+    await user.click(chave('Gerente comercial vê os nomes em Pessoas'));
+    expect(nomes).toHaveBeenCalledWith('demo', '0d000000-0000-4000-8000-0000000001a2', 'PES-01', true);
+    await waitFor(() => expect(chave('Gerente comercial vê os nomes em Pessoas')).toBeChecked());
+  });
+
+  /** Abre a aba de acesso da Demo com a matriz trocada pela de `mudar`. */
+  function abrirComMatriz(mudar: (acesso: MatrizDeAcesso) => MatrizDeAcesso) {
+    const api = criarMockClient({ atrasoMs: 0, persona: 'admin' });
+    const original = api.gestao.obterCliente.bind(api.gestao);
+    vi.spyOn(api.gestao, 'obterCliente').mockImplementation(async (slug, opcoes) => {
+      const c = await original(slug, opcoes);
+      return { ...c, acesso: mudar(c.acesso) };
+    });
+    renderizarApp('/gestao/empresas/demo?aba=acesso', undefined, api);
+  }
+
+  it('matriz: sem ninguém do perfil por pessoa na empresa, o grupo some e a nota diz por quê', async () => {
+    abrirComMatriz((acesso) => ({ ...acesso, pessoas: { rotulo: 'Cliente usuário', itens: [] } }));
+    expect(
+      await screen.findByText(/^Ninguém com o perfil Cliente usuário nesta empresa\./),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: 'Cliente usuário' })).toBeNull();
+    expect(screen.queryByRole('columnheader', { name: 'Gerente comercial' })).toBeNull();
+  });
+
+  it('matriz: a API antiga, sem `pessoas`, continua com a coluna do perfil', async () => {
+    abrirComMatriz((acesso) => ({
+      perfis: [...acesso.perfis, { id: 'cliente_usuario', rotulo: 'Cliente usuário', fixo: false }],
+      linhas: acesso.linhas.map((l) => ({ ...l, ve: { ...l.ve, cliente_usuario: true } })),
+    }));
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'O que cada perfil enxerga nesta empresa' }),
+    ).toBeInTheDocument();
+    expect(chave('Cliente usuário vê Vendas')).toBeChecked();
+    expect(screen.queryByText(/pessoa a pessoa/)).toBeNull();
   });
 
   it('matriz: "vê os nomes" só onde o perfil vê o painel; tirar o painel apaga a marca; a recusa aparece como veio', async () => {

@@ -268,3 +268,37 @@
   color: var(--ink-3);
   margin-top: 10px;
 }
+
+/* busca e filtros em cima da tabela, como nas listas */
+.tbl-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 2px 0 12px;
+}
+.tbl-barra .busca[type='search'] {
+  flex: 0 1 240px;
+  min-width: min(200px, 100%);
+}
+.tbl-filtro {
+  flex: 0 0 auto;
+  min-width: 0;
+  cursor: pointer;
+}
+.tbl-conta {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+/* a coluna que ordena mostra a seta dupla ao passar o mouse, enquanto não está escolhida */
+.tbl-ordena:hover .tbl-seta:empty::after,
+.tbl-ordena:focus-visible .tbl-seta:empty::after {
+  content: '↕';
+  color: var(--ink-3);
+}
+@media (max-width: 640px) {
+  .tbl-barra .busca[type='search'] {
+    flex: 1 1 100%;
+  }
+}

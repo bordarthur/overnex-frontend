@@ -552,7 +552,8 @@
               "pill": {
                 "status": "atencao",
                 "rotulo": "Média"
-              }
+              },
+              "ordem": 2
             },
             {
               "valor": "Diego"
@@ -581,7 +582,8 @@
               "pill": {
                 "status": "saudavel",
                 "rotulo": "Alta"
-              }
+              },
+              "ordem": 3
             },
             {
               "valor": "Bruno"
@@ -612,7 +614,8 @@
               "pill": {
                 "status": "atencao",
                 "rotulo": "Média"
-              }
+              },
+              "ordem": 2
             },
             {
               "valor": "Fábio"
@@ -641,7 +644,8 @@
               "pill": {
                 "status": "saudavel",
                 "rotulo": "Alta"
-              }
+              },
+              "ordem": 3
             },
             {
               "valor": "Ana"
@@ -672,7 +676,8 @@
               "pill": {
                 "status": "critico",
                 "rotulo": "Baixa"
-              }
+              },
+              "ordem": 1
             },
             {
               "valor": "Bruno"
@@ -701,7 +706,8 @@
               "pill": {
                 "status": "atencao",
                 "rotulo": "Média"
-              }
+              },
+              "ordem": 2
             },
             {
               "valor": "Fábio"
@@ -730,7 +736,8 @@
               "pill": {
                 "status": "critico",
                 "rotulo": "Baixa"
-              }
+              },
+              "ordem": 1
             },
             {
               "valor": "Elisa"
@@ -786,7 +793,8 @@
               "pill": {
                 "status": "saudavel",
                 "rotulo": "Alta"
-              }
+              },
+              "ordem": 3
             },
             {
               "valor": "Ana"
@@ -815,7 +823,8 @@
               "pill": {
                 "status": "atencao",
                 "rotulo": "Média"
-              }
+              },
+              "ordem": 2
             },
             {
               "valor": "Carla"
@@ -844,7 +853,8 @@
               "pill": {
                 "status": "saudavel",
                 "rotulo": "Alta"
-              }
+              },
+              "ordem": 3
             },
             {
               "valor": "Elisa"
@@ -875,7 +885,8 @@
               "pill": {
                 "status": "atencao",
                 "rotulo": "Média"
-              }
+              },
+              "ordem": 2
             },
             {
               "valor": "Bruno"
@@ -904,7 +915,8 @@
               "pill": {
                 "status": "critico",
                 "rotulo": "Baixa"
-              }
+              },
+              "ordem": 1
             },
             {
               "valor": "Diego"
@@ -933,7 +945,8 @@
               "pill": {
                 "status": "saudavel",
                 "rotulo": "Alta"
-              }
+              },
+              "ordem": 3
             },
             {
               "valor": "Fábio"
@@ -962,7 +975,8 @@
               "pill": {
                 "status": "atencao",
                 "rotulo": "Média"
-              }
+              },
+              "ordem": 2
             },
             {
               "valor": "Ana"
@@ -993,7 +1007,8 @@
               "pill": {
                 "status": "critico",
                 "rotulo": "Baixa"
-              }
+              },
+              "ordem": 1
             },
             {
               "valor": "Carla"
@@ -1022,7 +1037,8 @@
               "pill": {
                 "status": "saudavel",
                 "rotulo": "Alta"
-              }
+              },
+              "ordem": 3
             },
             {
               "valor": "Elisa"
@@ -1051,7 +1067,8 @@
               "pill": {
                 "status": "atencao",
                 "rotulo": "Média"
-              }
+              },
+              "ordem": 2
             },
             {
               "valor": "Bruno"
@@ -1107,7 +1124,8 @@
               "pill": {
                 "status": "saudavel",
                 "rotulo": "Alta"
-              }
+              },
+              "ordem": 3
             },
             {
               "valor": "Fábio"
@@ -1115,7 +1133,19 @@
           ]
         }
       ],
-      "vazio": "Nenhum título vencido com esses filtros."
+      "vazio": "Nenhum título vencido com esses filtros.",
+      "filtros": [
+        {
+          "coluna": 3,
+          "rotulo": "Chance",
+          "todos": "Todas as chances"
+        },
+        {
+          "coluna": 4,
+          "rotulo": "Vendedor",
+          "todos": "Todos os vendedores"
+        }
+      ]
     },
     {
       "id": "pagar-semana",
@@ -1406,7 +1436,8 @@
             }
           ]
         }
-      ]
+      ],
+      "ordenar": false
     },
     {
       "id": "inadimplencia-12-meses",

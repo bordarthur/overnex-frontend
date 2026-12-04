@@ -29,6 +29,8 @@ import {
   gravarPreferenciaDoCliente,
   mudarAcessoDoPerfil,
   mudarNomesDoPerfil,
+  mudarAcessoDaPessoa,
+  mudarNomesDaPessoa,
   mudarAcessoDoUsuario,
   mudarPainel,
   mudarPreferencia,
@@ -485,6 +487,14 @@ export function criarMockClient({
       async salvarNomesDoPerfil(slug, perfil, codigo, veNomes) {
         await admin();
         mudarNomesDoPerfil(banco, slug, perfil, codigo, veNomes);
+      },
+      async salvarAcessoDaPessoa(slug, pessoa, codigo, ve) {
+        await admin();
+        mudarAcessoDaPessoa(banco, slug, pessoa, codigo, ve);
+      },
+      async salvarNomesDaPessoa(slug, pessoa, codigo, veNomes) {
+        await admin();
+        mudarNomesDaPessoa(banco, slug, pessoa, codigo, veNomes);
       },
       async salvarPreferencia(slug, id, valor) {
         await admin();

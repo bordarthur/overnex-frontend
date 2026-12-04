@@ -13,8 +13,8 @@ export interface FiltrosDaTela {
  * Chips da Visão geral a partir de /api/sessao. Os chips trabalham com rótulos; aqui eles viram
  * o `id` do período (AAAA-MM) e da unidade. Sem sessão, só fica o "Comparar com".
  * - Período: os meses com dados, o mais recente como padrão (é o que a API usa sem `mes`);
- * - Unidade: só para cliente com um negócio só (`negocios` null) e mais de uma unidade; o padrão é
- *   "Todas". Com mais de um negócio, a escolha é pela bandeja "Negócios", que fica na URL e chega
+ * - Unidade: só sem a bandeja (`negocios` null: a API antiga) e com mais de uma unidade; o padrão é
+ *   "Todas". Com a bandeja, a escolha é por ela, que fica na URL e chega
  *   aqui em `bandeja` (os ids marcados, separados por vírgula; sem ele, todas).
  */
 export function montarFiltros(sessao: SessaoPayload | undefined, bandeja?: string): FiltrosDaTela {

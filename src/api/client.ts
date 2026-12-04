@@ -87,6 +87,10 @@ export interface GestaoApi {
   salvarAcessoDoPerfil(slug: string, perfil: string, codigo: string, ve: boolean): Promise<void>;
   /** Define se o perfil vê os nomes do painel na empresa (a chave "vê nomes" da matriz). */
   salvarNomesDoPerfil(slug: string, perfil: string, codigo: string, veNomes: boolean): Promise<void>;
+  /** Define se a pessoa (coluna de `acesso.pessoas`) vê o painel na empresa. */
+  salvarAcessoDaPessoa(slug: string, pessoa: string, codigo: string, ve: boolean): Promise<void>;
+  /** Define se a pessoa (coluna de `acesso.pessoas`) vê os nomes do painel na empresa. */
+  salvarNomesDaPessoa(slug: string, pessoa: string, codigo: string, veNomes: boolean): Promise<void>;
   salvarPreferencia(slug: string, id: string, valor: string): Promise<void>;
   /** Cadastra o feriado da empresa (ou troca o nome). `data`: AAAA-MM-DD. */
   salvarFeriado(slug: string, data: string, nome: string): Promise<void>;

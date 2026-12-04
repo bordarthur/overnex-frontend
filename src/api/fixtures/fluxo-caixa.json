@@ -817,7 +817,8 @@
             }
           ]
         }
-      ]
+      ],
+      "ordenar": false
     },
     {
       "id": "provisoes",
