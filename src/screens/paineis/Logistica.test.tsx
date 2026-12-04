@@ -14,7 +14,7 @@ const abrir = (rota = '/demo/logistica', api = criarMockClient({ atrasoMs: 0 }))
 const cartao = (nome: RegExp) => screen.getByRole('article', { name: nome });
 
 describe('Logística', () => {
-  it('abre no grupo Logística, com os filtros da tela e sem o "Comparar com"', async () => {
+  it('abre no grupo Logística, com os filtros da tela e sem o "Período" nem o "Comparar com"', async () => {
     abrir();
     expect(await screen.findByRole('heading', { level: 1, name: 'Logística' })).toBeInTheDocument();
     await screen.findByRole('heading', { level: 2, name: /Prazo de entrega, 12 meses/ });
@@ -24,6 +24,8 @@ describe('Logística', () => {
     for (const f of [/Rota/, /Veículo/, /Motorista/, /Cidade/])
       expect(within(barra).getByRole('button', { name: f })).toBeInTheDocument();
     expect(within(barra).queryByRole('button', { name: /Comparar com/ })).toBeNull();
+    // não tem mês (o back não aceita `mes`): os 30 dias até a carga
+    expect(within(barra).queryByRole('button', { name: /Período/ })).toBeNull();
     const menu = within(screen.getByRole('navigation', { name: 'Painéis' }));
     expect(menu.getByRole('link', { name: 'Logística' })).toBeInTheDocument();
     // o gráfico do prazo, com a legenda que vem no cartão
@@ -84,7 +86,7 @@ describe('Logística', () => {
     expect(within(rotas).queryAllByRole('heading', { level: 3 })).toHaveLength(0);
   });
 
-  it('a chave Rotas / Motoristas de "Onde mais volta" pede a tela de novo', async () => {
+  it('a chave Rotas / Motoristas de "Onde mais volta" pede a tela de novo, sem o mês', async () => {
     const { api, user } = abrir();
     const consultar = vi.spyOn(api, 'obterPainel');
     await screen.findByRole('heading', { level: 2, name: /Onde mais volta/ });
@@ -93,10 +95,52 @@ describe('Logística', () => {
       expect(consultar).toHaveBeenLastCalledWith(
         'demo',
         'logistica',
-        expect.objectContaining({ devolucao: 'motoristas' }),
+        { devolucao: 'motoristas' },
         expect.anything(),
       ),
     );
     expect(await within(cartao(/Onde mais volta/)).findByText(/Os 5 motoristas/)).toBeInTheDocument();
+  });
+
+  // Fora do demo, sem as tabelas de entregas: 200, sem cartões, KPIs nem filtros, com o `aviso` pronto
+  // (o texto do back, 04/12/2026). Antes da primeira carga do cliente, vem sem `aviso`.
+  it('sem dado de entregas: o aviso pronto da API ou, sem ele, o estado vazio, sem filtros na barra', async () => {
+    const api = criarMockClient({ atrasoMs: 0 });
+    const original = api.obterPainel.bind(api);
+    const semAviso = vi.spyOn(api, 'obterPainel').mockImplementation(async (...args) => {
+      const p = await original(...args);
+      return { ...p, filtros: [], destaques: [], kpis: [], apoios: [], cartoes: [], aviso: undefined };
+    });
+    const { unmount } = abrir('/demo/logistica', api);
+    expect(await screen.findByText('Ainda não há dados para este período.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Rota/ })).toBeNull();
+    unmount();
+
+    semAviso.mockImplementation(async (...args) => {
+      const p = await original(...args);
+      return {
+        ...p,
+        filtros: [],
+        destaques: [],
+        kpis: [],
+        apoios: [],
+        cartoes: [],
+        aviso: {
+          tom: 'info',
+          texto: [
+            {
+              texto:
+                'Ainda sem dado de entregas nesta empresa. A Logística aparece quando a carga trouxer as entregas, as rotas e os veículos.',
+            },
+          ],
+        },
+      };
+    });
+    abrir('/demo/logistica', api);
+    expect(
+      await screen.findByText(
+        'Ainda sem dado de entregas nesta empresa. A Logística aparece quando a carga trouxer as entregas, as rotas e os veículos.',
+      ),
+    ).toBeInTheDocument();
   });
 });
