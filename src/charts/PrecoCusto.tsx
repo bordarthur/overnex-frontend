@@ -2,7 +2,7 @@ import type { GraficoPrecoCusto } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarValor } from '../format';
 import { formatarEixo, useFoco } from './escala';
-import { passoDosRotulos, ticksRedondos } from './geometria';
+import { dominioComTicks, passoDosRotulos } from './geometria';
 import { useLargura } from './useLargura';
 import './charts.css';
 
@@ -58,14 +58,8 @@ function Desenho({ grafico, aria, altura = 330, largura }: Props & { largura: nu
 
   // escala de cima (só geometria)
   const vals = pontos.flatMap((p) => [p.preco, p.custo]);
-  let lo = Math.min(...vals, reais ? Infinity : 0);
-  let hi = Math.max(...vals);
-  const sp = hi - lo || 1;
-  lo -= sp * 0.08;
-  hi += sp * 0.1;
-  const ticks = ticksRedondos(lo, hi, 4);
-  lo = Math.min(lo, ticks[0] ?? lo);
-  hi = Math.max(hi, ticks[ticks.length - 1] ?? hi);
+  // em reais, o eixo começa perto dos valores; em outra unidade, no zero
+  const { lo, hi, ticks } = dominioComTicks(vals, { abaixo: 0.08, acima: 0.1, piso: reais ? undefined : 0 });
   const y = (v: number) => P.t + altoPrincipal - ((v - lo) / (hi - lo)) * altoPrincipal;
 
   // escala da faixa da margem

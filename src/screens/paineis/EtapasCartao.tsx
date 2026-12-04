@@ -1,3 +1,4 @@
+import { Legenda } from '../../components/Legenda';
 import type { CartaoEtapas } from '../../contracts/painel';
 import { formatarValor } from '../../format';
 import { STATUS } from '../../theme/status';
@@ -19,21 +20,22 @@ export function EtapasCartao({ cartao }: { cartao: CartaoEtapas }) {
   const pos = (v: number) => `${(v / fim) * 100}%`;
   return (
     <CaixaCartao cartao={cartao}>
-      <div className="legend legend-grafico lo-leg">
-        {etapas.map((e, j) => (
-          <span key={e.id}>
-            <i className={`lo-sq lo-et${j}`} aria-hidden="true" />
-            {e.nome}
-            {e.detalhe && <span className="lo-leg-det"> ({e.detalhe})</span>}
-          </span>
-        ))}
-        {limite && (
-          <span>
-            <i className="lo-mk-limite" aria-hidden="true" />
-            {limite.rotulo}
-          </span>
-        )}
-      </div>
+      <Legenda
+        className="legend-grafico lo-leg"
+        itens={[
+          ...etapas.map((e, j) => ({
+            marca: `lo-sq lo-et${j}`,
+            chave: e.id,
+            nome: (
+              <>
+                {e.nome}
+                {e.detalhe && <span className="lo-leg-det"> ({e.detalhe})</span>}
+              </>
+            ),
+          })),
+          ...(limite ? [{ marca: 'lo-mk-limite', nome: limite.rotulo, chave: 'limite' }] : []),
+        ]}
+      />
       <ul className="lo-etapas">
         {itens.map((it) => (
           <li key={it.rotulo} className="lo-et-linha">

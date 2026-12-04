@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
 import { Navigate, Outlet, useLocation, useSearchParams } from 'react-router';
-import { semPermissao } from '../api/client';
 import { useClienteSlug } from '../api/useClienteSlug';
 import { useSessao } from '../api/useSessao';
 import { useAuth } from '../auth/auth';
 import { destinoSeguro } from '../auth/destino';
-import { EstadoTela } from '../components/EstadoTela';
+import { EstadoDaFalha, EstadoTela } from '../components/EstadoTela';
 import { EscolhaEmpresa } from '../screens/entrada/EscolhaEmpresa';
 import { AvisoInatividade } from './AvisoInatividade';
 import { primeiraTela } from './menu';
@@ -82,10 +81,12 @@ export function Inicio() {
     <TelaSolta>
       {sessao.isPending ? (
         <EstadoTela tipo="carregando" />
-      ) : semPermissao(sessao.error) ? (
-        <EstadoTela tipo="sem-permissao" onSair={() => void sair()} />
       ) : (
-        <EstadoTela tipo="erro" onTentarDeNovo={() => void sessao.refetch()} />
+        <EstadoDaFalha
+          erro={sessao.error}
+          onTentarDeNovo={() => void sessao.refetch()}
+          onSair={() => void sair()}
+        />
       )}
     </TelaSolta>
   );

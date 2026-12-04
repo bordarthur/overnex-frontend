@@ -105,7 +105,7 @@
   top: 24px;
   left: 28px;
   font-size: 13px;
-  color: #9a9a9a;
+  color: var(--sobre-grafite-3);
   letter-spacing: 0.02em;
 }
 

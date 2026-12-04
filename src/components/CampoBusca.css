@@ -24,7 +24,7 @@
   color: #eee;
 }
 .busca-escura::placeholder {
-  color: #9a9a9a;
+  color: var(--sobre-grafite-3);
 }
 .busca-escura:focus-visible {
   outline-color: var(--neon);

@@ -23,8 +23,9 @@ export interface SetorNegocio {
 }
 
 /**
- * A árvore da bandeja, em `negocios` de GET /api/sessao. Só vem quando o cliente tem mais de um
- * negócio (mais de um grupo); com um só, vem null e a unidade se escolhe no chip "Unidade" da barra.
+ * A árvore da bandeja, em `negocios` de GET /api/sessao. Vem para toda empresa com alguma unidade,
+ * mesmo com um negócio só (decisão de 04/12/2026, no lugar de "só com mais de um negócio"). Vem null
+ * sem unidade cadastrada e na API antiga; aí, com mais de uma unidade, a escolha é pelo chip "Unidade".
  */
 export interface NegociosSessao {
   // na ordem da bandeja; cada unidade aparece em um grupo só

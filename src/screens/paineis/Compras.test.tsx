@@ -1,16 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { criarMockClient } from '../../api/mockClient';
-import { renderizarApp } from '../../test/renderizar';
+import type { ApiClient } from '../../api/client';
+import { abrirTela } from '../../test/renderizar';
 
 // O Compras (CMP-01) usa a fixture do mockup M3.2.0 (03-compras): 71 produtos na sugestão (15 de
 // início), 14 deles Bovinos, e 131 fornecedores na concentração (10 de início).
-const abrir = (rota = '/demo/compras', api = criarMockClient({ atrasoMs: 0 })) => ({
-  api,
-  user: userEvent.setup(),
-  ...renderizarApp(rota, undefined, api),
-});
+const abrir = (rota = '/demo/compras', api?: ApiClient) => abrirTela(rota, api);
 const sugestao = () => screen.getByRole('article', { name: /Sugestão de compras/ });
 const concentracao = () => screen.getByRole('article', { name: /Concentração de fornecedores/ });
 const produtos = () => within(within(sugestao()).getByRole('table')).getAllByRole('row').slice(1);

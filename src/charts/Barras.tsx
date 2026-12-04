@@ -1,8 +1,9 @@
 import type { EstiloBarra, GraficoBarras } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarEixo, formatarNaDica, margemEixo, useFoco } from './escala';
-import { passoDosRotulos, ticksRedondos } from './geometria';
+import { dominioComTicks, passoDosRotulos } from './geometria';
 import { useLargura } from './useLargura';
+import { GradeY } from './GradeY';
 import './charts.css';
 
 const CLASSE_BARRA: Record<EstiloBarra, string> = {
@@ -52,14 +53,11 @@ function Desenho({ grafico, aria, altura = 240, largura }: Props & { largura: nu
     ...grupos.flatMap((g) => g.barras.map((b) => b.valor)),
     ...referencias.map((r) => r.valor),
   ];
-  let lo = Math.min(...valores);
-  let hi = Math.max(...valores);
-  const sp = hi - lo || 1;
-  hi += sp * 0.08;
-  if (lo < 0) lo -= sp * 0.06;
-  const ticks = ticksRedondos(lo, hi, 4);
-  lo = Math.min(lo, ticks[0] ?? lo);
-  hi = Math.max(hi, ticks[ticks.length - 1] ?? hi);
+  // folga embaixo só com barra negativa: sem ela, as barras saem do zero
+  const { lo, hi, ticks } = dominioComTicks(valores, {
+    abaixo: valores.some((v) => v < 0) ? 0.06 : 0,
+    acima: 0.08,
+  });
   const y = (v: number) => P.t + ih - ((v - lo) / (hi - lo)) * ih;
   const slot = iw / n;
   const passo = passoDosRotulos(
@@ -72,14 +70,7 @@ function Desenho({ grafico, aria, altura = 240, largura }: Props & { largura: nu
   return (
     <>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria}>
-        {ticks.map((t) => (
-          <g key={t}>
-            <line className={t === 0 ? 'ref zero' : 'gl'} x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} />
-            <text className="ax" x={P.l - 8} y={y(t) + 4} textAnchor="end">
-              {eixo(t)}
-            </text>
-          </g>
-        ))}
+        <GradeY ticks={ticks} y={y} x1={P.l} x2={W - P.r} rotulo={eixo} zero />
         {grupos.map((g, i) => {
           const k = g.barras.length;
           const bw = Math.min(26, (slot * 0.7) / k);

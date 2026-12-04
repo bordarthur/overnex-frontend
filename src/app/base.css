@@ -188,6 +188,11 @@ h1 {
   z-index: 1;
   animation: entrar 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+/* Filtro trocado: números anteriores esmaecidos enquanto a nova consulta chega. */
+.panel[aria-busy='true'] {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
 @keyframes entrar {
   from {
     opacity: 0;

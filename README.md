@@ -1,6 +1,6 @@
 # Overnex · frontend
 
-Painéis da Overnex em React + TypeScript + Vite: a moldura (rail, cabeçalho, filtros, tema), a **Visão geral**, os painéis comerciais (**Vendas**, **Equipe comercial** e **Clientes e atendimentos**) e os financeiros (**Resultado** e **Receber e pagar**), alimentados por dado fictício enquanto a API não os entrega.
+Painéis da Overnex em React + TypeScript + Vite: a moldura (rail, cabeçalho, filtros), a **Visão geral**, os painéis comerciais (**Vendas**, **Equipe comercial** e **Clientes e atendimentos**) e os financeiros (**Resultado** e **Receber e pagar**), alimentados por dado fictício enquanto a API não os entrega.
 
 A referência visual e de comportamento é o mockup `overnex-mockup-visao-geral-m2_1_2.html` (Visão geral) e o `overnex-mockup-total-m2_0_1.html` (painéis comerciais e financeiros). Eles não ficam no repositório.
 
@@ -11,7 +11,7 @@ Requer Node 20 ou mais novo.
 ```bash
 npm install
 cp .env.example .env   # opcional
-npm run dev            # http://localhost:5173 → /demo/visao-geral
+npm run dev            # http://localhost:5173 → o site; o app entra por /entrar
 ```
 
 | Script                       | O que faz                                                     |
@@ -95,7 +95,7 @@ O front roda no Cloudflare (Workers com os arquivos do site), e a API no Azure A
 
 ## Site institucional
 
-`/` (a landing) e `/privacidade`, em `src/screens/site/`, seguem o mockup `overnex-site-w2_0_0` (W2.0.0). Ficam fora dos Providers do app (`src/app/Raiz.tsx`): não abrem sessão nem chamam a API, e são baixados à parte. Todos os textos e o contato (provisório) estão em `src/screens/site/conteudo.ts`; o contato se repete no `index.html` (noscript e JSON-LD), junto com as tags de compartilhamento (`og:*`), que valem para o domínio todo. A landing é só clara (classe `.tema-claro`, de `tokens.css`) e as classes dela começam com `s-`. Reaproveita o velocímetro (`Gauge`), a `Pill` e os formatadores do app; os números são ilustrativos do Cliente Demo, e o farol interativo calcula a projeção no front (`farol.ts`), a única conta de negócio fora da API. "Entrar" leva ao login do app (`/entrar`).
+`/` (a landing) e `/privacidade`, em `src/screens/site/`, seguem o mockup `overnex-site-w2_0_0` (W2.0.0). Ficam fora dos Providers do app (`src/app/Raiz.tsx`): não abrem sessão nem chamam a API, e o app é baixado à parte (quem só visita o site não o baixa). Todos os textos e o contato (provisório) estão em `src/screens/site/conteudo.ts`; o contato se repete no `index.html` (noscript e JSON-LD), junto com as tags de compartilhamento (`og:*`), que valem para o domínio todo. As classes da landing começam com `s-`. Reaproveita o velocímetro (`Gauge`), a `Pill` e os formatadores do app; os números são ilustrativos do Cliente Demo, e o farol interativo calcula a projeção no front (`farol.ts`), a única conta de negócio fora da API. "Entrar" leva ao login do app (`/entrar`).
 
 ## Regras do projeto
 
@@ -129,7 +129,7 @@ Um filtro da tela com `cartao` (a `projecao` do Fluxo de caixa) não aparece na 
 
 ```
 src/
-  app/         rotas, providers (QueryClient, Auth, Tema), moldura, CSS base
+  app/         rotas, providers (QueryClient, Auth), moldura, CSS base
   screens/     telas (visao-geral/, paineis/, login/, entrada/, gestao/) e o site institucional (site/)
   charts/      gráficos em SVG próprio: Gauge, MiniTendencia, Linha, BarraEmpilhada e, nos painéis,
                Barras, Combo, Linhas, Empilhado, Dispersao, Degraus, Cascata (escolhidos em Grafico.tsx)
@@ -140,7 +140,7 @@ src/
   api/         client.ts (interface), httpClient.ts, mockClient.ts, fixtures/
   auth/        sessão (AuthProvider), clientes de /api/auth (real e fake), destino depois do login
   format/      formatadores pt-BR
-  theme/       tokens.css, fontes, tema claro/escuro/automático, status
+  theme/       tokens.css (só o tema claro), fontes, status, movimento reduzido
   assets/      logotipo e símbolo oficiais da Overnex (SVG extraído do mockup)
 worker/        Worker do Cloudflare: serve o site e repassa /api/* para a API (DEPLOY.md)
 ```

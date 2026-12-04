@@ -1,3 +1,4 @@
+import { Legenda } from '../../components/Legenda';
 import { useId, type ReactNode } from 'react';
 import { Explicacao } from '../../components/Explicacao';
 import { MarcaDagua } from '../../components/MarcaDagua';
@@ -38,16 +39,7 @@ export function CaixaCartao({ cartao, controle, semCabecalho = false, children }
           </div>
           {cartao.subtitulo && <p className="sub">{cartao.subtitulo}</p>}
         </div>
-        {legenda.length > 0 && (
-          <div className="legend">
-            {legenda.map((l) => (
-              <span key={l.nome}>
-                <i className={l.marca} aria-hidden="true" />
-                {l.nome}
-              </span>
-            ))}
-          </div>
-        )}
+        {legenda.length > 0 && <Legenda itens={legenda} />}
         {chaves.length === 1 && <ControleDaChave chave={chaves[0]!} />}
         {chaves.length > 1 && (
           <div className="card-chaves">

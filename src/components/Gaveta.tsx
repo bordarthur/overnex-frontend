@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { prenderTab } from './foco';
 import './Gaveta.css';
 
 interface PropsGaveta {
@@ -9,8 +10,6 @@ interface PropsGaveta {
   /** Barra fixa embaixo, com as ações (Cancelar, Salvar). */
   rodape?: ReactNode;
 }
-
-const FOCAVEIS = 'button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])';
 
 /**
  * Gaveta lateral (role="dialog"), como o aviso de inatividade: o foco entra nela ao abrir, o Tab
@@ -41,21 +40,7 @@ export function Gaveta({ titulo, onFechar, children, rodape }: PropsGaveta) {
     // a página, e Esc e Tab precisam continuar valendo.
     const tecla = (e: KeyboardEvent) => {
       if (e.key === 'Escape') return fechar.current();
-      if (e.key !== 'Tab') return;
-      const itens = Array.from(caixa.current?.querySelectorAll<HTMLElement>(FOCAVEIS) ?? []).filter(
-        (el) => !el.matches(':disabled'),
-      );
-      const primeiro = itens[0];
-      const ultimo = itens[itens.length - 1];
-      if (!primeiro || !ultimo) return;
-      const dentro = caixa.current?.contains(document.activeElement);
-      if (!dentro || (e.shiftKey && document.activeElement === primeiro)) {
-        e.preventDefault();
-        (e.shiftKey ? ultimo : primeiro).focus();
-      } else if (!e.shiftKey && document.activeElement === ultimo) {
-        e.preventDefault();
-        primeiro.focus();
-      }
+      prenderTab(e, caixa.current);
     };
     document.addEventListener('keydown', tecla);
     return () => {

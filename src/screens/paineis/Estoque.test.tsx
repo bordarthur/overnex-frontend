@@ -1,21 +1,16 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import type { ApiClient } from '../../api/client';
 import { criarMockClient, fixturesPainel } from '../../api/mockClient';
 import type { CartaoRealIdeal, CartaoTabela, PainelPayload } from '../../contracts/painel';
-import { renderizarApp } from '../../test/renderizar';
+import { abrirTela, nomesDoMenu } from '../../test/renderizar';
 
 // O Estoque (EST-01) usa o demo do back: 15 famílias, medianas de 4,2× e 33%, a Picanha sem estoque.
-const abrir = (rota = '/demo/estoque', api = criarMockClient({ atrasoMs: 0 })) => ({
-  api,
-  ...renderizarApp(rota, undefined, api),
-});
+const abrir = (rota = '/demo/estoque', api?: ApiClient) => abrirTela(rota, api);
 const matriz = () => screen.getByRole('article', { name: /Matriz BCG/ });
 const acoes = () => screen.getByRole('article', { name: /O que fazer em cada quadrante/ });
-const menu = () =>
-  within(screen.getByRole('navigation', { name: 'Painéis' }))
-    .getAllByRole('link')
-    .map((a) => a.textContent);
+const menu = () => nomesDoMenu();
 
 describe('Estoque: Matriz BCG', () => {
   it('é o retrato de hoje: o frescor da API e só os filtros Seção e Classe BCG', async () => {

@@ -1,11 +1,4 @@
-import { useContext, useSyncExternalStore } from 'react';
-import { TemaContext, type ContextoTema } from './tema';
-
-export function useTema(): ContextoTema {
-  const ctx = useContext(TemaContext);
-  if (!ctx) throw new Error('useTema precisa estar dentro de <TemaProvider>.');
-  return ctx;
-}
+import { useSyncExternalStore } from 'react';
 
 const CONSULTA_MOVIMENTO = '(prefers-reduced-motion: reduce)';
 

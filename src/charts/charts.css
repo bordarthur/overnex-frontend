@@ -458,7 +458,7 @@
   font-weight: 600;
   pointer-events: none;
 }
-/* tons escuros no claro e claros no escuro: o texto acompanha a superfície */
+/* nos tons escuros o texto é a cor da superfície; nos claros, a do texto */
 .stl.c0,
 .stl.c1,
 .stl.c2,

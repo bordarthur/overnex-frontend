@@ -2,8 +2,9 @@ import type { GraficoEntraSai } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarValor } from '../format';
 import { formatarEixo, formatarNaDica, margemEixo, useFoco } from './escala';
-import { passoDosRotulos, ticksRedondos } from './geometria';
+import { dominioComTicks, passoDosRotulos } from './geometria';
 import { useLargura } from './useLargura';
+import { GradeY } from './GradeY';
 import './charts.css';
 
 interface Props {
@@ -41,14 +42,7 @@ function Desenho({ grafico, aria, altura = 260, largura }: Props & { largura: nu
   const ih = H - P.t - P.b;
 
   const valores = [0, ...pontos.flatMap((p) => [p.entraram, -p.sairam, p.saldo])];
-  let lo = Math.min(...valores);
-  let hi = Math.max(...valores);
-  const sp = hi - lo || 1;
-  hi += sp * 0.06;
-  lo -= sp * 0.06;
-  const ticks = ticksRedondos(lo, hi, 4);
-  lo = Math.min(lo, ticks[0] ?? lo);
-  hi = Math.max(hi, ticks[ticks.length - 1] ?? hi);
+  const { lo, hi, ticks } = dominioComTicks(valores, { abaixo: 0.06, acima: 0.06 });
   const y = (v: number) => P.t + ih - ((v - lo) / (hi - lo)) * ih;
   const slot = iw / n;
   const bw = Math.min(22, slot * 0.56);
@@ -67,14 +61,7 @@ function Desenho({ grafico, aria, altura = 260, largura }: Props & { largura: nu
   return (
     <>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria}>
-        {ticks.map((t) => (
-          <g key={t}>
-            <line className={t === 0 ? 'ref zero' : 'gl'} x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} />
-            <text className="ax" x={P.l - 8} y={y(t) + 4} textAnchor="end">
-              {eixo(t)}
-            </text>
-          </g>
-        ))}
+        <GradeY ticks={ticks} y={y} x1={P.l} x2={W - P.r} rotulo={eixo} zero />
         {pontos.map((p, i) => (
           <g key={i}>
             <rect

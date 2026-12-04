@@ -8,9 +8,9 @@ import { renderizarApp } from '../../test/renderizar';
 import { CONTEUDO } from './conteudo';
 import { acumular, projetar } from './farol';
 
-// Carregados antes, para o primeiro teste não depender do tempo da carga sob demanda (ver Raiz.tsx).
+// Carregada antes, para o primeiro teste não depender do tempo da carga sob demanda (ver Raiz.tsx).
 beforeAll(async () => {
-  await Promise.all([import('./Landing'), import('./Privacidade')]);
+  await import('./Privacidade');
 });
 
 afterEach(() => vi.restoreAllMocks());

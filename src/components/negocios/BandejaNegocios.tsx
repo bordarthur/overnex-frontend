@@ -3,7 +3,7 @@ import { useValoresNegocios } from '../../api/useValoresNegocios';
 import { estadoDe, unidadesDaArvore, unidadesDoSetor, type Estado, type Negocios } from '../../app/negocios';
 import type { EscopoSetor, GrupoNegocio, SetorNegocio } from '../../contracts/negocios';
 import type { Valor } from '../../contracts/visaoGeral';
-import { formatarValor } from '../../format';
+import { formatarValor, semAcento } from '../../format';
 import { CampoBusca } from '../CampoBusca';
 import './Negocios.css';
 
@@ -162,10 +162,9 @@ export function BandejaNegocios({ id, aberta, negocios, escopo, mes }: Props) {
   const setorDaUnidade = new Map(
     arvore.setores.flatMap((s) => unidadesDoSetor(s).map((u) => [u, s] as const)),
   );
-  const termo = busca.trim().toLocaleLowerCase('pt-BR');
-  const visiveis = listadas.filter(
-    (u) => !termo || (nomes.get(u) ?? '').toLocaleLowerCase('pt-BR').includes(termo),
-  );
+  // como as outras buscas do app: sem diferença de acento nem de maiúscula ("joao" acha "João")
+  const termo = semAcento(busca.trim());
+  const visiveis = listadas.filter((u) => !termo || semAcento(nomes.get(u) ?? '').includes(termo));
   const marcadasNaLista = listadas.filter((u) => marcadas.has(u)).length;
   const listaToda = marcadasNaLista === listadas.length;
 

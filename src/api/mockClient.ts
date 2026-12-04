@@ -29,6 +29,8 @@ import {
   gravarPreferenciaDoCliente,
   mudarAcessoDoPerfil,
   mudarNomesDoPerfil,
+  mudarAcessoDaPessoa,
+  mudarNomesDaPessoa,
   mudarAcessoDoUsuario,
   mudarPainel,
   mudarPreferencia,
@@ -248,12 +250,6 @@ function aplicarEscolha(secao: Secao, escolha: string | undefined): Secao {
 export const SLUG_DEMO = 'demo';
 
 /**
- * Sessão fictícia do usuário de desenvolvimento, que tem uma empresa só (a das fixtures): os períodos
- * e os CNPJs que os filtros mostram no modo mock e as telas liberadas.
- */
-export const fixtureSessao: SessaoPayload = sessaoDoBanco(criarBancoGestao(), usuarioDaPersona('cliente'));
-
-/**
  * Cenários da Visão geral no mock, para ver os estados da tela (VITE_MOCK_CENARIO em dev):
  * - completo: a fixture completa (padrão)
  * - vazio: sem seções e sem data de carga ("Ainda não há dados para este período.")
@@ -286,6 +282,11 @@ export function criarMockClient({
   persona?: PersonaFake | (() => Promise<PersonaFake>);
 } = {}): ApiClient {
   const banco = criarBancoGestao();
+  // os cenários de falha (VITE_MOCK_CENARIO): 'erro' em toda rota; 'sem-permissao', com o texto da rota
+  const falharPeloCenario = (semPermissao?: string) => {
+    if (cenario === 'erro') throw new ApiErro(500, 'Falha simulada do servidor.');
+    if (semPermissao && cenario === 'sem-permissao') throw new ApiErro(403, semPermissao);
+  };
   const quem = async () => usuarioDaPersona(typeof persona === 'function' ? await persona() : persona);
   // como GET /api/sessao: 403 para a empresa que a pessoa não pode abrir
   const sessaoDe = async (cliente?: string) =>
@@ -316,7 +317,7 @@ export function criarMockClient({
   const cartaoProvisoes = async (cliente: string, tela: TelaPainel, cartao: string) => {
     const c = paineis[tela].cartoes.find((x) => x.id === cartao);
     if (c?.tipo !== 'provisoes') throw new ApiErro(404, 'Este cartão não tem provisões.');
-    if (cenario === 'erro') throw new ApiErro(500, 'Falha simulada do servidor.');
+    falharPeloCenario();
     if (cenario === 'sem-permissao' || (await sessaoDe(cliente)).papel === 'leitor')
       throw new ApiErro(403, 'Você não pode mudar as provisões deste painel.');
     return c;
@@ -333,7 +334,7 @@ export function criarMockClient({
   // quem está na Gestão; quem pode abrir cada rota, o banco decide (gestaoDoBanco, clienteDoBanco)
   const naGestao = async (signal?: AbortSignal) => {
     await esperar(signal);
-    if (cenario === 'erro') throw new ApiErro(500, 'Falha simulada do servidor.');
+    falharPeloCenario();
     return quem();
   };
   // usuários e gravações são só do Admin BORD; devolve quem está gravando, para as regras que olham o autor
@@ -351,8 +352,7 @@ export function criarMockClient({
     },
     async obterVisaoGeral(cliente, filtros, opcoes) {
       await esperar(opcoes?.signal);
-      if (cenario === 'erro') throw new ApiErro(500, 'Falha simulada do servidor.');
-      if (cenario === 'sem-permissao') throw new ApiErro(403, MSG.negado);
+      falharPeloCenario(MSG.negado);
       const { cliente: empresa } = await abrirTela(cliente, 'visao-geral', filtros?.unidades);
       const dados = daEmpresa(payload, empresa);
       // Como a API responde antes da primeira carga do cliente.
@@ -366,14 +366,14 @@ export function criarMockClient({
     },
     async salvarPreferenciaVisaoGeral(cliente, id, valor) {
       await esperar();
-      if (cenario === 'erro') throw new ApiErro(500, 'Falha simulada do servidor.');
+      falharPeloCenario();
       const s = await sessaoDe(cliente);
       if (s.papel === 'leitor') throw new ApiErro(403, 'Você não pode mudar esta escolha.');
       gravarPreferenciaDoCliente(banco, s.cliente?.slug ?? cliente, id, valor);
     },
     async obterValoresNegocios(cliente, filtros, opcoes) {
       await esperar(opcoes?.signal);
-      if (cenario === 'erro') throw new ApiErro(500, 'Falha simulada do servidor.');
+      falharPeloCenario();
       const s = await sessaoDe(cliente);
       if (!s.cliente) throw new ApiErro(403, MSG.negado);
       return valoresNegociosDo(banco, s.cliente.slug, filtros?.mes);
@@ -382,8 +382,7 @@ export function criarMockClient({
     // exceção são as variantes (a projeção com provisões) e as provisões gravadas.
     async obterPainel(cliente, tela, filtros = {}, opcoes) {
       await esperar(opcoes?.signal);
-      if (cenario === 'erro') throw new ApiErro(500, 'Falha simulada do servidor.');
-      if (cenario === 'sem-permissao') throw new ApiErro(403, MSG.negado);
+      falharPeloCenario(MSG.negado);
       const s = await abrirTela(cliente, tela, filtros.unidades);
       const painel = daEmpresa(paineis[tela], s.cliente);
       // painel de um setor sem nenhuma unidade pedida dele: como a API, só o escopo e o aviso
@@ -456,8 +455,7 @@ export function criarMockClient({
     },
     async obterNomes(cliente, tela, cartao, _filtros, opcoes) {
       await esperar(opcoes?.signal);
-      if (cenario === 'erro') throw new ApiErro(500, 'Falha simulada do servidor.');
-      if (cenario === 'sem-permissao') throw new ApiErro(403, 'Você não pode ver os nomes deste cartão.');
+      falharPeloCenario('Você não pode ver os nomes deste cartão.');
       await abrirTela(cliente, tela);
       const tabela = fixturesNomes[`${tela}/${cartao}`];
       if (!tabela) throw new ApiErro(404, 'Este cartão não tem nomes.');
@@ -485,6 +483,14 @@ export function criarMockClient({
       async salvarNomesDoPerfil(slug, perfil, codigo, veNomes) {
         await admin();
         mudarNomesDoPerfil(banco, slug, perfil, codigo, veNomes);
+      },
+      async salvarAcessoDaPessoa(slug, pessoa, codigo, ve) {
+        await admin();
+        mudarAcessoDaPessoa(banco, slug, pessoa, codigo, ve);
+      },
+      async salvarNomesDaPessoa(slug, pessoa, codigo, veNomes) {
+        await admin();
+        mudarNomesDaPessoa(banco, slug, pessoa, codigo, veNomes);
       },
       async salvarPreferencia(slug, id, valor) {
         await admin();

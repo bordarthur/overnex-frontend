@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { useGravarGestao } from '../../api/useGestao';
 import { Gaveta } from '../../components/Gaveta';
 import type { ClienteGestaoPayload, MudancaEmpresa } from '../../contracts/gestao';
-import { erroDaGravacao } from './apoio';
+import { CampoTexto, RodapeGravar } from './partesGaveta';
 import './GavetaUsuario.css';
 
 type Cliente = ClienteGestaoPayload['cliente'];
@@ -54,39 +54,16 @@ function GavetaEmpresa({ cliente, onFechar }: { cliente: Cliente; onFechar: () =
       titulo="Editar empresa"
       onFechar={onFechar}
       rodape={
-        <>
-          {salvar.isError && (
-            <p className="gst-erro gst-gaveta-erro" role="alert">
-              {erroDaGravacao(salvar.error)}
-            </p>
-          )}
-          <button type="button" className="btn fantasma" onClick={onFechar}>
-            Cancelar
-          </button>
-          <button type="button" className="btn" disabled={salvar.isPending} onClick={aoSalvar}>
-            Salvar alterações
-          </button>
-        </>
+        <RodapeGravar gravacao={salvar} acao="Salvar alterações" onGravar={aoSalvar} onCancelar={onFechar} />
       }
     >
-      <div className="gst-campo">
-        <label htmlFor={`${id}-nome`}>Nome</label>
-        <input
-          id={`${id}-nome`}
-          type="text"
-          autoComplete="off"
-          maxLength={120}
-          value={nome}
-          aria-invalid={semNome || undefined}
-          aria-describedby={semNome ? `${id}-nome-erro` : undefined}
-          onChange={(e) => setNome(e.target.value)}
-        />
-        {semNome && (
-          <span id={`${id}-nome-erro`} className="gst-campo-erro" role="alert">
-            Informe o nome da empresa.
-          </span>
-        )}
-      </div>
+      <CampoTexto
+        id={`${id}-nome`}
+        rotulo="Nome"
+        valor={nome}
+        onMudar={setNome}
+        erro={semNome ? 'Informe o nome da empresa.' : null}
+      />
     </Gaveta>
   );
 }

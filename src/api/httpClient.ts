@@ -16,11 +16,12 @@ interface OpcoesHttpClient {
   getToken: () => Promise<string | null>;
   /** Pede um token novo depois de um 401 (de useAuth). null quando a sessão acabou. */
   renovarToken?: () => Promise<string | null>;
-  /** Prefixo das rotas. Em dev o Vite faz proxy de /api para a API local; em produção, mesmo domínio. */
-  baseUrl?: string;
   /** Para testes. */
   fetch?: typeof fetch;
 }
+
+// Prefixo das rotas. Em dev o Vite faz proxy de /api para a API local; em produção, o Worker, no mesmo domínio.
+const BASE = '/api';
 
 type Metodo = 'GET' | 'PUT' | 'POST' | 'DELETE';
 
@@ -28,7 +29,6 @@ type Metodo = 'GET' | 'PUT' | 'POST' | 'DELETE';
 export function criarHttpClient({
   getToken,
   renovarToken,
-  baseUrl = '/api',
   fetch = globalThis.fetch,
 }: OpcoesHttpClient): ApiClient {
   async function pedir(
@@ -40,7 +40,7 @@ export function criarHttpClient({
       if (token) headers.Authorization = `Bearer ${token}`;
       if (corpo !== undefined) headers['Content-Type'] = 'application/json';
       const body = corpo === undefined ? undefined : JSON.stringify(corpo);
-      return fetch(`${baseUrl}${caminho}`, { method: metodo, headers, body, signal });
+      return fetch(`${BASE}${caminho}`, { method: metodo, headers, body, signal });
     };
 
     let resposta = await chamar(await getToken());
@@ -130,6 +130,18 @@ export function criarHttpClient({
       salvarNomesDoPerfil(slug, perfil, codigo, veNomes) {
         return gravar(
           `${caminhoCliente(slug)}/perfis/${encodeURIComponent(perfil)}/paineis/${encodeURIComponent(codigo)}/nomes`,
+          { veNomes },
+        );
+      },
+      salvarAcessoDaPessoa(slug, pessoa, codigo, ve) {
+        return gravar(
+          `${caminhoCliente(slug)}/pessoas/${encodeURIComponent(pessoa)}/paineis/${encodeURIComponent(codigo)}`,
+          { ve },
+        );
+      },
+      salvarNomesDaPessoa(slug, pessoa, codigo, veNomes) {
+        return gravar(
+          `${caminhoCliente(slug)}/pessoas/${encodeURIComponent(pessoa)}/paineis/${encodeURIComponent(codigo)}/nomes`,
           { veNomes },
         );
       },

@@ -26,10 +26,6 @@
   outline: 2px solid var(--ok);
   outline-offset: 2px;
 }
-.opcao-cartao:has(input:disabled) {
-  cursor: default;
-  opacity: 0.6;
-}
 /* marcado em verde, como a chave ligada (mockup Gestão M2.1.0) */
 .opcao-cartao input {
   margin-top: 3px;

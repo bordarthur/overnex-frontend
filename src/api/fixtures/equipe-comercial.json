@@ -1780,7 +1780,14 @@
           ]
         }
       ],
-      "explicacao": "O mesmo report do BI. Cada coluna com meta ganha a cor do farol: azul no ritmo, amarelo perto, vermelho abaixo."
+      "explicacao": "O mesmo report do BI. Cada coluna com meta ganha a cor do farol: azul no ritmo, amarelo perto, vermelho abaixo.",
+      "filtros": [
+        {
+          "coluna": 1,
+          "rotulo": "Canal",
+          "todos": "Todos os canais"
+        }
+      ]
     }
   ]
 }

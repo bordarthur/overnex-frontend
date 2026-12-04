@@ -1,0 +1,52 @@
+/* Partes comuns às tabelas dos painéis (partesTabela.tsx). */
+
+/* cabeçalho que ordena: a coluna escolhida mostra o sentido; as outras, a seta dupla só ao passar o
+   mouse ou com o foco */
+.tbl-ordena {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.tbl-ordena:hover {
+  color: var(--ink);
+}
+.tbl-ordena:focus-visible {
+  outline: 2px solid var(--ok);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.tbl-seta {
+  display: inline-block;
+  width: 10px;
+  color: var(--ink);
+}
+.tbl-ordena:hover .tbl-seta:empty::after,
+.tbl-ordena:focus-visible .tbl-seta:empty::after {
+  content: '↕';
+  color: var(--ink-3);
+}
+
+/* busca e filtros em cima da tabela */
+.tbl-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 2px 0 12px;
+}
+.tbl-barra .busca[type='search'] {
+  flex: 0 1 240px;
+  min-width: min(200px, 100%);
+}
+.tbl-filtro {
+  flex: 0 0 auto;
+  min-width: 0;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .tbl-barra .busca[type='search'] {
+    flex: 1 1 100%;
+  }
+}

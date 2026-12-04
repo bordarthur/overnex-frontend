@@ -14,10 +14,6 @@ export interface Auth {
   sessaoEncerrada: UsuarioAuth | null;
   /** true quando a sessão encerrada caiu por inatividade (e não por a renovação ser recusada). */
   encerradaPorInatividade: boolean;
-  /** Segundos até a sessão cair por inatividade, quando o aviso está na tela. Senão, null. */
-  avisoInatividade: number | null;
-  /** Fecha o aviso de inatividade e conta a sessão como em uso de novo. */
-  continuarConectado: () => void;
   /** Token para chamar a API, renovado perto de vencer. Fica só na memória: nunca guardar em storage. */
   getToken: () => Promise<string | null>;
   /** Pede um token novo (depois de um 401). null quando a sessão acabou; aí o estado vira anônimo. */
@@ -29,6 +25,24 @@ export interface Auth {
 }
 
 export const AuthContext = createContext<Auth | null>(null);
+
+/**
+ * O aviso de inatividade, num contexto à parte do `Auth`: a contagem muda a cada segundo, e só o aviso
+ * precisa redesenhar (no `Auth`, todas as telas que usam `useAuth` redesenhariam junto).
+ */
+export interface EstadoAvisoInatividade {
+  /** Segundos até a sessão cair por inatividade, quando o aviso está na tela. Senão, null. */
+  restanteS: number | null;
+  /** Fecha o aviso de inatividade e conta a sessão como em uso de novo. */
+  continuar: () => void;
+}
+
+export const AvisoInatividadeContext = createContext<EstadoAvisoInatividade>({
+  restanteS: null,
+  continuar: () => {},
+});
+
+export const useAvisoInatividade = () => useContext(AvisoInatividadeContext);
 
 export function useAuth(): Auth {
   const ctx = useContext(AuthContext);

@@ -26,8 +26,37 @@ describe('bandeja Negócios', () => {
     expect(screen.queryByRole('button', { name: /Unidade/ })).toBeNull();
   });
 
-  it('com um negócio só, fica o chip "Unidade" e não há bandeja', async () => {
-    renderizarApp('/demo/visao-geral');
+  it('com um negócio só, também o botão "Negócios", e a bandeja escolhe a unidade', async () => {
+    const user = userEvent.setup();
+    const api = criarMockClient({ atrasoMs: 0 });
+    const consultar = vi.spyOn(api, 'obterVisaoGeral');
+    renderizarApp('/demo/visao-geral', undefined, api);
+    await screen.findByRole('heading', { level: 3, name: 'Vendas' });
+    // a Demo: Distribuidora › Cliente Demo › Matriz Fortaleza e Filial Maracanaú
+    expect(botao()).toHaveTextContent('Tudo');
+    expect(screen.queryByRole('button', { name: /Unidade/ })).toBeNull();
+
+    await user.click(botao());
+    await user.click(within(bandeja()).getByRole('checkbox', { name: /Matriz Fortaleza/ }));
+    await waitFor(() =>
+      expect(consultar).toHaveBeenCalledWith(
+        'demo',
+        { unidades: '0e000000-0000-4000-8000-000000000002' },
+        expect.anything(),
+      ),
+    );
+    await user.click(botao());
+    expect(botao()).toHaveTextContent('Filial Maracanaú');
+  });
+
+  it('a API antiga, sem `negocios` na sessão, continua com o chip "Unidade"', async () => {
+    const api = criarMockClient({ atrasoMs: 0 });
+    const original = api.obterSessao.bind(api);
+    vi.spyOn(api, 'obterSessao').mockImplementation(async (...args) => ({
+      ...(await original(...args)),
+      negocios: null,
+    }));
+    renderizarApp('/demo/visao-geral', undefined, api);
     await screen.findByRole('heading', { level: 3, name: 'Vendas' });
     expect(screen.getByRole('button', { name: /Unidade/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Negócios/ })).toBeNull();
@@ -67,6 +96,25 @@ describe('bandeja Negócios', () => {
 
     await user.click(botao());
     expect(botao()).toHaveTextContent('Leão + Usaflex');
+  });
+
+  it('com a escolha na URL, a Visão geral só é pedida com ela, e a adiantada ao entrar é a mesma da tela', async () => {
+    const api = criarMockClient({ atrasoMs: 0, persona: 'admin' });
+    const consultar = vi.spyOn(api, 'obterVisaoGeral');
+    abrir(`${LEAO}?unidades=${id(1)},${id(2)}`, api);
+    await screen.findByRole('heading', { level: 3, name: 'Vendas' });
+    // nada sai antes da sessão com todas as unidades, e o mês padrão sai uma vez só (tela e adiantado)
+    for (const [, filtros] of consultar.mock.calls) expect(filtros?.unidades).toBeTruthy();
+    expect(consultar.mock.calls.filter(([, filtros]) => !filtros?.mes)).toHaveLength(1);
+  });
+
+  it('com a escolha na URL, o painel só é pedido com ela', async () => {
+    const api = criarMockClient({ atrasoMs: 0, persona: 'admin' });
+    const consultar = vi.spyOn(api, 'obterPainel');
+    abrir(`/leao-de-ouro/vendas?unidades=${id(1)},${id(2)}`, api);
+    await screen.findAllByRole('article');
+    expect(consultar).toHaveBeenCalled();
+    for (const [, , filtros] of consultar.mock.calls) expect(filtros?.unidades).toBeTruthy();
   });
 
   it('pelo menos uma unidade fica marcada', async () => {

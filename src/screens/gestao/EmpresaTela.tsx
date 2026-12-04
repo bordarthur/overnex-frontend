@@ -1,8 +1,8 @@
 import { Link, useParams, useSearchParams } from 'react-router';
-import { ApiErro, semPermissao } from '../../api/client';
+import { ApiErro } from '../../api/client';
 import { useClienteGestao } from '../../api/useGestao';
 import { Abas, PainelDaAba } from '../../components/Abas';
-import { EstadoTela } from '../../components/EstadoTela';
+import { EstadoDaFalha, EstadoTela } from '../../components/EstadoTela';
 import { Pill } from '../../components/Pill';
 import type { ClienteGestaoPayload, IdAbaEmpresa } from '../../contracts/gestao';
 import { AbaAcesso } from './AbaAcesso';
@@ -33,11 +33,7 @@ export function EmpresaTela() {
     // "Empresa não encontrada.": o texto que a API mandou
     if (consulta.error instanceof ApiErro && consulta.error.status === 404)
       return <EstadoTela tipo="vazio" texto={consulta.error.message} />;
-    return semPermissao(consulta.error) ? (
-      <EstadoTela tipo="sem-permissao" />
-    ) : (
-      <EstadoTela tipo="erro" onTentarDeNovo={() => void consulta.refetch()} />
-    );
+    return <EstadoDaFalha erro={consulta.error} onTentarDeNovo={() => void consulta.refetch()} />;
   }
   const dados = consulta.data;
   // `?aba=` com uma aba que a pessoa não vê cai na primeira

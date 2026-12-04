@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { semPermissao } from '../../api/client';
 import { useGestao, useUsuariosGestao } from '../../api/useGestao';
 import { CampoBusca } from '../../components/CampoBusca';
-import { EstadoTela } from '../../components/EstadoTela';
+import { EstadoDaFalha, EstadoTela } from '../../components/EstadoTela';
 import { semAcento } from '../../format';
 import { FILTRO_TODOS, noFiltro, useTituloDaGestao } from './apoio';
 import { ConvidarUsuario } from './ConvidarUsuario';
@@ -27,11 +26,9 @@ export function UsuariosTela() {
 
   if (consulta.isPending || gestao.isPending) return <EstadoTela tipo="carregando" />;
   if (consulta.isError || gestao.isError)
-    return semPermissao(consulta.error ?? gestao.error) ? (
-      <EstadoTela tipo="sem-permissao" />
-    ) : (
-      <EstadoTela
-        tipo="erro"
+    return (
+      <EstadoDaFalha
+        erro={consulta.error ?? gestao.error}
         onTentarDeNovo={() => {
           void consulta.refetch();
           void gestao.refetch();

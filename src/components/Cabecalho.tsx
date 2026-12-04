@@ -12,7 +12,7 @@ interface PropsCabecalho {
   atualizacao?: string;
   cliente?: { nome: string; sigla: string; logoUrl: string | null };
   /**
-   * Telas da empresa: com mais de um negócio na sessão, o botão "Negócios" e a bandeja. `escopo`: o
+   * Telas da empresa: com `negocios` na sessão, o botão "Negócios" e a bandeja. `escopo`: o
    * painel só vale nestes setores; `mes`: o mês da tela, para os valores da bandeja.
    */
   negocios?: { escopo?: EscopoSetor | null; mes?: string };

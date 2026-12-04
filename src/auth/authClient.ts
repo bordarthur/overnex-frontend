@@ -13,24 +13,22 @@ export interface AuthClient {
   definirSenha(pedido: PedidoDefinirSenha): Promise<SessaoAuth>;
 }
 
+const BASE = '/api/auth';
+
 interface OpcoesAuthHttp {
-  baseUrl?: string;
   /** Para testes. */
   fetch?: typeof fetch;
 }
 
 /** Cliente real. O cookie de refresh vai junto sozinho: front e API dividem o domínio. */
-export function criarAuthHttp({
-  baseUrl = '/api/auth',
-  fetch = globalThis.fetch,
-}: OpcoesAuthHttp = {}): AuthClient {
+export function criarAuthHttp({ fetch = globalThis.fetch }: OpcoesAuthHttp = {}): AuthClient {
   async function enviar(caminho: string, corpo: unknown, token?: string | null): Promise<Response> {
     const headers: Record<string, string> = {
       Accept: 'application/json',
       'Content-Type': 'application/json',
     };
     if (token) headers.Authorization = `Bearer ${token}`;
-    return fetch(`${baseUrl}${caminho}`, {
+    return fetch(`${BASE}${caminho}`, {
       method: 'POST',
       headers,
       body: JSON.stringify(corpo),

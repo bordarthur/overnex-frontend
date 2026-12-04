@@ -1,10 +1,8 @@
 /*
- * Site institucional (mockup overnex-site-w2_0_0, W2.0.0). Só claro, como o mockup: a raiz tem a
- * classe .tema-claro (tokens.css), que mantém as cores do tema claro mesmo com o app no escuro.
+ * Site institucional (mockup overnex-site-w2_0_0, W2.0.0). Só claro, como o mockup (e como o app).
  * As classes do site começam com s- para não se misturar com as do app (o CSS é global).
  */
 :root:has(.s-site) {
-  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
 }
@@ -74,7 +72,7 @@ body:has(.s-site) {
 }
 .s-escuro {
   background: var(--grafite);
-  color: #f2f2f2;
+  color: var(--sobre-grafite);
 }
 .s-sobre {
   font-weight: 500;
@@ -102,7 +100,7 @@ body:has(.s-site) {
   font-size: clamp(17px, 1.5vw, 20px);
 }
 .s-escuro .s-lede {
-  color: #bdbdbd;
+  color: var(--sobre-grafite-2);
 }
 
 .s-btn {
@@ -138,13 +136,11 @@ body:has(.s-site) {
   height: 18px;
   flex: none;
 }
-.s-site .s-escuro .s-btn,
-.s-site .s-btn.s-neon {
+.s-site .s-escuro .s-btn {
   background: var(--neon);
   color: var(--grafite-3);
 }
-.s-escuro .s-btn:hover,
-.s-btn.s-neon:hover {
+.s-escuro .s-btn:hover {
   background: #4dff95;
 }
 

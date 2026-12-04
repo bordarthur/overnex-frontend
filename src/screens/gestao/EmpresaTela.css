@@ -133,7 +133,7 @@
 .gst-previa h2 {
   font-size: 13px;
   font-weight: 600;
-  color: #bdbdbd;
+  color: var(--sobre-grafite-2);
   margin-bottom: 10px;
 }
 .gst-previa-grupo {
@@ -269,4 +269,25 @@
     grid-column: 2;
     justify-self: start;
   }
+}
+
+/* grupo das colunas por pessoa (o Cliente usuário): o perfil em cima, as pessoas embaixo */
+.gst-matriz thead th[rowspan] {
+  vertical-align: bottom;
+}
+.gst-matriz thead th.gst-matriz-grupo {
+  border-bottom: 1px solid var(--line-soft);
+}
+.gst-matriz thead th.gst-matriz-pessoa {
+  white-space: normal;
+  min-width: 96px;
+  max-width: 150px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.gst-matriz-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-3);
 }

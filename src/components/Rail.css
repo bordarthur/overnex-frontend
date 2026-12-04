@@ -25,7 +25,7 @@
   height: 25px;
   margin: 0 10px 22px;
   display: block;
-  color: #f2f2f2;
+  color: var(--sobre-grafite);
   flex: none;
 }
 .rail .sym {
@@ -69,7 +69,7 @@
   min-width: 0;
   font: inherit;
   font-size: 13px;
-  color: #f2f2f2;
+  color: var(--sobre-grafite);
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -90,7 +90,7 @@
 }
 .ngroup {
   font-size: 11px;
-  color: #9a9a9a;
+  color: var(--sobre-grafite-3);
   padding: 14px 12px 4px;
   letter-spacing: 0.02em;
 }
@@ -153,18 +153,6 @@
   flex-direction: column;
   gap: 10px;
 }
-.theme {
-  all: unset;
-  cursor: pointer;
-  color: #d6d6d6;
-  font-size: 12px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.theme:focus-visible {
-  outline: 2px solid var(--neon);
-  outline-offset: 2px;
-}
 
 /* usuário logado e Sair */
 .conta {
@@ -194,7 +182,7 @@
 }
 .conta-email {
   font-size: 11.5px;
-  color: #9a9a9a;
+  color: var(--sobre-grafite-3);
 }
 .sair {
   all: unset;

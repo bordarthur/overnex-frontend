@@ -1,9 +1,10 @@
 import type { EstiloLinha, GraficoLinhas } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarEixo, formatarNaDica, margemEixo, useFoco } from './escala';
-import { passoDosRotulos, ticksRedondos } from './geometria';
+import { dominioComTicks, passoDosRotulos } from './geometria';
 import { colocarRotulos } from './rotulosMarcas';
 import { useLargura } from './useLargura';
+import { GradeY } from './GradeY';
 import './charts.css';
 
 const CLASSE_LINHA: Record<EstiloLinha, string> = { principal: '', secundaria: 'l2', pontilhada: 'l3' };
@@ -53,15 +54,7 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
     ...series.flatMap((s) => s.valores.filter((v): v is number => v != null)),
     ...(referencia ? [referencia.valor] : []),
   ];
-  let lo = Math.min(...todos);
-  let hi = Math.max(...todos);
-  if (piso != null) lo = Math.min(lo, piso);
-  const sp = hi - lo || 1;
-  lo -= sp * 0.06;
-  hi += sp * 0.1;
-  const ticks = ticksRedondos(lo, hi, 4);
-  lo = Math.min(lo, ticks[0] ?? lo);
-  hi = Math.max(hi, ticks[ticks.length - 1] ?? hi);
+  const { lo, hi, ticks } = dominioComTicks(todos, { abaixo: 0.06, acima: 0.1, piso: piso ?? undefined });
   const x = (i: number) => P.l + (n === 1 ? iw / 2 : (i * iw) / (n - 1));
   const passo = passoDosRotulos(rotulos, iw, { minimo: 52, peloMenos: 2 });
 
@@ -116,14 +109,7 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
   return (
     <>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria}>
-        {ticks.map((t) => (
-          <g key={t}>
-            <line className="gl" x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} />
-            <text className="ax" x={P.l - 8} y={y(t) + 4} textAnchor="end">
-              {eixo(t)}
-            </text>
-          </g>
-        ))}
+        <GradeY ticks={ticks} y={y} x1={P.l} x2={W - P.r} rotulo={eixo} />
         {rotulos.map((r, i) =>
           i % passo === 0 ? (
             <text key={i} className="ax" x={x(i)} y={H - 8} textAnchor="middle">

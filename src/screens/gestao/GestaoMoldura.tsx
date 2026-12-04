@@ -7,12 +7,10 @@ import { TelaSolta } from '../../app/Guardas';
 import { useTopoAoTrocarDeTela } from '../../app/topo';
 import { useAuth } from '../../auth/auth';
 import { CampoBusca } from '../../components/CampoBusca';
-import { EstadoTela } from '../../components/EstadoTela';
+import { EstadoDaFalha, EstadoTela } from '../../components/EstadoTela';
 import { Logotipo } from '../../components/Marca';
 import type { ClienteDaLista, FiltroUsuarios } from '../../contracts/gestao';
 import { semAcento } from '../../format';
-import { ROTULO_TEMA } from '../../theme/tema';
-import { useTema } from '../../theme/useTema';
 import { FILTRO_TODOS } from './apoio';
 import { NovaEmpresa } from './NovaEmpresa';
 // as tabelas da Gestão usam as classes .tbl e .scroll-x dos painéis
@@ -52,7 +50,6 @@ export function GestaoMoldura() {
 function Dentro() {
   const { dadosFicticios } = useApiClient();
   const { usuario, sair } = useAuth();
-  const { modo, alternar } = useTema();
   const gestao = useGestao();
   const permissoes = gestao.data?.permissoes;
   // a contagem do seletor "Usuários": só pede quem pode abrir a área
@@ -108,9 +105,6 @@ function Dentro() {
           <div className="gst-pe">
             {!emUsuarios && camadas && <p>Camadas na barra: {camadas}.</p>}
             {dadosFicticios && <span>Dados fictícios</span>}
-            <button className="gst-tema" type="button" onClick={alternar}>
-              Tema: {ROTULO_TEMA[modo]}
-            </button>
             <div className="gst-conta">
               {usuario && (
                 <div className="gst-quem">
@@ -126,8 +120,8 @@ function Dentro() {
         </aside>
         <main className="gst-main" id="conteudo" tabIndex={-1}>
           {gestao.isError ? (
-            <EstadoTela
-              tipo={semPermissao(gestao.error) ? 'sem-permissao' : 'erro'}
+            <EstadoDaFalha
+              erro={gestao.error}
               onTentarDeNovo={() => void gestao.refetch()}
               onSair={() => void sair()}
             />

@@ -1,4 +1,4 @@
-import { useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from 'react';
+import { useMemo, useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from 'react';
 import { IconeQuadrante } from '../components/IconeQuadrante';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import type { CartaoBcg, IdQuadranteBcg, PontoBcg } from '../contracts/painel';
@@ -7,6 +7,7 @@ import { formatarEixo } from './escala';
 import { ticksRedondos } from './geometria';
 import { ALTURA_ROTULO, larguraDoNome, posicionarRotulos, type Caixa } from './rotulosPontos';
 import { useLargura } from './useLargura';
+import { GradeY } from './GradeY';
 import './charts.css';
 
 interface Props {
@@ -44,75 +45,16 @@ interface Foco {
 }
 
 function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: number }) {
-  const { eixoX, eixoY, corteX, corteY, quadrantes } = cartao;
+  const { eixoX, eixoY, corteX, corteY } = cartao;
   const [foco, setFoco] = useState<Foco | null>(null);
   const fx = formatarEixo(eixoX);
   const fy = formatarEixo(eixoY);
   const familias = onAbrir != null;
 
-  const W = Math.max(320, largura);
-  const H = W < 560 ? 380 : 440;
-  const P = { l: 52, r: 20, t: 18, b: 44 };
-  const iw = W - P.l - P.r;
-  const ih = H - P.t - P.b;
-
-  // a escala inclui os cortes, com folga para as bolhas não encostarem na borda
-  const xs = [...pontos.map((p) => p.x), corteX.valor];
-  const ys = [...pontos.map((p) => p.y), corteY.valor];
-  let x0 = Math.min(...xs);
-  let x1 = Math.max(...xs);
-  let y0 = Math.min(...ys);
-  let y1 = Math.max(...ys);
-  const px = Math.max(0.6, (x1 - x0) * 0.14);
-  const py = Math.max(3, (y1 - y0) * 0.18);
-  x0 = Math.max(0, x0 - px);
-  x1 += px;
-  y0 = y0 >= 0 ? Math.max(0, y0 - py) : y0 - py;
-  y1 += py;
-  const xt = ticksRedondos(x0, x1, 5).filter((t) => t >= x0 && t <= x1);
-  const yt = ticksRedondos(y0, y1, 4).filter((t) => t >= y0 && t <= y1);
-  const X = (v: number) => P.l + ((v - x0) / (x1 - x0)) * iw;
-  const Y = (v: number) => P.t + ih - ((v - y0) / (y1 - y0)) * ih;
-  const maior = Math.max(...pontos.map((p) => p.tamanho), 1);
-  const R = (t: number) => 6 + (familias ? 19 : 14) * Math.sqrt(Math.max(0, t) / maior);
-  const xm = X(corteX.valor);
-  const ym = Y(corteY.valor);
-
-  // nome e ícone de cada quadrante no canto dele; os nomes das bolhas não passam por cima
-  const cantos = quadrantes.map((q) => {
-    const { direita, cima } = CANTOS[q.id];
-    const x = direita ? W - P.r - 12 : P.l + 12;
-    const y = cima ? P.t + 12 : P.t + ih - 30;
-    const w = ICONE + 6 + q.rotulo.length * 7.4;
-    const caixa: Caixa = { x: direita ? x - w : x, y, w, h: ICONE };
-    return { ...q, x, y, direita, caixa };
-  });
-  // os rótulos das medianas também (Poppins 10,5px, cerca de 5,9px por letra)
-  const larguraMediana = (texto: string) => texto.length * 5.9;
-  // o rótulo da mediana do giro vai à direita do traço; se ali ele encostar no canto da Vaca leiteira
-  // (mediana perto da borda, como num recorte só de Abacaxi), vai para a esquerda
-  const wx = larguraMediana(corteX.rotulo);
-  const cantoDireito = cantos.find((c) => c.id === 'vaca-leiteira')?.caixa;
-  const medXEsquerda = cantoDireito != null && xm + 5 + wx + 6 > cantoDireito.x;
-  const medianas: Caixa[] = [
-    { x: medXEsquerda ? xm - 5 - wx : xm + 5, y: P.t + ih - 6 - 11, w: wx, h: 13 },
-    {
-      x: W - P.r - 4 - larguraMediana(corteY.rotulo),
-      y: ym - 6 - 11,
-      w: larguraMediana(corteY.rotulo),
-      h: 13,
-    },
-  ];
-  const bolhas = pontos.map((p) => ({ x: X(p.x), y: Y(p.y), r: R(p.tamanho) }));
-  const rotulos = posicionarRotulos(
-    pontos
-      .map((p, i) => ({ p, i }))
-      .filter(({ p }) => p.rotular)
-      .sort((a, b) => b.p.tamanho - a.p.tamanho)
-      .map(({ p, i }) => ({ i, largura: larguraDoNome(p.nome) })),
-    bolhas,
-    { x: P.l, y: P.t, w: iw, h: ih },
-    [...cantos.map((c) => c.caixa), ...medianas],
+  // a geometria só muda com os dados e o tamanho: a dica (o foco) não a recalcula
+  const { W, H, P, iw, ih, X, Y, xt, yt, xm, ym, cantos, medXEsquerda, bolhas, rotulos } = useMemo(
+    () => geometria(cartao, pontos, familias, largura),
+    [cartao, pontos, familias, largura],
   );
 
   const mostrar = (ponto: PontoBcg) => (e: MouseEvent<SVGCircleElement>) =>
@@ -161,14 +103,7 @@ function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: 
             width={Math.max(0, W - P.r - xm)}
             height={Math.max(0, P.t + ih - ym)}
           />
-          {yt.map((t) => (
-            <g key={`y${t}`}>
-              <line className="gl" x1={P.l} x2={W - P.r} y1={Y(t)} y2={Y(t)} />
-              <text className="ax" x={P.l - 8} y={Y(t) + 4} textAnchor="end">
-                {fy(t)}
-              </text>
-            </g>
-          ))}
+          <GradeY ticks={yt} y={Y} x1={P.l} x2={W - P.r} rotulo={fy} />
           {xt.map((t) => (
             <text key={`x${t}`} className="ax" x={X(t)} y={H - 24} textAnchor="middle">
               {fx(t)}
@@ -263,4 +198,74 @@ function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: 
       </Tooltip>
     </>
   );
+}
+
+/** Escalas, ticks, os cantos dos quadrantes, as medianas e onde fica o nome de cada bolha. */
+function geometria(cartao: Props['cartao'], pontos: PontoBcg[], familias: boolean, largura: number) {
+  const { corteX, corteY, quadrantes } = cartao;
+  const W = Math.max(320, largura);
+  const H = W < 560 ? 380 : 440;
+  const P = { l: 52, r: 20, t: 18, b: 44 };
+  const iw = W - P.l - P.r;
+  const ih = H - P.t - P.b;
+
+  // a escala inclui os cortes, com folga para as bolhas não encostarem na borda
+  const xs = [...pontos.map((p) => p.x), corteX.valor];
+  const ys = [...pontos.map((p) => p.y), corteY.valor];
+  let x0 = Math.min(...xs);
+  let x1 = Math.max(...xs);
+  let y0 = Math.min(...ys);
+  let y1 = Math.max(...ys);
+  const px = Math.max(0.6, (x1 - x0) * 0.14);
+  const py = Math.max(3, (y1 - y0) * 0.18);
+  x0 = Math.max(0, x0 - px);
+  x1 += px;
+  y0 = y0 >= 0 ? Math.max(0, y0 - py) : y0 - py;
+  y1 += py;
+  const xt = ticksRedondos(x0, x1, 5).filter((t) => t >= x0 && t <= x1);
+  const yt = ticksRedondos(y0, y1, 4).filter((t) => t >= y0 && t <= y1);
+  const X = (v: number) => P.l + ((v - x0) / (x1 - x0)) * iw;
+  const Y = (v: number) => P.t + ih - ((v - y0) / (y1 - y0)) * ih;
+  const maior = Math.max(...pontos.map((p) => p.tamanho), 1);
+  const R = (t: number) => 6 + (familias ? 19 : 14) * Math.sqrt(Math.max(0, t) / maior);
+  const xm = X(corteX.valor);
+  const ym = Y(corteY.valor);
+
+  // nome e ícone de cada quadrante no canto dele; os nomes das bolhas não passam por cima
+  const cantos = quadrantes.map((q) => {
+    const { direita, cima } = CANTOS[q.id];
+    const x = direita ? W - P.r - 12 : P.l + 12;
+    const y = cima ? P.t + 12 : P.t + ih - 30;
+    const w = ICONE + 6 + q.rotulo.length * 7.4;
+    const caixa: Caixa = { x: direita ? x - w : x, y, w, h: ICONE };
+    return { ...q, x, y, direita, caixa };
+  });
+  // os rótulos das medianas também (Poppins 10,5px, cerca de 5,9px por letra)
+  const larguraMediana = (texto: string) => texto.length * 5.9;
+  // o rótulo da mediana do giro vai à direita do traço; se ali ele encostar no canto da Vaca leiteira
+  // (mediana perto da borda, como num recorte só de Abacaxi), vai para a esquerda
+  const wx = larguraMediana(corteX.rotulo);
+  const cantoDireito = cantos.find((c) => c.id === 'vaca-leiteira')?.caixa;
+  const medXEsquerda = cantoDireito != null && xm + 5 + wx + 6 > cantoDireito.x;
+  const medianas: Caixa[] = [
+    { x: medXEsquerda ? xm - 5 - wx : xm + 5, y: P.t + ih - 6 - 11, w: wx, h: 13 },
+    {
+      x: W - P.r - 4 - larguraMediana(corteY.rotulo),
+      y: ym - 6 - 11,
+      w: larguraMediana(corteY.rotulo),
+      h: 13,
+    },
+  ];
+  const bolhas = pontos.map((p) => ({ x: X(p.x), y: Y(p.y), r: R(p.tamanho) }));
+  const rotulos = posicionarRotulos(
+    pontos
+      .map((p, i) => ({ p, i }))
+      .filter(({ p }) => p.rotular)
+      .sort((a, b) => b.p.tamanho - a.p.tamanho)
+      .map(({ p, i }) => ({ i, largura: larguraDoNome(p.nome) })),
+    bolhas,
+    { x: P.l, y: P.t, w: iw, h: ih },
+    [...cantos.map((c) => c.caixa), ...medianas],
+  );
+  return { W, H, P, iw, ih, X, Y, xt, yt, xm, ym, cantos, medXEsquerda, bolhas, rotulos };
 }

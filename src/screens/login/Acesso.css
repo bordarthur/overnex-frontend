@@ -1,5 +1,4 @@
-/* Telas de acesso, do mockup Login M2.0.0, com os tokens do projeto.
-   O botão principal é grafite no claro e quase branco no escuro (como no mockup). */
+/* Telas de acesso, do mockup Login M2.0.0, com os tokens do projeto. O botão principal é grafite. */
 .acesso {
   --acesso-btn: var(--grafite);
   --acesso-btn-hover: #1f1f1f;
@@ -9,18 +8,6 @@
   min-height: 100vh;
   min-height: 100dvh;
   font-size: 15px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .acesso {
-    --acesso-btn: #f2f2f2;
-    --acesso-btn-hover: #fff;
-    --acesso-btn-texto: #1b1b1b;
-  }
-}
-:root[data-theme='dark'] .acesso {
-  --acesso-btn: #f2f2f2;
-  --acesso-btn-hover: #fff;
-  --acesso-btn-texto: #1b1b1b;
 }
 
 /* coluna da marca */
@@ -32,13 +19,13 @@
   justify-content: space-between;
   padding: 44px 56px;
   background: var(--grafite);
-  color: #f2f2f2;
+  color: var(--sobre-grafite);
 }
 .acesso-logo {
   display: block;
   width: 148px;
   height: 24px;
-  color: #f2f2f2;
+  color: var(--sobre-grafite);
 }
 .acesso-claim,
 .acesso-rodape {
@@ -65,7 +52,7 @@
   display: flex;
   gap: 24px;
   font-size: 12.5px;
-  color: #9a9a9a;
+  color: var(--sobre-grafite-3);
 }
 
 /* ilustração */

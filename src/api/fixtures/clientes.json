@@ -1110,7 +1110,8 @@
             }
           ]
         }
-      ]
+      ],
+      "ordenar": false
     },
     {
       "id": "itens-atendimento",
