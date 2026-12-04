@@ -59,7 +59,7 @@
 }
 .s-ff-grafico .s-real {
   fill: none;
-  stroke: #f2f2f2;
+  stroke: var(--sobre-grafite);
   stroke-width: 3;
   stroke-linejoin: round;
 }
@@ -83,7 +83,7 @@
   transition: fill 0.4s;
 }
 .s-ff-grafico .s-agora {
-  fill: #f2f2f2;
+  fill: var(--sobre-grafite);
 }
 
 .s-ff-controle {
@@ -94,14 +94,14 @@
 }
 .s-ff-controle label {
   font-size: 14px;
-  color: #bdbdbd;
+  color: var(--sobre-grafite-2);
   white-space: nowrap;
 }
 .s-ff-controle output {
   font-family: 'Saira', sans-serif;
   font-weight: 800;
   font-size: 18px;
-  color: #f2f2f2;
+  color: var(--sobre-grafite);
   min-width: 7.5ch;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -118,7 +118,7 @@
 .s-ff-trilho::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #f2f2f2 var(--p, 50%), #4a4a4a var(--p, 50%));
+  background: linear-gradient(90deg, var(--sobre-grafite) var(--p, 50%), #4a4a4a var(--p, 50%));
 }
 .s-ff-trilho::-moz-range-track {
   height: 4px;
@@ -128,7 +128,7 @@
 .s-ff-trilho::-moz-range-progress {
   height: 4px;
   border-radius: 2px;
-  background: #f2f2f2;
+  background: var(--sobre-grafite);
 }
 .s-ff-trilho::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -216,7 +216,7 @@
 .s-ff-legenda {
   margin-top: 20px;
   font-size: 14px;
-  color: #9a9a9a;
+  color: var(--sobre-grafite-3);
 }
 @media (max-width: 960px) {
   .s-ff-quadro {

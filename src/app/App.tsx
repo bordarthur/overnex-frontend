@@ -1,13 +1,12 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
 import { EstadoTela } from '../components/EstadoTela';
 import { DefinirSenhaTela } from '../screens/login/DefinirSenhaTela';
 import { EsqueciSenhaTela } from '../screens/login/EsqueciSenhaTela';
 import { LoginTela } from '../screens/login/LoginTela';
-import { PainelTela } from '../screens/paineis/PainelTela';
-import { VisaoGeralTela } from '../screens/visao-geral/VisaoGeralTela';
 import { Inicio, InicioDaEmpresa, RotaProtegida, SoAnonimo, TelaSolta } from './Guardas';
 import { Moldura } from './Moldura';
+import { adiantarTelas, PainelTela, VisaoGeralTela } from './telas';
 
 // A Gestão é só do Admin BORD: o código dela fica num arquivo à parte, que os clientes não baixam.
 const Gestao = lazy(() => import('../screens/gestao/Gestao'));
@@ -19,6 +18,8 @@ const carregando = (
 );
 
 export function App() {
+  // as telas da empresa vêm à parte (telas.ts): pedidas já, sem atrasar o login nem a entrada
+  useEffect(adiantarTelas, []);
   return (
     <Routes>
       <Route element={<SoAnonimo />}>

@@ -1,16 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { criarMockClient } from '../../api/mockClient';
-import { renderizarApp } from '../../test/renderizar';
+import type { ApiClient } from '../../api/client';
+import { abrirTela, nomesDoMenu } from '../../test/renderizar';
 
 // O Compra × preço (CMP-02) usa a fixture do mockup M3.2.0 (04-compra-preco): 6 seções e 16 itens no
 // seletor, e 16 de 412 itens na lista (10 de início), cada um com o histórico e os fornecedores.
-const abrir = (rota = '/demo/compra-preco', api = criarMockClient({ atrasoMs: 0 })) => ({
-  api,
-  user: userEvent.setup(),
-  ...renderizarApp(rota, undefined, api),
-});
+const abrir = (rota = '/demo/compra-preco', api?: ApiClient) => abrirTela(rota, api);
 const precoCusto = () => screen.getByRole('article', { name: /Preço e custo, mês a mês/ });
 const itens = () => screen.getByRole('article', { name: /Onde a margem caiu/ });
 
@@ -19,9 +14,7 @@ describe('Compra × preço', () => {
     abrir();
     expect(await screen.findByRole('heading', { level: 1, name: 'Compra × preço' })).toBeInTheDocument();
     await screen.findByRole('heading', { level: 2, name: /Preço e custo/ });
-    const menu = within(screen.getByRole('navigation', { name: 'Painéis' }))
-      .getAllByRole('link')
-      .map((a) => a.textContent);
+    const menu = nomesDoMenu();
     expect(menu.indexOf('Compra × preço')).toBe(menu.indexOf('Compras') + 1);
     expect(within(precoCusto()).getByRole('img', { name: /Preço e custo, mês a mês/ })).toBeInTheDocument();
     // a legenda vem da API

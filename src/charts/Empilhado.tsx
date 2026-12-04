@@ -1,8 +1,10 @@
+import { Legenda } from '../components/Legenda';
 import type { GraficoEmpilhado } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarEixo, formatarNaDica, useFoco } from './escala';
 import { passoDosRotulos, ticksRedondos } from './geometria';
 import { useLargura } from './useLargura';
+import { GradeY } from './GradeY';
 import './charts.css';
 
 // Paleta categórica do mockup (--c0 a --c6), na ordem das séries; a de atraso tem 5 tons.
@@ -25,14 +27,13 @@ export function Empilhado(props: Props) {
   const [ref, largura] = useLargura<HTMLDivElement>();
   return (
     <>
-      <div className="legend legend-grafico">
-        {props.grafico.series.map((s, j) => (
-          <span key={s.nome}>
-            <i className={`sq ${corDaSerie(props.grafico, j)}`} aria-hidden="true" />
-            {s.nome}
-          </span>
-        ))}
-      </div>
+      <Legenda
+        className="legend-grafico"
+        itens={props.grafico.series.map((s, j) => ({
+          marca: `sq ${corDaSerie(props.grafico, j)}`,
+          nome: s.nome,
+        }))}
+      />
       <div className="chart" ref={ref}>
         {largura > 0 && props.grafico.rotulos.length > 0 && <Desenho {...props} largura={largura} />}
       </div>
@@ -66,14 +67,7 @@ function Desenho({ grafico, aria, altura = 240, largura }: Props & { largura: nu
   return (
     <>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria}>
-        {ticks.map((t) => (
-          <g key={t}>
-            <line className="gl" x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} />
-            <text className="ax" x={P.l - 8} y={y(t) + 4} textAnchor="end">
-              {eixo(t)}
-            </text>
-          </g>
-        ))}
+        <GradeY ticks={ticks} y={y} x1={P.l} x2={W - P.r} rotulo={eixo} />
         {rotulos.map((r, i) => {
           const x0 = P.l + slot * i + (slot - bw) / 2;
           let acc = 0;

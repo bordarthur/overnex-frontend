@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fixtureSessao, fixturesPainel, fixtureVisaoGeral } from './mockClient';
+import { fixtureSessao } from '../test/fixtures/sessao';
+import { fixturesPainel, fixtureVisaoGeral } from './mockClient';
 import { ApiErro, semPermissao, textoDaRecusa } from './client';
 import { criarHttpClient } from './httpClient';
 

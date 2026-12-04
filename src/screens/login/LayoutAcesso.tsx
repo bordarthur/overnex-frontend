@@ -1,4 +1,5 @@
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { useTituloDaAba } from '../../app/tituloDaAba';
 import { Link } from 'react-router';
 import { Logotipo } from '../../components/Marca';
 import { Feixe } from './Feixe';
@@ -19,9 +20,7 @@ interface PropsLayoutAcesso {
  * a tela à direita. No celular, a marca vira uma faixa no topo.
  */
 export function LayoutAcesso({ titulo, subtitulo, marca, children }: PropsLayoutAcesso) {
-  useEffect(() => {
-    document.title = `Overnex · ${titulo}`;
-  }, [titulo]);
+  useTituloDaAba(titulo);
 
   return (
     <div className="acesso">

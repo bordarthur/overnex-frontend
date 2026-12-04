@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Outlet, useMatch } from 'react-router';
 import { useAdiantarAoEntrar } from '../api/adiantar';
 import { semPermissao, useApiClient } from '../api/client';
@@ -38,7 +39,11 @@ export function Moldura() {
     ? telas.filter((codigo) => telaNosNegocios(codigo, negocios.arvore, negocios.marcadas))
     : telas;
   const busca = negocios.param ? `?${PARAM_UNIDADES}=${negocios.param}` : '';
-  useAdiantarAoEntrar(clienteSlug, sessao.isSuccess && telas.includes(CODIGO_DA_TELA['visao-geral']));
+  useAdiantarAoEntrar(
+    clienteSlug,
+    negocios.param,
+    sessao.isSuccess && telas.includes(CODIGO_DA_TELA['visao-geral']),
+  );
 
   return (
     <>
@@ -59,8 +64,11 @@ export function Moldura() {
           {empresaNegada || telaNegada ? (
             <EstadoTela tipo="sem-permissao" onSair={() => void sair()} />
           ) : (
-            // key: trocar de empresa monta a tela de novo, sem os filtros (mês, CNPJ) da anterior
-            <Outlet key={clienteSlug} />
+            // key: trocar de empresa monta a tela de novo, sem os filtros (mês, CNPJ) da anterior;
+            // Suspense: as telas vêm num arquivo à parte (telas.ts)
+            <Suspense fallback={<EstadoTela tipo="carregando" />}>
+              <Outlet key={clienteSlug} />
+            </Suspense>
           )}
         </main>
       </div>

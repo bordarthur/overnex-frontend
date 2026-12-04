@@ -98,6 +98,25 @@ describe('bandeja Negócios', () => {
     expect(botao()).toHaveTextContent('Leão + Usaflex');
   });
 
+  it('com a escolha na URL, a Visão geral só é pedida com ela, e a adiantada ao entrar é a mesma da tela', async () => {
+    const api = criarMockClient({ atrasoMs: 0, persona: 'admin' });
+    const consultar = vi.spyOn(api, 'obterVisaoGeral');
+    abrir(`${LEAO}?unidades=${id(1)},${id(2)}`, api);
+    await screen.findByRole('heading', { level: 3, name: 'Vendas' });
+    // nada sai antes da sessão com todas as unidades, e o mês padrão sai uma vez só (tela e adiantado)
+    for (const [, filtros] of consultar.mock.calls) expect(filtros?.unidades).toBeTruthy();
+    expect(consultar.mock.calls.filter(([, filtros]) => !filtros?.mes)).toHaveLength(1);
+  });
+
+  it('com a escolha na URL, o painel só é pedido com ela', async () => {
+    const api = criarMockClient({ atrasoMs: 0, persona: 'admin' });
+    const consultar = vi.spyOn(api, 'obterPainel');
+    abrir(`/leao-de-ouro/vendas?unidades=${id(1)},${id(2)}`, api);
+    await screen.findAllByRole('article');
+    expect(consultar).toHaveBeenCalled();
+    for (const [, , filtros] of consultar.mock.calls) expect(filtros?.unidades).toBeTruthy();
+  });
+
   it('pelo menos uma unidade fica marcada', async () => {
     const user = userEvent.setup();
     abrir(`${LEAO}?unidades=${id(1)},${id(2)}`);

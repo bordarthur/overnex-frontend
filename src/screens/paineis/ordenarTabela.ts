@@ -50,12 +50,16 @@ export function colunaOrdena(celulas: (Celula | undefined)[]): boolean {
   return celulas.filter((c) => chaveDaCelula(c, daApi) !== undefined).length >= 2;
 }
 
+// Criado uma vez: o localeCompare com opções monta um comparador a cada chamada, e a ordenação chama
+// milhares de vezes numa tabela grande.
+const textos = new Intl.Collator('pt-BR', { numeric: true, sensitivity: 'base' });
+
 function comparar(x: ChaveOrdem, y: ChaveOrdem): number {
   if (typeof x === 'number' && typeof y === 'number') return x - y;
   // número antes de texto; textos em ordem alfabética, com "Loja 2" antes de "Loja 10"
   if (typeof x === 'number') return -1;
   if (typeof y === 'number') return 1;
-  return x.localeCompare(y, 'pt-BR', { numeric: true, sensitivity: 'base' });
+  return textos.compare(x, y);
 }
 
 /**

@@ -9,14 +9,9 @@ export function IconeWhatsApp() {
 }
 
 /** "Agendar uma demonstração": abre a conversa no WhatsApp. */
-export function BotaoDemo({ texto = CONTEUDO.chamada, neon = false }: { texto?: string; neon?: boolean }) {
+export function BotaoDemo({ texto = CONTEUDO.chamada }: { texto?: string }) {
   return (
-    <a
-      className={neon ? 's-btn s-neon' : 's-btn'}
-      href={linkWhatsApp(CONTEUDO)}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a className="s-btn" href={linkWhatsApp(CONTEUDO)} target="_blank" rel="noopener noreferrer">
       <IconeWhatsApp />
       {texto}
     </a>

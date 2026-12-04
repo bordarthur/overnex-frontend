@@ -2,10 +2,9 @@
    Status usa só --ok, --warn e --crit (e variações); as cores da marca (--neon, --verde) nunca indicam status.
    Fora de status, as cores seguem o mockup (decisão de 09/11/2026): séries em --c4 (azul) e --c6 (laranja),
    chave ligada em --verde, a receber e a pagar em --fluxo-entra e --fluxo-sai.
-   .tema-claro: o tema claro dentro de um elemento, mesmo com o app no escuro (o site institucional). */
+   Só o tema claro, por enquanto (decisão de 04/12/2026): o escuro saiu, com o botão "Tema". */
 
-:root,
-.tema-claro {
+:root {
   color-scheme: light;
   /* marca */
   --grafite: #2f2f2f;
@@ -32,9 +31,14 @@
   --warn-mark: #d98a00;
   --crit: #b3342a;
   --crit-bg: #f8e3e0;
-  /* segundo grupo de camadas da Gestão (roxo do mockup Gestão M2.1.0): categoria, não status */
+  /* segunda etiqueta de nível dos painéis na Gestão (roxo do mockup Gestão M2.1.0): categoria, não status */
   --dir: #5b3fa8;
   --dir-bg: #ece6fa;
+  /* texto sobre o grafite (barra lateral, dica, linha final da DRE, faixas escuras do site), do mais
+     forte ao mais apagado */
+  --sobre-grafite: #f2f2f2;
+  --sobre-grafite-2: #bdbdbd;
+  --sobre-grafite-3: #9a9a9a;
   /* séries */
   --series: #2f2f2f;
   --series-2: #9a9a9a;
@@ -53,13 +57,9 @@
   --fluxo-entra-texto: #2a6fb0;
   --fluxo-sai-texto: #b3342a;
   /* faixas */
-  --band: rgba(42, 111, 176, 0.08);
-  --negfill: rgba(179, 52, 42, 0.14);
   --areafill: rgba(47, 47, 47, 0.05);
   --rangefill: rgba(47, 47, 47, 0.07);
   --bok: rgba(42, 111, 176, 0.2);
-  --bwarn: rgba(217, 138, 0, 0.26);
-  --bcrit: rgba(179, 52, 42, 0.2);
   /* quadrantes da Matriz BCG (mockup M3.1.0): categoria, não status; os tons do mockup */
   --bcg-estrela: #2a6fb0;
   --bcg-vaca: #5e5e5e;
@@ -71,108 +71,6 @@
   --sc-wire: #cacaca;
   --sc-ghost: #c4c4c4;
   --sc-badge: #2f2f2f;
-  /* links verdes (no escuro o mockup clareia para #5FD18E) */
+  /* links verdes */
   --link: var(--verde-texto);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --bg: #1c1c1c;
-    --surface: #252525;
-    --surface-2: #2f2f2f;
-    --line: #3a3a3a;
-    --line-soft: #333;
-    --ink: #ededed;
-    --ink-2: #bdbdbd;
-    --ink-3: #a0a0a0;
-    --ok: #7ab3ea;
-    --ok-bg: #1e2b38;
-    --warn: #f0ae4a;
-    --warn-bg: #3a2d17;
-    --warn-mark: #f0ae4a;
-    --crit: #f48a7e;
-    --crit-bg: #3d2420;
-    --dir: #c9b8f5;
-    --dir-bg: #3a2f59;
-    --series: #ededed;
-    --series-2: #8e8e8e;
-    --series-3: #5a5a5a;
-    --c0: #ededed;
-    --c1: #bdbdbd;
-    --c2: #8e8e8e;
-    --c3: #5e5e5e;
-    --c4: #7ab3ea;
-    --c5: #3f6f9c;
-    --c6: #f0ae4a;
-    --fluxo-entra-texto: #7ab3ea;
-    --fluxo-sai-texto: #f48a7e;
-    --band: rgba(122, 179, 234, 0.1);
-    --negfill: rgba(244, 138, 126, 0.18);
-    --areafill: rgba(237, 237, 237, 0.05);
-    --rangefill: rgba(237, 237, 237, 0.08);
-    --bok: rgba(122, 179, 234, 0.24);
-    --bwarn: rgba(240, 174, 74, 0.26);
-    --bcrit: rgba(244, 138, 126, 0.24);
-    --link: #5fd18e;
-    --sc-tray: #222;
-    --sc-tile: #2e2e2e;
-    --sc-wire: #4c4c4c;
-    --sc-ghost: #4f4f4f;
-    --sc-badge: #111;
-    --bcg-estrela: #7ab3ea;
-    --bcg-vaca: #bdbdbd;
-    --bcg-interrogacao: #f0ae4a;
-    --bcg-abacaxi: #f48a7e;
-  }
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #1c1c1c;
-  --surface: #252525;
-  --surface-2: #2f2f2f;
-  --line: #3a3a3a;
-  --line-soft: #333;
-  --ink: #ededed;
-  --ink-2: #bdbdbd;
-  --ink-3: #a0a0a0;
-  --ok: #7ab3ea;
-  --ok-bg: #1e2b38;
-  --warn: #f0ae4a;
-  --warn-bg: #3a2d17;
-  --warn-mark: #f0ae4a;
-  --crit: #f48a7e;
-  --crit-bg: #3d2420;
-  --dir: #c9b8f5;
-  --dir-bg: #3a2f59;
-  --series: #ededed;
-  --series-2: #8e8e8e;
-  --series-3: #5a5a5a;
-  --c0: #ededed;
-  --c1: #bdbdbd;
-  --c2: #8e8e8e;
-  --c3: #5e5e5e;
-  --c4: #7ab3ea;
-  --c5: #3f6f9c;
-  --c6: #f0ae4a;
-  --fluxo-entra-texto: #7ab3ea;
-  --fluxo-sai-texto: #f48a7e;
-  --band: rgba(122, 179, 234, 0.1);
-  --negfill: rgba(244, 138, 126, 0.18);
-  --areafill: rgba(237, 237, 237, 0.05);
-  --rangefill: rgba(237, 237, 237, 0.08);
-  --bok: rgba(122, 179, 234, 0.24);
-  --bwarn: rgba(240, 174, 74, 0.26);
-  --bcrit: rgba(244, 138, 126, 0.24);
-  --link: #5fd18e;
-  --sc-tray: #222;
-  --sc-tile: #2e2e2e;
-  --sc-wire: #4c4c4c;
-  --sc-ghost: #4f4f4f;
-  --sc-badge: #111;
-  --bcg-estrela: #7ab3ea;
-  --bcg-vaca: #bdbdbd;
-  --bcg-interrogacao: #f0ae4a;
-  --bcg-abacaxi: #f48a7e;
 }

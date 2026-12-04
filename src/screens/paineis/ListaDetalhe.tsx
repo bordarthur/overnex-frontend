@@ -5,12 +5,11 @@ import type { CartaoListaDetalhe } from '../../contracts/painel';
 import { formatarExibicao } from '../../format';
 import { CaixaCartao } from './CaixaCartao';
 import { ConteudoCelula } from './Celula';
-import { classeCelula } from './classeCelula';
+import { classeCelula, classeColuna } from './classeCelula';
 import { colunaOrdena, ordenarPor, proximaOrdem, type OrdemTabela } from './ordenarTabela';
+import { CabecalhoOrdenavel } from './partesTabela';
 import './TabelaCartao.css';
 import './ListaDetalhe.css';
-
-const ALINHAR = { esquerda: 'l', direita: '', centro: 'c' } as const;
 
 /**
  * Lista em que cada linha abre o próprio gráfico ao lado (produtividade por setor). O cabeçalho ordena
@@ -26,11 +25,7 @@ export function ListaDetalhe({ cartao }: { cartao: CartaoListaDetalhe }) {
     : cartao.itens;
   // sem escolha, o primeiro da API (não muda ao ordenar)
   const atual = cartao.itens.find((it) => it.id === escolhido) ?? cartao.itens[0];
-  const classeColuna = (i: number) => {
-    const c = colunas[i];
-    const alinhar = c?.alinhar ?? (i === 0 ? 'esquerda' : 'direita');
-    return [ALINHAR[alinhar], c?.ocultarNoCelular ? 'so-largo' : ''].filter(Boolean).join(' ');
-  };
+  const classeDa = (i: number) => classeColuna(colunas[i], i);
   // a última coluna é a da tendência
   const colTendencia = colunas.length - 1;
   const ordena = (i: number) =>
@@ -43,35 +38,12 @@ export function ListaDetalhe({ cartao }: { cartao: CartaoListaDetalhe }) {
       <div className="duo">
         <div className="scroll-x">
           <table className="tbl tbl-compacta lista-detalhe">
-            <thead>
-              <tr>
-                {colunas.map((c, i) => (
-                  <th
-                    key={i}
-                    className={classeColuna(i)}
-                    scope="col"
-                    aria-sort={
-                      ordem?.coluna === i ? (ordem.crescente ? 'ascending' : 'descending') : undefined
-                    }
-                  >
-                    {ordena(i) ? (
-                      <button
-                        type="button"
-                        className="tbl-ordena"
-                        onClick={() => setOrdem((atual) => proximaOrdem(atual, i, celulasDa(i)))}
-                      >
-                        {c.rotulo}
-                        <span className="tbl-seta" aria-hidden="true">
-                          {ordem?.coluna === i ? (ordem.crescente ? '↑' : '↓') : ''}
-                        </span>
-                      </button>
-                    ) : (
-                      c.rotulo
-                    )}
-                  </th>
-                ))}
-              </tr>
-            </thead>
+            <CabecalhoOrdenavel
+              colunas={colunas}
+              ordem={ordem}
+              ordena={ordena}
+              onOrdenar={(i) => setOrdem((atual) => proximaOrdem(atual, i, celulasDa(i)))}
+            />
             <tbody>
               {itens.map((it) => {
                 const [primeira, ...outras] = it.celulas;
@@ -85,21 +57,20 @@ export function ListaDetalhe({ cartao }: { cartao: CartaoListaDetalhe }) {
                   >
                     <th
                       scope="row"
-                      className={[classeColuna(0), primeira ? classeCelula(primeira) : ''].join(' ')}
+                      className={[classeDa(0), primeira ? classeCelula(primeira) : '']
+                        .filter(Boolean)
+                        .join(' ')}
                     >
                       <button type="button" className="prow-btn" aria-pressed={marcado}>
                         {primeira?.valor != null ? formatarExibicao(primeira.valor) : ''}
                       </button>
                     </th>
                     {outras.map((c, j) => (
-                      <td
-                        key={j}
-                        className={[classeColuna(j + 1), classeCelula(c)].filter(Boolean).join(' ')}
-                      >
+                      <td key={j} className={[classeDa(j + 1), classeCelula(c)].filter(Boolean).join(' ')}>
                         <ConteudoCelula celula={c} />
                       </td>
                     ))}
-                    <td className={classeColuna(colTendencia)}>
+                    <td className={classeDa(colTendencia)}>
                       <Faisca
                         realizado={it.tendencia.realizado}
                         comparacao={it.tendencia.comparacao}

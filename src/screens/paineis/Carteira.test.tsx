@@ -1,18 +1,14 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import type { ApiClient } from '../../api/client';
 import { criarMockClient, fixturesPainel } from '../../api/mockClient';
 import type { CartaoLista, PainelPayload } from '../../contracts/painel';
-import { renderizarApp } from '../../test/renderizar';
+import { abrirTela, cartao, nomesDoMenu, renderizarApp } from '../../test/renderizar';
 
 // A Carteira de clientes (COM-04) usa a fixture do mockup M3.2.0 (01-carteira): 2.180 clientes, 24 na
 // lista por segmento (4 Campeões) e 11 sem comprar, cada um com as compras de 12 meses.
-const abrir = (rota = '/demo/carteira', api = criarMockClient({ atrasoMs: 0 })) => ({
-  api,
-  user: userEvent.setup(),
-  ...renderizarApp(rota, undefined, api),
-});
-const cartao = (nome: RegExp) => screen.getByRole('article', { name: nome });
+const abrir = (rota = '/demo/carteira', api?: ApiClient) => abrirTela(rota, api);
 const matriz = () => cartao(/Matriz RFV/);
 const porSegmento = () => cartao(/Clientes por segmento/);
 const semComprar = () => cartao(/Clientes sem comprar/);
@@ -33,9 +29,7 @@ describe('Carteira de clientes', () => {
     expect(screen.getByText(/Análises cliente a cliente/)).toBeInTheDocument();
     for (const k of ['Clientes ativos', 'Valiosos em risco', 'Hibernando ou perdidos'])
       expect(screen.getByText(k)).toBeInTheDocument();
-    const menu = within(screen.getByRole('navigation', { name: 'Painéis' }))
-      .getAllByRole('link')
-      .map((a) => a.textContent);
+    const menu = nomesDoMenu();
     expect(menu.indexOf('Carteira de clientes')).toBe(menu.indexOf('Clientes') + 1);
     // o gráfico novo de quem entrou e saiu
     expect(within(cartao(/Entraram e saíram/)).getByRole('img')).toBeInTheDocument();
@@ -192,5 +186,43 @@ describe('Carteira de clientes: o que a API manda diferente da fixture (resposta
     // o cliente sem vendedor só aparece em "Todos os vendedores"
     await user.selectOptions(within(lista).getByRole('combobox', { name: 'Vendedor' }), 'Ana');
     expect(within(lista).queryByText(/^Atacadão Nordeste/)).toBeNull();
+  });
+});
+
+describe('Carteira de clientes: o cabeçalho é o das outras tabelas', () => {
+  it('nome com número em ordem natural ("Loja 2" antes de "Loja 10"), e a seta só na coluna escolhida', async () => {
+    const base = fixturesPainel.carteira;
+    const nomes = ['Loja 10', 'Loja 2', 'Loja 1'];
+    const payload: PainelPayload = {
+      ...base,
+      cartoes: base.cartoes.map((c): typeof c => {
+        if (c.id !== 'clientes-segmento') return c;
+        const lista = c as CartaoLista;
+        return {
+          ...lista,
+          ordenacao: null,
+          colunas: lista.colunas.map((col, j) => (j === 0 ? { ...col, ordenavel: true } : col)),
+          linhas: lista.linhas.slice(0, 3).map((l, i) => ({
+            ...l,
+            celulas: l.celulas.map((cel, j) => (j === 0 ? { valor: nomes[i]!, ordem: nomes[i]! } : cel)),
+          })),
+        };
+      }),
+    };
+    const { user } = abrir(
+      '/demo/carteira',
+      criarMockClient({ atrasoMs: 0, paineis: { ...fixturesPainel, carteira: payload } }),
+    );
+    await screen.findByRole('heading', { level: 2, name: /Clientes por segmento/ });
+    const lista = porSegmento();
+    expect(clientes(lista)).toEqual(nomes);
+
+    const [primeira, ...outras] = within(lista).getAllByRole('columnheader');
+    await user.click(within(primeira!).getByRole('button'));
+    expect(primeira).toHaveAttribute('aria-sort', 'ascending');
+    expect(clientes(lista)).toEqual(['Loja 1', 'Loja 2', 'Loja 10']);
+    // a seta do sentido só na escolhida; nas outras, só ao passar o mouse (CSS)
+    expect(primeira!.querySelector('.tbl-seta')).toHaveTextContent('↑');
+    for (const th of outras) expect(th.querySelector('.tbl-seta')?.textContent ?? '').toBe('');
   });
 });

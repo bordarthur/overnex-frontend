@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import type { TelaPainel } from '../contracts/painel';
-import { semPermissao, useApiClient, type FiltrosPainel } from './client';
+import { chaveDosFiltros, tentarDeNovo, useApiClient, type FiltrosPainel } from './client';
 import { useClienteSlug } from './useClienteSlug';
 
 // Dado nominal (salário por pessoa) fica pouco na memória: desligar a chave apaga na hora (esquecer),
@@ -16,7 +16,7 @@ export function useNomes(tela: TelaPainel, cartao: string, filtros: FiltrosPaine
   const api = useApiClient();
   const queryClient = useQueryClient();
   const cliente = useClienteSlug();
-  const chave = Object.entries(filtros).sort(([a], [b]) => a.localeCompare(b));
+  const chave = chaveDosFiltros(filtros);
   const consulta = useQuery({
     queryKey: ['nomes', cliente, tela, cartao, chave],
     queryFn: ({ signal }) => api.obterNomes(cliente, tela, cartao, filtros, { signal }),
@@ -24,7 +24,7 @@ export function useNomes(tela: TelaPainel, cartao: string, filtros: FiltrosPaine
     // pede de novo a cada vez que a chave é ligada: o acesso pode ter mudado
     staleTime: 0,
     gcTime: GUARDAR_MS,
-    retry: (falhas, erro) => !semPermissao(erro) && falhas < 2,
+    retry: tentarDeNovo(),
   });
   const esquecer = useCallback(
     () => queryClient.removeQueries({ queryKey: ['nomes', cliente, tela, cartao] }),

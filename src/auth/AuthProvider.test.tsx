@@ -1,46 +1,14 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, render, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { act, screen, waitFor } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import type { SessaoAuth } from '../contracts/auth';
-import { useAuth, type Auth } from './auth';
+import { clienteAuthFalso, montarAuth, sessaoFalsa } from '../test/authFalso';
 import type { AuthClient } from './authClient';
-import { AuthProvider } from './AuthProvider';
 import { destinoSeguro } from './destino';
 
-const sessao = (token: string, validaPorMs = 60 * 60_000): SessaoAuth => ({
-  accessToken: token,
-  expiraEm: new Date(Date.now() + validaPorMs).toISOString(),
-  usuario: { nome: 'Ana', email: 'ana@cliente.com.br' },
-  inatividadeSegundos: 4 * 3600,
-});
-
-function clienteFalso(inicial: SessaoAuth | null) {
-  return {
-    entrar: vi.fn<AuthClient['entrar']>(async () => sessao('entrou')),
-    renovar: vi.fn<AuthClient['renovar']>(async () => inicial),
-    sair: vi.fn<AuthClient['sair']>(async () => {}),
-    esqueciSenha: vi.fn<AuthClient['esqueciSenha']>(async () => {}),
-    definirSenha: vi.fn<AuthClient['definirSenha']>(async () => sessao('definiu')),
-  } satisfies AuthClient;
-}
-
-function montar(client: AuthClient) {
-  const queryClient = new QueryClient();
-  queryClient.setQueryData(['sessao'], { qualquer: true });
-  const ref: { atual: Auth | null } = { atual: null };
-  function Espiao() {
-    ref.atual = useAuth();
-    return <p>{ref.atual.estado}</p>;
-  }
-  render(
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider client={client}>
-        <Espiao />
-      </AuthProvider>
-    </QueryClientProvider>,
-  );
-  return { auth: () => ref.atual!, queryClient };
-}
+const sessao = (token: string, validaPorMs?: number) => sessaoFalsa({ token, validaPorMs });
+// a mesma sessão a cada renovação (o objeto dado)
+const clienteFalso = (inicial: SessaoAuth | null) => clienteAuthFalso({ renovar: () => inicial });
+const montar = (client: AuthClient) => montarAuth(client);
 
 describe('AuthProvider', () => {
   it('ao abrir, restaura a sessão pelo cookie', async () => {

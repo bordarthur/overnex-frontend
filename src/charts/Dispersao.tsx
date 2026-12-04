@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from 'react';
+import { useMemo, useState, type MouseEvent } from 'react';
 import type { GraficoDispersao } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarExibicao } from '../format';
@@ -7,6 +7,7 @@ import { formatarEixo, type Foco } from './escala';
 import { ticksRedondos } from './geometria';
 import { ALTURA_ROTULO, larguraDoNome, posicionarRotulos, type Caixa } from './rotulosPontos';
 import { useLargura } from './useLargura';
+import { GradeY } from './GradeY';
 import './charts.css';
 
 interface Props {
@@ -26,65 +27,15 @@ export function Dispersao(props: Props) {
 }
 
 function Desenho({ grafico, aria, altura = 360, largura }: Props & { largura: number }) {
-  const { pontos, eixoX, eixoY, corteX, corteY, quadrantes = [] } = grafico;
+  const { pontos, eixoX, eixoY, corteX, corteY } = grafico;
   const [foco, setFoco] = useState<Foco | null>(null);
   const fx = formatarEixo(eixoX);
   const fy = formatarEixo(eixoY);
 
-  const W = Math.max(300, largura);
-  const H = altura;
-  const P = { l: eixoY.unidade === 'brl' ? 78 : 58, r: 18, t: 16, b: 42 };
-  const iw = W - P.l - P.r;
-  const ih = H - P.t - P.b;
-  const xs = pontos.map((p) => p.x);
-  const ys = pontos.map((p) => p.y);
-  let x0 = Math.min(...xs);
-  let x1 = Math.max(...xs);
-  let y0 = Math.min(...ys);
-  let y1 = Math.max(...ys);
-  const px = (x1 - x0 || 1) * 0.08;
-  const py = (y1 - y0 || 1) * 0.16;
-  x0 -= px;
-  x1 += px;
-  y0 -= py;
-  y1 += py;
-  const xt = ticksRedondos(x0, x1, 5);
-  const yt = ticksRedondos(y0, y1, 4);
-  x0 = Math.min(x0, xt[0] ?? x0);
-  x1 = Math.max(x1, xt[xt.length - 1] ?? x1);
-  y0 = Math.min(y0, yt[0] ?? y0);
-  y1 = Math.max(y1, yt[yt.length - 1] ?? y1);
-  const X = (v: number) => P.l + ((v - x0) / (x1 - x0)) * iw;
-  const Y = (v: number) => P.t + ih - ((v - y0) / (y1 - y0)) * ih;
-  const maior = Math.max(...pontos.map((p) => p.tamanho), 1);
-  const R = (t: number) => 4 + 13 * Math.sqrt(Math.max(0, t) / maior);
-
-  // nomes dos quadrantes (Saira 13px, cerca de 7,4px por letra): os nomes das bolhas não passam por cima.
-  // Quando os da esquerda e da direita não cabem lado a lado (tela estreita), ficam só as linhas de corte.
-  const larguraQuadrante = (posicao: string) =>
-    (quadrantes.find((q) => q.posicao === posicao)?.rotulo.length ?? 0) * 7.4;
-  const cabemLadoALado = ['superior', 'inferior'].every(
-    (v) => larguraQuadrante(`${v}-esquerdo`) + larguraQuadrante(`${v}-direito`) + 32 <= iw,
-  );
-  const quadrantesPostos = (cabemLadoALado ? quadrantes : []).map((q) => {
-    const direita = q.posicao.endsWith('direito');
-    const cima = q.posicao.startsWith('superior');
-    const x = direita ? W - P.r - 8 : P.l + 8;
-    const y = cima ? P.t + 16 : P.t + ih - 8;
-    const w = q.rotulo.length * 7.4;
-    const caixa: Caixa = { x: direita ? x - w : x, y: y - 12, w, h: 15 };
-    return { ...q, x, y, direita, caixa };
-  });
-  // os nomes das maiores bolhas escolhem lugar primeiro
-  const rotulos = posicionarRotulos(
-    pontos
-      .map((p, i) => ({ p, i }))
-      .filter(({ p }) => p.rotular)
-      .sort((a, b) => b.p.tamanho - a.p.tamanho)
-      .map(({ p, i }) => ({ i, largura: larguraDoNome(p.nome) })),
-    pontos.map((p) => ({ x: X(p.x), y: Y(p.y), r: R(p.tamanho) })),
-    { x: P.l, y: P.t, w: iw, h: ih },
-    quadrantesPostos.map((q) => q.caixa),
+  // a geometria só muda com os dados e o tamanho: o movimento do mouse (a dica) não a recalcula
+  const { W, H, P, iw, ih, X, Y, R, xt, yt, quadrantesPostos, rotulos } = useMemo(
+    () => geometria(grafico, largura, altura),
+    [grafico, largura, altura],
   );
 
   const mover = (e: MouseEvent<SVGRectElement>) => {
@@ -107,14 +58,7 @@ function Desenho({ grafico, aria, altura = 360, largura }: Props & { largura: nu
   return (
     <>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria}>
-        {yt.map((t) => (
-          <g key={`y${t}`}>
-            <line className="gl" x1={P.l} x2={W - P.r} y1={Y(t)} y2={Y(t)} />
-            <text className="ax" x={P.l - 8} y={Y(t) + 4} textAnchor="end">
-              {fy(t)}
-            </text>
-          </g>
-        ))}
+        <GradeY ticks={yt} y={Y} x1={P.l} x2={W - P.r} rotulo={fy} />
         {xt.map((t) => (
           <text key={`x${t}`} className="ax" x={X(t)} y={H - 24} textAnchor="middle">
             {fx(t)}
@@ -178,4 +122,65 @@ function Desenho({ grafico, aria, altura = 360, largura }: Props & { largura: nu
       </Tooltip>
     </>
   );
+}
+
+/** Escalas, ticks, os nomes dos quadrantes que cabem e onde fica o nome de cada bolha. */
+function geometria(grafico: GraficoDispersao, largura: number, altura: number) {
+  const { pontos, eixoY, quadrantes = [] } = grafico;
+  const W = Math.max(300, largura);
+  const H = altura;
+  const P = { l: eixoY.unidade === 'brl' ? 78 : 58, r: 18, t: 16, b: 42 };
+  const iw = W - P.l - P.r;
+  const ih = H - P.t - P.b;
+  const xs = pontos.map((p) => p.x);
+  const ys = pontos.map((p) => p.y);
+  let x0 = Math.min(...xs);
+  let x1 = Math.max(...xs);
+  let y0 = Math.min(...ys);
+  let y1 = Math.max(...ys);
+  const px = (x1 - x0 || 1) * 0.08;
+  const py = (y1 - y0 || 1) * 0.16;
+  x0 -= px;
+  x1 += px;
+  y0 -= py;
+  y1 += py;
+  const xt = ticksRedondos(x0, x1, 5);
+  const yt = ticksRedondos(y0, y1, 4);
+  x0 = Math.min(x0, xt[0] ?? x0);
+  x1 = Math.max(x1, xt[xt.length - 1] ?? x1);
+  y0 = Math.min(y0, yt[0] ?? y0);
+  y1 = Math.max(y1, yt[yt.length - 1] ?? y1);
+  const X = (v: number) => P.l + ((v - x0) / (x1 - x0)) * iw;
+  const Y = (v: number) => P.t + ih - ((v - y0) / (y1 - y0)) * ih;
+  const maior = Math.max(...pontos.map((p) => p.tamanho), 1);
+  const R = (t: number) => 4 + 13 * Math.sqrt(Math.max(0, t) / maior);
+
+  // nomes dos quadrantes (Saira 13px, cerca de 7,4px por letra): os nomes das bolhas não passam por cima.
+  // Quando os da esquerda e da direita não cabem lado a lado (tela estreita), ficam só as linhas de corte.
+  const larguraQuadrante = (posicao: string) =>
+    (quadrantes.find((q) => q.posicao === posicao)?.rotulo.length ?? 0) * 7.4;
+  const cabemLadoALado = ['superior', 'inferior'].every(
+    (v) => larguraQuadrante(`${v}-esquerdo`) + larguraQuadrante(`${v}-direito`) + 32 <= iw,
+  );
+  const quadrantesPostos = (cabemLadoALado ? quadrantes : []).map((q) => {
+    const direita = q.posicao.endsWith('direito');
+    const cima = q.posicao.startsWith('superior');
+    const x = direita ? W - P.r - 8 : P.l + 8;
+    const y = cima ? P.t + 16 : P.t + ih - 8;
+    const w = q.rotulo.length * 7.4;
+    const caixa: Caixa = { x: direita ? x - w : x, y: y - 12, w, h: 15 };
+    return { ...q, x, y, direita, caixa };
+  });
+  // os nomes das maiores bolhas escolhem lugar primeiro
+  const rotulos = posicionarRotulos(
+    pontos
+      .map((p, i) => ({ p, i }))
+      .filter(({ p }) => p.rotular)
+      .sort((a, b) => b.p.tamanho - a.p.tamanho)
+      .map(({ p, i }) => ({ i, largura: larguraDoNome(p.nome) })),
+    pontos.map((p) => ({ x: X(p.x), y: Y(p.y), r: R(p.tamanho) })),
+    { x: P.l, y: P.t, w: iw, h: ih },
+    quadrantesPostos.map((q) => q.caixa),
+  );
+  return { W, H, P, iw, ih, X, Y, R, xt, yt, quadrantesPostos, rotulos };
 }

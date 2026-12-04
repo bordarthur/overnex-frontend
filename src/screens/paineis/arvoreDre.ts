@@ -1,3 +1,5 @@
+import { useMemo, useState } from 'react';
+
 // Árvore de contas (DRE e fluxo de caixa): só o que abrir e o que mostrar. Status e desvios vêm
 // prontos da API.
 
@@ -11,6 +13,10 @@ export interface LinhaArvore {
   // esta linha ou alguma abaixo dela com desvio (só a DRE manda)
   comDesvio?: boolean;
 }
+
+/** Classe da linha: subtotal (nível 0) ou o nível da conta, aberta ou não. */
+export const classeDaLinha = (l: { nivel: number; final?: boolean }, aberta: boolean) =>
+  l.nivel === 0 ? `sub${l.final ? ' final' : ''}` : `n${l.nivel}${aberta ? ' open' : ''}`;
 
 /** Linhas abertas para mostrar até o nível escolhido: as que têm filhos e ficam acima dele. */
 export function abertasAteNivel(linhas: LinhaArvore[], nivel: Nivel): Set<string> {
@@ -35,4 +41,26 @@ export function linhasVisiveis<T extends LinhaArvore>(
     return true;
   };
   return linhas.filter((l) => l.nivel === 0 || (caminhoAberto(l) && (!soDesvios || l.comDesvio)));
+}
+
+/**
+ * O estado da árvore na tela: o nível escolhido e as contas abertas. Trocar o nível abre tudo até
+ * ele; `alternar` abre ou fecha uma conta.
+ */
+export function useArvore(linhas: LinhaArvore[], nivelInicial: Nivel) {
+  const [nivel, setNivel] = useState<Nivel>(nivelInicial);
+  const [abertas, setAbertas] = useState(() => abertasAteNivel(linhas, nivelInicial));
+  const comFilhos = useMemo(() => new Set(linhas.map((l) => l.pai).filter(Boolean)), [linhas]);
+  const escolherNivel = (n: Nivel) => {
+    setNivel(n);
+    setAbertas(abertasAteNivel(linhas, n));
+  };
+  const alternar = (id: string) =>
+    setAbertas((atual) => {
+      const nova = new Set(atual);
+      if (nova.has(id)) nova.delete(id);
+      else nova.add(id);
+      return nova;
+    });
+  return { nivel, abertas, comFilhos, escolherNivel, alternar };
 }

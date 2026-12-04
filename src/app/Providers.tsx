@@ -8,7 +8,6 @@ import { criarAuthHttp, type AuthClient } from '../auth/authClient';
 import { criarAuthFake } from '../auth/authFake';
 import { personaDoToken } from '../auth/personasFake';
 import { AuthProvider } from '../auth/AuthProvider';
-import { TemaProvider } from '../theme/TemaProvider';
 
 const atrasoMock = Number(import.meta.env.VITE_MOCK_ATRASO_MS ?? 300);
 const usarApi = import.meta.env.VITE_API_MODO === 'api';
@@ -39,13 +38,11 @@ export function Providers({ children, apiClient, authClient, queryClient }: Prop
   );
   // O AuthProvider fica dentro do QueryClientProvider porque apaga o cache ao sair.
   return (
-    <TemaProvider>
-      <QueryClientProvider client={qc}>
-        <AuthProvider client={auth} limiteInatividadeMs={limiteInatividadeMs}>
-          <ApiProvider apiClient={apiClient}>{children}</ApiProvider>
-        </AuthProvider>
-      </QueryClientProvider>
-    </TemaProvider>
+    <QueryClientProvider client={qc}>
+      <AuthProvider client={auth} limiteInatividadeMs={limiteInatividadeMs}>
+        <ApiProvider apiClient={apiClient}>{children}</ApiProvider>
+      </AuthProvider>
+    </QueryClientProvider>
   );
 }
 

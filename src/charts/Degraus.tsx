@@ -3,6 +3,7 @@ import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarEixo, formatarNaDica, useFoco } from './escala';
 import { ticksRedondos } from './geometria';
 import { useLargura } from './useLargura';
+import { GradeY } from './GradeY';
 import './charts.css';
 
 const CLASSE = { realizado: 'st-real', projecao: 'st-proj', meta: 'st-meta', supermeta: 'st-super' } as const;
@@ -86,14 +87,7 @@ function Desenho({ grafico, aria, altura = 420, largura }: Props & { largura: nu
         {dias.map((d, i) =>
           d.util ? null : <rect key={i} className="nbd" x={x0(i)} y={P.t} width={cw} height={ih} />,
         )}
-        {ticks.map((t) => (
-          <g key={t}>
-            <line className="gl" x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} />
-            <text className="ax" x={P.l - 8} y={y(t) + 4} textAnchor="end">
-              {eixo(t)}
-            </text>
-          </g>
-        ))}
+        <GradeY ticks={ticks} y={y} x1={P.l} x2={W - P.r} rotulo={eixo} />
         {dias.map((d, i) =>
           (estreito ? d.eixoCurto : d.eixo) ? (
             <text key={i} className="ax" x={x0(i) + cw / 2} y={H - 12} textAnchor="middle">

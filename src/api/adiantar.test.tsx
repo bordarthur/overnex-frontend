@@ -6,7 +6,8 @@ import type { SessaoPayload } from '../contracts/sessao';
 import { renderizarApp } from '../test/renderizar';
 import { mesesParaAdiantar } from './adiantar';
 import type { ApiClient } from './client';
-import { criarMockClient, fixtureSessao } from './mockClient';
+import { fixtureSessao } from '../test/fixtures/sessao';
+import { criarMockClient } from './mockClient';
 
 /** Mock que conta quantas Visões gerais estão em andamento ao mesmo tempo. */
 function apiInstrumentada(obterSessao?: ApiClient['obterSessao']) {

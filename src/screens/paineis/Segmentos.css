@@ -40,15 +40,6 @@
   --seg-fundo: color-mix(in srgb, var(--c1) 72%, var(--surface));
   --seg-texto: #fff;
 }
-/* no escuro, os fundos fortes clareiam: o texto passa a escuro */
-:root[data-theme='dark'] :is(.seg-saudavel-forte, .seg-saudavel, .seg-critico, .seg-neutro) {
-  --seg-texto: #1a1a1a;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) :is(.seg-saudavel-forte, .seg-saudavel, .seg-critico, .seg-neutro) {
-    --seg-texto: #1a1a1a;
-  }
-}
 
 /* o quadradinho do segmento (lista de segmentos, chip e células) */
 .seg-amostra {

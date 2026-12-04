@@ -102,6 +102,11 @@ export interface Negocios {
   marcadas: ReadonlySet<string>;
   /** o valor de `?unidades=` (undefined: todas) */
   param: string | undefined;
+  /**
+   * false só enquanto a URL traz `?unidades=` e a sessão ainda não chegou: sem ela não dá para ler a
+   * escolha, e a tela que pedisse já pediria com todas as unidades (um pedido pesado jogado fora).
+   */
+  pronta: boolean;
   /** grava a escolha na URL; vazia não grava (pelo menos uma unidade fica marcada) */
   mudar: (marcadas: ReadonlySet<string>) => boolean;
 }
@@ -112,12 +117,13 @@ const SEM_UNIDADES: Empresa[] = [];
  * A escolha de unidades da tela. Sem a bandeja (empresa sem unidade, API antiga ou sessão ainda sem
  * resposta), `arvore` vem null e o chip "Unidade" faz o papel dela.
  */
-export function useNegocios(): Negocios | { arvore: null; param: undefined } {
+export function useNegocios(): Negocios | { arvore: null; param: undefined; pronta: boolean } {
   const sessao = useSessao();
   const [params, setParams] = useSearchParams();
   const arvore = sessao.data?.negocios ?? null;
   const unidades = sessao.data?.empresas ?? SEM_UNIDADES;
-  if (!arvore) return { arvore: null, param: undefined };
+  if (!arvore)
+    return { arvore: null, param: undefined, pronta: !(sessao.isPending && params.has(PARAM_UNIDADES)) };
   const todas = unidadesDaArvore(arvore);
   const marcadas = lerEscolha(params.get(PARAM_UNIDADES), todas);
   return {
@@ -125,6 +131,7 @@ export function useNegocios(): Negocios | { arvore: null; param: undefined } {
     nomes: new Map(unidades.map((u) => [u.id, u.nome])),
     marcadas,
     param: paramDaEscolha(marcadas, todas),
+    pronta: true,
     mudar(novas) {
       if (!todas.some((i) => novas.has(i))) return false;
       const param = paramDaEscolha(novas, todas);

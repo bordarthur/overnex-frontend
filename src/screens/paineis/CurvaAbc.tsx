@@ -4,6 +4,7 @@ import type { CartaoCurvaAbc } from '../../contracts/painel';
 import { formatarExibicao } from '../../format';
 import { STATUS } from '../../theme/status';
 import { CaixaCartao } from './CaixaCartao';
+import './CaixaStatus.css';
 import './CurvaAbc.css';
 
 /** Classes da curva ABC (o que fazer com cada uma) e a curva de Pareto ao lado. */
@@ -13,7 +14,10 @@ export function CurvaAbc({ cartao }: { cartao: CartaoCurvaAbc }) {
       <div className="abcw">
         <div className="abcs">
           {cartao.classes.map((c) => (
-            <div key={c.rotulo} className={`abc ${c.status ? STATUS[c.status].classe : 'neutro'}`}>
+            <div
+              key={c.rotulo}
+              className={`abc caixa-status ${c.status ? STATUS[c.status].classe : 'neutro'}`}
+            >
               <div className="abc-h">
                 <b>{c.rotulo}</b>
                 <span>{c.acao}</span>

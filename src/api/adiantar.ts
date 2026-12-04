@@ -10,20 +10,20 @@ import { opcoesVisaoGeral } from './useVisaoGeral';
 // apaga o cache inteiro, inclusive o que foi adiantado.
 
 /**
- * Ao abrir uma empresa (ou trocar de empresa), pede a Visão geral padrão dela, seja qual for a tela
- * aberta. Só quando a sessão diz que a Visão geral está liberada (`liberada`): sem isso o pedido
+ * Ao abrir uma empresa (ou trocar de empresa), pede a Visão geral padrão dela (o mês mais recente, com
+ * as unidades marcadas na bandeja), seja qual for a tela aberta: a mesma consulta que a tela fará. Só quando a sessão diz que a Visão geral está liberada (`liberada`): sem isso o pedido
  * viraria um 403 à toa, e toda negação fica no registro de acessos da API.
  * A sessão vem antes porque é ela que dá o slug a quem entra por "/inicio": a Visão geral precisa do
  * `?cliente=` (obrigatório para o Admin BORD e para quem tem mais de uma empresa).
  */
-export function useAdiantarAoEntrar(cliente: string, liberada: boolean) {
+export function useAdiantarAoEntrar(cliente: string, unidades: string | undefined, liberada: boolean) {
   const api = useApiClient();
   const queryClient = useQueryClient();
 
   useEffect(() => {
     if (!cliente || !liberada) return;
-    void queryClient.prefetchQuery(opcoesVisaoGeral(api, cliente));
-  }, [cliente, liberada, api, queryClient]);
+    void queryClient.prefetchQuery(opcoesVisaoGeral(api, cliente, { unidades }));
+  }, [cliente, unidades, liberada, api, queryClient]);
 }
 
 /**

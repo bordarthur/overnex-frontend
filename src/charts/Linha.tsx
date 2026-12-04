@@ -1,8 +1,9 @@
 import { useId, useState, type MouseEvent, type ReactNode } from 'react';
 import { Tooltip } from '../components/Tooltip';
-import { useMovimentoReduzido } from '../theme/useTema';
-import { ticksRedondos } from './geometria';
+import { useMovimentoReduzido } from '../theme/movimento';
+import { dominioComTicks } from './geometria';
 import { useLargura } from './useLargura';
+import { GradeY } from './GradeY';
 import './charts.css';
 
 interface PropsLinha {
@@ -64,15 +65,7 @@ function Desenho({
   const ih = H - P.t - P.b;
 
   const todos = [...valores, ...(referencia ? [referencia.valor] : [])];
-  let lo = Math.min(...todos);
-  let hi = Math.max(...todos);
-  if (piso != null) lo = Math.min(lo, piso);
-  const sp = hi - lo || 1;
-  lo -= sp * 0.06;
-  hi += sp * 0.1;
-  const ticks = ticksRedondos(lo, hi, 4);
-  lo = Math.min(lo, ticks[0] ?? lo);
-  hi = Math.max(hi, ticks[ticks.length - 1] ?? hi);
+  const { lo, hi, ticks } = dominioComTicks(todos, { abaixo: 0.06, acima: 0.1, piso: piso ?? undefined });
   const x = (i: number) => P.l + (n === 1 ? iw / 2 : (i * iw) / (n - 1));
   const y = (v: number) => P.t + ih - ((v - lo) / (hi - lo)) * ih;
   const passo = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / xGap))));
@@ -106,14 +99,7 @@ function Desenho({
             </rect>
           </clipPath>
         </defs>
-        {ticks.map((t) => (
-          <g key={t}>
-            <line className="gl" x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} />
-            <text className="ax" x={P.l - 8} y={y(t) + 4} textAnchor="end">
-              {formatarEixo(t)}
-            </text>
-          </g>
-        ))}
+        <GradeY ticks={ticks} y={y} x1={P.l} x2={W - P.r} rotulo={formatarEixo} />
         {rotulos.map((r, i) =>
           i % passo === 0 ? (
             <text key={i} className="ax" x={x(i)} y={H - 8} textAnchor="middle">

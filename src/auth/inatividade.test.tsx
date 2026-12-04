@@ -1,53 +1,19 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AvisoInatividade } from '../app/AvisoInatividade';
-import type { SessaoAuth } from '../contracts/auth';
-import { useAuth, type Auth } from './auth';
-import type { AuthClient } from './authClient';
-import { AuthProvider } from './AuthProvider';
+import { clienteAuthFalso, montarAuth, sessaoFalsa } from '../test/authFalso';
 
 const MIN = 60_000;
 
 // O tempo de sessão parada é da pessoa e vem da API; aqui, 30 min.
-const sessao = (inatividadeSegundos = 30 * 60): SessaoAuth => ({
-  accessToken: 't1',
-  expiraEm: new Date(Date.now() + 60 * MIN).toISOString(),
-  usuario: { nome: 'Ana', email: 'ana@cliente.com.br' },
-  inatividadeSegundos,
-});
-
-function clienteFalso(inatividadeSegundos?: number) {
-  return {
-    entrar: vi.fn<AuthClient['entrar']>(async () => sessao(inatividadeSegundos)),
-    renovar: vi.fn<AuthClient['renovar']>(async () => sessao(inatividadeSegundos)),
-    sair: vi.fn<AuthClient['sair']>(async () => {}),
-    esqueciSenha: vi.fn<AuthClient['esqueciSenha']>(async () => {}),
-    definirSenha: vi.fn<AuthClient['definirSenha']>(async () => sessao(inatividadeSegundos)),
-  } satisfies AuthClient;
-}
-
 async function montar(inatividadeSegundos?: number) {
-  const client = clienteFalso(inatividadeSegundos);
-  const queryClient = new QueryClient();
-  queryClient.setQueryData(['sessao'], { qualquer: true });
-  const ref: { atual: Auth | null } = { atual: null };
-  function Espiao() {
-    ref.atual = useAuth();
-    return <p>{ref.atual.estado}</p>;
-  }
-  render(
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider client={client}>
-        <Espiao />
-        <AvisoInatividade />
-      </AuthProvider>
-    </QueryClientProvider>,
-  );
+  const nova = () => sessaoFalsa({ inatividadeSegundos: inatividadeSegundos ?? 30 * 60 });
+  const client = clienteAuthFalso({ renovar: nova, entrar: nova, definirSenha: nova });
+  const montado = montarAuth(client, <AvisoInatividade />);
   await screen.findByText('autenticado');
   // O findBy volta assim que o texto aparece; espera os efeitos rodarem para o contador já estar ligado.
   await act(async () => {});
-  return { client, queryClient, auth: () => ref.atual! };
+  return { client, ...montado };
 }
 
 const passar = (ms: number) => act(() => vi.advanceTimersByTime(ms));

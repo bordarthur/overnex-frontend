@@ -1,5 +1,5 @@
 import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
-import { semPermissao, useApiClient, type ApiClient } from './client';
+import { tentarDeNovo, useApiClient, type ApiClient } from './client';
 import { useClienteSlug } from './useClienteSlug';
 
 /** Começo da query key de toda sessão (com ou sem empresa escolhida). */
@@ -17,7 +17,7 @@ export function opcoesSessao(api: ApiClient, cliente?: string) {
     queryKey: [CHAVE_SESSAO, cliente || null],
     queryFn: ({ signal }) => api.obterSessao(cliente || undefined, { signal }),
     staleTime: VALIDADE_MS,
-    retry: (falhas, erro) => !semPermissao(erro) && falhas < 2,
+    retry: tentarDeNovo(),
   });
 }
 

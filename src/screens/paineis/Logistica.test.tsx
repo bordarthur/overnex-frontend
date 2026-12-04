@@ -1,17 +1,12 @@
 import { screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import type { ApiClient } from '../../api/client';
 import { criarMockClient } from '../../api/mockClient';
-import { renderizarApp } from '../../test/renderizar';
+import { abrirTela, cartao } from '../../test/renderizar';
 
 // A Logística (LOG-01) usa a fixture do mockup M3.2.0 (05-logistica): 8 rotas (2 em vermelho), cada uma
 // com as 4 viagens mais recentes, que abrem os pedidos; 7 veículos e o prazo de 12 meses.
-const abrir = (rota = '/demo/logistica', api = criarMockClient({ atrasoMs: 0 })) => ({
-  api,
-  user: userEvent.setup(),
-  ...renderizarApp(rota, undefined, api),
-});
-const cartao = (nome: RegExp) => screen.getByRole('article', { name: nome });
+const abrir = (rota = '/demo/logistica', api?: ApiClient) => abrirTela(rota, api);
 
 describe('Logística', () => {
   it('abre no grupo Logística, com os filtros da tela e sem o "Período" nem o "Comparar com"', async () => {

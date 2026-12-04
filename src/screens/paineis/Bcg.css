@@ -186,15 +186,6 @@
   color: var(--crit);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .es-q .qic {
-    color: var(--grafite-3);
-  }
-}
-:root[data-theme='dark'] .es-q .qic {
-  color: var(--grafite-3);
-}
-
 /* "Abrir família": um botão por família embaixo da matriz (mockup M3.2.0), para quem não acerta a
    bolha pequena no toque */
 .bcg-familias {

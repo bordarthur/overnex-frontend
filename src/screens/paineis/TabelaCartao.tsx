@@ -1,7 +1,6 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ApiErro, type FiltrosPainel } from '../../api/client';
 import { useNomes } from '../../api/useNomes';
-import { CampoBusca } from '../../components/CampoBusca';
 import { Chave } from '../../components/Chave';
 import { Trechos } from '../../components/Trechos';
 import type { CartaoTabela, TelaPainel } from '../../contracts/painel';
@@ -9,9 +8,10 @@ import { semAcento } from '../../format';
 import { STATUS } from '../../theme/status';
 import { CaixaCartao } from './CaixaCartao';
 import { ConteudoCelula } from './Celula';
-import { classeCelula } from './classeCelula';
+import { classeCelula, classeColuna } from './classeCelula';
 import { useConsultaPainel } from './consultaPainel';
 import { LinkParaTela } from './LinkParaTela';
+import { BarraTabela, CabecalhoOrdenavel } from './partesTabela';
 import {
   colunaOrdena,
   opcoesDaColuna,
@@ -22,8 +22,6 @@ import {
   type OrdemTabela,
 } from './ordenarTabela';
 import './TabelaCartao.css';
-
-const ALINHAR = { esquerda: 'l', direita: '', centro: 'c' } as const;
 
 type Tabela = Pick<CartaoTabela, 'colunas' | 'linhas' | 'variante' | 'ordenar' | 'busca' | 'filtros'>;
 
@@ -118,6 +116,9 @@ interface PropsGrade {
 
 type Linha = Tabela['linhas'][number];
 
+/** As células de uma coluna, linha a linha. */
+const celulasDa = (linhas: Linha[], j: number) => linhas.map((l) => l.celulas[j]);
+
 /** Acima disto, a tabela ganha a busca mesmo sem a API pedir. */
 const LINHAS_SEM_BUSCA = 8;
 
@@ -132,13 +133,22 @@ function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
 
   // a ordem da API é o sentido da tabela (as safras, os indicadores, a semana a semana)
   const ordena = tabela.ordenar !== false && variante !== 'tendencia' && variante !== 'listrada';
-  const celulasDa = (j: number) => tabela.linhas.map((l) => l.celulas[j]);
-  const ordenaColuna = colunas.map((c, j) => ordena && c.ordenavel !== false && colunaOrdena(celulasDa(j)));
+  // O que só depende das linhas fica guardado entre os renders: a cada tecla da busca só se filtra e
+  // ordena, sem formatar de novo todas as células.
+  const { linhas, filtros: filtrosDaApi } = tabela;
+  const { ordenaColuna, listas, textos } = useMemo(() => {
+    return {
+      ordenaColuna: colunas.map(
+        (c, j) => ordena && c.ordenavel !== false && colunaOrdena(celulasDa(linhas, j)),
+      ),
+      listas: (filtrosDaApi ?? [])
+        .filter((f) => f.coluna < colunas.length)
+        .map((f) => ({ ...f, opcoes: opcoesDaColuna(celulasDa(linhas, f.coluna)) })),
+      textos: linhas.map((l) => textoDaLinha(l.celulas)),
+    };
+  }, [linhas, colunas, filtrosDaApi, ordena]);
   const rotuloBusca =
     tabela.busca?.rotulo ?? (ordena && tabela.linhas.length > LINHAS_SEM_BUSCA ? 'Procurar na tabela' : null);
-  const listas = (tabela.filtros ?? [])
-    .filter((f) => f.coluna < colunas.length)
-    .map((f) => ({ ...f, opcoes: opcoesDaColuna(celulasDa(f.coluna)) }));
   const temBarra = !soAviso && tabela.linhas.length > 0 && (rotuloBusca != null || listas.length > 0);
 
   const q = semAcento(busca.trim());
@@ -147,9 +157,9 @@ function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
   const passam = tabela.linhas
     .map((linha, i) => ({ linha, i }))
     .filter(
-      ({ linha }) =>
+      ({ linha, i }) =>
         escolhidos.every(([j, v]) => textoDaCelula(linha.celulas[Number(j)]) === v) &&
-        (!q || textoDaLinha(linha.celulas).includes(q)),
+        (!q || textos[i]?.includes(q)),
     );
   const ordenadas = ordem
     ? ordenarPor(passam, (v) => v.linha.celulas[ordem.coluna], ordem.crescente)
@@ -159,12 +169,7 @@ function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
   const rola = !soAviso && cartao.largura < 12 && visiveis.length > LINHAS_SEM_ROLAR;
   const avisoVazio = filtrando && tabela.linhas.length > 0 ? 'Nada encontrado com essa busca.' : aviso;
 
-  // primeira coluna à esquerda; as outras, números à direita (ou o que a API pedir)
-  const classeColuna = (i: number) => {
-    const c = colunas[i];
-    const alinhar = c?.alinhar ?? (i === 0 ? 'esquerda' : 'direita');
-    return [ALINHAR[alinhar], c?.ocultarNoCelular ? 'so-largo' : ''].filter(Boolean).join(' ');
-  };
+  const classeDa = (i: number) => classeColuna(colunas[i], i);
   const classeLinha = (linha: Linha) =>
     [linha.status ? `rowcf-${STATUS[linha.status].classe}` : '', linha.separar ? 'sep' : '']
       .filter(Boolean)
@@ -172,30 +177,23 @@ function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
   return (
     <>
       {temBarra && (
-        <div className="tbl-barra">
-          {rotuloBusca != null && <CampoBusca rotulo={rotuloBusca} valor={busca} onMudar={setBusca} />}
-          {listas.map((f) => (
-            <select
-              key={f.coluna}
-              className="busca tbl-filtro"
-              aria-label={f.rotulo}
-              value={filtros[f.coluna] ?? ''}
-              onChange={(e) => setFiltros((atual) => ({ ...atual, [f.coluna]: e.target.value }))}
-            >
-              <option value="">{f.todos}</option>
-              {f.opcoes.map((o) => (
-                <option key={o} value={o}>
-                  {o}
-                </option>
-              ))}
-            </select>
-          ))}
+        <BarraTabela
+          busca={rotuloBusca != null ? { rotulo: rotuloBusca, valor: busca, onMudar: setBusca } : null}
+          listas={listas.map((f) => ({
+            chave: String(f.coluna),
+            rotulo: f.rotulo,
+            todos: f.todos,
+            opcoes: f.opcoes.map((o) => ({ valor: o, rotulo: o })),
+            valor: filtros[f.coluna] ?? '',
+            onMudar: (valor) => setFiltros((atual) => ({ ...atual, [f.coluna]: valor })),
+          }))}
+        >
           {filtrando && (
             <span className="tbl-conta" role="status">
               {passam.length} de {tabela.linhas.length}
             </span>
           )}
-        </div>
+        </BarraTabela>
       )}
       <div
         className={`scroll-x${rola ? ' tbl-rola' : ''}`}
@@ -203,33 +201,12 @@ function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
         {...(rola && { tabIndex: 0, role: 'group', 'aria-label': `${cartao.titulo}: todas as linhas` })}
       >
         <table className={`tbl tbl-${variante}`}>
-          <thead>
-            <tr>
-              {colunas.map((c, i) => (
-                <th
-                  key={i}
-                  className={classeColuna(i)}
-                  scope="col"
-                  aria-sort={ordem?.coluna === i ? (ordem.crescente ? 'ascending' : 'descending') : undefined}
-                >
-                  {ordenaColuna[i] ? (
-                    <button
-                      type="button"
-                      className="tbl-ordena"
-                      onClick={() => setOrdem((atual) => proximaOrdem(atual, i, celulasDa(i)))}
-                    >
-                      {c.rotulo}
-                      <span className="tbl-seta" aria-hidden="true">
-                        {ordem?.coluna === i ? (ordem.crescente ? '↑' : '↓') : ''}
-                      </span>
-                    </button>
-                  ) : (
-                    c.rotulo
-                  )}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <CabecalhoOrdenavel
+            colunas={colunas}
+            ordem={ordem}
+            ordena={(i) => ordenaColuna[i] ?? false}
+            onOrdenar={(i) => setOrdem((atual) => proximaOrdem(atual, i, celulasDa(linhas, i)))}
+          />
           <tbody>
             {soAviso || visiveis.length === 0 ? (
               <tr>
@@ -241,7 +218,7 @@ function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
               visiveis.map(({ linha, i }) => (
                 <tr key={i} className={classeLinha(linha)}>
                   {linha.celulas.map((c, j) => (
-                    <td key={j} className={[classeColuna(j), classeCelula(c)].filter(Boolean).join(' ')}>
+                    <td key={j} className={[classeDa(j), classeCelula(c)].filter(Boolean).join(' ')}>
                       <ConteudoCelula celula={c} curto={variante === 'tendencia'} />
                     </td>
                   ))}

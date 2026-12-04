@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { Cartao } from '../../contracts/painel';
 import { AcoesBcgCartao } from './AcoesBcgCartao';
 import { AndamentoMes } from './AndamentoMes';
@@ -30,8 +31,12 @@ import { RfvCartao } from './RfvCartao';
 import { SaudeEstoqueCartao } from './SaudeEstoqueCartao';
 import { TabelaCartao } from './TabelaCartao';
 
-/** Desenha o cartão pelo `tipo` que veio da API. */
-export function CartaoPainel({ cartao }: { cartao: Cartao }) {
+/**
+ * Desenha o cartão pelo `tipo` que veio da API. Com `memo`: o cartão só redesenha quando ele mesmo muda
+ * (o TanStack Query mantém o mesmo objeto para o que não mudou) ou quando muda um contexto que ele lê,
+ * e não a cada render da tela (o segmento escolhido numa RFV, cada passo de uma consulta).
+ */
+export const CartaoPainel = memo(function CartaoPainel({ cartao }: { cartao: Cartao }) {
   switch (cartao.tipo) {
     case 'rfv':
       return <RfvCartao cartao={cartao} />;
@@ -94,4 +99,4 @@ export function CartaoPainel({ cartao }: { cartao: Cartao }) {
     case 'saude-estoque':
       return <SaudeEstoqueCartao cartao={cartao} />;
   }
-}
+});

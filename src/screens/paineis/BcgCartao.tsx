@@ -1,3 +1,4 @@
+import { Legenda } from '../../components/Legenda';
 import { useCallback, useRef, useState } from 'react';
 import { MatrizBcg } from '../../charts/MatrizBcg';
 import type { CartaoBcg } from '../../contracts/painel';
@@ -53,14 +54,10 @@ export function BcgCartao({ cartao }: { cartao: CartaoBcg }) {
         }
         aria={familia ? `${cartao.titulo}: produtos de ${familia.nome}` : cartao.titulo}
       />
-      <div className="legend bcg-leg">
-        {cartao.quadrantes.map((q) => (
-          <span key={q.id}>
-            <i className={`qd q-${q.id}`} aria-hidden="true" />
-            {q.rotulo}
-          </span>
-        ))}
-      </div>
+      <Legenda
+        className="bcg-leg"
+        itens={cartao.quadrantes.map((q) => ({ marca: `qd q-${q.id}`, nome: q.rotulo, chave: q.id }))}
+      />
       {familias.length > 0 && (
         <div className="bcg-familias" role="group" aria-label="Abrir uma família">
           <span className="bcg-familias-r" aria-hidden="true">

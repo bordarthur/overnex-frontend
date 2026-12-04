@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useTituloDaAba } from '../../app/tituloDaAba';
 import { textoDaRecusa } from '../../api/client';
 import type { GestaoPayload, OpcaoSessao, UsuarioGestao } from '../../contracts/gestao';
 import { PERFIL_ADMIN } from '../../contracts/sessao';
@@ -67,8 +68,4 @@ export const erroDaGravacao = (erro: unknown) =>
   textoDaRecusa(erro, 'Não foi possível salvar. Tente de novo em instantes.');
 
 /** Título da aba do navegador nas telas da Gestão. */
-export function useTituloDaGestao(titulo: string) {
-  useEffect(() => {
-    document.title = `Overnex · Gestão · ${titulo}`;
-  }, [titulo]);
-}
+export const useTituloDaGestao = (titulo: string) => useTituloDaAba(`Gestão · ${titulo}`);

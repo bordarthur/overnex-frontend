@@ -121,13 +121,13 @@
   color: #f5f5f5;
 }
 .dre tr.sub.final .muted {
-  color: #bdbdbd;
+  color: var(--sobre-grafite-2);
 }
 .dre tr.sub.final .pill {
   background: #f5f5f5;
 }
 .dre tr.sub.final .faisca path {
-  stroke: #9a9a9a;
+  stroke: var(--sobre-grafite-3);
 }
 .dre tr.sub.final .faisca circle {
   fill: #f5f5f5;
@@ -161,5 +161,5 @@
   }
 }
 .dre tr.sub.final .dre-tend-un {
-  color: #9a9a9a;
+  color: var(--sobre-grafite-3);
 }

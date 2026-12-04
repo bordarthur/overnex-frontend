@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { useGravarGestao } from '../../api/useGestao';
 import { Gaveta } from '../../components/Gaveta';
 import type { MudancaUnidade, Rotulado, UnidadeDaGestao } from '../../contracts/gestao';
-import { erroDaGravacao } from './apoio';
+import { CampoTexto, RodapeGravar } from './partesGaveta';
 import './GavetaUsuario.css';
 import './AbaUnidades.css';
 
@@ -212,39 +212,16 @@ function GavetaUnidade({ slug, unidade, setores, grupos, segmentos, onFechar }: 
       titulo="Editar unidade"
       onFechar={onFechar}
       rodape={
-        <>
-          {salvar.isError && (
-            <p className="gst-erro gst-gaveta-erro" role="alert">
-              {erroDaGravacao(salvar.error)}
-            </p>
-          )}
-          <button type="button" className="btn fantasma" onClick={onFechar}>
-            Cancelar
-          </button>
-          <button type="button" className="btn" disabled={salvar.isPending} onClick={aoSalvar}>
-            Salvar alterações
-          </button>
-        </>
+        <RodapeGravar gravacao={salvar} acao="Salvar alterações" onGravar={aoSalvar} onCancelar={onFechar} />
       }
     >
-      <div className="gst-campo">
-        <label htmlFor={`${id}-nome`}>Unidade</label>
-        <input
-          id={`${id}-nome`}
-          type="text"
-          autoComplete="off"
-          maxLength={120}
-          value={campos.nome}
-          aria-invalid={semNome || undefined}
-          aria-describedby={semNome ? `${id}-nome-erro` : undefined}
-          onChange={mudar('nome')}
-        />
-        {semNome && (
-          <span id={`${id}-nome-erro`} className="gst-campo-erro" role="alert">
-            Informe o nome da unidade.
-          </span>
-        )}
-      </div>
+      <CampoTexto
+        id={`${id}-nome`}
+        rotulo="Unidade"
+        valor={campos.nome}
+        onMudar={(nome) => setCampos((c) => ({ ...c, nome }))}
+        erro={semNome ? 'Informe o nome da unidade.' : null}
+      />
       <div className="gst-campo">
         <label htmlFor={`${id}-setor`}>Setor</label>
         <select
