@@ -66,7 +66,7 @@ O CI (`.github/workflows/ci.yml`, job `verificar`) roda as mesmas checagens e mo
   - nos rótulos da tela é "empresa"; no código e nos tipos, "cliente". As **unidades** (lojas, filiais: `empresas` da sessão) são outra coisa.
 - **Unidades e bandeja "Negócios"** (decisão de 27/11/2026, mockup M3.1.0):
   - cada unidade (`cfg.empresa` no back) tem setor, segmento, grupo e endereço, e pertence a um cliente: cliente › setor › grupo › unidade. setor e segmento são só da unidade: o cliente não tem setor nem ramo (o "Ramo" saiu em 27/11/2026);
-  - com mais de um negócio (`negocios` da sessão), o botão "Negócios" abre a bandeja; com um só, fica o chip "Unidade";
+  - o botão "Negócios" e a bandeja aparecem em toda empresa com alguma unidade, mesmo com um negócio só (decisão de 04/12/2026, no lugar de "com um só, fica o chip Unidade"); o chip "Unidade" só fica para a sessão sem `negocios`;
   - a escolha fica na URL e vai em `?unidades=` de toda rota `/api/telas/*`, no lugar de `?empresa=`;
   - os valores da bandeja vêm de `GET /api/negocios`;
   - o menu esconde a tela de um setor sem unidade marcada (`telasPorSetor`);

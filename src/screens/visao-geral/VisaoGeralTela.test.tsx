@@ -396,6 +396,12 @@ describe('Visão geral', () => {
   it('período e empresa vêm da sessão e vão na consulta da Visão geral', async () => {
     const user = userEvent.setup();
     const api = criarMockClient({ atrasoMs: 0 });
+    // a unidade pelo chip "Unidade": a sessão da API antiga, sem a bandeja "Negócios"
+    const sessao = api.obterSessao.bind(api);
+    vi.spyOn(api, 'obterSessao').mockImplementation(async (...args) => ({
+      ...(await sessao(...args)),
+      negocios: null,
+    }));
     const consultar = vi.spyOn(api, 'obterVisaoGeral');
     renderizarApp('/demo/visao-geral', undefined, api);
     await screen.findByRole('heading', { level: 3, name: 'Vendas' });

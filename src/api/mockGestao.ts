@@ -240,10 +240,10 @@ function unidadesDo(c: ClienteMock): UnidadeMock[] {
 const setoresDo = (c: ClienteMock): Rotulado[] =>
   SETORES.filter((s) => unidadesDo(c).some((u) => u.setor === s.id));
 
-/** A árvore da bandeja "Negócios": só com mais de um grupo (setor e grupo). */
+/** A árvore da bandeja "Negócios": toda empresa com alguma unidade (decisão de 04/12/2026). */
 function negociosDo(c: ClienteMock): NegociosSessao | null {
   const unidades = unidadesDo(c);
-  if (new Set(unidades.map((u) => `${u.setor}/${u.grupo}`)).size <= 1) return null;
+  if (unidades.length === 0) return null;
   const setores = [...new Set(unidades.map((u) => u.setor))].map((setor) => {
     const doSetor = unidades.filter((u) => u.setor === setor);
     const id = setor ?? 'sem-setor';
@@ -273,7 +273,7 @@ export function valoresNegociosDo(banco: BancoGestao, slug: string, mes?: string
   const brl = (valor: number) => ({ valor, unidade: 'brl' as const });
   const soma = (ids: string[]) => ids.reduce((t, id) => t + faturadoFicticio(id), 0);
   const periodo = PERIODOS.find((p) => p.id === mes);
-  // como a API: mês fora dos períodos da sessão é 422; com um negócio só, os mapas vêm vazios
+  // como a API: mês fora dos períodos da sessão é 422; sem unidade, os mapas vêm vazios
   if (mes !== undefined && !periodo) throw new ApiErro(422, 'Mês sem dados.');
   if (!arvore) return { rotulo: 'Sem faturado para mostrar.', setores: {}, grupos: {}, unidades: {} };
   return {
