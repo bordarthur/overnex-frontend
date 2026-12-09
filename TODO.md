@@ -2,7 +2,7 @@
 
 Lista viva do projeto. Atualizada ao fim de cada tarefa: o que foi feito vai para **Concluído** (com data), o que surgiu entra em **A fazer** ou **A decidir**.
 
-Última atualização: 09/12/2026 (resposta do back sobre a seção Compras da Visão geral)
+Última atualização: 09/12/2026 (rótulos dos gráficos de vendas e inadimplência da Visão geral)
 
 ## Em andamento
 
@@ -47,6 +47,8 @@ Lista viva do projeto. Atualizada ao fim de cada tarefa: o que foi feito vai par
 - [ ] **Medir o ganho dos pedidos adiantados no navegador.** Aba Network com a API local: tempo do login até a primeira tela e da troca de mês, antes e depois. Não foi medido em 23/10/2026 porque a API local respondia 500 em `/api/sessao` e na Visão geral. Para o "antes", rodar o commit anterior a esta mudança. Ver [adiantar.ts](src/api/adiantar.ts).
 
 ## A fazer
+
+- [ ] **Back: nome repetido no fim do gráfico "Vendas nos últimos 12 meses"** (09/12/2026): o back manda `rotuloProjecao` e `rotuloMeta` com o nome ("Projeção R$ 23,26 mi"), e o front já escreve o nome da legenda em cima, então aparece "Projeção Projeção". O contrato ([visaoGeralNovo.ts](src/contracts/visaoGeralNovo.ts), `MensalAndamento`) pede só o valor. Prompt passado para o `overnex-backend`.
 
 - [ ] **Segurança do relatório de 05/12/2026: o que depende de quem publica.** Ligar o **Always Use HTTPS** no Cloudflare (passo 4 de "5. Domínio" no [DEPLOY.md](DEPLOY.md)) e conferir `curl -sI http://overnex.app/entrar` (301 ou 308 para `https://overnex.app/entrar`). Depois de publicar, conferir `curl -sI https://overnex.app/` com o `Strict-Transport-Security` ([_headers](public/_headers)) e abrir um link de recuperação de verdade, vendo a barra ficar só com `/definir-senha`.
 
@@ -251,6 +253,8 @@ O que o back precisa criar está na seção "Para o front consumir (Visão geral
 - [ ] **Unidades da PJ Cortes** (27/11/2026). O back preparou o `pj_cortes_unidades.sql`, ainda sem rodar: uma unidade, "PJ Cortes", com setor Distribuidora, segmento "Frigorífico" e grupo "PJ Cortes". Com uma unidade só, a PJ fica com o chip "Unidade", sem bandeja. Falta o usuário confirmar esses valores e dizer se o `'2 PJ Cortes'` do estoque (`en_filial` 2) é outra unidade. A demo já ficou com Overnex Fortaleza e Overnex Recife (Distribuidora, "Atacado de alimentos", grupo "Overnex").
 
 ## Concluído
+
+- [x] **Rótulos do gráfico de inadimplência da Visão geral** (09/12/2026): o rótulo "média" e o do último mês não se sobrepõem mais. O rótulo do marcador fica do lado do ponto longe da linha de referência, e o da referência vai para o lado oposto ([Linha.tsx](src/charts/Linha.tsx)).
 
 - [x] 09/12/2026 · **Clientes e Fluxo de caixa no padrão visual novo** (mockups `overnex-m3_7_0-08-clientes` e `overnex-m3_9_2-10-fluxo-caixa`), com o mock, na branch `feat/menu-secoes` (sem commit). Clientes em [src/screens/paineis/clientes/](src/screens/paineis/clientes/) ([clientes.ts](src/contracts/clientes.ts): topo vgx, atendimentos e ticket com o mês corrente listrado, Curva ABC com faixas ligadas e quadros que abrem a lista, Itens da curva A/B/C, Dia da semana e Faixas de ticket em par, Itens por atendimento e Valor médio por item; saem o aviso "Painel universal" e o cruzamento receita × margem). Fluxo de caixa em [src/screens/paineis/fluxo-caixa/](src/screens/paineis/fluxo-caixa/) ([fluxoCaixa.ts](src/contracts/fluxoCaixa.ts): topo vgx com o Saldo inicial, linha de números, cartões `fc-ponte` e `fc-destinos`, pares 6+6 com o Provisões logo depois do Saldo projetado, linha `projecao` em [Linhas.tsx](src/charts/Linhas.tsx), tabelas que viram cartões no celular, aviso no fim). Fixtures convertidas dos mockups (scripts fora do repositório). Conferido no navegador (Edge headless, mock com login fake) contra o mockup: as duas telas a 1440, 1024 e 390 px, o Fluxo de caixa nas duas visões da chave de provisões. O que faltou ver está em "A fazer".
 

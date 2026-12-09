@@ -70,6 +70,15 @@ function Desenho({
   const y = (v: number) => P.t + ih - ((v - lo) / (hi - lo)) * ih;
   const passo = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / xGap))));
   const d = 'M' + valores.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('L');
+  // Rótulos que não se atropelam: o do marcador fica do lado do ponto, longe da linha de referência, e o
+  // da referência (na ponta direita) vai para o lado oposto ao de um marcador que esteja perto dela.
+  const acimaDaRef = (v: number) => !referencia || v >= referencia.valor;
+  const refEmbaixo =
+    referencia != null &&
+    marcadores.some((m) => {
+      const v = valores[m.i];
+      return v != null && x(m.i) > W - P.r - 140 && acimaDaRef(v);
+    });
 
   const mover = (e: MouseEvent<SVGRectElement>) => {
     if (!dica) return;
@@ -111,7 +120,12 @@ function Desenho({
           <>
             <line className="ref" x1={P.l} x2={W - P.r} y1={y(referencia.valor)} y2={y(referencia.valor)} />
             {referencia.rotulo && (
-              <text className="reflabel" x={W - P.r} y={y(referencia.valor) - 6} textAnchor="end">
+              <text
+                className="reflabel"
+                x={W - P.r}
+                y={y(referencia.valor) + (refEmbaixo ? 14 : -6)}
+                textAnchor="end"
+              >
                 {referencia.rotulo}
               </text>
             )}
@@ -132,7 +146,7 @@ function Desenho({
                   <text
                     className="mklabel"
                     x={mx + (ancora === 'end' ? -8 : ancora === 'start' ? 8 : 0)}
-                    y={my - 12}
+                    y={acimaDaRef(v) || my + 20 > P.t + ih ? my - 12 : my + 20}
                     textAnchor={ancora}
                   >
                     {m.rotulo}
