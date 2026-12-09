@@ -96,6 +96,9 @@ Elas valem na hora, sem novo build, e o deploy seguinte não as apaga (`keep_var
 3. Troque o endereço do front nos lugares que o conhecem:
    - `FRONT_URL=https://overnex.app` na API, no App Service (os links dos e-mails de convite e de senha nova usam ele);
    - no Supabase de produção, **Authentication → URL Configuration**: _Site URL_ `https://overnex.app` e `https://overnex.app/definir-senha` em _Redirect URLs_.
+4. Cloudflare → overnex.app → **SSL/TLS → Edge Certificates** → ligar **Always Use HTTPS** (o Worker só recebe `/api/*`: o redirecionamento de HTTP para HTTPS não tem como ficar no código).
+   Para conferir: `curl -sI http://overnex.app/entrar` precisa responder 301 ou 308 com
+   `Location: https://overnex.app/entrar`. O `Strict-Transport-Security` (HSTS, 1 ano, sem subdomínios) vem do `public/_headers`: `curl -sI https://overnex.app/` precisa mostrá-lo.
 
 ## Cuidados
 

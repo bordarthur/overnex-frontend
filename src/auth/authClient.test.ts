@@ -25,7 +25,11 @@ describe('cliente de autenticação', () => {
 
     const [url, init] = fetch.mock.calls[0]!;
     expect(url).toBe('/api/auth/entrar');
-    expect(init).toMatchObject({ method: 'POST', credentials: 'same-origin' });
+    expect(init).toMatchObject({
+      method: 'POST',
+      credentials: 'same-origin',
+      referrerPolicy: 'no-referrer',
+    });
     expect(init?.headers).toMatchObject({ 'Content-Type': 'application/json' });
     expect(JSON.parse(String(init?.body))).toEqual({ email: 'ana@cliente.com.br', senha: 'segredo' });
   });
@@ -77,5 +81,7 @@ describe('cliente de autenticação', () => {
       tipo: 'convite',
       senha: 'segredo123',
     });
+    // O Referer poderia levar a URL com o token do link para a API e os registros dela.
+    expect(fetch.mock.calls[0]![1]).toMatchObject({ referrerPolicy: 'no-referrer' });
   });
 });

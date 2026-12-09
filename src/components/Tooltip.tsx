@@ -7,6 +7,8 @@ interface PropsTooltip {
   /** posição do ponteiro, em coordenadas da janela */
   x: number;
   y: number;
+  /** classe a mais na caixa (`vgx-dica`, a dica do padrão M3.8) */
+  className?: string;
   children: ReactNode;
 }
 
@@ -14,7 +16,7 @@ interface PropsTooltip {
  * Dica flutuante dos gráficos (showTip do mockup): acima e à direita do ponteiro, virando de lado perto das bordas.
  * É um complemento visual do mouse; os gráficos já têm aria-label com o resumo.
  */
-export function Tooltip({ aberto, x, y, children }: PropsTooltip) {
+export function Tooltip({ aberto, x, y, className, children }: PropsTooltip) {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -31,7 +33,11 @@ export function Tooltip({ aberto, x, y, children }: PropsTooltip) {
   });
 
   return createPortal(
-    <div ref={ref} className={`tip${aberto ? ' on' : ''}`} aria-hidden="true">
+    <div
+      ref={ref}
+      className={`tip${className ? ` ${className}` : ''}${aberto ? ' on' : ''}`}
+      aria-hidden="true"
+    >
       {children}
     </div>,
     document.body,

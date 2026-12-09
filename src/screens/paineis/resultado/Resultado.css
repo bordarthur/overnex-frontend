@@ -1,0 +1,281 @@
+/* Resultado no padrão M3.8 (mockup M3.10.3, bloco .res-painel do res.html). Só o tema claro. */
+
+.res-painel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+/* dois cartões lado a lado, em metades iguais */
+.res-par {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.res-par > * {
+  min-width: 0;
+}
+/* fora da grade de 12: a largura do cartão é a da linha (ou a da metade do par) */
+.res-painel .card {
+  grid-column: auto;
+  min-width: 0;
+}
+.res-painel .vgx-sub {
+  color: var(--ink-2);
+}
+.res-painel .dre-tools {
+  max-width: 100%;
+  white-space: normal;
+}
+.res-painel .dre-tools > * {
+  min-width: 0;
+}
+.res-painel .chart svg {
+  max-width: 100%;
+}
+
+/* ---------- a linha de números do topo (os apoios): uma coluna por apoio (até 4; sem margem de
+   contribuição, a API manda 2), 2 no celular ---------- */
+.panel:has(> .res-painel) > .vgx-linha {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0 0 12px;
+  border: 0;
+}
+.panel:has(> .res-painel) > .vgx-linha .vgx-li {
+  display: grid;
+  align-content: start;
+  align-items: start;
+  gap: 3px;
+  padding: 6px 14px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  min-width: 0;
+}
+.panel:has(> .res-painel) > .vgx-linha .vgx-li:nth-child(4n),
+.panel:has(> .res-painel) > .vgx-linha .vgx-li:last-child {
+  border-right: 0;
+}
+.panel:has(> .res-painel) > .vgx-linha .vgx-li-l,
+.panel:has(> .res-painel) > .vgx-linha .vgx-li-c {
+  white-space: normal;
+  overflow: visible;
+}
+.panel:has(> .res-painel) > .vgx-linha .vgx-li b {
+  display: block;
+}
+.panel:has(> .res-painel) > .vgx-linha .vgx-li-c {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* ---------- mês a mês: legenda e chave de cores, barras no orçamento e piores ---------- */
+.res-paleta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.res-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font:
+    400 13.5px/1.4 Poppins,
+    sans-serif;
+  color: var(--ink-2);
+}
+.res-legenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.res-legenda i {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--ink-3);
+}
+.res-legenda i.quadrado-azul {
+  background: var(--ok);
+}
+.res-legenda i.quadrado-laranja {
+  background: var(--warn-mark);
+}
+.res-legenda i.pontilhada {
+  width: 15px;
+  height: 0;
+  border-radius: 0;
+  border-top: 2px dashed var(--ink-2);
+  background: transparent;
+}
+.res-painel .sm-grid {
+  gap: 16px;
+}
+.res-painel .sm-grid.tres {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.res-painel .sm h3 {
+  font-size: 16px;
+}
+.res-painel .cb {
+  fill: var(--ok);
+}
+.res-painel .cb.bad {
+  fill: var(--warn-mark);
+}
+.res-painel .cv.bad {
+  fill: var(--warn);
+}
+.res-painel .co {
+  stroke: var(--ink-2);
+  stroke-dasharray: 3 2;
+}
+/* a chave "Cinza e vermelho": as cores de antes */
+.res-cores-cinza-vermelho .cb,
+.res-cores-cinza-vermelho .res-legenda i.quadrado-azul {
+  fill: var(--c1);
+  background: var(--c1);
+}
+.res-cores-cinza-vermelho .cb.bad,
+.res-cores-cinza-vermelho .cv.bad,
+.res-cores-cinza-vermelho .res-legenda i.quadrado-laranja {
+  fill: var(--crit);
+  background: var(--crit);
+}
+
+/* ---------- cascatas e ponto de equilíbrio ---------- */
+.res-painel .wf-bar.total {
+  fill: var(--series-3);
+}
+.res-painel .bp-clara {
+  background: var(--series-3);
+  color: var(--ink);
+}
+.res-painel .bp-ok {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.res-painel .bp-bar span[tabindex] {
+  cursor: help;
+}
+
+/* ---------- DRE: a última linha clara, com o filete azul em cima ---------- */
+.res-painel .dre tr.sub.final td {
+  background: var(--surface-2);
+  color: var(--ink);
+  border-top: 2px solid var(--ok);
+}
+.res-painel .dre tr.sub.final .muted {
+  color: var(--ink-3);
+}
+.res-painel .dre tr.sub.final .faisca path {
+  stroke: var(--series-2);
+}
+.res-painel .dre tr.sub.final .faisca .faisca-ref {
+  stroke: var(--ink-3);
+}
+.res-painel .dre tr.sub.final .faisca circle {
+  fill: var(--series);
+}
+.res-painel .dre tr.sub.final .dre-tend-un {
+  color: var(--ink-3);
+}
+
+/* ---------- as tabelas viram cartões abaixo de 1250 px (cada célula com o nome da coluna) ---------- */
+@media (max-width: 1250px) {
+  .res-painel .scroll-x {
+    overflow: visible;
+  }
+  .res-painel .tbl {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .res-painel .tbl thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .res-painel .tbl tbody {
+    display: grid;
+    gap: 10px;
+  }
+  .res-painel .tbl tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .res-painel .tbl td {
+    display: block;
+    min-width: 0;
+    white-space: normal;
+    text-align: left;
+    padding: 8px 10px;
+    border: 0;
+  }
+  .res-painel .tbl td:first-child {
+    grid-column: 1 / -1;
+    background: var(--surface-2);
+    padding: 10px !important;
+    font-weight: 600;
+  }
+  .res-painel .tbl td:not(:first-child)[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font:
+      400 12px/1.4 Poppins,
+      sans-serif;
+    color: var(--ink-2);
+  }
+  .res-painel .tbl .acc {
+    white-space: normal;
+    text-align: left;
+  }
+  .res-painel .dre tr.sub.final td {
+    border-top: 0;
+  }
+  .res-painel .dre tr.sub.final {
+    border-top: 2px solid var(--ok);
+  }
+}
+
+@media (max-width: 950px) {
+  .res-par {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .res-painel .sm-grid.tres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .res-painel .sm-grid.tres {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .res-painel .card {
+    padding: 16px 16px 26px;
+  }
+  .panel:has(> .res-painel) > .vgx-linha {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panel:has(> .res-painel) > .vgx-linha .vgx-li:nth-child(2n) {
+    border-right: 0;
+  }
+  .panel:has(> .res-painel) > .vgx-linha .vgx-li:nth-child(n + 3) {
+    border-top: 1px solid var(--line-soft);
+  }
+  .panel:has(> .res-painel) > .vgx-linha .vgx-li b {
+    font-size: 19px;
+  }
+}

@@ -18,14 +18,40 @@
       "rotulo": "Acumulado"
     }
   ],
-  "nota": "Cada cartão tem a própria chave Mês/Acumulado. A comparação é com o orçado ou a meta; sem eles, com o mês anterior. As faixas dos aceleradores são as padrão do produto; faixas próprias de cada empresa ficam para a V2.",
+  "nota": null,
   "secoes": [
     {
       "id": "vendas",
       "titulo": "Vendas",
       "modulo": null,
-      "resumo": "A meta escorrega por positivação; o ticket está acima da meta.",
+      "resumo": "A meta escorrega por positivação: menos clientes comprando. O ticket está acima da meta.",
       "kpis": [
+        {
+          "rotulo": "Vendido até 12/10",
+          "valor": {
+            "valor": 2180000,
+            "unidade": "brl",
+            "compacto": false
+          },
+          "curto": "meta até hoje R$ 2,30 mi",
+          "explicacao": "Quanto a empresa vendeu de 1º a 12/10: 7 dos 21 dias úteis do mês. O gráfico compara com o vendido até o 7º dia útil de cada mês anterior; o tracejado é a meta até essa data. Em setembro, no mesmo ponto, eram R$ 2,27 mi.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [2160000, 2120000, 2290000, 2140000, 2270000, 2180000],
+            "referencia": [2230000, 2270000, 2200000, 2300000, 2340000, 2300000],
+            "unidade": "brl",
+            "casas": 2,
+            "nomes": {
+              "real": "Vendido até o 7º dia útil",
+              "referencia": "Meta até a data"
+            }
+          },
+          "status": "atencao",
+          "telaDestino": "vendas",
+          "regra": "Contra o orçado (ou a meta): saudável se estiver melhor ou até 2% pior; atenção de 2% a 10% pior; crítico mais de 10% pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: os limites vão ser ajustáveis por empresa e, depois, pelo benchmark do segmento.",
+          "delta": "−5%",
+          "deltaRuim": true
+        },
         {
           "rotulo": "Meta do mês",
           "valor": {
@@ -33,110 +59,884 @@
             "unidade": "brl",
             "compacto": false
           },
-          "contexto": "supermeta R$ 7,59 mi"
-        },
-        {
-          "rotulo": "Faturado até 12/10",
-          "valor": {
-            "valor": 2180000,
+          "curto": "31,6% feito · faltam R$ 4,72 mi",
+          "explicacao": "A meta de vendas de outubro e quanto dela já foi feito. O azul cheio é o vendido até 12/10 (31,6%); o listrado vai até a projeção no ritmo atual (R$ 6,54 mi, 94,8%). O traço é a meta (R$ 6,90 mi); a barra termina na supermeta (R$ 7,59 mi).",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [6680000, 6800000, 6900000, 6900000, 7020000, 6900000],
+            "referencia": [],
             "unidade": "brl",
-            "compacto": false
+            "casas": 2
           },
-          "contexto": "meta até a data: R$ 2,30 mi",
-          "status": "atencao"
+          "telaDestino": "vendas",
+          "regra": null,
+          "progresso": {
+            "max": 7590000,
+            "aria": "Vendido R$ 2,18 mi; projeção R$ 6,54 mi; meta R$ 6,90 mi; a barra vai até a supermeta, R$ 7,59 mi",
+            "trechos": [
+              {
+                "estilo": "real",
+                "de": 0,
+                "ate": 2180000,
+                "rotulo": "Vendido R$ 2,18 mi"
+              },
+              {
+                "estilo": "proj",
+                "de": 2180000,
+                "ate": 6540000,
+                "rotulo": "Projeção R$ 6,54 mi"
+              }
+            ],
+            "marcas": [
+              {
+                "valor": 6900000,
+                "rotulo": "Meta"
+              }
+            ]
+          }
         },
         {
-          "rotulo": "Projeção de fechamento",
+          "rotulo": "Projeção do mês",
           "valor": {
             "valor": 6540000,
             "unidade": "brl",
             "compacto": false
           },
-          "contexto": "R$ 360 mil abaixo da meta",
-          "status": "atencao"
-        },
-        {
-          "rotulo": "A realizar por dia útil",
-          "valor": {
-            "valor": 337000,
-            "unidade": "brl",
-            "compacto": false
-          },
-          "contexto": "hoje vende R$ 311 mil por dia",
-          "status": "atencao"
-        }
-      ],
-      "cartoes": [],
-      "indicadores": [
-        {
-          "id": "vendas-meta",
-          "nome": "Vendas contra a meta",
-          "telaDestino": "vendas",
-          "origem": "dw",
-          "gauge": {
-            "min": 80,
-            "max": 110,
-            "meta": 100,
-            "unidade": "pct",
-            "faixas": [
-              {
-                "de": 80,
-                "ate": 90,
-                "status": "critico"
-              },
-              {
-                "de": 90,
-                "ate": 100,
-                "status": "atencao"
-              },
-              {
-                "de": 100,
-                "ate": 110,
-                "status": "saudavel"
-              }
-            ]
-          },
-          "periodos": {
-            "mes": {
-              "status": "atencao",
-              "valor": {
-                "valor": 94.8,
-                "unidade": "pct",
-                "casas": 1
-              },
-              "ponteiro": 94.8,
-              "delta": {
-                "valor": -360000,
-                "unidade": "brl"
-              },
-              "deltaRuim": true,
-              "referencia": "projeção de R$ 6,54 mi contra meta de R$ 6,90 mi"
-            },
-            "ano": {
-              "status": "atencao",
-              "valor": {
-                "valor": 98.3,
-                "unidade": "pct",
-                "casas": 1
-              },
-              "ponteiro": 98.3,
-              "delta": {
-                "valor": -1100000,
-                "unidade": "brl",
-                "casas": 1
-              },
-              "deltaRuim": true,
-              "referencia": "R$ 64,2 mi no ano contra meta de R$ 65,3 mi"
-            }
-          },
+          "curto": "meta R$ 6,90 mi",
+          "explicacao": "Onde o mês termina se a empresa continuar vendendo no ritmo dos 7 primeiros dias úteis (R$ 311 mil por dia). O gráfico mostra o fechamento de cada mês contra a meta (tracejado); outubro é a projeção.",
           "tendencia": {
             "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
             "real": [6750000, 6660000, 7110000, 6690000, 6950000, 6540000],
             "referencia": [6680000, 6800000, 6900000, 6900000, 7020000, 6900000],
             "unidade": "brl",
-            "casas": 2
-          }
+            "casas": 2,
+            "nomes": {
+              "real": "Fechamento (out: projeção)",
+              "referencia": "Meta do mês"
+            }
+          },
+          "status": "atencao",
+          "telaDestino": "vendas",
+          "regra": "Contra o orçado (ou a meta): saudável se estiver melhor ou até 2% pior; atenção de 2% a 10% pior; crítico mais de 10% pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: os limites vão ser ajustáveis por empresa e, depois, pelo benchmark do segmento.",
+          "delta": "−5%",
+          "deltaRuim": true
         },
+        {
+          "rotulo": "Nova meta diária",
+          "valor": {
+            "valor": 337000,
+            "unidade": "brl",
+            "compacto": false
+          },
+          "curto": "hoje vende R$ 311 mil por dia",
+          "explicacao": "Quanto a empresa precisa vender, em média, em cada um dos 14 dias úteis que faltam para bater a meta: o que falta (R$ 4,72 mi) dividido pelos dias. São R$ 26 mil por dia a mais do que o ritmo atual. Cada dia tem a sua parte (veja a Venda por dia útil). O gráfico mostra a venda média por dia útil de cada mês contra a meta diária (tracejado).",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [307000, 317000, 323000, 304000, 316000, 311000],
+            "referencia": [304000, 324000, 314000, 314000, 319000, 329000],
+            "unidade": "brl",
+            "casas": 0,
+            "nomes": {
+              "real": "Venda média por dia útil",
+              "referencia": "Meta diária"
+            }
+          },
+          "status": "atencao",
+          "telaDestino": "vendas",
+          "regra": "Contra o orçado (ou a meta): saudável se estiver melhor ou até 2% pior; atenção de 2% a 10% pior; crítico mais de 10% pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: os limites vão ser ajustáveis por empresa e, depois, pelo benchmark do segmento."
+        }
+      ],
+      "cartoes": [
+        {
+          "id": "andamento",
+          "tipo": "vgx-andamento",
+          "telaDestino": "vendas",
+          "acumulado": {
+            "titulo": "O mês até agora",
+            "unidade": "brl",
+            "explicacao": "Venda acumulada dia a dia. A linha azul é o que já foi vendido; a laranja, a meta acumulada (a meta de cada dia muda com o dia da semana). A venda só anda nos dias úteis: por isso as linhas sobem em degraus e ficam planas nas faixas cinzas (fins de semana e o feriado de 12/10). Os tracejados saem de hoje: o azul é a projeção, onde o mês termina no ritmo atual (R$ 6,54 mi), e o vermelho, o caminho para bater a meta (R$ 337 mil por dia útil, em média). A área vermelha entre os dois é o que falta acelerar.",
+            "dias": [
+              {
+                "rotulo": "01",
+                "data": "01/10",
+                "util": true
+              },
+              {
+                "rotulo": "02",
+                "data": "02/10",
+                "util": true
+              },
+              {
+                "rotulo": "03",
+                "data": "03/10",
+                "util": false
+              },
+              {
+                "rotulo": "04",
+                "data": "04/10",
+                "util": false
+              },
+              {
+                "rotulo": "05",
+                "data": "05/10",
+                "util": true
+              },
+              {
+                "rotulo": "06",
+                "data": "06/10",
+                "util": true
+              },
+              {
+                "rotulo": "07",
+                "data": "07/10",
+                "util": true
+              },
+              {
+                "rotulo": "08",
+                "data": "08/10",
+                "util": true
+              },
+              {
+                "rotulo": "09",
+                "data": "09/10",
+                "util": true
+              },
+              {
+                "rotulo": "10",
+                "data": "10/10",
+                "util": false
+              },
+              {
+                "rotulo": "11",
+                "data": "11/10",
+                "util": false
+              },
+              {
+                "rotulo": "12",
+                "data": "12/10",
+                "util": false
+              },
+              {
+                "rotulo": "13",
+                "data": "13/10",
+                "util": true
+              },
+              {
+                "rotulo": "14",
+                "data": "14/10",
+                "util": true
+              },
+              {
+                "rotulo": "15",
+                "data": "15/10",
+                "util": true
+              },
+              {
+                "rotulo": "16",
+                "data": "16/10",
+                "util": true
+              },
+              {
+                "rotulo": "17",
+                "data": "17/10",
+                "util": false
+              },
+              {
+                "rotulo": "18",
+                "data": "18/10",
+                "util": false
+              },
+              {
+                "rotulo": "19",
+                "data": "19/10",
+                "util": true
+              },
+              {
+                "rotulo": "20",
+                "data": "20/10",
+                "util": true
+              },
+              {
+                "rotulo": "21",
+                "data": "21/10",
+                "util": true
+              },
+              {
+                "rotulo": "22",
+                "data": "22/10",
+                "util": true
+              },
+              {
+                "rotulo": "23",
+                "data": "23/10",
+                "util": true
+              },
+              {
+                "rotulo": "24",
+                "data": "24/10",
+                "util": false
+              },
+              {
+                "rotulo": "25",
+                "data": "25/10",
+                "util": false
+              },
+              {
+                "rotulo": "26",
+                "data": "26/10",
+                "util": true
+              },
+              {
+                "rotulo": "27",
+                "data": "27/10",
+                "util": true
+              },
+              {
+                "rotulo": "28",
+                "data": "28/10",
+                "util": true
+              },
+              {
+                "rotulo": "29",
+                "data": "29/10",
+                "util": true
+              },
+              {
+                "rotulo": "30",
+                "data": "30/10",
+                "util": true
+              },
+              {
+                "rotulo": "31",
+                "data": "31/10",
+                "util": false
+              }
+            ],
+            "hoje": 11,
+            "realizado": [
+              298000, 639000, 639000, 639000, 926000, 1248000, 1553000, 1883000, 2180000, 2180000, 2180000,
+              2180000
+            ],
+            "meta": [
+              317354, 654339, 654339, 654339, 1007681, 1334851, 1645661, 1963016, 2300000, 2300000, 2300000,
+              2300000, 2661544, 2968211, 3281333, 3613825, 3613825, 3613825, 3962456, 4285263, 4591930,
+              4905053, 5237544, 5237544, 5237544, 5586175, 5908982, 6215649, 6547559, 6900000, 6900000
+            ],
+            "previsto": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2180000,
+              2522681,
+              2813347,
+              3110133,
+              3425277,
+              3425277,
+              3425277,
+              3755719,
+              4061684,
+              4352351,
+              4649137,
+              4964281,
+              4964281,
+              4964281,
+              5294723,
+              5600688,
+              5891354,
+              6205948,
+              6540000,
+              6540000
+            ],
+            "necessario": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2180000,
+              2550975,
+              2865642,
+              3186933,
+              3528098,
+              3528098,
+              3528098,
+              3885825,
+              4217053,
+              4531719,
+              4853011,
+              5194175,
+              5194175,
+              5194175,
+              5551902,
+              5883130,
+              6197796,
+              6538365,
+              6900000,
+              6900000
+            ],
+            "legenda": {
+              "realizado": "Vendido",
+              "meta": "Meta",
+              "previsto": "Projeção",
+              "necessario": "Para bater a meta",
+              "previstoCurto": "Proj.",
+              "folga": "sem venda"
+            },
+            "rotulos": {
+              "hoje": "R$ 2,18 mi",
+              "previsto": "R$ 6,54 mi",
+              "meta": "R$ 6,90 mi"
+            },
+            "explicacaoSimples": "Pense numa corrida até a meta do mês. A linha azul é quanto a empresa já vendeu, dia a dia; a laranja é onde ela deveria estar. Nas faixas cinzas (fim de semana e feriado) ninguém vende, por isso as linhas ficam retas. Depois de hoje, o tracejado azul mostra onde o mês termina se continuar nesse ritmo, e o vermelho mostra o caminho para chegar à meta. Se o azul fica abaixo do vermelho, falta acelerar."
+          },
+          "porDia": {
+            "titulo": "Venda por dia útil",
+            "unidade": "brl",
+            "explicacao": "Cada barra é um dia útil, contra a meta daquele dia (o traço preto): a meta do mês repartida pelos dias com o peso de cada dia da semana, mais no dia depois do feriado e no fim do mês. Azul: bateu a meta do dia; laranja: ficou abaixo. Só 2 dos 7 dias bateram. As barras listradas são os dias que faltam, na altura da nova meta de cada dia: R$ 337 mil por dia, em média, para cobrir os R$ 4,72 mi que faltam. Clique num dia vendido para ver o que saiu.",
+            "dias": [
+              {
+                "rotulo": "01",
+                "data": "01/10",
+                "meta": 317354,
+                "valor": 298000,
+                "status": "atencao",
+                "detalhe": {
+                  "titulo": "Quinta, 01/10",
+                  "texto": "Vendeu R$ 298 mil, 6% abaixo da meta do dia (R$ 317 mil). Os 5 produtos que mais venderam:",
+                  "numeros": [
+                    {
+                      "rotulo": "Vendido",
+                      "valor": "R$ 298 mil",
+                      "status": "atencao"
+                    },
+                    {
+                      "rotulo": "Meta do dia",
+                      "valor": "R$ 317 mil",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Pedidos",
+                      "valor": "98",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Clientes",
+                      "valor": "73",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Ticket por pedido",
+                      "valor": "R$ 3.041",
+                      "status": null
+                    }
+                  ],
+                  "itens": {
+                    "colunas": ["Produto", "Volume", "Vendido"],
+                    "linhas": [
+                      ["Picanha bovina", "1.097 kg", "R$ 41.700"],
+                      ["Contrafilé", "863 kg", "R$ 32.800"],
+                      ["Alcatra", "705 kg", "R$ 26.800"],
+                      ["Mortadela", "1.700 kg", "R$ 23.800"],
+                      ["Linguiça toscana", "1.279 kg", "R$ 17.900"]
+                    ]
+                  }
+                }
+              },
+              {
+                "rotulo": "02",
+                "data": "02/10",
+                "meta": 336984,
+                "valor": 341000,
+                "status": "saudavel",
+                "detalhe": {
+                  "titulo": "Sexta, 02/10",
+                  "texto": "Vendeu R$ 341 mil, 1% acima da meta do dia (R$ 337 mil). Os 5 produtos que mais venderam:",
+                  "numeros": [
+                    {
+                      "rotulo": "Vendido",
+                      "valor": "R$ 341 mil",
+                      "status": "saudavel"
+                    },
+                    {
+                      "rotulo": "Meta do dia",
+                      "valor": "R$ 337 mil",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Pedidos",
+                      "valor": "114",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Clientes",
+                      "valor": "84",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Ticket por pedido",
+                      "valor": "R$ 2.991",
+                      "status": null
+                    }
+                  ],
+                  "itens": {
+                    "colunas": ["Produto", "Volume", "Vendido"],
+                    "linhas": [
+                      ["Contrafilé", "1.255 kg", "R$ 47.700"],
+                      ["Alcatra", "987 kg", "R$ 37.500"],
+                      ["Frango inteiro congelado", "2.193 kg", "R$ 30.700"],
+                      ["Linguiça toscana", "1.950 kg", "R$ 27.300"],
+                      ["Costela bovina", "539 kg", "R$ 20.500"]
+                    ]
+                  }
+                }
+              },
+              {
+                "rotulo": "05",
+                "data": "05/10",
+                "meta": 353343,
+                "valor": 287000,
+                "status": "atencao",
+                "detalhe": {
+                  "titulo": "Segunda, 05/10",
+                  "texto": "Vendeu R$ 287 mil, 19% abaixo da meta do dia (R$ 353 mil). Os 5 produtos que mais venderam:",
+                  "numeros": [
+                    {
+                      "rotulo": "Vendido",
+                      "valor": "R$ 287 mil",
+                      "status": "atencao"
+                    },
+                    {
+                      "rotulo": "Meta do dia",
+                      "valor": "R$ 353 mil",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Pedidos",
+                      "valor": "98",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Clientes",
+                      "valor": "73",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Ticket por pedido",
+                      "valor": "R$ 2.929",
+                      "status": null
+                    }
+                  ],
+                  "itens": {
+                    "colunas": ["Produto", "Volume", "Vendido"],
+                    "linhas": [
+                      ["Alcatra", "1.058 kg", "R$ 40.200"],
+                      ["Frango inteiro congelado", "2.257 kg", "R$ 31.600"],
+                      ["Coxa e sobrecoxa", "1.843 kg", "R$ 25.800"],
+                      ["Costela bovina", "605 kg", "R$ 23.000"],
+                      ["Pernil suíno", "1.229 kg", "R$ 17.200"]
+                    ]
+                  }
+                }
+              },
+              {
+                "rotulo": "06",
+                "data": "06/10",
+                "meta": 327169,
+                "valor": 322000,
+                "status": "atencao",
+                "detalhe": {
+                  "titulo": "Terça, 06/10",
+                  "texto": "Vendeu R$ 322 mil, 2% abaixo da meta do dia (R$ 327 mil). Os 5 produtos que mais venderam:",
+                  "numeros": [
+                    {
+                      "rotulo": "Vendido",
+                      "valor": "R$ 322 mil",
+                      "status": "atencao"
+                    },
+                    {
+                      "rotulo": "Meta do dia",
+                      "valor": "R$ 327 mil",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Pedidos",
+                      "valor": "106",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Clientes",
+                      "valor": "79",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Ticket por pedido",
+                      "valor": "R$ 3.038",
+                      "status": null
+                    }
+                  ],
+                  "itens": {
+                    "colunas": ["Produto", "Volume", "Vendido"],
+                    "linhas": [
+                      ["Frango inteiro congelado", "3.221 kg", "R$ 45.100"],
+                      ["Coxa e sobrecoxa", "2.529 kg", "R$ 35.400"],
+                      ["Peito de frango", "2.071 kg", "R$ 29.000"],
+                      ["Pernil suíno", "1.843 kg", "R$ 25.800"],
+                      ["Mortadela", "1.379 kg", "R$ 19.300"]
+                    ]
+                  }
+                }
+              },
+              {
+                "rotulo": "07",
+                "data": "07/10",
+                "meta": 310811,
+                "valor": 305000,
+                "status": "atencao",
+                "detalhe": {
+                  "titulo": "Quarta, 07/10",
+                  "texto": "Vendeu R$ 305 mil, 2% abaixo da meta do dia (R$ 311 mil). Os 5 produtos que mais venderam:",
+                  "numeros": [
+                    {
+                      "rotulo": "Vendido",
+                      "valor": "R$ 305 mil",
+                      "status": "atencao"
+                    },
+                    {
+                      "rotulo": "Meta do dia",
+                      "valor": "R$ 311 mil",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Pedidos",
+                      "valor": "103",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Clientes",
+                      "valor": "76",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Ticket por pedido",
+                      "valor": "R$ 2.961",
+                      "status": null
+                    }
+                  ],
+                  "itens": {
+                    "colunas": ["Produto", "Volume", "Vendido"],
+                    "linhas": [
+                      ["Coxa e sobrecoxa", "3.050 kg", "R$ 42.700"],
+                      ["Peito de frango", "2.400 kg", "R$ 33.600"],
+                      ["Picanha bovina", "721 kg", "R$ 27.400"],
+                      ["Mortadela", "1.743 kg", "R$ 24.400"],
+                      ["Linguiça toscana", "1.307 kg", "R$ 18.300"]
+                    ]
+                  }
+                }
+              },
+              {
+                "rotulo": "08",
+                "data": "08/10",
+                "meta": 317354,
+                "valor": 330000,
+                "status": "saudavel",
+                "detalhe": {
+                  "titulo": "Quinta, 08/10",
+                  "texto": "Vendeu R$ 330 mil, 4% acima da meta do dia (R$ 317 mil). Os 5 produtos que mais venderam:",
+                  "numeros": [
+                    {
+                      "rotulo": "Vendido",
+                      "valor": "R$ 330 mil",
+                      "status": "saudavel"
+                    },
+                    {
+                      "rotulo": "Meta do dia",
+                      "valor": "R$ 317 mil",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Pedidos",
+                      "valor": "108",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Clientes",
+                      "valor": "80",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Ticket por pedido",
+                      "valor": "R$ 3.056",
+                      "status": null
+                    }
+                  ],
+                  "itens": {
+                    "colunas": ["Produto", "Volume", "Vendido"],
+                    "linhas": [
+                      ["Peito de frango", "3.300 kg", "R$ 46.200"],
+                      ["Picanha bovina", "955 kg", "R$ 36.300"],
+                      ["Contrafilé", "782 kg", "R$ 29.700"],
+                      ["Linguiça toscana", "1.886 kg", "R$ 26.400"],
+                      ["Costela bovina", "521 kg", "R$ 19.800"]
+                    ]
+                  }
+                }
+              },
+              {
+                "rotulo": "09",
+                "data": "09/10",
+                "meta": 336984,
+                "valor": 297000,
+                "status": "atencao",
+                "detalhe": {
+                  "titulo": "Sexta, 09/10",
+                  "texto": "Vendeu R$ 297 mil, 12% abaixo da meta do dia (R$ 337 mil). Os 5 produtos que mais venderam:",
+                  "numeros": [
+                    {
+                      "rotulo": "Vendido",
+                      "valor": "R$ 297 mil",
+                      "status": "atencao"
+                    },
+                    {
+                      "rotulo": "Meta do dia",
+                      "valor": "R$ 337 mil",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Pedidos",
+                      "valor": "99",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Clientes",
+                      "valor": "73",
+                      "status": null
+                    },
+                    {
+                      "rotulo": "Ticket por pedido",
+                      "valor": "R$ 3.000",
+                      "status": null
+                    }
+                  ],
+                  "itens": {
+                    "colunas": ["Produto", "Volume", "Vendido"],
+                    "linhas": [
+                      ["Picanha bovina", "1.095 kg", "R$ 41.600"],
+                      ["Contrafilé", "861 kg", "R$ 32.700"],
+                      ["Alcatra", "703 kg", "R$ 26.700"],
+                      ["Costela bovina", "626 kg", "R$ 23.800"],
+                      ["Pernil suíno", "1.271 kg", "R$ 17.800"]
+                    ]
+                  }
+                }
+              },
+              {
+                "rotulo": "13",
+                "data": "13/10",
+                "meta": 361544,
+                "valor": 370975,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "14",
+                "data": "14/10",
+                "meta": 306667,
+                "valor": 314667,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "15",
+                "data": "15/10",
+                "meta": 313123,
+                "valor": 321291,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "16",
+                "data": "16/10",
+                "meta": 332491,
+                "valor": 341165,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "19",
+                "data": "19/10",
+                "meta": 348632,
+                "valor": 357726,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "20",
+                "data": "20/10",
+                "meta": 322807,
+                "valor": 331228,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "21",
+                "data": "21/10",
+                "meta": 306667,
+                "valor": 314667,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "22",
+                "data": "22/10",
+                "meta": 313123,
+                "valor": 321291,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "23",
+                "data": "23/10",
+                "meta": 332491,
+                "valor": 341165,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "26",
+                "data": "26/10",
+                "meta": 348632,
+                "valor": 357726,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "27",
+                "data": "27/10",
+                "meta": 322807,
+                "valor": 331228,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "28",
+                "data": "28/10",
+                "meta": 306667,
+                "valor": 314667,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "29",
+                "data": "29/10",
+                "meta": 331910,
+                "valor": 340569,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              },
+              {
+                "rotulo": "30",
+                "data": "30/10",
+                "meta": 352441,
+                "valor": 361635,
+                "futuro": true,
+                "subiu": true,
+                "status": null
+              }
+            ],
+            "legenda": {
+              "realizado": "Vendido",
+              "saudavel": "Bateu a meta",
+              "atencao": "Abaixo",
+              "meta": "Meta do dia",
+              "necessario": "Nova meta"
+            },
+            "rotulos": {
+              "necessario": "Nova meta: R$ 337 mil por dia, em média",
+              "curto": "R$ 337 mil por dia, em média"
+            },
+            "explicacaoSimples": "Cada barra é um dia de trabalho. O traço preto em cima é a meta daquele dia (segunda costuma vender mais e quarta menos). Azul: bateu a meta do dia. Laranja: ficou abaixo. As barras listradas são os dias que ainda faltam, na altura do que precisa vender por dia, daqui para a frente, para bater a meta. Clique numa barra para ver o que foi vendido no dia.",
+            "subiu": true
+          },
+          "mensal": {
+            "titulo": "Vendas mês a mês",
+            "unidade": "brl",
+            "explicacao": "Vendas de cada mês nos últimos 12 meses (linha azul), com a meta em laranja: 9 dos 12 meses bateram a meta. O trecho azul tracejado leva à projeção de outubro no ritmo atual.",
+            "rotulos": [
+              "out-25",
+              "nov-25",
+              "dez-25",
+              "jan-26",
+              "fev-26",
+              "mar-26",
+              "abr-26",
+              "mai-26",
+              "jun-26",
+              "jul-26",
+              "ago-26",
+              "set-26",
+              "out-26"
+            ],
+            "real": [
+              6640000,
+              6710000,
+              7020000,
+              6380000,
+              6510000,
+              6800000,
+              6860000,
+              6750000,
+              6660000,
+              7110000,
+              6690000,
+              6950000,
+              null
+            ],
+            "meta": [
+              6550000, 6600000, 6900000, 6400000, 6450000, 6700000, 6750000, 6680000, 6800000, 6900000,
+              6900000, 7020000, 6900000
+            ],
+            "projecao": 6540000,
+            "rotuloProjecao": "R$ 6,54 mi",
+            "explicacaoSimples": "Um ponto para cada mês do último ano: a linha azul é quanto vendeu e a laranja é a meta daquele mês. Quando a azul passa por cima da laranja, o mês bateu a meta. O ponto vazado no fim é onde outubro deve fechar se o ritmo continuar.",
+            "legenda": {
+              "realizado": "Vendido",
+              "meta": "Meta",
+              "projecao": "Projeção",
+              "projecaoCurto": "Proj."
+            },
+            "rotuloMeta": "R$ 6,90 mi"
+          }
+        }
+      ],
+      "indicadores": [
         {
           "id": "clientes-compraram",
           "nome": "Clientes que compraram",
@@ -179,7 +979,8 @@
                 "sufixo": "clientes"
               },
               "deltaRuim": true,
-              "referencia": "projeção contra meta de 1.120"
+              "referencia": "projeção contra meta de 1.120",
+              "curto": "meta 1.120"
             },
             "ano": {
               "status": "atencao",
@@ -194,7 +995,8 @@
                 "sufixo": "por mês"
               },
               "deltaRuim": true,
-              "referencia": "média mensal contra meta de 1.120"
+              "referencia": "média mensal contra meta de 1.120",
+              "curto": "meta 1.120"
             }
           },
           "tendencia": {
@@ -202,8 +1004,14 @@
             "real": [1080, 1110, 1095, 1070, 1060, 1040],
             "referencia": [1100, 1100, 1120, 1120, 1120, 1120],
             "unidade": "qtd",
-            "casas": 0
-          }
+            "casas": 0,
+            "nomes": {
+              "real": "Clientes que compraram",
+              "referencia": "Meta"
+            }
+          },
+          "explicacao": "Clientes diferentes que compraram no mês, na projeção para o mês inteiro, contra a meta de positivação. É o que mais explica a meta escorregando.",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
         },
         {
           "id": "ticket-pedido",
@@ -248,7 +1056,8 @@
                 "casas": 1
               },
               "deltaRuim": false,
-              "referencia": "contra meta de R$ 2.934"
+              "referencia": "contra meta de R$ 2.934",
+              "curto": "meta R$ 2.934"
             },
             "ano": {
               "status": "saudavel",
@@ -264,7 +1073,8 @@
                 "casas": 1
               },
               "deltaRuim": false,
-              "referencia": "média do ano contra a meta"
+              "referencia": "média do ano contra a meta",
+              "curto": "meta R$ 2.934"
             }
           },
           "tendencia": {
@@ -272,8 +1082,14 @@
             "real": [2870, 2905, 2940, 2960, 2980, 2995],
             "referencia": [2900, 2900, 2934, 2934, 2934, 2934],
             "unidade": "brl",
-            "casas": 0
-          }
+            "casas": 0,
+            "nomes": {
+              "real": "Ticket por pedido",
+              "referencia": "Meta"
+            }
+          },
+          "explicacao": "Valor médio de cada pedido no mês, contra a meta. Está acima: quem compra está comprando mais.",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
         },
         {
           "id": "pedidos-cliente",
@@ -314,7 +1130,8 @@
               "ponteiro": 100,
               "delta": "na meta",
               "deltaRuim": false,
-              "referencia": "pedidos por cliente no mês, contra meta de 2,1"
+              "referencia": "pedidos por cliente no mês, contra meta de 2,1",
+              "curto": "meta 2,1"
             },
             "ano": {
               "status": "saudavel",
@@ -326,7 +1143,8 @@
               "ponteiro": 101,
               "delta": "na meta",
               "deltaRuim": false,
-              "referencia": "média do ano, contra meta de 2,1"
+              "referencia": "média do ano, contra meta de 2,1",
+              "curto": "meta 2,1"
             }
           },
           "tendencia": {
@@ -334,10 +1152,17 @@
             "real": [2.1, 2.2, 2.1, 2.1, 2, 2.1],
             "referencia": [2.1, 2.1, 2.1, 2.1, 2.1, 2.1],
             "unidade": "qtd",
-            "casas": 1
-          }
+            "casas": 1,
+            "nomes": {
+              "real": "Pedidos por cliente",
+              "referencia": "Meta"
+            }
+          },
+          "explicacao": "Quantos pedidos cada cliente fez no mês, em média, contra a meta.",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
         }
-      ]
+      ],
+      "estiloIndicadores": "linha"
     },
     {
       "id": "custos",
@@ -352,8 +1177,24 @@
             "unidade": "pct",
             "casas": 1
           },
-          "contexto": "+0,8 p.p. acima do orçado (65,9%)",
-          "status": "critico"
+          "curto": "orçado 65,9%",
+          "explicacao": "Custo da mercadoria vendida sobre a receita líquida do mês. Está 0,8 p.p. acima do orçado, puxado por bovinos.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [65.8, 66, 66.1, 66.3, 66.5, 66.7],
+            "referencia": [65.9, 65.9, 65.9, 65.9, 65.9, 65.9],
+            "unidade": "pct",
+            "casas": 1,
+            "nomes": {
+              "real": "CMV",
+              "referencia": "Orçado"
+            }
+          },
+          "status": "atencao",
+          "telaDestino": "resultado",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa.",
+          "delta": "+0,8 p.p.",
+          "deltaRuim": true
         },
         {
           "rotulo": "Margem bruta",
@@ -362,8 +1203,24 @@
             "unidade": "pct",
             "casas": 1
           },
-          "contexto": "orçado 34,1%",
-          "status": "atencao"
+          "curto": "orçado 34,1%",
+          "explicacao": "Quanto sobra de cada R$ 100 vendidos depois de pagar a mercadoria. Vem caindo há 6 meses.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [34.2, 34, 33.9, 33.7, 33.5, 33.3],
+            "referencia": [34.1, 34.1, 34.1, 34.1, 34.1, 34.1],
+            "unidade": "pct",
+            "casas": 1,
+            "nomes": {
+              "real": "Margem bruta",
+              "referencia": "Orçado"
+            }
+          },
+          "status": "atencao",
+          "telaDestino": "resultado",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa.",
+          "delta": "−0,8 p.p.",
+          "deltaRuim": true
         },
         {
           "rotulo": "Lucro bruto até agora",
@@ -372,7 +1229,20 @@
             "unidade": "brl",
             "compacto": false
           },
-          "contexto": "sobre R$ 2,15 mi de receita líquida"
+          "curto": "receita líquida R$ 2,15 mi",
+          "explicacao": "Receita líquida menos o CMV, de 1º a 12/10. O gráfico compara com o lucro bruto até o 7º dia útil dos meses anteriores.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [741000, 722000, 770000, 716000, 748000, 715000],
+            "referencia": [],
+            "unidade": "brl",
+            "casas": 0,
+            "nomes": {
+              "real": "Até o 7º dia útil"
+            }
+          },
+          "telaDestino": "resultado",
+          "regra": "Sem orçado para este número: compara com a média dos últimos 12 meses (atenção de 2% a 10% pior; crítico mais de 10%). Regra provisória do mockup."
         },
         {
           "rotulo": "Efeito no lucro do mês",
@@ -381,8 +1251,22 @@
             "unidade": "brl",
             "compacto": false
           },
-          "contexto": "CMV acima do orçado, na projeção",
-          "status": "critico"
+          "curto": "CMV acima do orçado",
+          "explicacao": "Quanto o CMV acima do orçado tira do lucro do mês, pela projeção de vendas. O gráfico mostra esse efeito em cada mês.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [-5000, -10000, -15000, -27000, -40000, -51000],
+            "referencia": [0, 0, 0, 0, 0, 0],
+            "unidade": "brl",
+            "casas": 0,
+            "nomes": {
+              "real": "Efeito no lucro",
+              "referencia": "Orçado"
+            }
+          },
+          "status": "atencao",
+          "telaDestino": "resultado",
+          "regra": "Contra o orçado (ou a meta): saudável se estiver melhor ou até 2% pior; atenção de 2% a 10% pior; crítico mais de 10% pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: os limites vão ser ajustáveis por empresa e, depois, pelo benchmark do segmento."
         }
       ],
       "seletor": {
@@ -423,7 +1307,7 @@
           }
         ],
         "valor": "auto",
-        "nota": "Automático: as linhas que somam 80% do custo, no máximo 7, e o resto em Outros. A escolha fica salva para o cliente."
+        "nota": "Automático: as linhas que somam 80% do custo (até 7); na tela, as 4 maiores e o resto em \"Ver também\"."
       },
       "cartoes": [],
       "indicadores": [
@@ -470,7 +1354,8 @@
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "da receita da linha, contra 70,0% orçado · R$ 1,60 mi de custo no mês"
+              "referencia": "da receita da linha, contra 70,0% orçado · R$ 1,60 mi de custo no mês",
+              "curto": "orçado 70,0%"
             },
             "ano": {
               "status": "atencao",
@@ -486,7 +1371,8 @@
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "acumulado, contra 70,0% orçado · R$ 1,60 mi de custo no mês"
+              "referencia": "acumulado, contra 70,0% orçado · R$ 1,60 mi de custo no mês",
+              "curto": "orçado 70,0%"
             }
           },
           "tendencia": {
@@ -495,8 +1381,14 @@
             "referencia": [70, 70, 70, 70, 70, 70],
             "faixa": [66, 70.3],
             "unidade": "pct",
-            "casas": 1
-          }
+            "casas": 1,
+            "nomes": {
+              "real": "CMV de bovinos",
+              "referencia": "Orçado"
+            }
+          },
+          "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
         },
         {
           "id": "cmv-aves",
@@ -541,7 +1433,8 @@
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "da receita da linha, contra 65,6% orçado · R$ 830 mil de custo no mês"
+              "referencia": "da receita da linha, contra 65,6% orçado · R$ 830 mil de custo no mês",
+              "curto": "orçado 65,6%"
             },
             "ano": {
               "status": "saudavel",
@@ -557,7 +1450,8 @@
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "acumulado, contra 65,6% orçado · R$ 830 mil de custo no mês"
+              "referencia": "acumulado, contra 65,6% orçado · R$ 830 mil de custo no mês",
+              "curto": "orçado 65,6%"
             }
           },
           "tendencia": {
@@ -566,8 +1460,14 @@
             "referencia": [65.6, 65.6, 65.6, 65.6, 65.6, 65.6],
             "faixa": [61.6, 65.9],
             "unidade": "pct",
-            "casas": 1
-          }
+            "casas": 1,
+            "nomes": {
+              "real": "CMV de aves",
+              "referencia": "Orçado"
+            }
+          },
+          "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
         },
         {
           "id": "cmv-embutidos",
@@ -612,7 +1512,8 @@
                 "casas": 1
               },
               "deltaRuim": false,
-              "referencia": "da receita da linha, contra 60,5% orçado · R$ 470 mil de custo no mês"
+              "referencia": "da receita da linha, contra 60,5% orçado · R$ 470 mil de custo no mês",
+              "curto": "orçado 60,5%"
             },
             "ano": {
               "status": "saudavel",
@@ -628,7 +1529,8 @@
                 "casas": 1
               },
               "deltaRuim": false,
-              "referencia": "acumulado, contra 60,5% orçado · R$ 470 mil de custo no mês"
+              "referencia": "acumulado, contra 60,5% orçado · R$ 470 mil de custo no mês",
+              "curto": "orçado 60,5%"
             }
           },
           "tendencia": {
@@ -637,8 +1539,14 @@
             "referencia": [60.5, 60.5, 60.5, 60.5, 60.5, 60.5],
             "faixa": [56.5, 60.8],
             "unidade": "pct",
-            "casas": 1
-          }
+            "casas": 1,
+            "nomes": {
+              "real": "CMV de embutidos",
+              "referencia": "Orçado"
+            }
+          },
+          "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
         },
         {
           "id": "cmv-suinos",
@@ -683,7 +1591,8 @@
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "da receita da linha, contra 64,0% orçado · R$ 410 mil de custo no mês"
+              "referencia": "da receita da linha, contra 64,0% orçado · R$ 410 mil de custo no mês",
+              "curto": "orçado 64,0%"
             },
             "ano": {
               "status": "atencao",
@@ -699,7 +1608,8 @@
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "acumulado, contra 64,0% orçado · R$ 410 mil de custo no mês"
+              "referencia": "acumulado, contra 64,0% orçado · R$ 410 mil de custo no mês",
+              "curto": "orçado 64,0%"
             }
           },
           "tendencia": {
@@ -708,8 +1618,14 @@
             "referencia": [64, 64, 64, 64, 64, 64],
             "faixa": [60, 64.3],
             "unidade": "pct",
-            "casas": 1
-          }
+            "casas": 1,
+            "nomes": {
+              "real": "CMV de suínos",
+              "referencia": "Orçado"
+            }
+          },
+          "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
         },
         {
           "id": "cmv-peixes",
@@ -754,7 +1670,8 @@
                 "casas": 1
               },
               "deltaRuim": false,
-              "referencia": "da receita da linha, contra 62,0% orçado · R$ 320 mil de custo no mês"
+              "referencia": "da receita da linha, contra 62,0% orçado · R$ 320 mil de custo no mês",
+              "curto": "orçado 62,0%"
             },
             "ano": {
               "status": "saudavel",
@@ -770,7 +1687,8 @@
                 "casas": 1
               },
               "deltaRuim": false,
-              "referencia": "acumulado, contra 62,0% orçado · R$ 320 mil de custo no mês"
+              "referencia": "acumulado, contra 62,0% orçado · R$ 320 mil de custo no mês",
+              "curto": "orçado 62,0%"
             }
           },
           "tendencia": {
@@ -779,8 +1697,14 @@
             "referencia": [62, 62, 62, 62, 62, 62],
             "faixa": [58, 62.3],
             "unidade": "pct",
-            "casas": 1
-          }
+            "casas": 1,
+            "nomes": {
+              "real": "CMV de peixes",
+              "referencia": "Orçado"
+            }
+          },
+          "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
         },
         {
           "id": "cmv-outros",
@@ -825,7 +1749,8 @@
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "da receita da linha, contra 64,7% orçado · R$ 735 mil de custo no mês"
+              "referencia": "da receita da linha, contra 64,7% orçado · R$ 735 mil de custo no mês",
+              "curto": "orçado 64,7%"
             },
             "ano": {
               "status": "saudavel",
@@ -841,7 +1766,8 @@
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "acumulado, contra 64,7% orçado · R$ 735 mil de custo no mês"
+              "referencia": "acumulado, contra 64,7% orçado · R$ 735 mil de custo no mês",
+              "curto": "orçado 64,7%"
             }
           },
           "tendencia": {
@@ -850,16 +1776,29 @@
             "referencia": [64.7, 64.7, 64.7, 64.7, 64.7, 64.7],
             "faixa": [60.7, 65],
             "unidade": "pct",
-            "casas": 1
-          }
+            "casas": 1,
+            "nomes": {
+              "real": "Outros (11 linhas)",
+              "referencia": "Orçado"
+            }
+          },
+          "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
         }
-      ]
+      ],
+      "mostrarPrimeiros": 4,
+      "rotuloMais": "Ver também peixes e Outros (11 linhas)",
+      "rotuloMenos": "Esconder",
+      "estiloIndicadores": "acelerador",
+      "rotuloMeta": "orçado",
+      "alturaGrafico": 76,
+      "colunas": 4
     },
     {
       "id": "resultado",
       "titulo": "Resultado",
       "modulo": null,
-      "resumo": "Despesas no orçado; o EBITDA cai por causa da margem.",
+      "resumo": "Despesas no orçado; o EBITDA e o lucro caem por causa da margem.",
       "kpis": [
         {
           "rotulo": "EBITDA projetado",
@@ -868,37 +1807,79 @@
             "unidade": "brl",
             "compacto": false
           },
-          "contexto": "orçado R$ 679 mil",
-          "status": "atencao"
+          "curto": "orçado R$ 679 mil",
+          "explicacao": "Resultado da operação antes de juros, impostos sobre o lucro e depreciação, na projeção de outubro. Cada coluna é um mês; o traço tracejado em cima dela é o orçado daquele mês.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [709000, 659000, 675000, 616000, 619000, 500000],
+            "referencia": [662000, 666000, 676000, 676000, 688000, 679000],
+            "unidade": "brl",
+            "casas": 0,
+            "nomes": {
+              "real": "EBITDA (out: projeção)",
+              "referencia": "Orçado"
+            },
+            "estilo": "colunas"
+          },
+          "status": "critico",
+          "telaDestino": "resultado",
+          "regra": "Contra o orçado (ou a meta): saudável se estiver melhor ou até 2% pior; atenção de 2% a 10% pior; crítico mais de 10% pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: os limites vão ser ajustáveis por empresa e, depois, pelo benchmark do segmento.",
+          "delta": "−R$ 179 mil (−26%)",
+          "deltaRuim": true
         },
         {
-          "rotulo": "Lucro líquido de setembro",
+          "rotulo": "Despesas fixas de setembro",
           "valor": {
-            "valor": 421000,
+            "valor": 1280000,
             "unidade": "brl",
             "compacto": false
           },
-          "contexto": "orçado R$ 475 mil",
-          "status": "atencao"
+          "curto": "orçado R$ 1,30 mi",
+          "explicacao": "Despesas fixas do último mês fechado (aluguel, folha administrativa, energia, sistemas e outras que não dependem das vendas). Cada coluna é um mês fechado; o traço tracejado em cima dela é o orçado daquele mês. Aqui, coluna acima do traço é ruim.",
+          "tendencia": {
+            "rotulos": ["abr-26", "mai-26", "jun-26", "jul-26", "ago-26", "set-26"],
+            "real": [1240000, 1250000, 1270000, 1260000, 1290000, 1280000],
+            "referencia": [1270000, 1270000, 1280000, 1280000, 1300000, 1300000],
+            "unidade": "brl",
+            "casas": 2,
+            "nomes": {
+              "real": "Despesas fixas",
+              "referencia": "Orçado"
+            },
+            "estilo": "colunas"
+          },
+          "status": "saudavel",
+          "telaDestino": "resultado",
+          "regra": "Contra o orçado: saudável até 2% acima; atenção de 2% a 10% acima; crítico mais de 10% acima. Regra provisória do mockup.",
+          "delta": "−R$ 20 mil (−1,5%)",
+          "deltaRuim": false
         },
         {
-          "rotulo": "Ponto de equilíbrio",
+          "rotulo": "Lucro líquido gerencial",
           "valor": {
-            "valor": 4720000,
+            "valor": 458000,
             "unidade": "brl",
             "compacto": false
           },
-          "contexto": "de receita líquida por mês"
-        },
-        {
-          "rotulo": "Margem de segurança",
-          "valor": {
-            "valor": 31,
-            "unidade": "pct",
-            "casas": 0
+          "curto": "orçado R$ 490 mil",
+          "explicacao": "O lucro líquido de setembro (último mês fechado) sem os efeitos que não são caixa nem da operação do mês: depreciação, provisões e receitas ou despesas que não se repetem. É o lucro que o dono enxerga no dia a dia; o contábil fica no painel de Resultado. Cada coluna é um mês fechado; o traço tracejado em cima dela é o orçado.",
+          "tendencia": {
+            "rotulos": ["abr-26", "mai-26", "jun-26", "jul-26", "ago-26", "set-26"],
+            "real": [529000, 541000, 503000, 492000, 476000, 458000],
+            "referencia": [490000, 490000, 490000, 490000, 490000, 490000],
+            "unidade": "brl",
+            "casas": 0,
+            "nomes": {
+              "real": "Lucro líquido gerencial",
+              "referencia": "Orçado"
+            },
+            "estilo": "colunas"
           },
-          "contexto": "era 34% em maio",
-          "status": "atencao"
+          "status": "atencao",
+          "telaDestino": "resultado",
+          "regra": "Contra o orçado: saudável se estiver melhor ou até 2% pior; atenção de 2% a 10% pior; crítico mais de 10% pior. Regra provisória do mockup.",
+          "delta": "−R$ 32 mil (−6,5%)",
+          "deltaRuim": true
         }
       ],
       "cartoes": [],
@@ -916,16 +1897,16 @@
             "faixas": [
               {
                 "de": 5,
-                "ate": 7.4,
+                "ate": 8.3,
                 "status": "critico"
               },
               {
-                "de": 7.4,
-                "ate": 9.3,
+                "de": 8.3,
+                "ate": 9.5,
                 "status": "atencao"
               },
               {
-                "de": 9.3,
+                "de": 9.5,
                 "ate": 12,
                 "status": "saudavel"
               }
@@ -933,7 +1914,7 @@
           },
           "periodos": {
             "mes": {
-              "status": "atencao",
+              "status": "critico",
               "valor": {
                 "valor": 7.7,
                 "unidade": "pct",
@@ -946,7 +1927,8 @@
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "da receita bruta; projeção contra 9,8% orçado"
+              "referencia": "da receita bruta; projeção contra 9,8% orçado",
+              "curto": "orçado 9,8%"
             },
             "ano": {
               "status": "saudavel",
@@ -962,7 +1944,8 @@
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "da receita bruta, contra 9,8% orçado"
+              "referencia": "da receita bruta, contra 9,8% orçado",
+              "curto": "orçado 9,8%"
             }
           },
           "tendencia": {
@@ -971,104 +1954,39 @@
             "referencia": [9.8, 9.8, 9.8, 9.8, 9.8, 9.8],
             "faixa": [9.3, 12],
             "unidade": "pct",
-            "casas": 1
-          }
+            "casas": 1,
+            "nomes": {
+              "real": "Margem EBITDA",
+              "referencia": "Orçado"
+            }
+          },
+          "explicacao": "EBITDA sobre a receita bruta. No mês, é a projeção; o tracejado do gráfico é o orçado.",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
         },
         {
-          "id": "despesas-fixas",
-          "nome": "Despesas fixas",
+          "id": "margem-desp-variaveis",
+          "nome": "Margem de despesas variáveis",
           "telaDestino": "resultado",
           "origem": "dw",
           "gauge": {
-            "min": 18,
-            "max": 23,
-            "meta": 20.1,
+            "min": 4,
+            "max": 8,
+            "meta": 5.5,
             "unidade": "pct",
             "faixas": [
               {
-                "de": 18,
-                "ate": 20.1,
+                "de": 4,
+                "ate": 5.7,
                 "status": "saudavel"
               },
               {
-                "de": 20.1,
-                "ate": 20.7,
+                "de": 5.7,
+                "ate": 6.3,
                 "status": "atencao"
               },
               {
-                "de": 20.7,
-                "ate": 23,
-                "status": "critico"
-              }
-            ]
-          },
-          "periodos": {
-            "mes": {
-              "status": "saudavel",
-              "valor": {
-                "valor": 19.8,
-                "unidade": "pct",
-                "casas": 1
-              },
-              "ponteiro": 19.8,
-              "delta": {
-                "valor": -0.3,
-                "unidade": "pp",
-                "casas": 1
-              },
-              "deltaRuim": false,
-              "referencia": "da receita bruta, contra 20,1% orçado"
-            },
-            "ano": {
-              "status": "saudavel",
-              "valor": {
-                "valor": 20,
-                "unidade": "pct",
-                "casas": 1
-              },
-              "ponteiro": 20,
-              "delta": {
-                "valor": -0.1,
-                "unidade": "pp",
-                "casas": 1
-              },
-              "deltaRuim": false,
-              "referencia": "da receita bruta, contra 20,1% orçado"
-            }
-          },
-          "tendencia": {
-            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
-            "real": [20.3, 20, 20.2, 19.9, 19.7, 19.8],
-            "referencia": [20.1, 20.1, 20.1, 20.1, 20.1, 20.1],
-            "faixa": [18, 20.1],
-            "unidade": "pct",
-            "casas": 1
-          }
-        },
-        {
-          "id": "folha-receita",
-          "nome": "Folha sobre a receita",
-          "telaDestino": "pessoas",
-          "origem": "dw",
-          "gauge": {
-            "min": 10,
-            "max": 14,
-            "meta": 11.7,
-            "unidade": "pct",
-            "faixas": [
-              {
-                "de": 10,
-                "ate": 12,
-                "status": "saudavel"
-              },
-              {
-                "de": 12,
-                "ate": 12.8,
-                "status": "atencao"
-              },
-              {
-                "de": 12.8,
-                "ate": 14,
+                "de": 6.3,
+                "ate": 8,
                 "status": "critico"
               }
             ]
@@ -1077,123 +1995,139 @@
             "mes": {
               "status": "atencao",
               "valor": {
-                "valor": 12.2,
+                "valor": 5.8,
                 "unidade": "pct",
                 "casas": 1
               },
-              "ponteiro": 12.2,
+              "ponteiro": 5.8,
               "delta": {
-                "valor": 0.5,
+                "valor": 0.3,
                 "unidade": "pp",
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "da receita bruta, contra 11,7% orçado"
+              "referencia": "da receita bruta; projeção contra 5,5% orçado",
+              "curto": "orçado 5,5%"
             },
             "ano": {
               "status": "saudavel",
               "valor": {
-                "valor": 11.8,
+                "valor": 5.6,
                 "unidade": "pct",
                 "casas": 1
               },
-              "ponteiro": 11.8,
+              "ponteiro": 5.6,
               "delta": {
                 "valor": 0.1,
                 "unidade": "pp",
                 "casas": 1
               },
               "deltaRuim": true,
-              "referencia": "da receita bruta, contra 11,7% orçado"
+              "referencia": "da receita bruta, contra 5,5% orçado",
+              "curto": "orçado 5,5%"
             }
           },
           "tendencia": {
             "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
-            "real": [11.6, 11.7, 11.8, 11.9, 11.8, 12.2],
-            "referencia": [11.7, 11.7, 11.7, 11.7, 11.7, 11.7],
-            "faixa": [10, 12],
+            "real": [5.4, 5.5, 5.5, 5.6, 5.6, 5.8],
+            "referencia": [5.5, 5.5, 5.5, 5.5, 5.5, 5.5],
             "unidade": "pct",
-            "casas": 1
-          }
+            "casas": 1,
+            "nomes": {
+              "real": "Margem de despesas variáveis",
+              "referencia": "Orçado"
+            }
+          },
+          "explicacao": "Comissões, fretes, taxas de cartão e outras despesas que sobem e descem junto com as vendas, sobre a receita bruta. No mês, é a projeção.",
+          "regra": "Contra o orçado: saudável até 0,2 p.p. acima; atenção de 0,2 a 0,8 p.p. acima; crítico mais de 0,8 p.p. acima. Regra provisória do mockup."
         },
         {
-          "id": "divida-ebitda",
-          "nome": "Dívida líquida / EBITDA",
-          "telaDestino": "caixa",
-          "origem": "cadastro",
+          "id": "margem-liquida-gerencial",
+          "nome": "Margem líquida gerencial",
+          "telaDestino": "resultado",
+          "origem": "dw",
           "gauge": {
-            "min": 0,
-            "max": 3.5,
-            "meta": 2,
-            "unidade": "vezes",
+            "min": 4,
+            "max": 11,
+            "meta": 7.5,
+            "unidade": "pct",
             "faixas": [
               {
-                "de": 0,
-                "ate": 2,
-                "status": "saudavel"
+                "de": 4,
+                "ate": 6,
+                "status": "critico"
               },
               {
-                "de": 2,
-                "ate": 3,
+                "de": 6,
+                "ate": 7.2,
                 "status": "atencao"
               },
               {
-                "de": 3,
-                "ate": 3.5,
-                "status": "critico"
+                "de": 7.2,
+                "ate": 11,
+                "status": "saudavel"
               }
             ]
           },
           "periodos": {
             "mes": {
-              "status": "saudavel",
+              "status": "atencao",
               "valor": {
-                "valor": 0.61,
-                "unidade": "vezes",
-                "casas": 2
+                "valor": 7.1,
+                "unidade": "pct",
+                "casas": 1
               },
-              "ponteiro": 0.61,
+              "ponteiro": 7.1,
               "delta": {
-                "valor": -1.39,
-                "unidade": "vezes",
-                "casas": 2
+                "valor": -0.4,
+                "unidade": "pp",
+                "casas": 1
               },
-              "deltaRuim": false,
-              "referencia": "contra referência de mercado de 2,0x"
+              "deltaRuim": true,
+              "referencia": "lucro líquido gerencial de setembro sobre a receita bruta, contra 7,5% orçado",
+              "curto": "orçado 7,5%"
             },
             "ano": {
               "status": "saudavel",
               "valor": {
-                "valor": 0.61,
-                "unidade": "vezes",
-                "casas": 2
+                "valor": 7.4,
+                "unidade": "pct",
+                "casas": 1
               },
-              "ponteiro": 0.61,
+              "ponteiro": 7.4,
               "delta": {
-                "valor": -1.39,
-                "unidade": "vezes",
-                "casas": 2
+                "valor": -0.1,
+                "unidade": "pp",
+                "casas": 1
               },
-              "deltaRuim": false,
-              "referencia": "posição atual; referência de mercado 2,0x"
+              "deltaRuim": true,
+              "referencia": "lucro líquido gerencial do ano sobre a receita bruta, contra 7,5% orçado",
+              "curto": "orçado 7,5%"
             }
           },
           "tendencia": {
-            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
-            "real": [0.82, 0.77, 0.72, 0.69, 0.64, 0.61],
-            "referencia": [2, 2, 2, 2, 2, 2],
-            "faixa": [0, 2],
-            "unidade": "vezes",
-            "casas": 2
-          }
+            "rotulos": ["abr-26", "mai-26", "jun-26", "jul-26", "ago-26", "set-26"],
+            "real": [8.1, 8.1, 7.7, 7.6, 7.4, 7.1],
+            "referencia": [7.5, 7.5, 7.5, 7.5, 7.5, 7.5],
+            "unidade": "pct",
+            "casas": 1,
+            "nomes": {
+              "real": "Margem líquida gerencial",
+              "referencia": "Orçado"
+            }
+          },
+          "explicacao": "Quanto sobra de lucro líquido gerencial de cada R$ 100 vendidos, no último mês fechado. É o lucro do cartão de cima dividido pela receita bruta: mostra se a empresa está ficando mais ou menos lucrativa, vendendo mais ou menos.",
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Regra provisória do mockup."
         }
-      ]
+      ],
+      "graficoAlto": true,
+      "rotuloMeta": "orçado"
     },
     {
       "id": "financeiro",
       "titulo": "Financeiro",
       "modulo": null,
-      "resumo": "Faltam lançar R$ 2,65 mi de contas a pagar; com a projeção, o caixa de 30 dias fecha em R$ 1,21 mi.",
+      "resumo": "Faltam lançar R$ 2,51 mi de contas a pagar; com a projeção, o caixa de 30 dias fecha em R$ 1,35 mi.",
       "kpis": [
         {
           "rotulo": "Saldo em conta hoje",
@@ -1202,7 +2136,20 @@
             "unidade": "brl",
             "compacto": false
           },
-          "contexto": "todas as contas"
+          "curto": "todas as contas",
+          "explicacao": "Soma dos saldos de todas as contas bancárias em 12/10. O gráfico mostra o saldo no fim de cada mês.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [2100000, 1950000, 1800000, 1620000, 1550000, 1420000],
+            "referencia": [],
+            "unidade": "brl",
+            "casas": 2,
+            "nomes": {
+              "real": "Saldo no fim do mês (out: hoje)"
+            }
+          },
+          "telaDestino": "fluxo-caixa",
+          "regra": "Sem orçado para este número: compara com a média dos últimos 12 meses (atenção de 2% a 10% pior; crítico mais de 10%). Regra provisória do mockup."
         },
         {
           "rotulo": "A receber, 30 dias",
@@ -1211,7 +2158,20 @@
             "unidade": "brl",
             "compacto": false
           },
-          "contexto": "a vencer no total: R$ 6,60 mi; carteira: R$ 7,13 mi"
+          "curto": "carteira R$ 7,13 mi",
+          "explicacao": "Títulos que vencem nos próximos 30 dias. A vencer no total: R$ 6,60 mi; carteira com os vencidos: R$ 7,13 mi.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [5400000, 5350000, 5500000, 5300000, 5330000, 5260000],
+            "referencia": [],
+            "unidade": "brl",
+            "casas": 2,
+            "nomes": {
+              "real": "A receber em 30 dias"
+            }
+          },
+          "telaDestino": "receber-pagar",
+          "regra": "Sem orçado para este número: compara com a média dos últimos 12 meses (atenção de 2% a 10% pior; crítico mais de 10%). Regra provisória do mockup."
         },
         {
           "rotulo": "A pagar, 30 dias",
@@ -1220,8 +2180,21 @@
             "unidade": "brl",
             "compacto": false
           },
-          "contexto": "só o que está lançado: 58% da média paga",
-          "status": "atencao"
+          "curto": "59% da mediana paga",
+          "explicacao": "Só o que já está lançado no sistema para os próximos 30 dias: 59% do que a empresa paga num mês típico (a mediana dos últimos 6 meses). Faltam lançar R$ 2,51 mi.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [4900000, 4700000, 4600000, 4400000, 4100000, 3660000],
+            "referencia": [],
+            "unidade": "brl",
+            "casas": 2,
+            "nomes": {
+              "real": "Lançado para 30 dias"
+            }
+          },
+          "status": "atencao",
+          "telaDestino": "receber-pagar",
+          "regra": "Contra o orçado (ou a meta): saudável se estiver melhor ou até 2% pior; atenção de 2% a 10% pior; crítico mais de 10% pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: os limites vão ser ajustáveis por empresa e, depois, pelo benchmark do segmento."
         },
         {
           "rotulo": "A pagar vencido",
@@ -1230,16 +2203,29 @@
             "unidade": "brl",
             "compacto": false
           },
-          "contexto": "R$ 31 mil de fornecedores"
+          "curto": "R$ 31 mil de fornecedores",
+          "explicacao": "Contas que já venceram e ainda não foram pagas.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [38000, 52000, 41000, 60000, 35000, 46000],
+            "referencia": [],
+            "unidade": "brl",
+            "casas": 0,
+            "nomes": {
+              "real": "Vencido"
+            }
+          },
+          "telaDestino": "receber-pagar",
+          "regra": "Sem orçado para este número: compara com a média dos últimos 12 meses (atenção de 2% a 10% pior; crítico mais de 10%). Regra provisória do mockup."
         }
       ],
       "cartoes": [
         {
-          "tipo": "proximos-dias",
-          "titulo": "Próximos 7, 15 e 30 dias",
+          "tipo": "vgx-janelas",
+          "titulo": "Caixa nos próximos dias",
           "subtitulo": "O saldo de hoje, mais o que entra, menos o que sai: onde o caixa termina em cada janela",
-          "explicacao": "Cada linha começa no saldo de hoje e soma o que vence a receber na janela. Embaixo, o que vence a pagar volta do fim dessa barra. O traço marca onde o caixa termina; a linha tracejada é o caixa mínimo. Na projeção, o hachurado claro são vendas novas, pela média recebida, e o escuro, contas ainda não lançadas, pela média paga.",
-          "nota": "Só o lançado usa o que já está no sistema; com a projeção, cada janela completa o a receber até a média recebida (R$ 6,10 mi por mês) e o a pagar até a média paga (R$ 6,31 mi por mês), proporcionais aos dias, porque vendas novas e contas ainda não lançadas também passam pelo caixa.",
+          "explicacao": "Escolha a janela (7, 15 ou 30 dias). A primeira barra é o saldo de hoje; as azuis somam o que vai entrar e as vermelhas tiram o que vai sair; a última é o caixa no fim da janela. \"Com a projeção\" soma as vendas novas pela média recebida e tira as contas que ainda não foram lançadas, pela mediana paga. A linha tracejada é o caixa mínimo.",
+          "nota": null,
           "modos": [
             {
               "id": "lancado",
@@ -1259,9 +2245,9 @@
           "legenda": {
             "saldo": "Saldo hoje",
             "receber": "A receber",
-            "novas": "Vendas novas, pela média recebida",
+            "novas": "Vendas novas (pela média recebida)",
             "pagar": "A pagar",
-            "falta": "Contas a lançar, pela média paga"
+            "falta": "Contas a lançar (pela mediana paga)"
           },
           "saldo": {
             "valor": 1420000,
@@ -1285,7 +2271,7 @@
                 "unidade": "brl"
               },
               "falta": {
-                "valor": 942000,
+                "valor": 892000,
                 "unidade": "brl"
               },
               "novas": {
@@ -1304,7 +2290,7 @@
                 },
                 "projecao": {
                   "valor": {
-                    "valor": 1371000,
+                    "valor": 1421000,
                     "unidade": "brl",
                     "compacto": false
                   },
@@ -1325,7 +2311,7 @@
                 "unidade": "brl"
               },
               "falta": {
-                "valor": 2145000,
+                "valor": 2032000,
                 "unidade": "brl"
               },
               "novas": {
@@ -1344,7 +2330,7 @@
                 },
                 "projecao": {
                   "valor": {
-                    "valor": 1315000,
+                    "valor": 1428000,
                     "unidade": "brl",
                     "compacto": false
                   },
@@ -1365,7 +2351,7 @@
                 "unidade": "brl"
               },
               "falta": {
-                "valor": 2650000,
+                "valor": 2510000,
                 "unidade": "brl"
               },
               "novas": {
@@ -1384,7 +2370,7 @@
                 },
                 "projecao": {
                   "valor": {
-                    "valor": 1210000,
+                    "valor": 1350000,
                     "unidade": "brl",
                     "compacto": false
                   },
@@ -1393,32 +2379,36 @@
                 }
               }
             }
-          ]
+          ],
+          "id": "janelas",
+          "janelaPadrao": 2,
+          "status": "saudavel",
+          "explicacaoSimples": "Pense no caixa como um cofrinho. A barra cinza é o que tem nele hoje. A barra azul é o dinheiro que os clientes ainda vão pagar e entra no cofrinho; a vermelha é o que a empresa tem de pagar e sai dele. A barra preta é o que sobra no fim. Se a preta ficar abaixo da linha tracejada (o mínimo que nunca pode faltar), é sinal de aperto. Os botões em cima escolhem para quantos dias olhar (7, 15 ou 30); \"Com a projeção\" também conta as vendas que ainda vão acontecer e as contas que ainda não foram lançadas."
         },
         {
           "tipo": "pagar-lancado",
           "titulo": "Contas a pagar lançadas",
           "subtitulo": "O que já está lançado para os próximos 30 dias, contra o que a empresa paga por mês",
-          "explicacao": "Em cada grupo (fornecedores, custos fixos, despesas e impostos, dívida e capex), as barras cinza são o que a empresa pagou por mês. A barra da direita é o que já está lançado para vencer nos próximos 30 dias; o hachurado é o que falta para chegar à média do grupo. Capex oscila muito: confira se há investimento previsto antes de tratar como falta.",
+          "explicacao": "Em cada grupo (fornecedores, custos fixos, despesas e impostos, dívida e capex), as barras cinza são o que a empresa pagou por mês. A barra da direita é o que já está lançado para vencer nos próximos 30 dias; o listrado é o que falta para chegar à mediana do grupo. A mediana é o valor do meio dos últimos 6 meses: um mês fora da curva (um investimento, uma multa) não puxa a referência. Se você sabe quanto ainda falta lançar num grupo, digite no campo \"Falta lançar\": o percentual é refeito na hora.",
           "status": "atencao",
           "percentual": {
-            "valor": 58,
+            "valor": 59,
             "unidade": "pct",
             "casas": 0
           },
-          "texto": "da média paga por mês já está lançada para os próximos 30 dias.",
-          "nota": "Faltam R$ 2,65 mi: R$ 1,35 mi em custos fixos, despesas e impostos, R$ 1,04 mi em fornecedores, R$ 240 mil em capex e R$ 20 mil em dívida.",
+          "texto": "da mediana paga já está lançada",
+          "nota": "Faltam R$ 2,51 mi: R$ 1,37 mi em custos fixos, despesas e impostos, R$ 1,00 mi em fornecedores, R$ 140 mil em capex.",
           "rotuloGrupos": "Por grupo de pagamento",
           "grupos": [
             {
               "nome": "Fornecedores",
               "status": "atencao",
               "percentual": {
-                "valor": 73,
+                "valor": 74,
                 "unidade": "pct",
                 "casas": 0
               },
-              "texto": "lançado; falta R$ 1,04 mi",
+              "texto": "lançado; falta R$ 1,00 mi",
               "pagos": [
                 {
                   "rotulo": "abr",
@@ -1465,10 +2455,10 @@
               ],
               "media": {
                 "valor": {
-                  "valor": 3900000,
+                  "valor": 3860000,
                   "unidade": "brl"
                 },
-                "rotulo": "média R$ 3,90 mi"
+                "rotulo": "mediana R$ 3,86 mi"
               },
               "proximos": {
                 "rotulo": "30 dias",
@@ -1481,7 +2471,7 @@
                 },
                 "falta": {
                   "valor": {
-                    "valor": 1040000,
+                    "valor": 1000000,
                     "unidade": "brl"
                   },
                   "rotulo": "falta"
@@ -1497,7 +2487,7 @@
                 "unidade": "pct",
                 "casas": 0
               },
-              "texto": "lançado; falta R$ 1,35 mi",
+              "texto": "lançado; falta R$ 1,37 mi",
               "pagos": [
                 {
                   "rotulo": "abr",
@@ -1544,10 +2534,10 @@
               ],
               "media": {
                 "valor": {
-                  "valor": 1960000,
+                  "valor": 1980000,
                   "unidade": "brl"
                 },
-                "rotulo": "média R$ 1,96 mi"
+                "rotulo": "mediana R$ 1,98 mi"
               },
               "proximos": {
                 "rotulo": "30 dias",
@@ -1560,7 +2550,7 @@
                 },
                 "falta": {
                   "valor": {
-                    "valor": 1350000,
+                    "valor": 1370000,
                     "unidade": "brl"
                   },
                   "rotulo": "falta"
@@ -1572,11 +2562,11 @@
               "nome": "Dívida",
               "status": "saudavel",
               "percentual": {
-                "valor": 90,
+                "valor": 100,
                 "unidade": "pct",
                 "casas": 0
               },
-              "texto": "lançado; falta R$ 20 mil",
+              "texto": "lançado; nada a lançar",
               "pagos": [
                 {
                   "rotulo": "abr",
@@ -1623,10 +2613,10 @@
               ],
               "media": {
                 "valor": {
-                  "valor": 210000,
+                  "valor": 190000,
                   "unidade": "brl"
                 },
-                "rotulo": "média R$ 210 mil"
+                "rotulo": "mediana R$ 190 mil"
               },
               "proximos": {
                 "rotulo": "30 dias",
@@ -1639,7 +2629,7 @@
                 },
                 "falta": {
                   "valor": {
-                    "valor": 20000,
+                    "valor": 0,
                     "unidade": "brl"
                   },
                   "rotulo": "falta"
@@ -1649,13 +2639,13 @@
             },
             {
               "nome": "Capex",
-              "status": null,
+              "status": "critico",
               "percentual": {
                 "valor": 0,
                 "unidade": "pct",
                 "casas": 0
               },
-              "texto": "lançado; falta R$ 240 mil",
+              "texto": "lançado; falta R$ 140 mil",
               "pagos": [
                 {
                   "rotulo": "abr",
@@ -1702,10 +2692,10 @@
               ],
               "media": {
                 "valor": {
-                  "valor": 240000,
+                  "valor": 140000,
                   "unidade": "brl"
                 },
-                "rotulo": "média R$ 240 mil"
+                "rotulo": "mediana R$ 140 mil"
               },
               "proximos": {
                 "rotulo": "30 dias",
@@ -1718,70 +2708,16 @@
                 },
                 "falta": {
                   "valor": {
-                    "valor": 240000,
+                    "valor": 140000,
                     "unidade": "brl"
                   },
                   "rotulo": "falta"
                 }
               },
-              "nota": "Oscila de R$ 50 mil a R$ 620 mil por mês. Confira se há investimento previsto antes de tratar como falta."
-            }
-          ]
-        },
-        {
-          "tipo": "cobertura",
-          "titulo": "Cobertura de caixa",
-          "subtitulo": "Quantos dias o saldo de hoje paga, se nada entrar",
-          "explicacao": "Cada quadrado é um dia. Os preenchidos são os dias que o saldo de hoje paga, pela média do que a empresa paga por dia, se nada entrar. Os contornados vão até a média de 12 meses.",
-          "status": "critico",
-          "dias": {
-            "valor": 7,
-            "unidade": "dias"
-          },
-          "texto": [
-            {
-              "texto": "Sem nada entrar, o saldo acaba em "
-            },
-            {
-              "texto": "19/10",
-              "destaque": true
-            },
-            {
-              "texto": "."
+              "nota": "Oscila de R$ 50 mil a R$ 620 mil por mês; a mediana (R$ 140 mil) não se deixa levar pelos meses de investimento. Confira se há investimento previsto antes de tratar como falta."
             }
           ],
-          "nota": "Eram 8 dias em setembro. A média de 12 meses é 12.",
-          "regua": {
-            "total": 30,
-            "cobertos": 7,
-            "referencia": 12,
-            "rotuloCobertos": "hoje: 7 dias",
-            "rotuloReferencia": "média: 12",
-            "inicio": "12/10",
-            "fim": "11/11"
-          },
-          "serie": {
-            "titulo": "Últimos 12 meses, em dias de cobertura",
-            "rotulos": [
-              "nov-25",
-              "dez-25",
-              "jan-26",
-              "fev-26",
-              "mar-26",
-              "abr-26",
-              "mai-26",
-              "jun-26",
-              "jul-26",
-              "ago-26",
-              "set-26",
-              "hoje"
-            ],
-            "valores": [14, 13, 13, 12, 12, 13, 12, 11, 10, 9, 8, 7],
-            "media": {
-              "valor": 12,
-              "rotulo": "média 12"
-            }
-          }
+          "explicacaoSimples": "Pense na lista de contas do mês. As barras cinzas são quanto a empresa pagou em cada um dos últimos 6 meses. A barra da direita é o que já está anotado no sistema para os próximos 30 dias. A linha tracejada é o valor de um mês normal. Se a barra da direita não chega na linha, provavelmente ainda tem conta para anotar: é a parte listrada. Se você já sabe quanto falta, digite no campo."
         },
         {
           "tipo": "inadimplencia",
@@ -1795,21 +2731,11 @@
           },
           "texto": [
             {
-              "texto": "De cada "
-            },
-            {
-              "texto": "R$ 100",
-              "destaque": true
-            },
-            {
-              "texto": " que a empresa tem para receber, "
-            },
-            {
               "texto": "R$ 7,40",
               "destaque": true
             },
             {
-              "texto": " já venceram. A média de 12 meses é R$ 5,88."
+              "texto": " de cada R$ 100 a receber já venceram."
             }
           ],
           "nota": "No ano: 7,1% (R$ 412 mil).",
@@ -1883,7 +2809,412 @@
             ],
             "valores": [5, 5.1, 5.3, 5.2, 5.1, 5.4, 5.6, 6, 6.4, 6.9, 7.1, 7.4],
             "media": 5.875
-          }
+          },
+          "explicacao": "Vencido sobre a carteira a receber, por faixa de atraso, e a evolução em 12 meses. A média de 12 meses é 5,9%.",
+          "explicacaoSimples": "De cada R$ 100 que os clientes devem à empresa, quanto já passou do dia de pagar. A barra de cima divide tudo o que há para receber: o azul ainda vai vencer; as outras cores já venceram, do mais recente (laranja) ao mais antigo (vermelho escuro). Quanto mais antigo, mais difícil de receber. O gráfico da direita mostra se isso está subindo ou descendo nos últimos 12 meses."
+        }
+      ],
+      "indicadores": []
+    },
+    {
+      "id": "estoque",
+      "titulo": "Estoque",
+      "modulo": "Distribuidora",
+      "resumo": "R$ 1,21 mi acima do ideal em 52 produtos, enquanto 61 estão abaixo do mínimo.",
+      "kpis": [
+        {
+          "rotulo": "Valor em estoque",
+          "valor": {
+            "valor": 4500000,
+            "unidade": "brl",
+            "compacto": false
+          },
+          "curto": "ideal R$ 3,35 mi",
+          "explicacao": "Estoque a preço de custo em 12/10. O ideal vem da cobertura de 15 dias pela venda média dos últimos 3 meses.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [3900000, 4000000, 4100000, 4200000, 4400000, 4500000],
+            "referencia": [3300000, 3300000, 3300000, 3350000, 3350000, 3350000],
+            "unidade": "brl",
+            "casas": 2
+          },
+          "status": "atencao",
+          "telaDestino": "estoque",
+          "delta": "+34%",
+          "deltaRuim": true
+        },
+        {
+          "rotulo": "Acima do ideal",
+          "valor": {
+            "valor": 1210000,
+            "unidade": "brl",
+            "compacto": false
+          },
+          "curto": "em 52 produtos",
+          "explicacao": "Valor parado além do ideal: 27% do estoque, em 52 produtos com excesso.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [600000, 700000, 800000, 900000, 1050000, 1210000],
+            "referencia": [],
+            "unidade": "brl",
+            "casas": 2
+          },
+          "status": "critico",
+          "telaDestino": "estoque"
+        },
+        {
+          "rotulo": "Abaixo do mínimo",
+          "valor": {
+            "valor": 61,
+            "unidade": "qtd",
+            "casas": 0,
+            "sufixo": "produtos"
+          },
+          "curto": "38 zerados",
+          "explicacao": "Produtos com estoque abaixo do mínimo; 38 deles estão zerados e podem perder venda.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [44, 48, 52, 55, 58, 61],
+            "referencia": [],
+            "unidade": "qtd",
+            "casas": 0
+          },
+          "status": "atencao",
+          "telaDestino": "estoque"
+        },
+        {
+          "rotulo": "Cobertura média",
+          "valor": {
+            "valor": 20,
+            "unidade": "dias",
+            "casas": 0
+          },
+          "curto": "ideal 15 dias",
+          "explicacao": "Quantos dias o estoque dura pela venda média dos últimos 3 meses. O tracejado é o ideal da empresa.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [16, 17, 18, 18, 19, 20],
+            "referencia": [15, 15, 15, 15, 15, 15],
+            "unidade": "dias",
+            "casas": 0
+          },
+          "status": "atencao",
+          "telaDestino": "estoque",
+          "delta": "+5 dias",
+          "deltaRuim": true
+        }
+      ],
+      "cartoes": [
+        {
+          "id": "estoque-par",
+          "tipo": "vgx-par",
+          "titulo": "Estoque real × ideal e saúde do estoque",
+          "telaDestino": "estoque",
+          "blocos": [
+            {
+              "tipo": "real-ideal",
+              "titulo": "Estoque real × ideal",
+              "unidade": "brl",
+              "explicacao": "Quanto há em estoque em cada seção (a barra) contra o ideal (o traço preto), a preço de custo. O ideal é a cobertura de 15 dias pela venda média dos últimos 3 meses. À direita, quanto a seção está acima ou abaixo do ideal. Azul: no ideal (até 15% acima ou 10% abaixo). Laranja: fora do ideal (mais de 15% acima ou mais de 10% abaixo, risco de faltar). Vermelho: muito acima (mais de 50%).",
+              "linhas": [
+                {
+                  "nome": "Bovinos",
+                  "real": 1850000,
+                  "ideal": 1100000,
+                  "status": "critico",
+                  "desvio": "+68%",
+                  "desvioTexto": "acima"
+                },
+                {
+                  "nome": "Aves",
+                  "real": 820000,
+                  "ideal": 950000,
+                  "status": "atencao",
+                  "desvio": "−14%",
+                  "desvioTexto": "abaixo"
+                },
+                {
+                  "nome": "Suínos",
+                  "real": 720000,
+                  "ideal": 550000,
+                  "status": "atencao",
+                  "desvio": "+31%",
+                  "desvioTexto": "acima"
+                },
+                {
+                  "nome": "Peixes",
+                  "real": 480000,
+                  "ideal": 400000,
+                  "status": "atencao",
+                  "desvio": "+20%",
+                  "desvioTexto": "acima"
+                },
+                {
+                  "nome": "Embutidos",
+                  "real": 380000,
+                  "ideal": 250000,
+                  "status": "critico",
+                  "desvio": "+52%",
+                  "desvioTexto": "acima"
+                },
+                {
+                  "nome": "Outros",
+                  "real": 250000,
+                  "ideal": 100000,
+                  "status": "critico",
+                  "desvio": "+150%",
+                  "desvioTexto": "acima"
+                }
+              ],
+              "explicacaoSimples": "Cada linha é uma seção do estoque. A barra é quanto dinheiro está parado em mercadoria; o traço preto é quanto deveria ter para atender 15 dias de venda. Barra passando do traço é dinheiro parado a mais; barra antes do traço é risco de faltar produto. Laranja: fora do ponto. Vermelho: muito acima. Uma seção no ponto ficaria azul.",
+              "rotuloIdeal": "ideal",
+              "legenda": {
+                "saudavel": "No ideal",
+                "atencao": "Fora do ideal",
+                "critico": "Muito acima",
+                "ideal": "Ideal"
+              }
+            },
+            {
+              "tipo": "saude",
+              "titulo": "Saúde do estoque",
+              "explicacao": "Os 412 produtos ativos em três grupos, do cinza mais escuro ao mais claro. Adequado: entre o estoque mínimo e o ideal. Em excesso: acima do ideal (dinheiro parado). Abaixo do mínimo: risco de faltar; 38 deles estão zerados. A barra de cima pesa pelo valor em estoque; a de baixo conta os produtos.",
+              "linhas": [
+                {
+                  "rotulo": "Em valor",
+                  "unidade": "brl",
+                  "totalTexto": "R$ 4,50 mi",
+                  "partes": [
+                    {
+                      "nome": "Adequado",
+                      "valor": 2220000,
+                      "texto": "R$ 2,22 mi",
+                      "percentual": 49
+                    },
+                    {
+                      "nome": "Em excesso",
+                      "valor": 2050000,
+                      "texto": "R$ 2,05 mi · R$ 1,21 mi além do ideal",
+                      "percentual": 46
+                    },
+                    {
+                      "nome": "Abaixo do mínimo",
+                      "valor": 230000,
+                      "percentual": 5,
+                      "texto": "R$ 230 mil"
+                    }
+                  ]
+                },
+                {
+                  "rotulo": "Em produtos",
+                  "unidade": "qtd",
+                  "totalTexto": "412 produtos",
+                  "partes": [
+                    {
+                      "nome": "Adequado",
+                      "valor": 299,
+                      "texto": "299",
+                      "percentual": 73
+                    },
+                    {
+                      "nome": "Em excesso",
+                      "valor": 52,
+                      "texto": "52",
+                      "percentual": 13
+                    },
+                    {
+                      "nome": "Abaixo do mínimo",
+                      "valor": 61,
+                      "texto": "61 · 38 zerados",
+                      "percentual": 15
+                    }
+                  ]
+                }
+              ],
+              "explicacaoSimples": "Os produtos em três grupos, do cinza mais escuro ao mais claro: na quantidade certa, em excesso (dinheiro parado) e abaixo do mínimo (pode faltar na prateleira). A barra de cima pesa pelo dinheiro; a de baixo conta quantos produtos há em cada grupo."
+            }
+          ]
+        }
+      ],
+      "indicadores": []
+    },
+    {
+      "id": "compras",
+      "titulo": "Compras",
+      "modulo": "Distribuidora",
+      "resumo": "Já comprou 26% acima da mediana de um mês inteiro, com o estoque acima do ideal.",
+      "kpis": [
+        {
+          "rotulo": "Comprado até 12/10",
+          "valor": {
+            "valor": 2530000,
+            "unidade": "brl",
+            "compacto": false
+          },
+          "curto": "mediana R$ 2,00 mi",
+          "explicacao": "Compras de 1º a 12/10, contra a mediana do que a empresa comprou por mês nos últimos 12 meses fechados (R$ 2,00 mi). Ainda não há orçamento de compras: a mediana é a régua, como no painel Compras.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [1100000, 1200000, 1000000, 1150000, 1250000, 2530000],
+            "referencia": [],
+            "unidade": "brl",
+            "casas": 2
+          },
+          "status": "critico",
+          "telaDestino": "compras",
+          "delta": "+27%",
+          "deltaRuim": true
+        },
+        {
+          "rotulo": "Sugestão de compra",
+          "valor": {
+            "valor": 611000,
+            "unidade": "brl",
+            "compacto": false
+          },
+          "curto": "71 produtos, 15 dias",
+          "explicacao": "O que comprar para repor o mínimo dos próximos 15 dias, em 71 produtos.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [420000, 480000, 510000, 550000, 590000, 611000],
+            "referencia": [],
+            "unidade": "brl",
+            "casas": 0
+          },
+          "status": "atencao",
+          "telaDestino": "compras"
+        },
+        {
+          "rotulo": "Prazo de pagamento",
+          "valor": {
+            "valor": 24,
+            "unidade": "dias",
+            "casas": 0
+          },
+          "curto": "recebe em 31 dias",
+          "explicacao": "Em quantos dias, em média, a empresa paga os fornecedores. O tracejado é o prazo em que os clientes pagam: a diferença sai do caixa.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [26, 25, 25, 24, 24, 24],
+            "referencia": [31, 31, 31, 31, 31, 31],
+            "unidade": "dias",
+            "casas": 0
+          },
+          "status": "atencao",
+          "telaDestino": "compras",
+          "delta": "−7 dias",
+          "deltaRuim": true
+        },
+        {
+          "rotulo": "Em trânsito",
+          "valor": {
+            "valor": 640000,
+            "unidade": "brl",
+            "compacto": false
+          },
+          "curto": "pedidos não recebidos",
+          "explicacao": "Pedidos de compra feitos e ainda não recebidos.",
+          "tendencia": {
+            "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+            "real": [520000, 580000, 610000, 560000, 600000, 640000],
+            "referencia": [],
+            "unidade": "brl",
+            "casas": 0
+          },
+          "telaDestino": "compras"
+        }
+      ],
+      "cartoes": [
+        {
+          "id": "compras-par",
+          "tipo": "vgx-par",
+          "titulo": "Compras em 6 meses e sugestão de compra",
+          "telaDestino": "compras",
+          "blocos": [
+            {
+              "tipo": "compras-mes",
+              "titulo": "Compras em 6 meses",
+              "explicacao": "Quanto a empresa comprou em cada mês contra a mediana mensal dos últimos 12 meses fechados (o traço tracejado), a régua enquanto não há orçamento de compras. Coluna laranja: passou da mediana; cinza: ficou dentro. Em outubro, a parte cheia é o comprado até 12/10 (R$ 2,53 mi) e a listrada é a projeção: o comprado mais a parte da mediana dos 19 dias que faltam (R$ 1,23 mi), R$ 3,76 mi no mês, contra a mediana de R$ 2,00 mi.",
+              "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
+              "real": [1920000, 2050000, 1880000, 2100000, 1980000, 2530000],
+              "orcado": [2000000, 2000000, 2000000, 2000000, 2000000, 2000000],
+              "parcial": true,
+              "rotuloParcial": "até 12/10",
+              "projetado": 3760000,
+              "explicacaoSimples": "Cada coluna é quanto a empresa comprou num mês. O traço tracejado é quanto ela costuma comprar num mês (a mediana dos últimos 12). Coluna laranja passou desse valor; cinza ficou dentro. Em outubro, a parte cheia é o que já foi comprado e a listrada é onde o mês deve fechar.",
+              "acima": [false, true, false, true, false, true],
+              "rotuloProjecao": "projeção",
+              "legenda": {
+                "comprado": "Comprado",
+                "acima": "Acima da mediana",
+                "orcado": "Mediana",
+                "projecao": "Projeção"
+              }
+            },
+            {
+              "tipo": "sugestao",
+              "titulo": "Sugestão de compra: os mais urgentes",
+              "explicacao": "Os 4 produtos mais urgentes da sugestão de compra: a barra mostra para quantos dias o estoque de hoje dá, contra o ideal de 15 dias (o traço é o mínimo, 7 dias). Embaixo, quantos produtos estão abaixo do mínimo e quantos itens a sugestão manda repor.",
+              "colunas": ["Produto", "Dias de estoque (traço: mínimo)", "Comprar"],
+              "linhas": [
+                {
+                  "produto": "Frango inteiro congelado",
+                  "motivo": "Zerado",
+                  "status": "critico",
+                  "dias": 0,
+                  "quantidade": "9.800 kg",
+                  "valor": "R$ 118 mil",
+                  "rotuloDias": "zerado"
+                },
+                {
+                  "produto": "Coxa e sobrecoxa",
+                  "motivo": "Abaixo do mínimo",
+                  "status": "critico",
+                  "dias": 3,
+                  "quantidade": "7.400 kg",
+                  "valor": "R$ 96 mil",
+                  "rotuloDias": "3 dias"
+                },
+                {
+                  "produto": "Peito de frango",
+                  "motivo": "Abaixo do mínimo",
+                  "status": "atencao",
+                  "dias": 5,
+                  "quantidade": "5.200 kg",
+                  "valor": "R$ 84 mil",
+                  "rotuloDias": "5 dias"
+                },
+                {
+                  "produto": "Linguiça toscana",
+                  "motivo": "Abaixo do mínimo",
+                  "status": "atencao",
+                  "dias": 6,
+                  "quantidade": "3.900 kg",
+                  "valor": "R$ 62 mil",
+                  "rotuloDias": "6 dias"
+                }
+              ],
+              "rotuloLink": "Ver os 71 itens →",
+              "diasIdeal": 15,
+              "diasMinimo": 7,
+              "resumo": [
+                {
+                  "numero": "61",
+                  "texto": "produtos abaixo do mínimo",
+                  "detalhe": "38 zerados",
+                  "status": "critico"
+                },
+                {
+                  "numero": "71",
+                  "texto": "itens a repor em 15 dias",
+                  "detalhe": "R$ 611 mil",
+                  "status": "atencao"
+                }
+              ],
+              "explicacaoSimples": "Os produtos que precisam ser comprados primeiro. A barrinha mostra para quantos dias o estoque de hoje ainda dá; o traço é o mínimo (7 dias). Vermelho: zerado ou quase acabando, comprar já. Laranja: abaixo do mínimo. À direita, quanto comprar."
+            }
+          ],
+          "proporcao": "minmax(0, 5fr) minmax(0, 7fr)"
         }
       ],
       "indicadores": []

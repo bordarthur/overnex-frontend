@@ -1,0 +1,36 @@
+/* Listrado em HTML (manual 6.3 e 11): `repeating-linear-gradient` na cor, sem fundo, e o contorno de 1 px
+   na mesma cor a 55% (`box-shadow` inset). Classe nova do app (no mockup, cada peça repete o gradiente). */
+.vgx-listrado {
+  --lst-cor: var(--ink-3);
+  --lst-linha: 1.5px;
+  --lst-passo: 6px;
+  display: inline-block;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--lst-cor) 0 var(--lst-linha),
+    transparent var(--lst-linha) var(--lst-passo)
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lst-cor) 55%, transparent);
+}
+.vgx-listrado.fina {
+  --lst-linha: 1.2px;
+  --lst-passo: 4px;
+}
+.vgx-listrado.ok {
+  --lst-cor: var(--ok);
+}
+.vgx-listrado.warn {
+  --lst-cor: var(--warn-mark);
+}
+.vgx-listrado.crit {
+  --lst-cor: var(--crit);
+}
+.vgx-listrado.neu {
+  --lst-cor: var(--ink-3);
+}
+.vgx-listrado.entra {
+  --lst-cor: var(--fluxo-entra);
+}
+.vgx-listrado.sai {
+  --lst-cor: var(--fluxo-sai);
+}

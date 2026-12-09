@@ -82,3 +82,12 @@
     gap: 4px;
   }
 }
+
+/* subtítulo embaixo do cabeçalho do padrão M3.8 (`cabecalho: 'vgx'`), como o .pes-sub do mockup */
+.vgx-sub {
+  font:
+    400 13.5px/1.5 Poppins,
+    sans-serif;
+  color: var(--ink-3);
+  margin: -6px 0 12px;
+}

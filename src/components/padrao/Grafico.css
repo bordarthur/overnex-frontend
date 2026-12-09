@@ -1,0 +1,240 @@
+/* Base dos gráficos do padrão M3.8 (manual 6), portada do mockup: o que a Visão geral (pacote 06), Vendas
+   (07) e Receber e pagar (09) usam em comum. O que é só de um gráfico fica no CSS do cartão dele.
+   Os nomes de classe são os do mockup, para o resto dos pacotes ser copiado sem tradução. */
+
+/* contêiner do gráfico: desenha pela largura (useLargura) */
+.vgx-ch {
+  position: relative;
+  width: 100%;
+}
+.vgx-ch svg {
+  display: block;
+  overflow: visible;
+}
+.vgx-ch text {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* grade, eixo, base, hoje e a linha guia da dica */
+.vgx-grade line {
+  stroke: var(--line-soft);
+  stroke-width: 1;
+}
+.vgx-grade text,
+.vgx-eixo {
+  font-size: 11.5px;
+  fill: var(--ink-3);
+}
+.vgx-eixo.forte {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.vgx-base {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.vgx-hoje {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.vgx-guia {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+  pointer-events: none;
+}
+
+/* linhas e pontos: realizado preto (manual 6.1) */
+.vgx-l-real {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.vgx-p-real,
+.vgx-p-dot {
+  fill: var(--series);
+}
+.vgx-p-meta {
+  fill: var(--warn-mark);
+}
+/* projeção: ponto vazado azul no fim */
+.vgx-p-proj {
+  fill: var(--surface);
+  stroke: var(--ok);
+  stroke-width: 2;
+}
+/* mês corrente em linha: tracejado azul até o ponto vazado (manual 6.8) */
+.vd-dz-lp {
+  stroke: var(--ok);
+  stroke-width: 1.9;
+  stroke-dasharray: 4 3;
+}
+
+/* rótulos dentro do gráfico (manual 6.4) */
+/* rótulo-destaque: valor de hoje, mês atual, degraus da cascata */
+.vgx-t-hoje {
+  font-family: 'Saira', sans-serif !important;
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--ink);
+}
+/* valor em cima da coluna, com o halo da superfície; o do mês atual é o rótulo-destaque */
+.vgx-ch text.vd-v {
+  font:
+    600 12px 'Poppins',
+    sans-serif;
+  fill: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.vgx-ch text.vd-v.forte {
+  font:
+    800 14px 'Saira',
+    sans-serif;
+  fill: var(--ink);
+}
+/* rótulo de frase e de fim de linha, na cor da série */
+.vgx-fim {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.vgx-fim.meta {
+  fill: var(--warn);
+}
+.vgx-fim.prev {
+  fill: var(--ok);
+}
+.vgx-fim.nec {
+  fill: var(--crit);
+}
+.vgx-ch text.vgx-fim.mantida,
+.vgx-ch text.vgx-fim.vd-mantida {
+  fill: var(--ink-2);
+}
+/* fim de linha em duas linhas: o nome (Poppins 600 13,5) e o valor (Saira 800 15) */
+.vgx-ch text.vgx-fim2,
+.vgx-ch text.vd-fim {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.vgx-ch text.vgx-fim2 .vgx-fim-v,
+.vgx-ch text.vd-fim .vd-fim-v {
+  font:
+    800 15px 'Saira',
+    sans-serif;
+}
+.vgx-ch text.vd-fim.sup {
+  fill: var(--ink-3);
+  font-weight: 500;
+}
+/* fio fino do ponto ao rótulo que saiu do lado dele */
+.vgx-fio,
+.vd-fio {
+  fill: none;
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+}
+:is(.vgx-fio, .vd-fio).meta {
+  stroke: var(--warn-mark);
+}
+:is(.vgx-fio, .vd-fio).prev {
+  stroke: var(--ok);
+}
+.vd-fio.sup {
+  stroke: var(--ink-3);
+}
+
+/* referência por cima da coluna (meta do dia, orçado): traço preto tracejado, 2 px (manual 6.2) */
+.vd-tk {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 2;
+}
+
+/* o que falta (área vermelha clara) e os dias sem venda (faixa cinza) */
+.vgx-a-falta {
+  fill: var(--negfill);
+  stroke: none;
+}
+.vgx-folga {
+  fill: var(--rangefill);
+}
+.vgx-dia {
+  font-size: 11px;
+  fill: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.vgx-dia.folga {
+  fill: var(--ink-3);
+  opacity: 0.6;
+}
+.vgx-dia.hoje {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+/* listrado das barras de SVG (manual 6.3): só as linhas, 1,1 px, sem fundo; o contorno leve (1 px a 55%)
+   vem da classe da barra. O padrão é o de `useListrado` (Listrado.tsx). */
+.vgx-lst {
+  stroke-width: 1.1;
+}
+.vgx-lst.ok {
+  stroke: var(--ok);
+}
+.vgx-lst.warn {
+  stroke: var(--warn-mark);
+}
+.vgx-lst.crit {
+  stroke: var(--crit);
+}
+.vgx-lst.neu {
+  stroke: var(--ink-3);
+}
+.vgx-lst.entra {
+  stroke: var(--fluxo-entra);
+}
+.vgx-lst.sai {
+  stroke: var(--fluxo-sai);
+}
+/* contorno leve da barra listrada: some a classe da cor junto (`vgx-lst-c ok`) */
+.vgx-lst-c {
+  stroke-width: 1;
+  stroke-opacity: 0.55;
+  stroke: var(--ink-3);
+}
+.vgx-lst-c.ok {
+  stroke: var(--ok);
+}
+.vgx-lst-c.warn {
+  stroke: var(--warn-mark);
+}
+.vgx-lst-c.crit {
+  stroke: var(--crit);
+}
+.vgx-lst-c.entra {
+  stroke: var(--fluxo-entra);
+}
+.vgx-lst-c.sai {
+  stroke: var(--fluxo-sai);
+}
+
+/* barra que abre o detalhe do dia na caixa (Ritmo por dia útil, Venda por dia útil) */
+.vgx-b-click {
+  cursor: pointer;
+}
+.vgx-b-click:hover,
+.vgx-b-click.vgx-on {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.vgx-b-click:focus-visible {
+  outline: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}

@@ -1,0 +1,693 @@
+{
+  "id": "andamento-mes",
+  "tipo": "andamento-mes",
+  "largura": 12,
+  "titulo": "Como o mês está andando",
+  "subtitulo": "A régua mostra o mês inteiro; o gráfico, o acumulado por dia útil",
+  "nota": "A venda só anda nos dias úteis: por isso a linha é uma escadinha, plana nos fins de semana e no feriado de 12/10 (faixas cinzas). Linha cheia: vendido. Tracejada: projeção no ritmo atual. Cinza: meta e supermeta acumuladas. O trecho vermelho no fim é o que falta para a meta.",
+  "regua": {
+    "trechos": [
+      {
+        "estilo": "realizado",
+        "rotulo": "Vendido até hoje",
+        "de": 0,
+        "ate": 2180000,
+        "valor": {
+          "valor": 2180000,
+          "unidade": "brl"
+        }
+      },
+      {
+        "estilo": "projecao",
+        "rotulo": "Projeção no ritmo atual",
+        "de": 2180000,
+        "ate": 6540000,
+        "valor": {
+          "valor": 4360000,
+          "unidade": "brl"
+        },
+        "comSinal": true
+      },
+      {
+        "estilo": "falta",
+        "rotulo": "Falta para a meta",
+        "de": 6540000,
+        "ate": 6900000,
+        "valor": {
+          "valor": 360000,
+          "unidade": "brl"
+        }
+      }
+    ],
+    "marcas": [
+      {
+        "rotulo": "Meta R$ 6,90 mi",
+        "valor": 6900000
+      },
+      {
+        "rotulo": "Supermeta",
+        "valor": 7590000,
+        "secundaria": true
+      }
+    ]
+  },
+  "estatisticas": [
+    {
+      "rotulo": "Dias úteis",
+      "valor": "7 de 21",
+      "contexto": "faltam 14"
+    },
+    {
+      "rotulo": "Ritmo atual",
+      "valor": {
+        "valor": 311429,
+        "unidade": "brl",
+        "sufixo": "por dia"
+      },
+      "contexto": "média dos dias vendidos"
+    },
+    {
+      "rotulo": "Necessário para a meta",
+      "valor": {
+        "valor": 337143,
+        "unidade": "brl",
+        "sufixo": "por dia"
+      },
+      "contexto": "+R$ 26 mil por dia sobre o ritmo",
+      "status": "atencao"
+    },
+    {
+      "rotulo": "Melhor e pior dia",
+      "valor": "R$ 341 mil · R$ 287 mil",
+      "partes": [
+        {
+          "valor": 341000,
+          "unidade": "brl"
+        },
+        {
+          "valor": 287000,
+          "unidade": "brl"
+        }
+      ],
+      "contexto": "02/10 e 05/10"
+    },
+    {
+      "rotulo": "Para a supermeta",
+      "valor": {
+        "valor": 1050000,
+        "unidade": "brl"
+      },
+      "contexto": "acima da projeção",
+      "status": "critico"
+    },
+    {
+      "rotulo": "No mesmo dia de setembro",
+      "valor": {
+        "valor": 2271911,
+        "unidade": "brl"
+      },
+      "contexto": "−R$ 92 mil contra hoje",
+      "status": "atencao"
+    }
+  ],
+  "visoes": [
+    {
+      "id": "valor",
+      "rotulo": "Valor",
+      "grafico": {
+        "tipo": "degraus",
+        "unidade": "brl",
+        "dias": [
+          {
+            "rotulo": "01",
+            "titulo": "01/10 · qui",
+            "util": true,
+            "eixo": true,
+            "eixoCurto": true
+          },
+          {
+            "rotulo": "02",
+            "titulo": "02/10 · sex",
+            "util": true
+          },
+          {
+            "rotulo": "03",
+            "titulo": "03/10 · sáb · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "04",
+            "titulo": "04/10 · dom · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "05",
+            "titulo": "05/10 · seg",
+            "util": true,
+            "eixo": true
+          },
+          {
+            "rotulo": "06",
+            "titulo": "06/10 · ter",
+            "util": true
+          },
+          {
+            "rotulo": "07",
+            "titulo": "07/10 · qua",
+            "util": true
+          },
+          {
+            "rotulo": "08",
+            "titulo": "08/10 · qui",
+            "util": true,
+            "eixo": true,
+            "eixoCurto": true
+          },
+          {
+            "rotulo": "09",
+            "titulo": "09/10 · sex",
+            "util": true
+          },
+          {
+            "rotulo": "10",
+            "titulo": "10/10 · sáb · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "11",
+            "titulo": "11/10 · dom · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "12",
+            "titulo": "12/10 · seg · sem venda",
+            "util": false,
+            "eixo": true
+          },
+          {
+            "rotulo": "13",
+            "titulo": "13/10 · ter",
+            "util": true
+          },
+          {
+            "rotulo": "14",
+            "titulo": "14/10 · qua",
+            "util": true
+          },
+          {
+            "rotulo": "15",
+            "titulo": "15/10 · qui",
+            "util": true,
+            "eixo": true,
+            "eixoCurto": true
+          },
+          {
+            "rotulo": "16",
+            "titulo": "16/10 · sex",
+            "util": true
+          },
+          {
+            "rotulo": "17",
+            "titulo": "17/10 · sáb · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "18",
+            "titulo": "18/10 · dom · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "19",
+            "titulo": "19/10 · seg",
+            "util": true,
+            "eixo": true
+          },
+          {
+            "rotulo": "20",
+            "titulo": "20/10 · ter",
+            "util": true
+          },
+          {
+            "rotulo": "21",
+            "titulo": "21/10 · qua",
+            "util": true
+          },
+          {
+            "rotulo": "22",
+            "titulo": "22/10 · qui",
+            "util": true,
+            "eixo": true,
+            "eixoCurto": true
+          },
+          {
+            "rotulo": "23",
+            "titulo": "23/10 · sex",
+            "util": true
+          },
+          {
+            "rotulo": "24",
+            "titulo": "24/10 · sáb · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "25",
+            "titulo": "25/10 · dom · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "26",
+            "titulo": "26/10 · seg",
+            "util": true,
+            "eixo": true
+          },
+          {
+            "rotulo": "27",
+            "titulo": "27/10 · ter",
+            "util": true
+          },
+          {
+            "rotulo": "28",
+            "titulo": "28/10 · qua",
+            "util": true
+          },
+          {
+            "rotulo": "29",
+            "titulo": "29/10 · qui",
+            "util": true,
+            "eixo": true,
+            "eixoCurto": true
+          },
+          {
+            "rotulo": "30",
+            "titulo": "30/10 · sex",
+            "util": true
+          },
+          {
+            "rotulo": "31",
+            "titulo": "31/10 · sáb · sem venda",
+            "util": false
+          }
+        ],
+        "series": [
+          {
+            "nome": "Supermeta acumulada",
+            "estilo": "supermeta",
+            "valores": [
+              361428.6, 722857.1, 722857.1, 722857.1, 1084285.7, 1445714.3, 1807142.9, 2168571.4, 2530000,
+              2530000, 2530000, 2530000, 2891428.6, 3252857.1, 3614285.7, 3975714.3, 3975714.3, 3975714.3,
+              4337142.9, 4698571.4, 5060000, 5421428.6, 5782857.1, 5782857.1, 5782857.1, 6144285.7, 6505714.3,
+              6867142.9, 7228571.4, 7590000, 7590000
+            ],
+            "rotuloFim": "Supermeta R$ 7,59 mi",
+            "rotuloFimCurto": "Super"
+          },
+          {
+            "nome": "Meta acumulada",
+            "estilo": "meta",
+            "valores": [
+              328571.4, 657142.9, 657142.9, 657142.9, 985714.3, 1314285.7, 1642857.1, 1971428.6, 2300000,
+              2300000, 2300000, 2300000, 2628571.4, 2957142.9, 3285714.3, 3614285.7, 3614285.7, 3614285.7,
+              3942857.1, 4271428.6, 4600000, 4928571.4, 5257142.9, 5257142.9, 5257142.9, 5585714.3, 5914285.7,
+              6242857.1, 6571428.6, 6900000, 6900000
+            ],
+            "rotuloFim": "Meta R$ 6,90 mi",
+            "rotuloFimCurto": "Meta"
+          },
+          {
+            "nome": "Projeção acumulada",
+            "estilo": "projecao",
+            "valores": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2180000,
+              2491428.6,
+              2802857.1,
+              3114285.7,
+              3425714.3,
+              3425714.3,
+              3425714.3,
+              3737142.9,
+              4048571.4,
+              4360000,
+              4671428.6,
+              4982857.1,
+              4982857.1,
+              4982857.1,
+              5294285.7,
+              5605714.3,
+              5917142.9,
+              6228571.4,
+              6540000,
+              6540000
+            ],
+            "rotuloFim": "Projeção R$ 6,54 mi",
+            "rotuloFimCurto": "Proj."
+          },
+          {
+            "nome": "Vendido acumulado",
+            "estilo": "realizado",
+            "valores": [
+              298000,
+              639000,
+              639000,
+              639000,
+              926000,
+              1248000,
+              1553000,
+              1883000,
+              2180000,
+              2180000,
+              2180000,
+              2180000,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ],
+        "hoje": {
+          "indice": 11,
+          "rotulo": "hoje: R$ 2,18 mi"
+        },
+        "falta": {
+          "de": 6540000,
+          "ate": 6900000
+        }
+      }
+    },
+    {
+      "id": "volume",
+      "rotulo": "Volume",
+      "grafico": {
+        "tipo": "degraus",
+        "unidade": "qtd",
+        "sufixo": "t",
+        "dias": [
+          {
+            "rotulo": "01",
+            "titulo": "01/10 · qui",
+            "util": true,
+            "eixo": true,
+            "eixoCurto": true
+          },
+          {
+            "rotulo": "02",
+            "titulo": "02/10 · sex",
+            "util": true
+          },
+          {
+            "rotulo": "03",
+            "titulo": "03/10 · sáb · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "04",
+            "titulo": "04/10 · dom · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "05",
+            "titulo": "05/10 · seg",
+            "util": true,
+            "eixo": true
+          },
+          {
+            "rotulo": "06",
+            "titulo": "06/10 · ter",
+            "util": true
+          },
+          {
+            "rotulo": "07",
+            "titulo": "07/10 · qua",
+            "util": true
+          },
+          {
+            "rotulo": "08",
+            "titulo": "08/10 · qui",
+            "util": true,
+            "eixo": true,
+            "eixoCurto": true
+          },
+          {
+            "rotulo": "09",
+            "titulo": "09/10 · sex",
+            "util": true
+          },
+          {
+            "rotulo": "10",
+            "titulo": "10/10 · sáb · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "11",
+            "titulo": "11/10 · dom · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "12",
+            "titulo": "12/10 · seg · sem venda",
+            "util": false,
+            "eixo": true
+          },
+          {
+            "rotulo": "13",
+            "titulo": "13/10 · ter",
+            "util": true
+          },
+          {
+            "rotulo": "14",
+            "titulo": "14/10 · qua",
+            "util": true
+          },
+          {
+            "rotulo": "15",
+            "titulo": "15/10 · qui",
+            "util": true,
+            "eixo": true,
+            "eixoCurto": true
+          },
+          {
+            "rotulo": "16",
+            "titulo": "16/10 · sex",
+            "util": true
+          },
+          {
+            "rotulo": "17",
+            "titulo": "17/10 · sáb · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "18",
+            "titulo": "18/10 · dom · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "19",
+            "titulo": "19/10 · seg",
+            "util": true,
+            "eixo": true
+          },
+          {
+            "rotulo": "20",
+            "titulo": "20/10 · ter",
+            "util": true
+          },
+          {
+            "rotulo": "21",
+            "titulo": "21/10 · qua",
+            "util": true
+          },
+          {
+            "rotulo": "22",
+            "titulo": "22/10 · qui",
+            "util": true,
+            "eixo": true,
+            "eixoCurto": true
+          },
+          {
+            "rotulo": "23",
+            "titulo": "23/10 · sex",
+            "util": true
+          },
+          {
+            "rotulo": "24",
+            "titulo": "24/10 · sáb · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "25",
+            "titulo": "25/10 · dom · sem venda",
+            "util": false
+          },
+          {
+            "rotulo": "26",
+            "titulo": "26/10 · seg",
+            "util": true,
+            "eixo": true
+          },
+          {
+            "rotulo": "27",
+            "titulo": "27/10 · ter",
+            "util": true
+          },
+          {
+            "rotulo": "28",
+            "titulo": "28/10 · qua",
+            "util": true
+          },
+          {
+            "rotulo": "29",
+            "titulo": "29/10 · qui",
+            "util": true,
+            "eixo": true,
+            "eixoCurto": true
+          },
+          {
+            "rotulo": "30",
+            "titulo": "30/10 · sex",
+            "util": true
+          },
+          {
+            "rotulo": "31",
+            "titulo": "31/10 · sáb · sem venda",
+            "util": false
+          }
+        ],
+        "series": [
+          {
+            "nome": "Supermeta acumulada",
+            "estilo": "supermeta",
+            "valores": [
+              26.9, 53.8, 53.8, 53.8, 80.7, 107.6, 134.6, 161.5, 188.4, 188.4, 188.4, 188.4, 215.3, 242.2,
+              269.1, 296, 296, 296, 322.9, 349.9, 376.8, 403.7, 430.6, 430.6, 430.6, 457.5, 484.4, 511.3,
+              538.2, 565.2, 565.2
+            ],
+            "rotuloFim": "Supermeta 565 t",
+            "rotuloFimCurto": "Super"
+          },
+          {
+            "nome": "Meta acumulada",
+            "estilo": "meta",
+            "valores": [
+              24.5, 48.9, 48.9, 48.9, 73.4, 97.9, 122.3, 146.8, 171.3, 171.3, 171.3, 171.3, 195.7, 220.2,
+              244.7, 269.1, 269.1, 269.1, 293.6, 318.1, 342.5, 367, 391.4, 391.4, 391.4, 415.9, 440.4, 464.8,
+              489.3, 513.8, 513.8
+            ],
+            "rotuloFim": "Meta 514 t",
+            "rotuloFimCurto": "Meta"
+          },
+          {
+            "nome": "Projeção acumulada",
+            "estilo": "projecao",
+            "valores": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              162.3,
+              185.5,
+              208.7,
+              231.9,
+              255.1,
+              255.1,
+              255.1,
+              278.3,
+              301.5,
+              324.6,
+              347.8,
+              371,
+              371,
+              371,
+              394.2,
+              417.4,
+              440.6,
+              463.8,
+              487,
+              487
+            ],
+            "rotuloFim": "Projeção 487 t",
+            "rotuloFimCurto": "Proj."
+          },
+          {
+            "nome": "Vendido acumulado",
+            "estilo": "realizado",
+            "valores": [
+              22.2,
+              47.6,
+              47.6,
+              47.6,
+              69,
+              92.9,
+              115.6,
+              140.2,
+              162.3,
+              162.3,
+              162.3,
+              162.3,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ],
+        "hoje": {
+          "indice": 11,
+          "rotulo": "hoje: 162 t"
+        },
+        "falta": {
+          "de": 487,
+          "ate": 513.8
+        }
+      }
+    }
+  ],
+  "explicacao": "A régua mostra o mês inteiro: vendido, o que falta no ritmo atual e o que falta para a meta. O gráfico mostra o acumulado por dia útil; as faixas cinzas são os dias sem venda."
+}

@@ -12,7 +12,7 @@ import './CartaoPagarLancado.css';
  * Um grupo de pagamento: o que a empresa pagou em cada mês (barras cinza) e, à direita, o que já está
  * lançado para os próximos dias, com o que falta para chegar à média do grupo empilhado em cima.
  */
-function Grupo({ grupo, largura }: { grupo: GrupoPagar; largura: number }) {
+export function GrupoPagarLancado({ grupo, largura }: { grupo: GrupoPagar; largura: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const { pagos, media, proximos } = grupo;
   const futuro = proximos.lancado.valor.valor + proximos.falta.valor.valor;
@@ -123,7 +123,7 @@ export function CartaoPagarLancado({ cartao }: { cartao: Dados }) {
           >
             <p className="lg-cap">{cartao.rotuloGrupos}</p>
             {cartao.grupos.map((g) => (
-              <Grupo key={g.nome} grupo={g} largura={largura} />
+              <GrupoPagarLancado key={g.nome} grupo={g} largura={largura} />
             ))}
           </div>
         )}

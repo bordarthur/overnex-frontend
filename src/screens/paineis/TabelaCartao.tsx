@@ -112,6 +112,8 @@ interface PropsGrade {
   soAviso?: boolean;
   // mostra só as primeiras linhas, com o botão para ver todas
   limite?: number;
+  // cada célula leva o rótulo da coluna em `data-label` (a tabela que vira cartões no celular)
+  rotulos?: boolean;
 }
 
 type Linha = Tabela['linhas'][number];
@@ -122,7 +124,8 @@ const celulasDa = (linhas: Linha[], j: number) => linhas.map((l) => l.celulas[j]
 /** Acima disto, a tabela ganha a busca mesmo sem a API pedir. */
 const LINHAS_SEM_BUSCA = 8;
 
-function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
+/** A tabela com a busca, os filtros e a ordem pelo cabeçalho (também usada pela Equipe comercial). */
+export function Grade({ tabela, cartao, aviso, soAviso = false, limite, rotulos = false }: PropsGrade) {
   const { colunas, variante = 'padrao' } = tabela;
   // a ordem escolhida no cabeçalho; sem ela, a ordem da API
   const [ordem, setOrdem] = useState<OrdemTabela | null>(null);
@@ -218,7 +221,11 @@ function Grade({ tabela, cartao, aviso, soAviso = false, limite }: PropsGrade) {
               visiveis.map(({ linha, i }) => (
                 <tr key={i} className={classeLinha(linha)}>
                   {linha.celulas.map((c, j) => (
-                    <td key={j} className={[classeDa(j), classeCelula(c)].filter(Boolean).join(' ')}>
+                    <td
+                      key={j}
+                      className={[classeDa(j), classeCelula(c)].filter(Boolean).join(' ')}
+                      data-label={rotulos ? colunas[j]?.rotulo : undefined}
+                    >
                       <ConteudoCelula celula={c} curto={variante === 'tendencia'} />
                     </td>
                   ))}

@@ -1,0 +1,181 @@
+/* Painel Pessoas no padrão M3.8 (mockup M3.9.5, bloco .pes-painel/.pes-section). Só tema claro. */
+.pes-painel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+.pes-painel > .card,
+.pes-pair > .card {
+  grid-column: auto;
+  min-width: 0;
+}
+.pes-pair {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: var(--pes-par, repeat(2, minmax(0, 1fr)));
+}
+
+/* tabelas que quebram a linha em vez de rolar (como no mockup) */
+.pes-painel .scroll-x {
+  overflow: visible;
+  min-width: 0;
+}
+.pes-painel .tbl {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+.pes-painel .tbl :is(td, th, .r-sub) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pes-painel .duo > * {
+  min-width: 0;
+}
+.pes-painel .hb-nome {
+  overflow-wrap: anywhere;
+}
+.pes-painel :is(.tbl, .chart) svg {
+  max-width: 100%;
+}
+
+/* O que mudou na equipe: título de seção e a linha de números, sem cartão */
+.pes-mudancas h2 {
+  margin: 0 0 6px;
+  font:
+    800 18px/24px 'Saira',
+    sans-serif;
+  color: var(--ink);
+}
+.pes-mudancas .vd-linha {
+  margin: 0;
+}
+.pes-mudancas .vgx-li {
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+/* Colaboradores por setor: colunas de 100% */
+.pes-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.pes-legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 5px;
+}
+.pes-bars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(3px, 1vw, 15px);
+  margin-top: 15px;
+}
+.pes-month {
+  text-align: center;
+  min-width: 0;
+}
+.pes-month b,
+.pes-month small {
+  font:
+    600 12px/1.5 Poppins,
+    sans-serif;
+}
+.pes-month small {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.pes-bar {
+  display: flex;
+  flex-direction: column-reverse;
+  margin: 4px auto;
+  width: 90%;
+  height: 230px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: var(--surface-2);
+}
+.pes-bar > span {
+  width: 100%;
+  box-shadow: inset 0 1px var(--surface);
+  color: var(--surface);
+  font:
+    600 12px/1.5 Poppins,
+    sans-serif;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+/* as cores dos setores, do mais escuro ao mais claro (fora de status) */
+.pes-cor-0 {
+  --pes-cor: var(--series);
+}
+.pes-cor-1 {
+  --pes-cor: var(--c1);
+}
+.pes-cor-2 {
+  --pes-cor: var(--c2);
+}
+.pes-cor-3 {
+  --pes-cor: var(--c3);
+}
+.pes-cor-4 {
+  --pes-cor: color-mix(in srgb, var(--c3) 72%, var(--surface));
+}
+.pes-cor-5 {
+  --pes-cor: color-mix(in srgb, var(--c3) 50%, var(--surface));
+}
+.pes-legend i,
+.pes-bar > span {
+  background: var(--pes-cor);
+}
+.vgx-tip-l[class*='pes-cor-'] i {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  background: var(--pes-cor);
+}
+
+@media (max-width: 1100px) {
+  .pes-pair,
+  .pes-painel .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pes-mudancas .vgx-li {
+    flex: 1 1 45%;
+  }
+}
+@media (max-width: 700px) {
+  .pes-bars {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+  .pes-bar {
+    height: 140px;
+  }
+  .pes-painel .card {
+    padding: 16px 16px 26px;
+  }
+  .pes-painel .sm-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pes-painel .tbl :is(td, th) {
+    padding: 6px 3px;
+  }
+}
+@media (max-width: 420px) {
+  .pes-mudancas .vgx-li {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .pes-bars {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -117,7 +117,7 @@ describe('acesso por empresa e por tela', () => {
 
   it('o Admin BORD abre qualquer empresa, com o atalho Gestão no menu', async () => {
     abrir('/horizonte/vendas', 'admin');
-    expect(await screen.findByText('Projeção de fechamento')).toBeInTheDocument();
+    expect(await screen.findByText('Por que a meta escorrega')).toBeInTheDocument();
     expect(await screen.findByRole('link', { name: 'Gestão' })).toHaveAttribute('href', '/gestao');
     expect(screen.getByRole('combobox', { name: 'Empresa' })).toHaveValue('horizonte');
   });

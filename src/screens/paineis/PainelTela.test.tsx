@@ -5,6 +5,7 @@ import { ApiErro } from '../../api/client';
 import { criarMockClient, fixturesPainel } from '../../api/mockClient';
 import type { Cartao, PainelPayload } from '../../contracts/painel';
 import { MENOS } from '../../format';
+import andamentoAntigo from '../../test/fixtures/andamento-mes.json';
 import { renderizarApp } from '../../test/renderizar';
 
 const titulosDosCartoes = () =>
@@ -15,35 +16,59 @@ describe('Painéis comerciais', () => {
   it('Vendas desenha os destaques e os cartões da API, na ordem', async () => {
     renderizarApp('/demo/vendas');
     expect(await screen.findByRole('heading', { level: 1, name: 'Vendas' })).toBeInTheDocument();
-    expect(await screen.findByText('Projeção de fechamento')).toBeInTheDocument();
-    const projecao = screen.getByText('Projeção de fechamento').closest('.hero') as HTMLElement;
-    expect(within(projecao).getByText('R$ 6,54 mi')).toBeInTheDocument();
-    expect(within(projecao).getByText('Atenção')).toBeInTheDocument();
-    // números de apoio, abaixo dos destaques
-    expect(document.querySelector('.apoios')).toHaveTextContent('Pedidos728');
+    // topo no padrão M3.8: os cartões pequenos e a linha de números
+    const projecao = await screen.findByRole('button', { name: /^Projeção do mês/ });
+    expect(projecao).toHaveTextContent('R$ 6.540.000');
+    expect(document.querySelector('.vgx-linha')).toHaveTextContent(/Pedidos728/);
 
-    expect(titulosDosCartoes()).toEqual([
-      'Como o mês está andando',
-      'Por que a meta escorrega',
-      'Ritmo por dia útil',
-      'Linhas de produto ou serviço: receita e margem',
-      'Canais',
-      'Vendas nos últimos 12 meses',
-      'Participação de cada linha nas vendas, mês a mês',
+    expect(titulosDosCartoes()).toEqual(
+      expect.arrayContaining([
+        'Como o mês está andando',
+        'Por que a meta escorrega',
+        'Ritmo por dia útil',
+        'Os outros meses, no mesmo ponto',
+        'Linhas de produto: receita e margem',
+        'Canais',
+        'Vendas nos últimos 12 meses',
+        'Participação de cada linha nas vendas, mês a mês',
+      ]),
+    );
+    const ordem = [...document.querySelectorAll('article[data-cartao]')].map((a) =>
+      a.getAttribute('data-cartao'),
+    );
+    expect(ordem).toEqual([
+      'andamento',
+      'fatores',
+      'ritmo',
+      'outros-meses',
+      'linhas',
+      'canais',
+      'doze-meses',
+      'participacao',
     ]);
     expect(screen.getByRole('link', { name: 'Vendas' })).toHaveAttribute('aria-current', 'page');
 
-    // o fator marcado pela API e a linha de produto em farol crítico
+    // o fator em atenção (status da API) e a margem que caiu em vermelho (cor da API)
     const fatores = cartao('Por que a meta escorrega');
-    expect(within(fatores).getByText('Clientes que compram no mês').closest('.drv-row')).toHaveClass('cause');
-    const linhas = cartao('Linhas de produto');
-    const bovinos = within(linhas).getByText('Bovinos').closest('tr');
-    expect(bovinos).toHaveClass('rowcf-crit');
-    expect(within(bovinos!).getByText('Crítico')).toBeInTheDocument();
+    expect(within(fatores).getByText('Clientes que compram no mês').closest('.vd-ft-q')).toHaveClass(
+      'st-warn',
+    );
+    const bovinos = within(cartao('Linhas de produto'))
+      .getByRole('rowheader', { name: 'Bovinos' })
+      .closest('tr')!;
+    expect(within(bovinos).getByText(`▼ ${MENOS}1,9 p.p.`)).toHaveClass('t-crit');
   });
 
-  it('andamento do mês: as estatísticas em partes mostram cada valor inteiro', async () => {
-    renderizarApp('/demo/vendas');
+  it('andamento do mês (cartão antigo): as estatísticas em partes mostram cada valor inteiro', async () => {
+    const payload: PainelPayload = {
+      ...fixturesPainel.vendas,
+      cartoes: [andamentoAntigo as unknown as Cartao],
+    };
+    renderizarApp(
+      '/demo/vendas',
+      undefined,
+      criarMockClient({ atrasoMs: 0, paineis: { ...fixturesPainel, vendas: payload } }),
+    );
     const andamento = await screen.findByRole('article', { name: /^Como o mês está andando/ });
     const melhorPior = within(andamento).getByText('Melhor e pior dia').closest('.ms') as HTMLElement;
     expect(melhorPior.querySelector('b')).toHaveTextContent('R$ 341 mil · R$ 287 mil');
@@ -52,18 +77,19 @@ describe('Painéis comerciais', () => {
     expect(within(andamento).getByText('No mesmo dia de setembro')).toBeInTheDocument();
   });
 
-  it('a chave Valor/Volume troca o gráfico do mês', async () => {
+  it('a chave Valor/Volume troca a régua e o gráfico do mês', async () => {
     const user = userEvent.setup();
     renderizarApp('/demo/vendas');
     const andamento = await screen.findByRole('article', { name: /^Como o mês está andando/ });
     expect(
-      within(andamento).getByRole('img', { name: 'Como o mês está andando: valor' }),
+      within(andamento).getByRole('img', { name: /^Vendido até hoje: R\$ 2,18 mi/ }),
     ).toBeInTheDocument();
 
     await user.click(within(andamento).getByRole('button', { name: 'Volume' }));
     expect(within(andamento).getByRole('button', { name: 'Volume' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(andamento).getByRole('img', { name: /^Vendido até hoje: 162 t/ })).toBeInTheDocument();
     expect(
-      within(andamento).getByRole('img', { name: 'Como o mês está andando: volume' }),
+      within(andamento).getByRole('img', { name: /^Acumulado do mês: vendido 162 t/ }),
     ).toBeInTheDocument();
   });
 
@@ -72,7 +98,7 @@ describe('Painéis comerciais', () => {
     const api = criarMockClient({ atrasoMs: 0 });
     const consultar = vi.spyOn(api, 'obterPainel');
     renderizarApp('/demo/vendas', undefined, api);
-    await screen.findByText('Projeção de fechamento');
+    await screen.findByText('Por que a meta escorrega');
     expect(consultar).toHaveBeenCalledWith('demo', 'vendas', {}, expect.anything());
 
     await user.click(await screen.findByRole('button', { name: /Canal/ }));
@@ -113,25 +139,22 @@ describe('Painéis comerciais', () => {
 
     const atingimento = cartao('Atingimento nos últimos 6 meses');
     expect(within(atingimento).getAllByText('rampa')).toHaveLength(2);
-    expect(within(cartao('Destaques do mês')).getByText('Precisa de apoio').closest('.hlc')).toHaveClass(
-      'crit',
+    const destaques = screen.getByRole('region', { name: 'Destaques do mês' });
+    expect(within(destaques).getByText('Atenção! Precisa de apoio').closest('.vgx-tile')).toHaveClass(
+      'st-crit',
     );
   });
 
-  it('Clientes e atendimentos: aviso, KPIs e matriz, sem filtro próprio', async () => {
+  it('Clientes e atendimentos: o topo do padrão M3.8, sem o aviso de painel universal e sem filtro próprio', async () => {
     renderizarApp('/demo/clientes');
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Clientes e atendimentos' }),
     ).toBeInTheDocument();
-    expect(
-      await screen.findByText(/Painel universal: não depende de saber quem é o cliente/),
-    ).toBeInTheDocument();
-    expect(screen.getByText('Atendimentos no mês')).toBeInTheDocument();
+    expect(await screen.findByText('Projeção de atendimentos')).toBeInTheDocument();
+    expect(screen.queryByText(/Painel universal/)).toBeNull();
     expect(screen.queryByRole('button', { name: /Canal/ })).toBeNull();
-
-    const matriz = cartao('Cruzamento: curva de receita × curva de margem');
-    expect(within(matriz).getByRole('cell', { name: '8' })).toHaveClass('cx-crit');
-    expect(within(matriz).getByRole('cell', { name: '206' })).not.toHaveClass('cx-crit');
+    // os cartões antigos (Cruzamento, Faixas de valor) saíram com o mockup M3.7.0
+    expect(screen.queryByRole('article', { name: /Cruzamento/ })).toBeNull();
   });
 
   it('o "i" abre a explicação que veio da API e fecha com Esc, devolvendo o foco', async () => {
@@ -140,16 +163,12 @@ describe('Painéis comerciais', () => {
     const ritmo = await screen.findByRole('article', { name: /^Ritmo por dia útil/ });
     const botao = within(ritmo).getByRole('button', { name: 'O que é o gráfico Ritmo por dia útil' });
     expect(botao).toHaveAttribute('aria-expanded', 'false');
-    // cartão sem explicação no payload não ganha o botão
-    expect(
-      within(cartao('Linhas de produto')).queryByRole('button', { name: /O que é o gráfico/ }),
-    ).toBeNull();
     // o botão fica fora do título: o nome do cartão não muda
     expect(screen.getByRole('heading', { level: 2, name: 'Ritmo por dia útil' })).toBeInTheDocument();
 
     await user.click(botao);
     const caixa = screen.getByRole('dialog', { name: 'Ritmo por dia útil' });
-    expect(caixa).toHaveTextContent(/Cada barra é o que foi vendido num dia útil/);
+    expect(caixa).toHaveTextContent(/Cada barra é um dia de trabalho/);
     expect(botao).toHaveAttribute('aria-expanded', 'true');
 
     await user.keyboard('{Escape}');
@@ -257,18 +276,17 @@ describe('Painéis financeiros', () => {
   it('Resultado desenha os destaques e os cartões da API, com o grupo Financeiro no menu', async () => {
     renderizarApp('/demo/resultado');
     expect(await screen.findByRole('heading', { level: 1, name: 'Resultado' })).toBeInTheDocument();
-    const receita = (await screen.findByText('Receita líquida', { selector: '.h-label' })).closest(
-      '.hero',
-    ) as HTMLElement;
+    // topo no padrão M3.8: os cartões pequenos (com o status no sinal) e a linha de números
+    const receita = await screen.findByRole('button', { name: /^Receita líquida/ });
     expect(within(receita).getByText('R$ 6,84 mi')).toBeInTheDocument();
-    expect(within(receita).getByText('Saudável')).toBeInTheDocument();
+    expect(within(receita).getByRole('img', { name: 'Saudável' })).toBeInTheDocument();
     expect(titulosDosCartoes()).toEqual([
       'Resultado mês a mês contra o orçado',
+      'DRE gerencial de setembro, pelo plano de contas',
       'DRE em cascata: da receita ao lucro',
       'Ponto de equilíbrio',
       'Ponte do EBITDA: do orçado ao realizado',
       'Maiores desvios contra o orçado',
-      'DRE gerencial de setembro, pelo plano de contas',
       'Tabela financeira mês a mês',
     ]);
     expect(screen.getByText('Financeiro', { selector: '.ngroup' })).toBeInTheDocument();
@@ -383,7 +401,7 @@ describe('Painéis financeiros', () => {
     );
   });
 
-  it('Receber e pagar: KPIs, janelas, os dois lados e quem cobrar', async () => {
+  it('Receber e pagar: topo no padrão M3.8, a cascata, os dois lados e o módulo', async () => {
     const user = userEvent.setup();
     const api = criarMockClient({ atrasoMs: 0 });
     const consultar = vi.spyOn(api, 'obterPainel');
@@ -391,80 +409,23 @@ describe('Painéis financeiros', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Receber e pagar' })).toBeInTheDocument();
     expect(await screen.findByText('A receber em 30 dias')).toBeInTheDocument();
 
-    // sem saldo bancário: três KPIs, sem "Saldo no fim" nem status nas janelas
-    expect(document.querySelector('.kpis')).toHaveClass('n-3');
-    expect(screen.getByText('títulos emitidos, vencimento de 12/10 a 11/11')).toBeInTheDocument();
-    expect(
-      screen.getByText('de 12/10 a 11/11, só o que está lançado: 58% da média paga'),
-    ).toBeInTheDocument();
-    const janelas = cartao('Próximos dias');
-    // o título de cada janela vem com as datas
-    expect(
-      within(janelas)
-        .getAllByRole('region')
-        .map((j) => j.getAttribute('aria-label')),
-    ).toEqual([
-      'Próximos 7 dias (12/10 a 19/10)',
-      'Próximos 15 dias (12/10 a 27/10)',
-      'Próximos 30 dias (12/10 a 11/11)',
+    // os 3 destaques do padrão vgx (cartões pequenos) e os cartões rp-, na ordem da API
+    expect(document.querySelector('.vgx-grid.vd-topo')).toHaveClass('n-3');
+    expect(screen.getByText('59% da mediana paga')).toBeInTheDocument();
+    expect(titulosDosCartoes()).toEqual([
+      'Caixa nos próximos dias',
+      'Contas a receber e a pagar',
+      'Inadimplência por mês de vencimento',
+      'Inadimplência em 12 meses',
+      'Idade dos vencidos mês a mês',
+      'Ciclo de caixa',
+      'Quem cobrar hoje',
+      'Clientes acima do limite de crédito',
     ]);
-    expect(within(janelas).queryByText('Saldo no fim')).toBeNull();
-    expect(within(janelas).queryByText('Saudável')).toBeNull();
-    expect(within(janelas).getByText('Dado incompleto')).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Prazos médios' })).toHaveTextContent('Prazo médio vencido');
+    expect(screen.getByRole('separator', { name: 'Módulo Distribuidora' })).toBeInTheDocument();
 
-    const lados = cartao('Contas a receber e a pagar');
-    // cada lado tem o próprio título: o do cartão fica só para o leitor de tela
-    expect(within(lados).getByRole('heading', { level: 2 }).closest('.visualmente-oculto')).not.toBeNull();
-    const pagar = within(lados).getByRole('region', { name: 'Contas a pagar' });
-    expect(within(pagar).getByText('lançado: 58% da média paga')).toBeInTheDocument();
-    // idade dos títulos: o a vencer só na barra, com o texto dentro; um quadro por faixa vencida e,
-    // no a receber, o "Em compensação" na barra e também como quadro (5 quadros contra 4 do a pagar)
-    const receber = within(lados).getByRole('region', { name: 'Contas a receber' });
-    expect(within(receber).getByText('A vencer: R$ 6,40 mi, 89,8% da carteira')).toBeInTheDocument();
-    expect(receber.querySelectorAll('.inad-bar > span')).toHaveLength(6);
-    expect(within(receber).getByText('Em compensação').closest('.at2')).toHaveClass('ok');
-    expect(within(receber).getByText('2,8% da carteira')).toBeInTheDocument();
-    expect(pagar.querySelectorAll('.at2')).toHaveLength(4);
-    expect([...receber.querySelectorAll('.at2 span')].map((q) => q.textContent)).toEqual([
-      'Em compensação',
-      '1 a 30 dias',
-      '31 a 60',
-      '61 a 90',
-      'Mais de 90',
-    ]);
-    expect(within(receber).getByText('4,5% da carteira')).toBeInTheDocument();
-    // faixa zerada: quadro apagado, fora da barra
-    expect(within(pagar).getByText('Mais de 90').closest('.at2')).toHaveClass('zero');
-    expect(pagar.querySelectorAll('.inad-bar > span')).toHaveLength(4);
-    expect(within(lados).getAllByText('vencido')).toHaveLength(4);
-
-    // 20 clientes ao lado de outro cartão: a tabela rola por dentro, e o cabeçalho fica
-    const cobrar = cartao('Quem cobrar hoje');
-    expect(within(cobrar).getAllByRole('row')).toHaveLength(21);
-    expect(within(cobrar).getByRole('group', { name: 'Quem cobrar hoje: todas as linhas' })).toHaveClass(
-      'tbl-rola',
-    );
-    // tabela curta não rola
-    expect(cartao('Clientes acima do limite').querySelector('.tbl-rola')).toBeNull();
-    const aurora = within(cobrar).getByText('Mercantil Aurora').closest('tr') as HTMLElement;
-    expect(within(aurora).getByText('Média')).toBeInTheDocument();
-    expect(within(aurora).getByText('12 dias').closest('td')).toHaveClass('cf-ok');
-    expect(within(aurora).getByText('parou de comprar')).toHaveClass('tagn');
-    // sem histórico de pagamento: texto apagado, sem pílula
-    const saoJorge = within(cobrar).getByText('Mercado São Jorge').closest('tr') as HTMLElement;
-    expect(within(saoJorge).getByText('sem histórico').closest('td')).toHaveClass('muted');
-    expect(saoJorge.querySelector('.pill')).toBeNull();
-
-    // ciclo de caixa: as réguas com os trechos da API, o rodapé e os prazos embaixo
-    const ciclo = cartao('Ciclo de caixa');
-    expect(
-      within(ciclo).getByRole('img', { name: 'Compra → venda → recebe: Estoque 15 d, Recebimento 31 d' }),
-    ).toBeInTheDocument();
-    expect(within(ciclo).getByText('22 dias')).toHaveClass('preso');
-    expect(ciclo).toHaveTextContent('Cada dia a menos libera cerca de R$ 230 mil');
-    expect(within(ciclo).getByRole('img', { name: 'Ciclo de caixa: prazos mês a mês' })).toBeInTheDocument();
-
-    // o chip da barra (o cabeçalho "Atraso" do "Quem cobrar hoje" também é um botão, o de ordenar)
+    // o chip da barra
     await user.click(
       within(screen.getByRole('group', { name: 'Filtros' })).getByRole('button', { name: /Atraso/ }),
     );
@@ -532,7 +493,7 @@ describe('Receber e pagar sem o estoque a custo', () => {
     };
     const payload: PainelPayload = {
       ...base,
-      cartoes: base.cartoes.map((c) => (c.id === 'ciclo-caixa' ? prazos : c)),
+      cartoes: base.cartoes.map((c) => (c.id === 'ciclo' ? prazos : c)),
     };
     renderizarApp(
       '/demo/receber-pagar',
@@ -554,14 +515,15 @@ describe('Fluxo de caixa', () => {
     renderizarApp('/demo/fluxo-caixa');
     expect(await screen.findByRole('heading', { level: 1, name: 'Fluxo de caixa' })).toBeInTheDocument();
     expect(await screen.findByText(/Caixa realizado, pela data de compensação/)).toBeInTheDocument();
-    expect(screen.getByText('Saldo final de setembro')).toBeInTheDocument();
-    expect(document.querySelector('.apoios')).toHaveTextContent('Sem classificação');
+    expect(screen.getByRole('button', { name: /^Saldo final de setembro/ })).toBeInTheDocument();
+    expect(document.querySelector('.vgx-linha')).toHaveTextContent('Sem classificação');
+    // padrão M3.9.2: o saldo projetado e as provisões em cima, os outros em pares
     expect(titulosDosCartoes()).toEqual([
       'Saldo projetado dia a dia, 60 dias',
+      'Provisões pelo histórico',
       'De onde vem a projeção',
       'Semana a semana',
-      'Provisões pelo histórico',
-      'Pago contra lançado Atenção',
+      'Pago contra lançado',
       'Para onde vai o caixa em 30 dias',
       'Do saldo inicial ao saldo final',
       'Geração de caixa realizada',
@@ -912,13 +874,16 @@ describe('Fluxo de caixa', () => {
 });
 
 describe('Painel Pessoas', () => {
-  it('desenha o aviso, os KPIs e os cartões da API, com o grupo Pessoas no menu', async () => {
+  it('desenha o aviso, o topo no padrão M3.8 e os cartões da API, com o grupo Pessoas no menu', async () => {
     renderizarApp('/demo/pessoas');
     expect(await screen.findByRole('heading', { level: 1, name: 'Pessoas' })).toBeInTheDocument();
     expect(await screen.findByText(/Painel restrito: só perfis de diretoria e RH/)).toBeInTheDocument();
-    // reais em milhares com casas (casasMil)
-    const faturamento = screen.getByText('Faturamento por colaborador', { selector: '.k-l' }).closest('.kpi');
-    expect(faturamento).toHaveTextContent('R$ 54,7 mil');
+    // topo: os cartões pequenos, com o desvio e a referência que vêm prontos
+    const receita = await screen.findByRole('button', { name: /^Receita por pessoa/ });
+    expect(receita).toHaveTextContent('R$ 54,7 mil');
+    expect(receita).toHaveTextContent('▲ +3%');
+    expect(receita).toHaveTextContent('vs. out/25');
+    expect(document.querySelectorAll('.vgx-tile')).toHaveLength(4);
 
     expect(titulosDosCartoes()).toEqual([
       'O que mudou na equipe',
@@ -934,13 +899,49 @@ describe('Painel Pessoas', () => {
     ]);
     expect(screen.getByRole('link', { name: 'Pessoas' })).toHaveAttribute('aria-current', 'page');
 
+    // O que mudou na equipe: a linha de números, sem cartão em volta
+    const mudou = screen.getByRole('region', { name: 'O que mudou na equipe' });
+    expect(mudou.querySelectorAll('.vgx-li')).toHaveLength(4);
+    expect(within(mudou).getByRole('button', { name: /^Rotatividade/ })).toHaveTextContent('29%');
+
     expect(cartao('Faturamento por colaborador')).toHaveTextContent('▲ 3% em 12 meses');
-    // o total de cada pilha vem da API e vai em cima da barra
-    const totais = cartao('Colaboradores por setor').querySelectorAll('.ax.tot');
-    expect(totais).toHaveLength(12);
-    expect(totais[11]).toHaveTextContent('127');
-    // três minigráficos por linha, um por setor
-    expect(within(cartao('Cada setor, mês a mês')).getAllByRole('heading', { level: 3 })).toHaveLength(6);
+    // o subtítulo desce para baixo do cabeçalho do padrão
+    expect(within(cartao('Faturamento por colaborador')).getByText(/Quanto de faturamento/)).toHaveClass(
+      'vgx-sub',
+    );
+    // os pares lado a lado: pela largura que vem da API
+    const pares = document.querySelectorAll('.pes-pair');
+    expect(pares).toHaveLength(2);
+    expect(within(pares[0] as HTMLElement).getAllByRole('article')).toHaveLength(2);
+    // cada setor na cor dele (a cor vem da API)
+    const setores = cartao('Cada setor, mês a mês');
+    expect(within(setores).getAllByRole('heading', { level: 3 })).toHaveLength(6);
+    expect(setores.querySelector('.sm')).toHaveClass('cor-4');
+  });
+
+  it('colaboradores por setor: colunas de 100% com o total em cima e a participação pronta no texto', async () => {
+    renderizarApp('/demo/pessoas');
+    const quadro = await screen.findByRole('article', { name: /^Colaboradores por setor/ });
+    const colunas = within(quadro).getAllByRole('button', { name: /pessoas\./ });
+    expect(colunas).toHaveLength(12);
+    const setembro = colunas[11]!;
+    expect(setembro).toHaveAccessibleName(
+      /^set\/26 · 127 pessoas\. Logística 73 · 57,5%, Comercial 29 · 22,8%/,
+    );
+    expect(setembro.closest('.pes-month')).toHaveTextContent(/^127/);
+    // o número vai dentro das faixas escuras que cabem; Financeiro (3 pessoas) fica sem
+    expect(setembro.querySelector('.pes-cor-0')).toHaveTextContent('73');
+    expect(setembro.querySelector('.pes-cor-5')).toHaveTextContent('');
+  });
+
+  it('clicar no título abre a caixa com a explicação do cartão', async () => {
+    const user = userEvent.setup();
+    renderizarApp('/demo/pessoas');
+    const tempo = await screen.findByRole('article', { name: /^Tempo de casa/ });
+    await user.click(within(tempo).getByRole('button', { name: 'Tempo de casa' }));
+    expect(within(tempo).getByRole('region', { name: 'Sobre Tempo de casa' })).toHaveTextContent(
+      'Cada percentual representa a parcela da equipe naquela faixa de permanência',
+    );
   });
 
   it('a chave de setor troca os gráficos e a nota de admissões e turnover', async () => {
@@ -996,11 +997,11 @@ describe('Painel Pessoas', () => {
     ).toBeInTheDocument();
   });
 
-  it('desenha a resposta enxuta da API: menos fatos, menos KPIs, cartões a menos e célula sem valor', async () => {
+  it('desenha a resposta enxuta da API: menos fatos, menos destaques, cartões a menos e célula sem valor', async () => {
     const base = fixturesPainel.pessoas;
     const [mudou] = base.cartoes;
     const produtividade = base.cartoes.find((c) => c.id === 'produtividade-por-setor');
-    if (mudou?.tipo !== 'destaques' || produtividade?.tipo !== 'lista-detalhe')
+    if (mudou?.tipo !== 'pes-mudancas' || produtividade?.tipo !== 'lista-detalhe')
       throw new Error('fixture mudou');
     const [comercial] = produtividade.itens;
     const payload: PainelPayload = {
@@ -1012,8 +1013,8 @@ describe('Painel Pessoas', () => {
           { texto: ' Sem folha em outubro de 2026: os números são de setembro de 2026.' },
         ],
       },
-      // sem faturado, sai o "Faturamento por colaborador"
-      kpis: base.kpis.filter((k) => k.rotulo !== 'Faturamento por colaborador'),
+      // sem faturado, sai a "Receita por pessoa"
+      destaques: base.destaques.filter((k) => k.rotulo !== 'Receita por pessoa'),
       cartoes: [
         { ...mudou, itens: mudou.itens.slice(0, 1) },
         {
@@ -1030,9 +1031,10 @@ describe('Painel Pessoas', () => {
     );
     expect(await screen.findByText(/Sem folha em outubro de 2026/)).toBeInTheDocument();
     expect(titulosDosCartoes()).toEqual(['O que mudou na equipe', 'Produtividade por setor']);
-    expect(document.querySelectorAll('.kpi')).toHaveLength(3);
-    // um fato só ocupa a linha inteira
-    expect(cartao('O que mudou na equipe').querySelector('.hl')).toHaveStyle({ '--hl-colunas': '1' });
+    expect(document.querySelectorAll('.vgx-tile')).toHaveLength(3);
+    expect(
+      screen.getByRole('region', { name: 'O que mudou na equipe' }).querySelectorAll('.vgx-li'),
+    ).toHaveLength(1);
     const lista = cartao('Produtividade por setor');
     expect(within(lista).getByRole('button', { name: 'Comercial' })).toHaveAttribute('aria-pressed', 'true');
     expect(within(lista).getByRole('img', { name: 'Comercial: faturamento por pessoa' })).toBeInTheDocument();

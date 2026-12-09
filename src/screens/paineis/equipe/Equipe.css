@@ -1,0 +1,190 @@
+/* Equipe comercial no padrão M3.8, portado do <style> .eq-* do mockup M3.11.4 (eq.html). As medidas que
+   mudam com o espaço são do contêiner (.eq-painel), como no mockup. */
+
+.eq-painel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  container-type: inline-size;
+}
+/* os cartões não usam a grade de 12 aqui (s4…s12 abririam colunas a mais) */
+.eq-painel > *,
+.eq-painel > .card {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.eq-par {
+  display: grid;
+  grid-template-columns: var(--eq-cols, repeat(2, minmax(0, 1fr)));
+  gap: 12px;
+}
+.eq-par > *,
+.eq-par > .card {
+  grid-column: auto;
+  min-width: 0;
+}
+.eq-painel .vd-card.eq-card {
+  padding: 20px 20px 28px;
+}
+.eq-painel .eq-card > .vd-gh {
+  margin-bottom: 0;
+}
+.eq-painel .vd-gh-d .seg {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.eq-sub {
+  margin: 4px 0 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.eq-corpo > .vd-leitura {
+  margin: 14px 0 0;
+}
+
+/* ---------- Destaques do mês: quadros com filete e sinal ---------- */
+/* até 4 quadros, cada um só quando a regra da API acha alguém: com menos, eles dividem a linha */
+.eq-destaques {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.eq-destaques .vgx-tile {
+  flex: 1 1 calc(25% - 9px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding-bottom: 14px;
+  cursor: default;
+}
+.eq-destaques .vgx-tile:hover {
+  border-color: var(--line);
+  box-shadow: none;
+}
+.eq-destaques :is(h3, p) {
+  margin: 0;
+}
+.eq-destaques .vgx-t-c {
+  display: block;
+}
+.eq-nome {
+  font-family: 'Saira', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Ranking: barra azul (bateu) ou laranja (abaixo), sem vermelho ---------- */
+.eq-rank .rank-row {
+  grid-template-columns: 22px minmax(82px, 1fr) minmax(90px, 1.65fr) 52px 72px;
+  gap: 8px;
+  padding: 10px 0;
+}
+.eq-rank .rank-row > .abar {
+  display: block;
+  margin: 0 18px 0 0;
+}
+.eq-rank .rank-row > .rank-valor {
+  display: block;
+}
+.eq-rank .ab-v.ok {
+  background: var(--ok);
+}
+.eq-rank .ab-v.warn,
+.eq-rank .ab-v.crit {
+  background: var(--warn-mark);
+}
+
+/* ---------- Tabelas: largura do cartão, sem rolagem lateral ---------- */
+.eq-tabela .scroll-x {
+  overflow: visible;
+}
+.eq-tabela table.tbl {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+.eq-tabela .tbl :is(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 900px) {
+  .eq-par {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .eq-destaques .vgx-tile {
+    flex-basis: calc(50% - 6px);
+  }
+}
+
+@container (max-width: 650px) {
+  .eq-painel .vd-card.eq-card {
+    padding: 16px 16px 26px;
+  }
+  .eq-painel .vd-gh {
+    flex-wrap: wrap;
+  }
+  .eq-destaques .vgx-tile {
+    flex-basis: 100%;
+  }
+  .eq-rank .rank-row {
+    grid-template-columns: 22px minmax(0, 1fr) auto auto;
+  }
+  .eq-rank .rank-row > .abar {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    margin: 0 20px 0 0;
+  }
+  /* no celular, cada linha da tabela vira um cartão: o nome em cima e o rótulo da coluna em cada valor */
+  .eq-tabela .tbl,
+  .eq-tabela tbody {
+    display: block;
+  }
+  .eq-tabela thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .eq-tabela tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin: 12px 0;
+  }
+  .eq-tabela .tbl td {
+    display: block;
+    padding: 6px;
+    text-align: left;
+    border-top: 0;
+  }
+  .eq-tabela .tbl td:first-child {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+  }
+  .eq-tabela td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+}
+/* o ranking antigo esconde a barra e o valor abaixo de 760 px; aqui eles ficam (a barra desce) */
+@media (max-width: 760px) {
+  .eq-rank .rank-row > :nth-child(3),
+  .eq-rank .rank-row > :nth-child(5) {
+    display: block;
+  }
+}

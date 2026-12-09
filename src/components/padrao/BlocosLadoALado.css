@@ -1,0 +1,57 @@
+/* Blocos lado a lado (manual 5.4 e 9), portados de .vd-om-b e .vd-om-p do mockup (pacotes 07, 08 e 09):
+   título · gráfico · leitura travados linha a linha pelo subgrid. A proporção vem de --blocos-cols. */
+.vd-om-b {
+  display: grid;
+  grid-template-columns: var(--blocos-cols, repeat(2, minmax(0, 1fr)));
+  grid-template-rows: auto auto auto;
+  column-gap: 32px;
+  row-gap: 0;
+}
+.vd-om-p {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+  min-width: 0;
+}
+.vd-om-p + .vd-om-p {
+  border-left: 1px solid var(--line-soft);
+  padding-left: 32px;
+  margin-left: -1px;
+}
+.vd-om-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+/* título de bloco dentro do gráfico (Poppins 600 16) e a linha de apoio (13,5) */
+.vd-om-l {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.vd-om-s {
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.vd-om-p .vd-leitura {
+  margin-top: 8px;
+}
+
+@media (max-width: 1100px) {
+  .vd-om-b {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .vd-om-p + .vd-om-p {
+    border-left: 0;
+    padding-left: 0;
+    margin-left: 0;
+    margin-top: 18px;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 16px;
+  }
+}

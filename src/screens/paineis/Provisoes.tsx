@@ -104,7 +104,7 @@ export function Provisoes({ cartao }: { cartao: CartaoProvisoes }) {
           <tbody>
             {cartao.grupos.map((g) => (
               <tr key={g.id} className={g.ligado ? undefined : 'desligado'}>
-                <td className="l">
+                <td className="l" data-label={colunas.usar}>
                   <Chave
                     rotulo={`${colunas.usar}: ${g.nome}`}
                     ocultarRotulo
@@ -113,14 +113,20 @@ export function Provisoes({ cartao }: { cartao: CartaoProvisoes }) {
                     onMudar={(ligado) => mudarGrupo(g, { ligado })}
                   />
                 </td>
-                <td className="l prov-nome">
+                <td className="l prov-nome" data-label={colunas.grupo}>
                   {g.nome}
                   {g.detalhe && <span className="r-sub cel-sub">{g.detalhe}</span>}
                 </td>
-                <td className="so-largo">{brl(g.media)}</td>
-                <td className="so-largo">{g.lancado == null ? '–' : brl(g.lancado)}</td>
-                <td className="forte so-largo">{brl(g.sugerida)}</td>
-                <td>
+                <td className="so-largo" data-label={colunas.media}>
+                  {brl(g.media)}
+                </td>
+                <td className="so-largo" data-label={colunas.lancado}>
+                  {g.lancado == null ? '–' : brl(g.lancado)}
+                </td>
+                <td className="forte so-largo" data-label={colunas.sugerida}>
+                  {brl(g.sugerida)}
+                </td>
+                <td data-label={colunas.usado}>
                   <CampoValor
                     key={`${g.usado}-${g.personalizado ?? ''}`}
                     grupo={g}

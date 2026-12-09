@@ -1,0 +1,39 @@
+/* Idade dos vencidos mês a mês (manual 6.10): os tons da barra de idade, com um fio da superfície entre
+   as partes. */
+.rp-id-ch {
+  min-height: 260px;
+}
+.rp-id-s {
+  stroke: var(--surface);
+  stroke-width: 1;
+}
+.rp-id-s.warn {
+  fill: var(--warn-mark);
+}
+.rp-id-s.c1 {
+  fill: color-mix(in srgb, var(--crit) 55%, var(--surface));
+}
+.rp-id-s.c2 {
+  fill: color-mix(in srgb, var(--crit) 78%, var(--surface));
+}
+.rp-id-s.c3 {
+  fill: var(--crit);
+}
+.vd-card .vgx-leg .vgx-mk.rp-sq {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 2px;
+}
+.vgx-mk.rp-sq.warn {
+  background: var(--warn-mark);
+}
+.vgx-mk.rp-sq.c1 {
+  background: color-mix(in srgb, var(--crit) 55%, var(--surface));
+}
+.vgx-mk.rp-sq.c2 {
+  background: color-mix(in srgb, var(--crit) 78%, var(--surface));
+}
+.vgx-mk.rp-sq.c3 {
+  background: var(--crit);
+}

@@ -2,6 +2,9 @@
 // Hoje escrito à mão; no futuro estes tipos serão gerados do OpenAPI da API.
 // O front só desenha o que vem aqui: nenhum cálculo de negócio, nenhum nome de seção ou indicador fixo.
 
+import type { ItemVgx, TendenciaVgx } from './padrao';
+import type { CartaoSecaoVgx } from './visaoGeralNovo';
+
 export type Status = 'saudavel' | 'atencao' | 'critico';
 export type PeriodoId = 'mes' | 'ano';
 export type Unidade = 'brl' | 'pct' | 'pp' | 'dias' | 'vezes' | 'qtd';
@@ -30,6 +33,13 @@ export interface Kpi {
   status?: Status;
 }
 
+/**
+ * Cartão pequeno do topo da seção da Visão geral (padrão M3.8, manual 5.2): o mesmo `ItemVgx` dos painéis,
+ * sem o `padrao` (na Visão geral todo kpi é do padrão novo). `contexto` é o campo do contrato 1.0: sem
+ * `curto`, vai no lugar dele.
+ */
+export type KpiVg = Omit<ItemVgx, 'padrao'> & { contexto?: string | null };
+
 export interface Faixa {
   de: number;
   ate: number;
@@ -44,7 +54,10 @@ export interface IndicadorPeriodo {
   // delta com valor 0 aparece como "na média"; em texto, vai como veio ("na meta")
   delta: Valor | string | null;
   deltaRuim: boolean;
+  // frase completa, na caixa explicativa
   referencia: string;
+  // a referência curta da linha do cartão ("orçado 70,0%"); sem ela, vai a `referencia`
+  curto?: string | null;
 }
 
 export interface Indicador {
@@ -54,22 +67,24 @@ export interface Indicador {
   origem: 'dw' | 'cadastro';
   gauge: { min: number; max: number; meta: number; unidade: Unidade; faixas: Faixa[] };
   periodos: Record<PeriodoId, IndicadorPeriodo>;
-  tendencia: {
-    rotulos: string[];
-    real: number[];
-    referencia: number[];
-    faixa?: [number, number];
-    unidade: Unidade;
-    casas?: number;
-  };
+  // a série do minigráfico de 6 meses (e do gráfico ampliado na caixa)
+  tendencia: TendenciaVgx;
+  // texto da caixa explicativa (clicar no cartão)
+  explicacao?: string | null;
+  // "Como o status é dado:", na caixa
+  regra?: string | null;
 }
 
 /** O que todo cartão de seção tem no cabeçalho. */
 interface CabecalhoCartao {
   titulo: string;
   subtitulo: string;
-  // texto do botão "i"; sem ele, o botão não aparece
+  // texto do botão "i"; sem ele, o botão não aparece (no padrão M3.8, vai na caixa do título)
   explicacao?: string | null;
+  // padrão M3.8: o "i" ao lado do título, para quem não é da área
+  explicacaoSimples?: string | null;
+  // padrão M3.8: tela do link "Ver painel →" na caixa do título
+  telaDestino?: string | null;
 }
 
 export interface CartaoInadimplencia extends Partial<CabecalhoCartao> {
@@ -181,7 +196,9 @@ export interface CartaoCobertura extends CabecalhoCartao {
   serie: { titulo: string; rotulos: string[]; valores: number[]; media: { valor: number; rotulo: string } };
 }
 
-export type CartaoSecao = CartaoInadimplencia | CartaoProximosDias | CartaoPagarLancado | CartaoCobertura;
+// os cartões do padrão visual M3.8 (vgx-janelas, vgx-andamento, vgx-par) estão em visaoGeralNovo.ts
+export type CartaoSecao =
+  CartaoInadimplencia | CartaoProximosDias | CartaoPagarLancado | CartaoCobertura | CartaoSecaoVgx;
 
 /**
  * Escolha que fica salva para o cliente e muda o que a seção mostra (na Custos: quantas linhas de
@@ -202,10 +219,24 @@ export interface Secao {
   // seção que soma só um setor, com outros setores marcados em Negócios ("Conta só a Distribuidora")
   escopo?: string | null;
   resumo: string;
-  kpis: Kpi[];
+  kpis: KpiVg[];
   seletor?: SeletorSecao | null;
   cartoes: CartaoSecao[];
   indicadores: Indicador[];
+  // como os indicadores aparecem: cartões (padrão), uma linha de números (Vendas) ou cartões com o
+  // acelerador acima do minigráfico (Custos)
+  estiloIndicadores?: 'cartoes' | 'linha' | 'acelerador' | null;
+  // o nome da referência no acelerador ("orçado 70,0%")
+  rotuloMeta?: string | null;
+  // altura do minigráfico dos cartões da seção (sem ela, 64; com graficoAlto, 92)
+  alturaGrafico?: number | null;
+  graficoAlto?: boolean | null;
+  // cartões por linha na grade dos indicadores (sem ela, pela quantidade)
+  colunas?: number | null;
+  // só os primeiros N indicadores; o resto abre no botão `rotuloMais` (e fecha no `rotuloMenos`)
+  mostrarPrimeiros?: number | null;
+  rotuloMais?: string | null;
+  rotuloMenos?: string | null;
 }
 
 export interface VisaoGeralPayload {

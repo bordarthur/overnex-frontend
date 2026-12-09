@@ -2,7 +2,7 @@ import type { CartaoSecao, VisaoGeralPayload } from '../../contracts/visaoGeral'
 
 /**
  * O Financeiro como a API manda para um cliente sem fonte de saldo (a PJ Cortes, em 03/11/2026):
- * sem o KPI de saldo e sem a cobertura; próximos dias sem saldo nem caixa mínimo, com os textos
+ * sem o KPI de saldo e sem a cobertura; próximos dias (o antigo ou a cascata) sem saldo nem caixa mínimo, com os textos
  * de sobra e falta; contas lançadas num grupo só; só o "A vencer" fica na barra.
  */
 export function financeiroSemSaldo(base: VisaoGeralPayload): VisaoGeralPayload {
@@ -10,7 +10,7 @@ export function financeiroSemSaldo(base: VisaoGeralPayload): VisaoGeralPayload {
     if (s.id !== 'financeiro') return s;
     const cartoes = s.cartoes.flatMap((c): CartaoSecao[] => {
       if (c.tipo === 'cobertura') return [];
-      if (c.tipo === 'proximos-dias')
+      if (c.tipo === 'proximos-dias' || c.tipo === 'vgx-janelas')
         return [
           {
             ...c,

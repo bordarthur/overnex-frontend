@@ -1,0 +1,45 @@
+/* Ciclo de caixa em dias (manual 6.11), com as cores do mockup M3.8.3: trânsito laranja, estoque cinza
+   claro, recebimento e pagamento nos tons de entra e sai do caixa, dinheiro preso em tinta. */
+.rp-cc-ch {
+  min-height: 230px;
+}
+.rp-cc-b.transito {
+  fill: var(--warn-mark);
+}
+.rp-cc-b.estoque {
+  fill: var(--c3);
+}
+.rp-cc-b.recebimento {
+  fill: var(--fluxo-entra);
+}
+.rp-cc-b.pagamento {
+  fill: var(--fluxo-sai);
+}
+.rp-cc-b.preso {
+  fill: var(--series);
+}
+.vgx-ch text.rp-cc-t {
+  font:
+    600 12.5px 'Poppins',
+    sans-serif;
+  fill: var(--surface);
+}
+.vgx-ch text.rp-cc-t:is(.transito, .estoque) {
+  fill: var(--ink);
+}
+.vgx-ch text.rp-cc-t.preso {
+  font:
+    800 14px 'Saira',
+    sans-serif;
+}
+.vgx-ch text.rp-cc-r {
+  font:
+    500 13px 'Poppins',
+    sans-serif;
+  fill: var(--ink-2);
+}
+.rp-cc-guia {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}

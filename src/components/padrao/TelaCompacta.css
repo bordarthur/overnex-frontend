@@ -1,0 +1,52 @@
+/* Topo compacto (manual 4 e 11), portado de main:has(.vd-topo) e main:has(.vgx-sec) do mockup (pacotes 06
+   e 07). O <main> tem 30 px em cima (20 no celular); o padrão pede 16. */
+.tela-compacta {
+  margin-top: -14px;
+}
+.tela-compacta .top {
+  margin-bottom: 4px;
+}
+@media (min-width: 761px) {
+  /* 6 px entre o botão Negócios e a linha "Dados até · empresa" */
+  .tela-compacta .top .controls {
+    margin-top: 6px;
+  }
+  .tela-compacta .top .client,
+  .tela-compacta .top .client-logo {
+    width: 30px;
+    height: 30px;
+  }
+}
+.tela-compacta .top h1 {
+  font-size: 32px;
+  line-height: 1.1;
+}
+.tela-compacta .top .q {
+  margin-top: 2px;
+  font-size: 13.5px;
+  max-width: none;
+}
+.tela-compacta .filterbar {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  min-height: 0;
+}
+.tela-compacta .filterbar .chip {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+/* o vão da grade de cartões é o do padrão (12 px) */
+.tela-compacta .panel > .grid {
+  gap: 12px;
+}
+/* a primeira linha de cartões, a 8 px dos filtros */
+.vd-topo {
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .tela-compacta {
+    margin-top: -4px;
+  }
+}

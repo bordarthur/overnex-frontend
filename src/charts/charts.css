@@ -77,6 +77,15 @@
   stroke: var(--series-2);
   stroke-width: 1.5;
 }
+/* projeção (o saldo projetado do Fluxo de caixa): azul tracejado, com o ponto vazado */
+.ln.l-proj {
+  stroke: var(--ok);
+  stroke-width: 4;
+  stroke-dasharray: 8 5;
+}
+.mk.mk-proj {
+  stroke: var(--ok);
+}
 .ln.l3 {
   stroke: var(--series-2);
   stroke-width: 1.5;
