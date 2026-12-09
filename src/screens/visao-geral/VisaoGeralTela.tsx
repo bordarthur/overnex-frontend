@@ -11,6 +11,7 @@ import { AvisoCarregando } from '../../components/AvisoCarregando';
 import { BarraFiltros } from '../../components/BarraFiltros';
 import { Cabecalho } from '../../components/Cabecalho';
 import { EstadoDaFalha, EstadoTela } from '../../components/EstadoTela';
+import { TelaCompacta } from '../../components/padrao/TelaCompacta';
 import { formatarAtualizacao } from '../../format';
 import { montarFiltros } from './filtros';
 import { SecaoVisaoGeral } from './SecaoVisaoGeral';
@@ -74,8 +75,9 @@ export function VisaoGeralTela() {
       </>
     );
 
+  // topo compacto do padrão M3.8 (manual 4 e 11)
   return (
-    <>
+    <TelaCompacta ativa>
       <Cabecalho
         titulo={TITULO}
         pergunta={
@@ -105,6 +107,6 @@ export function VisaoGeralTela() {
         {conteudo}
         {dados && <Assinatura atualizadoEm={dados.atualizadoEm} />}
       </section>
-    </>
+    </TelaCompacta>
   );
 }

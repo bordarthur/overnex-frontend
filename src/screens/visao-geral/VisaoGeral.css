@@ -1,3 +1,6 @@
+/* Visão geral no padrão visual M3.8 (pacote 06 do mockup, prefixo vgx-). O que é comum aos painéis (cartão
+   pequeno, caixa explicativa, legenda, gráficos, cascata) está em src/components/padrao/. */
+
 .vg-top {
   display: flex;
   justify-content: space-between;
@@ -6,15 +9,86 @@
   flex-wrap: wrap;
   margin-bottom: 16px;
 }
-.vg-sec {
-  margin-top: 30px;
+.vg-top:empty {
+  display: none;
 }
 .vg-note {
   font-size: 12.5px;
   color: var(--ink-2);
 }
 
-/* escolha salva da seção (Linhas de custo) */
+/* ---------- seção ---------- */
+.vgx-sec {
+  margin-top: 22px;
+}
+.panel > .vgx-sec:first-of-type,
+.panel > .vg-top + .vgx-sec {
+  margin-top: 8px;
+}
+
+/* ---------- faixa da seção: clicar abre o resumo; a seta discreta mostra que abre ---------- */
+.vgx-sec .vg-band {
+  margin-top: 0;
+  margin-bottom: 10px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+.vgx-sec .vg-band.vgx-click:hover {
+  background: var(--grafite-2);
+}
+.vgx-mais {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid #bdbdbd;
+  border-bottom: 1.5px solid #bdbdbd;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.15s;
+}
+.vg-band.vgx-on .vgx-mais {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+.vgx-sec .vg-band + .vgx-cx {
+  margin: -4px 0 14px;
+}
+/* etiquetas informativas da faixa: todas em contorno cinza (a cor fica para a contagem de status) */
+.vgx-sec .vg-band .vb-mod {
+  color: #d6d6d6;
+  border-color: #5a5a5a;
+}
+.vgx-sec .vb-chip svg {
+  width: 8px;
+  height: 8px;
+}
+
+/* ---------- grade e "Ver mais" ---------- */
+.vgx-sec.vgx-alto .vgx-t-g .vgx-fx {
+  min-height: 92px;
+}
+.vgx-mais-l {
+  margin: -4px 0 12px;
+}
+.vgx-mais-ind {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  font:
+    600 13.5px 'Poppins',
+    sans-serif;
+  color: var(--link);
+  cursor: pointer;
+}
+.vgx-mais-ind::after {
+  content: ' ↓';
+}
+.vgx-mais-ind[aria-expanded='true']::after {
+  content: ' ↑';
+}
+.vgx-sec .vgx-linha + .vgx-cx {
+  margin-top: -4px;
+}
+
+/* ---------- escolha salva da seção (Linhas de custo) ---------- */
 .cmvsel {
   display: flex;
   flex-wrap: wrap;
@@ -37,6 +111,886 @@
   color: var(--crit);
 }
 
+/* ---------- acelerador no cartão (linhas de custo, manual 5.8) ---------- */
+.vgx-t-ac {
+  margin: 10px 0 4px;
+}
+.vgx-t-ac .vgx-ac {
+  min-height: 142px;
+}
+.vgx-ac svg {
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+}
+.vgx-ac-f {
+  fill: none;
+  stroke-linecap: butt;
+  opacity: 0.22;
+}
+.vgx-ac-f.aqui {
+  opacity: 1;
+}
+.vgx-ac-f.ok {
+  stroke: var(--ok);
+}
+.vgx-ac-f.warn {
+  stroke: var(--warn-mark);
+}
+.vgx-ac-f.crit {
+  stroke: var(--crit);
+}
+.vgx-ac-meta {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vgx-ac-ag {
+  fill: var(--ink);
+}
+.vgx-ac-hub {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 2.5;
+}
+.vgx-ac-hub.ok {
+  fill: var(--ok);
+}
+.vgx-ac-hub.warn {
+  fill: var(--warn-mark);
+}
+.vgx-ac-hub.crit {
+  fill: var(--crit);
+}
+.vgx-ch .vgx-ac-lim {
+  font:
+    500 11px 'Poppins',
+    sans-serif;
+  fill: var(--ink-3);
+}
+.vgx-ch .vgx-ac-st {
+  font:
+    800 13px 'Poppins',
+    sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.vgx-ac-st.ok {
+  fill: var(--ok);
+}
+.vgx-ac-st.warn {
+  fill: var(--warn);
+}
+.vgx-ac-st.crit {
+  fill: var(--crit);
+}
+.vgx-ch .vgx-ac-mt {
+  font:
+    500 11.5px 'Poppins',
+    sans-serif;
+  fill: var(--ink-2);
+}
+
+/* ---------- cartões grandes da seção: um padrão só ---------- */
+.vgx-sec > .card {
+  padding: 18px 20px 26px;
+  margin: 0 0 12px;
+}
+.vgx-sec .vgx-gh h4 {
+  font-family: 'Saira', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+  color: var(--ink);
+  margin: 0;
+}
+.vgx-sec .fx-big,
+.vgx-sec .inad-big .inad-num {
+  font-family: 'Saira', sans-serif;
+  font-weight: 800;
+  font-size: var(--vgx-num-1);
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.vgx-sec .lc3 .fx-lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.vgx-sec .lc3 .fx-lead p {
+  margin: 0;
+}
+.vgx-sec .lg-v b[class] {
+  font-size: var(--vgx-num-2);
+  color: var(--ink);
+}
+.vgx-sec .fin {
+  --fx-cinza: var(--series-3);
+}
+/* a nota de cada grupo vai na caixa do título (com as do cartão) */
+.vgx-sec .lg-note {
+  display: none;
+}
+/* o que falta lançar, listrado leve (linhas finas na cor, sem fundo, contorno de 1 px a 55%) */
+.vgx-sec .lc-falta {
+  background: repeating-linear-gradient(135deg, var(--fluxo-sai) 0 1.5px, transparent 1.5px 6px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fluxo-sai) 55%, transparent);
+}
+@supports (grid-template-rows: subgrid) {
+  .vgx-sec .lg3 > .lg {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
+/* inadimplência: os mais antigos à esquerda, o a vencer (azul) à direita; quadros com borda fina e filete */
+.vgx-sec .inad .inad-bar {
+  flex-direction: row-reverse;
+}
+.vgx-sec .inad .ic2-tiles > :nth-child(1) {
+  order: 6;
+}
+.vgx-sec .inad .ic2-tiles > :nth-child(2) {
+  order: 5;
+}
+.vgx-sec .inad .ic2-tiles > :nth-child(3) {
+  order: 4;
+}
+.vgx-sec .inad .ic2-tiles > :nth-child(4) {
+  order: 3;
+}
+.vgx-sec .inad .ic2-tiles > :nth-child(5) {
+  order: 2;
+}
+.vgx-sec .inad .ic2-tiles > :nth-child(6) {
+  order: 1;
+}
+@media (min-width: 1241px) {
+  .vgx-sec .inad .ic2 {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 2.5fr) minmax(0, 1.45fr);
+  }
+}
+.vgx-sec .inad .at2 {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 12px 10px 12px 14px;
+}
+.vgx-sec .inad .at2 b {
+  color: var(--ink);
+}
+.vgx-sec .inad .at2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--vgx-filete-recuo);
+  bottom: var(--vgx-filete-recuo);
+  width: var(--vgx-filete);
+  border-radius: 0 3px 3px 0;
+}
+.vgx-sec .inad .at2.ok::before {
+  background: var(--ok);
+}
+.vgx-sec .inad .at2.warn::before {
+  background: var(--warn-mark);
+}
+.vgx-sec .inad .at2.c1::before {
+  background: color-mix(in srgb, var(--crit) 55%, var(--surface));
+}
+.vgx-sec .inad .at2.c2::before {
+  background: color-mix(in srgb, var(--crit) 78%, var(--surface));
+}
+.vgx-sec .inad .at2.c3::before {
+  background: var(--crit);
+}
+
+/* ---------- cartão de andamento (Vendas) ----------
+   Esquerda: título do acumulado (linha 1) e o gráfico (linhas 2 a 4). Direita, depois do filete: Venda por
+   dia útil (linhas 1 e 2) e Vendas mês a mês (3 e 4). O desenho do acumulado fica fora do fluxo (quem dá a
+   altura é a coluna da direita): as bases do acumulado e de Vendas mês a mês ficam na mesma linha. */
+.vgx-and {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-rows: auto auto auto auto;
+  column-gap: 0;
+  position: relative;
+}
+.vgx-and-h.esq {
+  grid-column: 1;
+  grid-row: 1;
+  padding-right: 28px;
+}
+.vgx-and-g.esq {
+  grid-column: 1;
+  grid-row: 2 / span 3;
+  padding-right: 28px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.vgx-and-h.dia {
+  grid-column: 2;
+  grid-row: 1;
+}
+.vgx-and-g.dia {
+  grid-column: 2;
+  grid-row: 2;
+  padding-bottom: 12px;
+}
+.vgx-and-h.mes {
+  grid-column: 2;
+  grid-row: 3;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+.vgx-and-g.mes {
+  grid-column: 2;
+  grid-row: 4;
+  align-self: end;
+}
+.vgx-and > :is(.vgx-and-h, .vgx-and-g):is(.dia, .mes) {
+  border-left: 1px solid var(--line-soft);
+  padding-left: 28px;
+}
+.vgx-and .vgx-gh {
+  margin-bottom: 10px;
+}
+.vgx-acum {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.vgx-acum > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.vgx-pd {
+  min-height: 122px;
+}
+.vgx-mm {
+  min-height: 118px;
+}
+.vgx-and > .vgx-cx {
+  grid-column: 1 / -1;
+  margin: 16px 0 0;
+  box-shadow: none;
+}
+@media (min-width: 761px) {
+  /* a legenda não quebra no meio: se não couber ao lado do título, desce inteira */
+  .vgx-and-h.esq .vgx-leg {
+    flex-wrap: nowrap;
+  }
+}
+.vgx-gb {
+  min-width: 0;
+}
+.vgx-gb .vgx-cx {
+  margin: 6px 0 8px;
+  box-shadow: none;
+}
+
+/* linhas e barras do andamento: vendido azul, meta laranja, projeção e "para bater a meta" tracejados */
+.vgx-l-meta {
+  fill: none;
+  stroke: var(--warn-mark);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.vgx-l-meta.grossa {
+  stroke-width: 2.4;
+}
+.vgx-l-prev,
+.vgx-l-nec {
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+}
+.vgx-l-nec {
+  stroke: var(--crit);
+}
+.vgx-l-prev.grossa,
+.vgx-l-nec.grossa {
+  stroke-width: 2.4;
+  stroke-dasharray: 6 4;
+}
+.vgx-l-vend {
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.vgx-l-vend.fina {
+  stroke-width: 2.4;
+}
+.vgx-p-vend {
+  fill: var(--ok);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.vgx-p-vdot {
+  fill: var(--ok);
+}
+.vgx-tk {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 2;
+}
+.vgx-b.ok {
+  fill: var(--ok);
+}
+.vgx-b.warn {
+  fill: var(--warn-mark);
+}
+.vgx-b.crit {
+  fill: var(--crit);
+}
+/* nova meta do dia, listrada e leve: vermelha quando subiu, cinza quando a meta não baixou */
+.vgx-b-fut {
+  stroke: var(--crit);
+  stroke-width: 1;
+  stroke-opacity: 0.55;
+}
+.vgx-b-fut.mantida {
+  stroke: var(--ink-3);
+}
+.vgx-ch text.vgx-fim.mantida {
+  fill: var(--ink-2);
+}
+
+/* ---------- cartão em par (Estoque e Compras) ---------- */
+.vgx-par {
+  display: grid;
+  grid-template-columns: var(--vgx-par-cols, repeat(2, minmax(0, 1fr)));
+  gap: 10px 32px;
+  position: relative;
+}
+.vgx-par.um {
+  grid-template-columns: minmax(0, 1fr);
+}
+.vgx-par-b {
+  display: flex;
+  flex-direction: column;
+}
+.vgx-par-b + .vgx-par-b {
+  border-left: 1px solid var(--line-soft);
+  padding-left: 32px;
+  margin-left: -1px;
+}
+.vgx-par .vgx-gh {
+  margin-bottom: 12px;
+}
+.vgx-par-b.compras-mes > .vgx-cm {
+  flex: 1 1 auto;
+}
+.vgx-cm > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.vgx-par-b.saude > .vgx-sd {
+  flex: 1;
+  justify-content: space-between;
+}
+
+/* real × ideal */
+.vgx-ri {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 14px;
+}
+.vgx-ri-l {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 82px 58px;
+  align-items: center;
+  gap: 10px;
+}
+.vgx-ri-v {
+  font:
+    600 13.5px 'Poppins',
+    sans-serif;
+  color: var(--ink);
+  text-align: right;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.vgx-ri-v small {
+  display: block;
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.vgx-ri-n {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.vgx-ri-tr {
+  position: relative;
+  height: 22px;
+  background: var(--surface-2);
+  border-radius: 4px;
+}
+.vgx-ri-b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+}
+.vgx-ri-b.ok {
+  background: var(--ok);
+}
+.vgx-ri-b.warn {
+  background: var(--warn-mark);
+}
+.vgx-ri-b.crit {
+  background: var(--crit);
+}
+.vgx-ri-id {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+.vgx-ri-id b {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 2px;
+  font:
+    600 11px 'Poppins',
+    sans-serif;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.vgx-ri-d {
+  font:
+    800 16px 'Saira',
+    sans-serif;
+  text-align: right;
+  line-height: 1;
+}
+.vgx-ri-d small {
+  display: block;
+  font:
+    500 11px 'Poppins',
+    sans-serif;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.vgx-ri-d.ok {
+  color: var(--ok);
+}
+.vgx-ri-d.warn {
+  color: var(--warn);
+}
+.vgx-ri-d.crit {
+  color: var(--crit);
+}
+
+/* saúde do estoque: distribuição percentual em degradê de cinza (manual 6.7) */
+.vgx-sd {
+  display: flex;
+  flex-direction: column;
+}
+.vgx-sd-l {
+  padding: 4px 0 12px;
+}
+.vgx-sd-l.sep {
+  border-top: 1.5px dashed var(--line);
+  padding-top: 14px;
+}
+.vgx-sd-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.vgx-sd-h b {
+  font:
+    800 17px 'Saira',
+    sans-serif;
+  color: var(--ink);
+}
+.vgx-sd-bar {
+  display: flex;
+  height: 34px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.vgx-sd-p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6px;
+}
+.vgx-sd-p + .vgx-sd-p {
+  box-shadow: inset 1px 0 0 var(--surface);
+}
+.vgx-sd-p em {
+  font:
+    500 12px 'Poppins',
+    sans-serif;
+  font-style: normal;
+  color: var(--surface);
+}
+.vgx-sd-p em.forte {
+  font-weight: 700;
+}
+.vgx-sd-p.k0,
+.vgx-sd-leg .k0 i {
+  background: var(--series);
+}
+.vgx-sd-p.k1,
+.vgx-sd-leg .k1 i {
+  background: var(--c1);
+}
+.vgx-sd-p.k2,
+.vgx-sd-leg .k2 i {
+  background: var(--c2);
+}
+.vgx-sd-p.k3,
+.vgx-sd-leg .k3 i {
+  background: var(--c3);
+}
+.vgx-sd-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.vgx-sd-leg i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.vgx-sd-leg em {
+  font-style: normal;
+  color: var(--ink-3);
+}
+
+/* compras em 6 meses: sem vermelho nas barras; acima do orçado em laranja (decisão de 04/12) */
+.vgx-cm {
+  min-height: 300px;
+}
+.vgx-cm-b {
+  fill: var(--series-3);
+}
+.vgx-cm-b.acima {
+  fill: var(--warn-mark);
+}
+.vgx-ch .vgx-cm-v {
+  font:
+    600 12px 'Poppins',
+    sans-serif;
+  fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.vgx-ch .vgx-cm-v.acima {
+  fill: var(--warn);
+}
+.vgx-cm-orc {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 2;
+}
+.vgx-cm-p {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-opacity: 0.55;
+}
+.vgx-cm-p.acima {
+  stroke: var(--warn-mark);
+}
+.vgx-ch .vgx-cm-in {
+  font:
+    700 11.5px 'Poppins',
+    sans-serif;
+  fill: var(--ink);
+}
+.vgx-ch .vgx-cm-in.acima {
+  fill: var(--grafite-3);
+}
+.vgx-cm-in2 {
+  font-size: 11px;
+  font-weight: 500;
+}
+.vgx-ch text .vgx-cm-pr {
+  font-size: 11.5px;
+  font-weight: 500;
+  fill: var(--ink-3);
+}
+
+/* sugestão de compra: os mais urgentes (manual 5.11) */
+.vgx-sg-cab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 96px;
+  gap: 14px;
+  padding: 0 12px 6px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.vgx-sg-cab span:last-child {
+  text-align: right;
+}
+.vgx-sg-l {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vgx-sg-l li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 96px;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 12px 8px 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.vgx-sg-l li::before,
+.vgx-sg-box::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--vgx-filete-recuo);
+  bottom: var(--vgx-filete-recuo);
+  width: var(--vgx-filete);
+  border-radius: 0 3px 3px 0;
+  background: transparent;
+}
+.vgx-sg-l li.crit::before,
+.vgx-sg-box.crit::before {
+  background: var(--crit);
+}
+.vgx-sg-l li.warn::before,
+.vgx-sg-box.warn::before {
+  background: var(--warn-mark);
+}
+.vgx-sg-l li.ok::before,
+.vgx-sg-box.ok::before {
+  background: var(--ok);
+}
+.vgx-sg-p {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.vgx-sg-p b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vgx-sg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  font:
+    600 12px 'Poppins',
+    sans-serif;
+}
+.vgx-sg-chip svg {
+  width: var(--vgx-sinal-texto);
+  height: var(--vgx-sinal-texto);
+}
+.vgx-sg-chip.crit {
+  color: var(--crit);
+}
+.vgx-sg-chip.warn {
+  color: var(--warn);
+}
+.vgx-sg-chip.warn svg {
+  color: var(--warn-mark);
+}
+.vgx-sg-chip.ok {
+  color: var(--ok);
+}
+.vgx-sg-e {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vgx-sg-tr {
+  position: relative;
+  flex: 1;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.vgx-sg-tr span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 6px;
+  min-width: 3px;
+}
+.vgx-sg-tr span.crit {
+  background: var(--crit);
+}
+.vgx-sg-tr span.warn {
+  background: var(--warn-mark);
+}
+.vgx-sg-tr span.ok {
+  background: var(--ok);
+}
+.vgx-sg-tr i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+.vgx-sg-e em {
+  font:
+    600 12.5px 'Poppins',
+    sans-serif;
+  font-style: normal;
+  color: var(--ink-2);
+  width: 46px;
+  white-space: nowrap;
+}
+.vgx-sg-q {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+.vgx-sg-q b {
+  font:
+    700 14px 'Poppins',
+    sans-serif;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.vgx-sg-q span {
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.vgx-sg-res {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.vgx-sg-box {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  padding: 10px 14px 10px 18px;
+  border-radius: 10px;
+}
+.vgx-sg-box b {
+  grid-row: 1 / 3;
+  font:
+    800 var(--vgx-num-2) 'Saira',
+    sans-serif;
+  line-height: 1;
+  color: var(--ink);
+}
+.vgx-sg-box span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.vgx-sg-box em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.vgx-sg-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 13px;
+}
+/* os graves com mais cor: fundo vermelho claro, nome e quantidade em vermelho */
+.vgx-sg-l li.crit,
+.vgx-sg-box.crit {
+  background: color-mix(in srgb, var(--crit-bg) 70%, var(--surface));
+  border-color: color-mix(in srgb, var(--crit) 28%, var(--line));
+}
+.vgx-sg-l li.crit .vgx-sg-p b,
+.vgx-sg-l li.crit .vgx-sg-q b,
+.vgx-sg-box.crit b {
+  color: var(--crit);
+}
+
+/* ---------- celular e telas menores ---------- */
+@media (max-width: 1100px) {
+  .vgx-and {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .vgx-and > :is(.vgx-and-h, .vgx-and-g) {
+    grid-column: 1;
+    grid-row: auto;
+    padding-right: 0;
+  }
+  .vgx-and > :is(.vgx-and-h, .vgx-and-g):is(.dia, .mes) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .vgx-and-h.dia {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .vgx-acum {
+    min-height: 300px;
+  }
+}
+@media (max-width: 900px) {
+  .vgx-par {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vgx-par-b + .vgx-par-b {
+    border-left: 0;
+    padding-left: 0;
+    margin-left: 0;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 14px;
+  }
+}
 @media (max-width: 760px) {
   .vg-top {
     flex-direction: column;
@@ -49,5 +1003,34 @@
   }
   .cmvsel .seg button {
     padding: 4px 9px;
+  }
+  .vgx-sec > .card {
+    padding: 16px 16px 26px;
+  }
+  .vgx-par-b.saude > .vgx-sd {
+    justify-content: flex-start;
+  }
+  /* sugestão de compra no celular: produto e quantidade em cima, a barra dos dias embaixo */
+  .vgx-sg-cab,
+  .vgx-sg-l li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
+  .vgx-sg-cab span:nth-child(2),
+  .vgx-sg-e {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .vgx-ri-l {
+    grid-template-columns: 72px minmax(0, 1fr) 74px 46px;
+    gap: 6px;
+  }
+  .vgx-ri-d {
+    font-size: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .vgx-sg-res {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

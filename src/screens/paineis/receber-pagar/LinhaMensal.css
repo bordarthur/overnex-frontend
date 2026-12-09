@@ -1,0 +1,32 @@
+/* Linha mês a mês de Receber e pagar (pacote 09): a média tracejada em cinza e os marcos vazados. */
+.rp-media {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+.vgx-ch text.rp-fim-media {
+  fill: var(--ink-3);
+}
+.rp-p-marco {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.rp-ln-ch {
+  min-height: 230px;
+}
+/* preenche a altura que sobra no cartão (a mesma da tabela ao lado); empilhado, 260 px */
+.rp-ln-enche {
+  flex: 1 1 auto;
+  min-height: 240px;
+}
+.rp-ln-enche > svg {
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 1100px) {
+  .rp-ln-enche {
+    min-height: 260px;
+  }
+}

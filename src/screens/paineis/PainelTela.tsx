@@ -13,10 +13,12 @@ import { Cabecalho } from '../../components/Cabecalho';
 import { Apoios, Destaques } from '../../components/Destaques';
 import { EstadoDaFalha, EstadoTela } from '../../components/EstadoTela';
 import { LinhaKpis } from '../../components/Kpi';
+import { temPadraoVgx } from '../../components/padrao/itens';
+import { TelaCompacta } from '../../components/padrao/TelaCompacta';
 import type { FiltroPainel, TelaPainel } from '../../contracts/painel';
 import { formatarAtualizacao } from '../../format';
 import { montarFiltros } from '../visao-geral/filtros';
-import { CartaoPainel } from './CartaoPainel';
+import { CartoesDaTela } from './CartoesDaTela';
 import {
   ChavesCartaoContext,
   ConsultaPainelContext,
@@ -35,7 +37,7 @@ const SEM_FILTROS: FiltroPainel[] = [];
  * payload, na ordem em que veio. Use com `key={tela}` para os filtros não passarem de uma tela a outra.
  */
 export function PainelTela({ tela }: { tela: TelaPainel }) {
-  const { titulo, pergunta, comparar, semComparar, semPeriodo } = TELAS_PAINEL[tela];
+  const { titulo, pergunta, comparar, semComparar, semPeriodo, avisoNoFim } = TELAS_PAINEL[tela];
   const { sair } = useAuth();
   const cliente = useClienteSlug();
   const sessao = useSessao();
@@ -88,6 +90,8 @@ export function PainelTela({ tela }: { tela: TelaPainel }) {
   if (dados && dados.filtros !== filtrosDaTela) setFiltrosDaTela(dados.filtros);
 
   useTituloDaAba(titulo);
+  // topo no padrão visual M3.8 (destaques ou apoios com `padrao: 'vgx'`): o cabeçalho compacto
+  const compacto = dados != null && (temPadraoVgx(dados.destaques) || temPadraoVgx(dados.apoios));
 
   let conteudo;
   if (consulta.isPending) conteudo = <EstadoTela tipo="carregando" />;
@@ -115,29 +119,31 @@ export function PainelTela({ tela }: { tela: TelaPainel }) {
         {consulta.isPlaceholderData && (
           <AvisoCarregando texto="Carregando os filtros escolhidos…" className="painel-carregando" />
         )}
-        {d.aviso && <Aviso aviso={d.aviso} />}
+        {d.aviso && !avisoNoFim && <Aviso aviso={d.aviso} />}
         {d.destaques.length > 0 && <Destaques itens={d.destaques} />}
         {d.kpis.length > 0 && <LinhaKpis kpis={d.kpis} />}
-        {d.apoios.length > 0 ? <Apoios itens={d.apoios} /> : <div className="painel-espaco" />}
+        {d.apoios.length > 0 ? (
+          <Apoios itens={d.apoios} />
+        ) : (
+          // no padrão M3.8, a grade de cartões já deixa o espaço embaixo
+          !compacto && <div className="painel-espaco" />
+        )}
         <ConsultaPainelContext.Provider value={consultaPainel}>
           <ChavesCartaoContext.Provider value={chavesCartao}>
             <MudarFiltroContext.Provider value={mudarFiltro}>
               <SegmentosContext.Provider value={segmentos}>
-                <div className="grid">
-                  {d.cartoes.map((c) => (
-                    <CartaoPainel key={c.id} cartao={c} />
-                  ))}
-                </div>
+                <CartoesDaTela tela={tela} cartoes={d.cartoes} />
               </SegmentosContext.Provider>
             </MudarFiltroContext.Provider>
           </ChavesCartaoContext.Provider>
         </ConsultaPainelContext.Provider>
+        {d.aviso && avisoNoFim && <Aviso aviso={d.aviso} />}
       </>
     );
   }
 
   return (
-    <>
+    <TelaCompacta ativa={compacto}>
       <Cabecalho
         titulo={titulo}
         pergunta={pergunta}
@@ -162,6 +168,6 @@ export function PainelTela({ tela }: { tela: TelaPainel }) {
         {conteudo}
         {dados && <Assinatura atualizadoEm={dados.atualizadoEm} />}
       </section>
-    </>
+    </TelaCompacta>
   );
 }

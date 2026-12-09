@@ -4,248 +4,217 @@ import { describe, expect, it, vi } from 'vitest';
 import { ApiErro } from '../../api/client';
 import { criarMockClient, fixtureVisaoGeral } from '../../api/mockClient';
 import { fixtureSessao } from '../../test/fixtures/sessao';
-import type { CartaoProximosDias, VisaoGeralPayload } from '../../contracts/visaoGeral';
+import type { VisaoGeralPayload } from '../../contracts/visaoGeral';
 import { financeiroSemSaldo } from '../../test/fixtures/financeiroSemSaldo';
 import fixtureModulo from '../../test/fixtures/visao-geral-modulo.json';
 import { renderizarApp } from '../../test/renderizar';
 
-const contagemDa = (secao: string) =>
-  within(screen.getByRole('region', { name: secao })).getByTestId('contagem-status');
+const secao = (nome: string) => screen.getByRole('region', { name: nome });
+const contagemDa = (nome: string) => within(secao(nome)).getByTestId('contagem-status');
+// quem abre caixa é um botão com o texto todo do cartão: procura pelo começo
+const cartao = (dentro: HTMLElement, rotulo: string) =>
+  within(dentro).getByRole('button', { name: new RegExp(`^${rotulo.replace(/[()]/g, '\\$&')}`) });
 
 describe('Visão geral', () => {
-  it('desenha exatamente as 4 seções da fixture, na ordem, sem etiqueta de módulo', async () => {
+  it('desenha as 6 seções da fixture, na ordem; Estoque e Compras com a etiqueta do módulo', async () => {
     renderizarApp('/demo/visao-geral');
     await screen.findByRole('heading', { level: 3, name: 'Vendas' });
 
     const titulos = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
-    expect(titulos).toEqual(['Vendas', 'Custos', 'Resultado', 'Financeiro']);
-    expect(screen.queryAllByTestId('etiqueta-modulo')).toHaveLength(0);
-    expect(screen.queryByText(/Módulo/)).toBeNull();
-
-    // Fora do escopo universal.
-    expect(screen.queryByText('Prazo de pagamento a fornecedores')).toBeNull();
-    expect(screen.queryByText('Vencido a receber')).toBeNull();
-    // 4 de Vendas, 6 de Custos (Automático) e 4 de Resultado; o Financeiro só tem cartões
+    expect(titulos).toEqual(['Vendas', 'Custos', 'Resultado', 'Financeiro', 'Estoque', 'Compras']);
+    expect(screen.getAllByTestId('etiqueta-modulo').map((e) => e.textContent)).toEqual([
+      'Módulo Distribuidora',
+      'Módulo Distribuidora',
+    ]);
+    // sem velocímetros: os kpis e os indicadores são cartões do padrão M3.8
+    expect(document.querySelector('.ftile')).toBeNull();
+    expect(within(secao('Vendas')).getAllByText(/./, { selector: '.vgx-tile .vgx-t-l' })).toHaveLength(4);
+    // Vendas: os indicadores numa linha de números
+    expect(secao('Vendas').querySelectorAll('.vgx-linha .vgx-li')).toHaveLength(3);
     expect(
-      screen.getAllByRole('article', { name: /./ }).filter((a) => a.classList.contains('ftile')),
-    ).toHaveLength(14);
-    const financeiro = screen.getByRole('region', { name: 'Financeiro' });
-    expect(
-      within(financeiro)
-        .queryAllByRole('article')
-        .filter((a) => a.classList.contains('ftile')),
-    ).toHaveLength(0);
-    expect(
-      within(financeiro)
+      within(secao('Financeiro'))
         .getAllByRole('heading', { level: 2 })
         .map((h) => h.textContent),
-    ).toEqual([
-      'Próximos 7, 15 e 30 dias Saudável',
-      'Contas a pagar lançadas Atenção',
-      'Cobertura de caixa Crítico',
-      'Inadimplência corrente Atenção',
-    ]);
-    expect(
-      screen.getByText('Cada cartão tem a própria chave Mês/Acumulado.', { exact: false }),
-    ).toBeInTheDocument();
+    ).toEqual(['Caixa nos próximos dias', 'Contas a pagar lançadas', 'Inadimplência corrente']);
+    // topo compacto do padrão
+    expect(document.querySelector('.tela-compacta')).not.toBeNull();
   });
 
-  it('cada velocímetro tem a própria chave Mês/Acumulado, e a faixa conta pela chave de cada um', async () => {
+  it('a faixa conta os kpis, os indicadores e os cartões, e abre o resumo da seção', async () => {
     const user = userEvent.setup();
     renderizarApp('/demo/visao-geral');
-    const bovinos = await screen.findByRole('article', { name: 'CMV de bovinos' });
-    const aves = screen.getByRole('article', { name: 'CMV de aves' });
+    await screen.findByRole('heading', { level: 3, name: 'Vendas' });
 
-    expect(within(bovinos).getByText('72,9%', { selector: '.ft-val' })).toBeInTheDocument();
-    expect(within(bovinos).getByText('Crítico')).toBeInTheDocument();
-    expect(within(contagemDa('Custos')).getByText('1 crítico')).toBeInTheDocument();
-    expect(within(contagemDa('Custos')).getByText('3 atenção')).toBeInTheDocument();
-    expect(within(contagemDa('Custos')).getByText('2 saudável')).toBeInTheDocument();
+    expect(contagemDa('Vendas')).toHaveTextContent('4 atenção2 saudável');
+    expect(contagemDa('Financeiro')).toHaveTextContent('3 atenção1 saudável');
+    expect(contagemDa('Estoque')).toHaveTextContent('1 crítico3 atenção');
 
-    const chave = within(bovinos).getByRole('group', { name: 'Período do cartão CMV de bovinos' });
+    const faixa = secao('Vendas').querySelector('.vg-band') as HTMLElement;
+    await user.click(faixa);
+    const caixa = screen.getByRole('region', { name: 'Sobre Vendas' });
+    expect(caixa).toHaveTextContent('A meta escorrega por positivação');
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('region', { name: 'Sobre Vendas' })).toBeNull();
+  });
+
+  it('a chave Mês/Acumulado de cada indicador fica na caixa, e a faixa conta pela chave de cada um', async () => {
+    const user = userEvent.setup();
+    renderizarApp('/demo/visao-geral');
+    const custos = await screen.findByRole('region', { name: 'Custos' });
+    const bovinos = cartao(custos, 'CMV de bovinos');
+
+    expect(within(bovinos).getByText('72,9%', { selector: '.vgx-t-v' })).toBeInTheDocument();
+    expect(within(bovinos).getByRole('img', { name: /^Acelerador: 72,9%, crítico;/ })).toBeInTheDocument();
+    expect(contagemDa('Custos')).toHaveTextContent('1 crítico6 atenção2 saudável');
+
+    await user.click(bovinos);
+    const caixa = screen.getByRole('region', { name: 'Sobre CMV de bovinos' });
+    expect(caixa).toHaveTextContent('Da receita da linha, contra 70,0% orçado');
+    expect(within(caixa).getByText('Parâmetro')).toBeInTheDocument();
+    const chave = within(caixa).getByRole('group', { name: 'Período do cartão CMV de bovinos' });
     await user.click(within(chave).getByRole('button', { name: 'Acumulado' }));
 
     expect(within(chave).getByRole('button', { name: 'Acumulado' })).toHaveAttribute('aria-pressed', 'true');
-    expect(within(bovinos).getByText('71,4%', { selector: '.ft-val' })).toBeInTheDocument();
-    expect(within(bovinos).getByText('Atenção')).toBeInTheDocument();
     expect(
-      within(bovinos).getByRole('img', {
-        name: 'CMV de bovinos: 71,4%, acumulado, contra 70,0% orçado · R$ 1,60 mi de custo no mês',
-      }),
+      within(cartao(custos, 'CMV de bovinos')).getByText('71,4%', { selector: '.vgx-t-v' }),
     ).toBeInTheDocument();
     // os outros cartões continuam no Mês
-    expect(within(aves).getByText('66,0%', { selector: '.ft-val' })).toBeInTheDocument();
+    expect(
+      within(cartao(custos, 'CMV de aves')).getByText('66,0%', { selector: '.vgx-t-v' }),
+    ).toBeInTheDocument();
+    expect(contagemDa('Custos')).toHaveTextContent('7 atenção2 saudável');
     expect(within(contagemDa('Custos')).queryByText(/crítico/)).toBeNull();
-    expect(within(contagemDa('Custos')).getByText('4 atenção')).toBeInTheDocument();
   });
 
-  it('mostra o delta com a seta do sinal, ou o texto pronto que veio da API', async () => {
+  it('mostra o desvio com a seta do sinal, ou o texto pronto que veio da API', async () => {
     renderizarApp('/demo/visao-geral');
-    const meta = await screen.findByRole('article', { name: 'Vendas contra a meta' });
-    // a seta vai num span à parte, escondido do leitor de tela
-    const delta = meta.querySelector('.ft-delta');
-    expect(delta).toHaveTextContent('▼ −R$ 360 mil');
+    const vendas = await screen.findByRole('region', { name: 'Vendas' });
+    const delta = cartao(vendas, 'Vendido até 12/10').querySelector('.vgx-t-d');
+    expect(delta).toHaveTextContent('▼ −5%');
     expect(delta).toHaveClass('t-crit');
-    const pedidos = screen.getByRole('article', { name: 'Pedidos por cliente' });
-    expect(within(pedidos).getByText('na meta')).toHaveClass('t-ok');
+    expect(within(cartao(vendas, 'Pedidos por cliente')).getByText('na meta')).toHaveClass('t-ok');
   });
 
-  it('"Ver painel" leva à tela do indicador; sem a tela no front, não há link', async () => {
+  it('"Ver todos" mostra as linhas de custo escondidas e volta', async () => {
     const user = userEvent.setup();
     renderizarApp('/demo/visao-geral');
-    const ticket = await screen.findByRole('article', { name: 'Ticket por pedido' });
-    // Dívida líquida / EBITDA aponta para "caixa", que ainda não existe
-    expect(
-      within(screen.getByRole('article', { name: 'Dívida líquida / EBITDA' })).queryByRole('link'),
-    ).toBeNull();
+    const custos = await screen.findByRole('region', { name: 'Custos' });
+    const grade = () => custos.querySelectorAll('.vgx-grid')[1]!;
+    expect(grade()).toHaveClass('n-4');
+    expect(grade().querySelectorAll('.vgx-tile')).toHaveLength(4);
 
-    await user.click(within(ticket).getByRole('link', { name: 'Ver painel' }));
+    const mais = within(custos).getByRole('button', { name: 'Ver também peixes e Outros (11 linhas)' });
+    await user.click(mais);
+    expect(grade().querySelectorAll('.vgx-tile')).toHaveLength(6);
+    await user.click(within(custos).getByRole('button', { name: 'Esconder' }));
+    expect(grade().querySelectorAll('.vgx-tile')).toHaveLength(4);
+  });
+
+  it('"Ver painel →" na caixa leva à tela do indicador', async () => {
+    const user = userEvent.setup();
+    renderizarApp('/demo/visao-geral');
+    const vendas = await screen.findByRole('region', { name: 'Vendas' });
+    await user.click(cartao(vendas, 'Ticket por pedido'));
+    const caixa = screen.getByRole('region', { name: 'Sobre Ticket por pedido' });
+    await user.click(await within(caixa).findByRole('link', { name: 'Ver painel →' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Vendas' })).toBeInTheDocument();
   });
 
-  it('"Ver painel" de "Folha sobre a receita" leva a Pessoas', async () => {
+  it('andamento: as três partes, a legenda só com o que está desenhado e o dia que abre na caixa', async () => {
     const user = userEvent.setup();
     renderizarApp('/demo/visao-geral');
-    const folha = await screen.findByRole('article', { name: 'Folha sobre a receita' });
-    await user.click(within(folha).getByRole('link', { name: 'Ver painel' }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Pessoas' })).toBeInTheDocument();
-  });
+    const vendas = await screen.findByRole('region', { name: 'Vendas' });
+    const andamento = within(vendas).getByRole('article', { name: /^O mês até agora/ });
 
-  it('próximos dias: a projeção soma as vendas novas e as contas a lançar, e o fim vem da API', async () => {
-    const user = userEvent.setup();
-    renderizarApp('/demo/visao-geral');
-    const cartao = await screen.findByRole('article', { name: /^Próximos 7, 15 e 30 dias/ });
-
-    expect(within(cartao).getAllByText('caixa no fim')).toHaveLength(3);
-    // o fim aparece ao lado do traço e na coluna da direita, com o valor cheio que a API manda
-    expect(within(cartao).getAllByText('R$ 3.020.000')).toHaveLength(2);
-    expect(cartao.querySelector('.pj-end b')).toHaveClass('cabe');
-    expect(within(cartao).getByText('caixa mínimo R$ 500 mil')).toBeInTheDocument();
-    expect(cartao.querySelectorAll('.b-saldo')).not.toHaveLength(0);
-    expect(within(contagemDa('Financeiro')).getByText('1 crítico')).toBeInTheDocument();
-    expect(within(contagemDa('Financeiro')).getByText('2 atenção')).toBeInTheDocument();
-    expect(within(contagemDa('Financeiro')).getByText('1 saudável')).toBeInTheDocument();
-
-    await user.click(within(cartao).getByRole('button', { name: 'Com a projeção' }));
-
-    expect(within(cartao).getAllByText('R$ 1.210.000')).toHaveLength(2);
     expect(
-      within(cartao).getByRole('img', {
-        name:
-          '30 dias: Saldo hoje R$ 1.420.000, A receber R$ 5,26 mi, Vendas novas, pela média recebida R$ 840 mil, ' +
-          'A pagar R$ 3,66 mi, Contas a lançar, pela média paga R$ 2,65 mi',
-      }),
-    ).toBeInTheDocument();
+      within(andamento)
+        .getAllByRole('heading', { level: 4 })
+        .map((h) => h.textContent),
+    ).toEqual(['O mês até agora', 'Venda por dia útil', 'Vendas mês a mês']);
+    expect(within(andamento).getByText('Bateu a meta')).toBeInTheDocument();
+    expect(within(andamento).getByText('Abaixo')).toBeInTheDocument();
+    // 7 dias vendidos (azul e laranja, pelo status da API) e 14 listrados
+    expect(andamento.querySelectorAll('.vgx-b.ok')).toHaveLength(2);
+    expect(andamento.querySelectorAll('.vgx-b.warn')).toHaveLength(5);
+    expect(andamento.querySelectorAll('.vgx-b-fut')).toHaveLength(14);
+
+    await user.click(within(andamento).getByRole('button', { name: 'Abrir o dia 01/10' }));
+    const caixa = screen.getByRole('region', { name: 'Sobre Quinta, 01/10' });
+    expect(within(caixa).getByRole('cell', { name: 'Picanha bovina' })).toBeInTheDocument();
+    expect(within(caixa).getByText('R$ 298 mil')).toHaveClass('t-warn');
+
+    // o título de um gráfico abre a explicação dele, no mesmo lugar (uma caixa por vez)
+    await user.click(within(andamento).getByRole('heading', { level: 4, name: 'Vendas mês a mês' }));
+    expect(screen.queryByRole('region', { name: 'Sobre Quinta, 01/10' })).toBeNull();
+    expect(screen.getByRole('region', { name: 'Sobre Vendas mês a mês' })).toHaveTextContent(
+      '9 dos 12 meses',
+    );
   });
 
-  it('próximos dias: a pílula e a contagem do Financeiro seguem o status do modo escolhido', async () => {
-    const user = userEvent.setup();
-    const secoes = fixtureVisaoGeral.secoes.map((s) => ({
-      ...s,
-      cartoes: s.cartoes.map((c) =>
-        c.tipo === 'proximos-dias'
-          ? {
-              ...c,
-              modos: c.modos.map((m) => (m.id === 'projecao' ? { ...m, status: 'atencao' as const } : m)),
-            }
-          : c,
-      ),
-    }));
-    renderizarApp('/demo/visao-geral', { ...fixtureVisaoGeral, secoes });
-    const cartao = await screen.findByRole('article', { name: /^Próximos 7, 15 e 30 dias/ });
-
-    await user.click(within(cartao).getByRole('button', { name: 'Com a projeção' }));
-
-    expect(within(cartao).getByRole('heading', { level: 2 })).toHaveTextContent('Atenção');
-    expect(within(contagemDa('Financeiro')).getByText('3 atenção')).toBeInTheDocument();
-    expect(within(contagemDa('Financeiro')).queryByText(/saudável/)).toBeNull();
-  });
-
-  it('contas a pagar lançadas: um gráfico por grupo, com a nota do grupo quando vem', async () => {
+  it('contas a pagar lançadas: o número em tinta e um gráfico por grupo', async () => {
     renderizarApp('/demo/visao-geral');
-    const cartao = await screen.findByRole('article', { name: /^Contas a pagar lançadas/ });
+    const financeiro = await screen.findByRole('region', { name: 'Financeiro' });
+    const lancadas = within(financeiro).getByRole('article', { name: 'Contas a pagar lançadas' });
 
-    expect(within(cartao).getByText('Por grupo de pagamento')).toBeInTheDocument();
-    const grupos = within(cartao).getAllByRole('img');
-    expect(grupos.map((g) => g.getAttribute('aria-label')?.split(':')[0])).toEqual([
-      'Fornecedores',
-      'Custos fixos, despesas e impostos',
-      'Dívida',
-      'Capex',
-    ]);
-    expect(within(grupos[1]!).getByText('31%')).toHaveClass('s-crit');
-    // capex vem sem farol: o número fica neutro
-    expect(within(grupos[3]!).getByText('0%')).toHaveClass('s-neu');
-    expect(within(grupos[3]!).getByText(/^Oscila de R\$ 50 mil/)).toBeInTheDocument();
-    expect(within(grupos[0]!).queryByText(/^Oscila/)).toBeNull();
-  });
-
-  it('cobertura de caixa: um quadrado por dia, os cobertos preenchidos e até a média contornados', async () => {
-    renderizarApp('/demo/visao-geral');
-    const cartao = await screen.findByRole('article', { name: /^Cobertura de caixa/ });
-
-    expect(within(cartao).getByText('7 dias')).toHaveClass('t-crit');
-    expect(within(cartao).getByText('19/10').tagName).toBe('B');
-    const regua = within(cartao).getByRole('img', { name: 'hoje: 7 dias, de 30 dias; média: 12' });
-    expect(regua.querySelectorAll('.cb-days i')).toHaveLength(30);
-    expect(regua.querySelectorAll('.cb-days i.f')).toHaveLength(7);
-    expect(regua.querySelectorAll('.cb-days i.o')).toHaveLength(5);
-    expect(within(cartao).getByText('média 12')).toBeInTheDocument();
+    expect(within(lancadas).getByText('59%')).toHaveClass('fx-big');
+    expect(within(lancadas).getByRole('img', { name: 'Atenção' })).toBeInTheDocument();
+    expect(
+      within(lancadas)
+        .getAllByRole('img')
+        .flatMap((g) => (g.classList.contains('lg') ? [g.getAttribute('aria-label')?.split(':')[0]] : [])),
+    ).toEqual(['Fornecedores', 'Custos fixos, despesas e impostos', 'Dívida', 'Capex']);
   });
 
   it('inadimplência: o a vencer fica só na barra; os quadros são do vencido', async () => {
     renderizarApp('/demo/visao-geral');
-    const cartao = await screen.findByRole('article', { name: /^Inadimplência corrente/ });
+    const cartaoInad = await screen.findByRole('article', { name: 'Inadimplência corrente' });
 
-    expect(within(cartao).getByText('A vencer: R$ 6.602.000, 92,6% da carteira')).toBeInTheDocument();
-    // os quadros por idade vêm com o valor cheio
-    expect([...cartao.querySelectorAll('.at2 b')].map((q) => q.textContent)).toEqual([
+    expect(within(cartaoInad).getByText('A vencer: R$ 6.602.000, 92,6% da carteira')).toBeInTheDocument();
+    expect([...cartaoInad.querySelectorAll('.at2 b')].map((q) => q.textContent)).toEqual([
       'R$ 320.000',
       'R$ 98.000',
       'R$ 52.000',
       'R$ 58.000',
     ]);
-    expect([...cartao.querySelectorAll('.at2 span')].map((q) => q.textContent)).toEqual([
-      '1 a 30 dias',
-      '31 a 60 dias',
-      '61 a 90 dias',
-      'Mais de 90 dias',
-    ]);
   });
 
-  it('Financeiro sem fonte de saldo (como a API manda para a PJ): sem saldo, sem cobertura, um grupo', async () => {
-    const user = userEvent.setup();
+  it('Financeiro sem fonte de saldo (como a API manda para a PJ): sem saldo e um grupo', async () => {
     renderizarApp('/demo/visao-geral', financeiroSemSaldo(fixtureVisaoGeral));
     const financeiro = await screen.findByRole('region', { name: 'Financeiro' });
 
-    expect(
-      within(financeiro)
-        .getAllByRole('heading', { level: 2 })
-        .map((h) => h.textContent),
-    ).toEqual([
-      'Próximos 7, 15 e 30 dias Saudável',
-      'Contas a pagar lançadas Atenção',
-      'Inadimplência corrente Atenção',
-    ]);
     expect(within(financeiro).queryByText('Saldo em conta hoje')).toBeNull();
+    const caixa = within(financeiro).getByRole('article', { name: 'Caixa nos próximos dias' });
+    expect(caixa.querySelector('.vgx-jn-b.base')).toBeNull();
+    expect(caixa.querySelector('.vgx-jn-min')).toBeNull();
+    const lancadas = within(financeiro).getByRole('article', { name: 'Contas a pagar lançadas' });
+    expect(lancadas.querySelectorAll('.lg')).toHaveLength(1);
+  });
 
-    const proximos = within(financeiro).getByRole('article', { name: /^Próximos 7, 15 e 30 dias/ });
-    expect(proximos.querySelector('.b-saldo')).toBeNull();
-    expect(proximos.querySelector('.pj-min')).toBeNull();
-    expect(within(proximos).getAllByText('entra mais do que sai')).toHaveLength(3);
-    await user.click(within(proximos).getByRole('button', { name: 'Com a projeção' }));
-    expect(
-      within(proximos).getByRole('img', {
-        name:
-          '30 dias: A receber R$ 5,26 mi, Vendas novas, pela média recebida R$ 840 mil, ' +
-          'A pagar R$ 3,66 mi, Contas a lançar, pela média paga R$ 2,65 mi',
-      }),
-    ).toBeInTheDocument();
-    expect(within(proximos).getAllByText('sai mais do que entra')).toHaveLength(3);
+  it('Estoque e Compras: real × ideal, saúde em cinza, compras contra a mediana e a sugestão', async () => {
+    renderizarApp('/demo/visao-geral');
+    const estoque = await screen.findByRole('region', { name: 'Estoque' });
+    const par = within(estoque).getByRole('article', { name: 'Estoque real × ideal e saúde do estoque' });
 
-    const lancadas = within(financeiro).getByRole('article', { name: /^Contas a pagar lançadas/ });
-    expect(within(lancadas).getByText('Pago por mês e lançado para 30 dias')).toBeInTheDocument();
-    expect(within(lancadas).getAllByRole('img')).toHaveLength(1);
+    // desvio, texto e status vêm da API
+    const real = within(par).getByRole('img', {
+      name: /^Bovinos: R\$ 1,85 mi, ideal R\$ 1,10 mi, \+68% acima/,
+    });
+    expect(real.querySelector('.vgx-ri-b.crit')).not.toBeNull();
+    // só as cores desenhadas na legenda (nenhuma seção no ideal)
+    expect(within(par).queryByText('No ideal')).toBeNull();
+    expect(within(par).getByText('Muito acima')).toBeInTheDocument();
+    // saúde: o percentual pronto só nas maiores partes, sem cor de status
+    const valor = within(par).getByRole('img', { name: /^Em valor:/ });
+    expect([...valor.querySelectorAll('em')].map((e) => e.textContent)).toEqual(['49%', '46%']);
+    expect(valor.querySelector('.ok, .warn, .crit')).toBeNull();
+
+    const compras = within(secao('Compras')).getByRole('article', {
+      name: 'Compras em 6 meses e sugestão de compra',
+    });
+    expect(within(compras).getByText('Acima da mediana')).toBeInTheDocument();
+    expect(compras.querySelectorAll('.vgx-cm-b.acima')).toHaveLength(3);
+    expect(within(compras).getByText('zerado')).toBeInTheDocument();
+    expect(within(compras).getByText('Frango inteiro congelado').closest('li')).toHaveClass('crit');
   });
 
   it('inadimplência: toda faixa marcada "só na barra" fica fora dos quadros', async () => {
@@ -265,7 +234,7 @@ describe('Visão geral', () => {
       }),
     }));
     renderizarApp('/demo/visao-geral', { ...fixtureVisaoGeral, secoes });
-    const cartao = await screen.findByRole('article', { name: /^Inadimplência corrente/ });
+    const cartao = await screen.findByRole('article', { name: 'Inadimplência corrente' });
 
     expect(cartao.querySelectorAll('.inad-bar > span')).toHaveLength(6);
     expect(within(cartao).getByText('Em compensação: R$ 1,98 mi, 12,5% da carteira')).toBeInTheDocument();
@@ -288,14 +257,14 @@ describe('Visão geral', () => {
       'aria-pressed',
       'true',
     );
-    expect(within(custos).getByRole('article', { name: 'Outros (11 linhas)' })).toBeInTheDocument();
 
     await user.click(within(linhas).getByRole('button', { name: '3' }));
 
-    // sem empresa escolhida na tela, a gravação vai sem ela
-    expect(salvar).toHaveBeenCalledWith('demo', 'linhas-custo', '3', { empresa: undefined });
-    expect(await within(custos).findByRole('article', { name: 'Outros (13 linhas)' })).toBeInTheDocument();
-    expect(within(custos).getAllByRole('article')).toHaveLength(4);
+    expect(salvar).toHaveBeenCalledWith('demo', 'linhas-custo', '3', { unidades: undefined });
+    // 3 linhas e o "Outros": cabem nas 4 primeiras, sem o botão
+    expect(await within(custos).findByRole('button', { name: /^Outros \(13 linhas\)/ })).toBeInTheDocument();
+    expect(custos.querySelectorAll('.vgx-grid')[1]!.querySelectorAll('.vgx-tile')).toHaveLength(4);
+    expect(within(custos).queryByRole('button', { name: /^Ver também/ })).toBeNull();
     expect(within(linhas).getByRole('button', { name: '3' })).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -339,44 +308,26 @@ describe('Visão geral', () => {
     expect(screen.getByText('Seu perfil não pode mudar esta escolha.')).toBeInTheDocument();
   });
 
-  it('próximos dias com um modo só não mostra a chave de modos', async () => {
-    const secoes = fixtureVisaoGeral.secoes.map((s) => ({
-      ...s,
-      cartoes: s.cartoes.map((c) => {
-        if (c.tipo !== 'proximos-dias') return c;
-        const so: CartaoProximosDias = {
-          ...c,
-          modos: c.modos.filter((m) => m.id === 'lancado'),
-          janelas: c.janelas.map((j) => ({ ...j, fim: { lancado: j.fim.lancado! } })),
-        };
-        return so;
-      }),
-    }));
-    renderizarApp('/demo/visao-geral', { ...fixtureVisaoGeral, secoes });
-    const cartao = await screen.findByRole('article', { name: /^Próximos 7, 15 e 30 dias/ });
-    expect(within(cartao).queryByRole('group', { name: 'Contas a pagar consideradas' })).toBeNull();
-    expect(within(cartao).getAllByText('caixa no fim')).toHaveLength(3);
-  });
-
-  it('mostra a etiqueta quando a seção vem com módulo', async () => {
+  it('mostra a etiqueta quando a seção vem com módulo; o contexto do contrato 1.0 vira a linha curta', async () => {
     renderizarApp('/demo/visao-geral', fixtureModulo as unknown as VisaoGeralPayload);
     const etiqueta = await screen.findByTestId('etiqueta-modulo');
     expect(etiqueta).toHaveTextContent('Módulo Distribuidora');
     expect(screen.getByRole('heading', { level: 3, name: 'Seção de teste' })).toBeInTheDocument();
+    expect(screen.getByText('contexto')).toBeInTheDocument();
   });
 
-  it('a grade de velocímetros acompanha a quantidade de indicadores', async () => {
+  it('a grade dos indicadores acompanha a quantidade, ou as colunas que vieram', async () => {
     renderizarApp('/demo/visao-geral', fixtureModulo as unknown as VisaoGeralPayload);
-    const unico = await screen.findByRole('article', { name: /./ });
-    expect(unico.closest('.fgrid')).toHaveClass('n-1');
+    const unico = await screen.findByRole('button', { name: /^Indicador de teste/ });
+    expect(unico.closest('.vgx-grid')).toHaveClass('n-1');
 
     cleanup();
     renderizarApp('/demo/visao-geral');
-    const vendas = await screen.findByRole('article', { name: 'Pedidos por cliente' });
-    expect(vendas.closest('.fgrid')).toHaveClass('n-4');
-    // Custos tem 6 velocímetros: 3 em cima e 3 embaixo
-    const custos = screen.getByRole('article', { name: 'CMV de bovinos' });
-    expect(custos.closest('.fgrid')).toHaveClass('n-3');
+    const resultado = await screen.findByRole('region', { name: 'Resultado' });
+    expect(cartao(resultado, 'Margem EBITDA').closest('.vgx-grid')).toHaveClass('n-3');
+    // a seção alta (graficoAlto) e as colunas pedidas (Custos: 4)
+    expect(resultado).toHaveClass('vgx-alto');
+    expect(cartao(secao('Custos'), 'CMV de bovinos').closest('.vgx-grid')).toHaveClass('n-4');
   });
 
   it('avisa quando não há acesso ao cliente', async () => {

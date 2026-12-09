@@ -1,6 +1,6 @@
 # Overnex · frontend
 
-Painéis da Overnex em React + TypeScript + Vite: a moldura (rail, cabeçalho, filtros), a **Visão geral**, os painéis comerciais (**Vendas**, **Equipe comercial** e **Clientes e atendimentos**) e os financeiros (**Resultado** e **Receber e pagar**), alimentados por dado fictício enquanto a API não os entrega.
+Painéis da Overnex em React + TypeScript + Vite: a moldura (rail, cabeçalho, filtros), a **Visão geral**, os painéis comerciais (**Vendas**, **Equipe comercial** e **Clientes e atendimentos**) e os financeiros (**Resultado**, **Receber e pagar** e **Fluxo de caixa**), alimentados por dado fictício enquanto a API não os entrega.
 
 A referência visual e de comportamento é o mockup `overnex-mockup-visao-geral-m2_1_2.html` (Visão geral) e o `overnex-mockup-total-m2_0_1.html` (painéis comerciais e financeiros). Eles não ficam no repositório.
 
@@ -45,6 +45,7 @@ Enquanto não há API, o cliente mock (`src/api/mockClient.ts`) responde conform
 - `vazio`: sem seções, para ver o estado vazio
 - `erro`: falha de servidor, para ver o estado de erro
 - `sem-permissao`: 403, como a API responderia
+- `acima-meta`: como o `completo`, mas Vendas com a venda acima da meta (`vendas-acima-meta.json`, o segundo cenário do mockup M3.6.4)
 
 No mock, quem está logado é a pessoa do login fake (ver "Login"), e a sessão, as telas liberadas e a Gestão saem de um banco na memória (`src/api/mockGestao.ts`, a partir de `fixtures/gestao.json`), com 5 empresas fictícias: a `demo` (a das fixtures das telas) e mais quatro, em que só o nome do cabeçalho muda. O que se grava na Gestão vale até recarregar a página.
 
@@ -121,6 +122,8 @@ Um filtro da tela com `cartao` (a `projecao` do Fluxo de caixa) não aparece na 
 
 - `innerHTML`, `outerHTML`, `insertAdjacentHTML` e `dangerouslySetInnerHTML` são proibidos no ESLint. Texto com destaque usa `Trecho[]` e o componente `Trechos`.
 - `public/_headers` (cabeçalhos do Cloudflare) aplica uma CSP restritiva (`default-src 'self'`, sem domínios externos, sem `unsafe-inline`). Por isso as fontes vêm do `@fontsource` e a marca é servida como arquivo (o Vite não gera `data:` URI: `assetsInlineLimit: 0`).
+- O mesmo `public/_headers` manda `Strict-Transport-Security: max-age=31536000` (HSTS de 1 ano, sem `includeSubDomains` nem `preload`: os subdomínios ainda não foram conferidos) e `Referrer-Policy: strict-origin-when-cross-origin`. O HTTP → HTTPS é o "Always Use HTTPS" do painel do Cloudflare (`DEPLOY.md`).
+- O token do link de convite ou de senha nova (`/definir-senha?token_hash=…&type=…`) é lido na primeira renderização, guardado no estado e tirado da URL na hora (`replace`, sem nova entrada no histórico). As chamadas de `/api/auth/*` saem com `referrerPolicy: 'no-referrer'`.
 - O cliente na URL é só o pedido de quem navega (vai em `?cliente=`). Quem decide o acesso é a API.
 - O access token nunca vai para `localStorage` ou `sessionStorage`; ao sair, o cache do TanStack Query é apagado. Os erros de login mostram o `detail` que a API mandou.
 - Nada de segredo no código. `.env` só tem variáveis `VITE_` públicas, que vão para o navegador.

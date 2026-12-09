@@ -2,7 +2,8 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { criarMockClient, fixturesPainel } from '../../api/mockClient';
-import type { CartaoTabela } from '../../contracts/painel';
+import type { CartaoTabela, Status } from '../../contracts/painel';
+import type { CartaoRpCobrar } from '../../contracts/receberPagar';
 import { renderizarApp } from '../../test/renderizar';
 
 // A ordenação e a busca das tabelas dos painéis (decisão de 04/12/2026): o front ordena pelo que a
@@ -14,74 +15,57 @@ const abrir = (rota: string) => {
 };
 const cartao = (titulo: RegExp) => screen.findByRole('article', { name: titulo });
 const linhas = (el: HTMLElement) => within(el).getAllByRole('row').slice(1);
-const primeiraColuna = (el: HTMLElement) =>
-  linhas(el).map((l) => within(l).getAllByRole('cell')[0]!.firstChild?.textContent);
-const tabelaDaFixture = (tela: keyof typeof fixturesPainel, id: string) =>
-  fixturesPainel[tela].cartoes.find((c) => c.id === id) as CartaoTabela;
 
 describe('tabelas dos painéis: ordenação e busca', () => {
-  it('"Quem cobrar hoje" ordena pelo número, pela Chance da API e filtra por vendedor e pela busca', async () => {
+  it('"Quem cobrar hoje" (padrão M3.8) fica na ordem da API, sem ordenar nem buscar, e abre todas as linhas', async () => {
     const user = abrir('/demo/receber-pagar');
     const cobrar = await cartao(/^Quem cobrar hoje/);
-    const fixture = tabelaDaFixture('receber-pagar', 'quem-cobrar');
-    const nome = (i: number) => fixture.linhas[i]!.celulas[0]!.valor as string;
-    const vencido = (i: number) => {
-      const v = fixture.linhas[i]!.celulas[1]!.valor;
-      return typeof v === 'object' ? v.valor : 0;
-    };
-    const indices = fixture.linhas.map((_, i) => i);
-
-    // número: o primeiro clique é do maior para o menor, o segundo inverte
-    await user.click(within(cobrar).getByRole('button', { name: /^Vencido/ }));
-    expect(within(cobrar).getByRole('columnheader', { name: /^Vencido/ })).toHaveAttribute(
-      'aria-sort',
-      'descending',
-    );
-    const porVencido = [...indices].sort((a, b) => vencido(b) - vencido(a) || a - b).map(nome);
-    expect(primeiraColuna(cobrar)).toEqual(porVencido);
-    await user.click(within(cobrar).getByRole('button', { name: /^Vencido/ }));
-    expect(primeiraColuna(cobrar)[0]).toBe(porVencido.at(-1));
-
-    // a Chance é pílula: ordena pelo `ordem` da API (Alta primeiro), e "sem histórico" fica no fim
-    await user.click(within(cobrar).getByRole('button', { name: /^Chance/ }));
-    const chances = linhas(cobrar).map((l) => within(l).getAllByRole('cell')[3]!.textContent);
-    expect(chances[0]).toMatch(/Alta/);
-    expect(chances.at(-1)).toMatch(/sem histórico/);
-
-    // os filtros da API, com as opções tiradas da coluna
-    const vendedor = within(cobrar).getByRole('combobox', { name: 'Vendedor' });
-    expect(
-      within(vendedor)
-        .getAllByRole('option')
-        .map((o) => o.textContent),
-    ).toEqual(['Todos os vendedores', 'Ana', 'Bruno', 'Carla', 'Diego', 'Elisa', 'Fábio']);
-    expect(
-      within(within(cobrar).getByRole('combobox', { name: 'Chance' }))
-        .getAllByRole('option')
-        .map((o) => o.textContent),
-    ).toEqual(['Todas as chances', 'Alta', 'Média', 'Baixa', 'sem histórico']);
-    await user.selectOptions(vendedor, 'Ana');
-    const daAna = indices.filter((i) => fixture.linhas[i]!.celulas[4]!.valor === 'Ana');
-    expect(linhas(cobrar)).toHaveLength(daAna.length);
-    expect(within(cobrar).getByRole('status')).toHaveTextContent(`${daAna.length} de ${indices.length}`);
-    await user.selectOptions(vendedor, '');
-
-    // a busca, que a tabela comprida ganha sem a API pedir, olha o que a linha mostra
-    const busca = within(cobrar).getByRole('searchbox', { name: 'Procurar na tabela' });
-    await user.type(busca, 'aurora');
-    expect(primeiraColuna(cobrar)).toEqual(['Mercantil Aurora']);
-    await user.clear(busca);
-    await user.type(busca, 'xyz');
-    expect(within(cobrar).getByText('Nada encontrado com essa busca.')).toBeInTheDocument();
+    const fixture = fixturesPainel['receber-pagar'].cartoes.find((c) => c.id === 'cobrar') as CartaoRpCobrar;
+    const nomes = () =>
+      within(cobrar)
+        .getAllByRole('rowheader')
+        .map((h) => h.firstChild?.textContent);
+    expect(within(cobrar).queryByRole('searchbox')).toBeNull();
+    expect(within(cobrar).queryByRole('button', { name: /^Vencido/ })).toBeNull();
+    expect(nomes()).toEqual(fixture.linhas.slice(0, fixture.primeiras).map((l) => l.nome));
+    await user.click(within(cobrar).getByRole('button', { name: fixture.botoes.todos }));
+    expect(nomes()).toEqual(fixture.linhas.map((l) => l.nome));
   });
 
   it('tabela curta ordena sem busca; a pílula sem `ordem` não ordena', async () => {
-    const user = abrir('/demo/vendas');
+    // uma tabela curta de linhas de produto (o formato antigo, que os outros painéis ainda usam)
+    const linhasProduto: CartaoTabela = {
+      id: 'linhas-produto',
+      tipo: 'tabela',
+      largura: 12,
+      titulo: 'Linhas de produto',
+      colunas: [{ rotulo: 'Linha', alinhar: 'esquerda' }, { rotulo: 'Receita' }, { rotulo: 'Farol' }],
+      linhas: [
+        ['Aves', 458000, 'saudavel', 1],
+        ['Bovinos', 741000, 'critico', 3],
+        ['Suínos', 262000, 'atencao', 2],
+      ].map(([nome, receita, pill, ordem]) => ({
+        celulas: [
+          { valor: nome as string },
+          { valor: { valor: receita as number, unidade: 'brl' as const } },
+          { pill: pill as Status, ordem: ordem as number },
+        ],
+      })),
+    };
+    renderizarApp(
+      '/demo/vendas',
+      undefined,
+      criarMockClient({
+        atrasoMs: 0,
+        paineis: { ...fixturesPainel, vendas: { ...fixturesPainel.vendas, cartoes: [linhasProduto] } },
+      }),
+    );
+    const user = userEvent.setup();
     const produtos = await cartao(/^Linhas de produto/);
     expect(within(produtos).queryByRole('searchbox')).toBeNull();
     // o Farol ordena pelo `ordem` da API: o mais grave primeiro
     await user.click(within(produtos).getByRole('button', { name: /^Farol/ }));
-    const farois = linhas(produtos).map((l) => within(l).getAllByRole('cell')[6]!.textContent);
+    const farois = linhas(produtos).map((l) => within(l).getAllByRole('cell')[2]!.textContent);
     expect(farois[0]).toMatch(/Crítico/i);
     expect(within(produtos).getByRole('button', { name: /^Receita/ })).toBeInTheDocument();
   });
@@ -99,9 +83,9 @@ describe('tabelas dos painéis: ordenação e busca', () => {
     expect(within(safra).queryByRole('button', { name: /dias/ })).toBeNull();
   });
 
-  it('"Report da equipe" filtra pelo canal', async () => {
+  it('"Indicadores por vendedor" filtra pelo canal', async () => {
     const user = abrir('/demo/equipe-comercial');
-    const report = await cartao(/^Report da equipe/);
+    const report = await cartao(/^Indicadores por vendedor/);
     await user.selectOptions(within(report).getByRole('combobox', { name: 'Canal' }), 'Varejo');
     for (const l of linhas(report)) expect(within(l).getAllByRole('cell')[1]).toHaveTextContent('Varejo');
     expect(within(report).getByRole('status')).toHaveTextContent(/de 6$/);

@@ -1,0 +1,99 @@
+/* Cartão grande do padrão M3.8 (manual 5.4), portado de .vd-card e .vgx-gh do mockup (pacotes 06, 07 e 09).
+   O cartão é o .card da base (fundo, borda fina, raio 14) com o respiro do padrão; o título é um h2. */
+.vd-card {
+  padding: 18px 20px 26px;
+}
+
+/* cabeçalho: título + "i" à esquerda; legenda e chave à direita (descem inteiras quando não cabem) */
+.vgx-gh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+}
+.vd-gh {
+  position: relative;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.vd-card.vd-st > .vd-gh {
+  padding-right: 28px;
+}
+.vgx-gh-t {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.vgx-gh .vgx-gh-t :is(h2, h4) {
+  margin: 0;
+  font-family: 'Saira', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+  color: var(--ink);
+}
+.vgx-gh.vgx-click:hover :is(h2, h4),
+.vgx-gh.vgx-on :is(h2, h4) {
+  text-decoration: underline;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 3px;
+}
+.vgx-gh-b {
+  border-radius: 4px;
+}
+/* o sinal do cartão grande: preso ao canto direito, na linha do título */
+.vd-gh > .vgx-t-st {
+  position: absolute;
+  right: 0;
+  top: 3px;
+  margin: 0;
+}
+.vd-gh-d {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 18px;
+}
+.vd-card .vgx-leg {
+  font-size: 13.5px;
+  gap: 2px 12px;
+}
+/* a legenda não quebra no meio: se não couber ao lado do título, desce inteira (no celular e em cartão
+   estreito, quebra) */
+@media (min-width: 761px) {
+  .vd-card:is(.s6, .s7, .s8, .s12) > .vd-gh .vgx-leg {
+    flex-wrap: nowrap;
+  }
+}
+
+/* frase de leitura embaixo do gráfico (manual 5.4 e 8) */
+.vd-leitura {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 78ch;
+}
+.vd-leitura b {
+  font-weight: 600;
+  color: var(--ink);
+}
+/* número ou texto sem julgamento (sem diferença, "—") */
+.vd-neutro {
+  color: var(--ink-3);
+}
+
+@media (max-width: 760px) {
+  .vd-card {
+    padding: 16px 16px 26px;
+  }
+  .vd-gh-d {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}

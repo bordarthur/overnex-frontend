@@ -7,7 +7,12 @@ import { useLargura } from './useLargura';
 import { GradeY } from './GradeY';
 import './charts.css';
 
-const CLASSE_LINHA: Record<EstiloLinha, string> = { principal: '', secundaria: 'l2', pontilhada: 'l3' };
+const CLASSE_LINHA: Record<EstiloLinha, string> = {
+  principal: '',
+  secundaria: 'l2',
+  pontilhada: 'l3',
+  projecao: 'l-proj',
+};
 // espaço em cima do gráfico, e até quanto ele cresce para caberem os rótulos dos pontos marcados
 const TOPO = 18;
 const TOPO_EXTRA = 45;
@@ -74,7 +79,8 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
       const v = series[m.serie]?.valores[m.i];
       if (v == null) return [];
       const linha = caminhos[m.serie] ?? [];
-      return [{ chave: `${m.serie}-${m.i}`, mx: x(m.i), my: y(v), texto: m.rotulo, linha }];
+      const proj = series[m.serie]?.estilo === 'projecao';
+      return [{ chave: `${m.serie}-${m.i}`, mx: x(m.i), my: y(v), texto: m.rotulo, linha, proj }];
     });
     return { ih, y, caminhos, marcas, rotulosMarcas: colocarRotulos(marcas, P.l, W) };
   };
@@ -159,7 +165,7 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
           const r = rotulosMarcas[k]!;
           return (
             <g key={m.chave}>
-              <circle className="mk" cx={m.mx} cy={m.my} r={4.5} />
+              <circle className={m.proj ? 'mk mk-proj' : 'mk'} cx={m.mx} cy={m.my} r={4.5} />
               <text className="mklabel" x={r.x} y={Math.max(TOPO_ROTULO, r.y)} textAnchor={r.ancora}>
                 {m.texto}
               </text>

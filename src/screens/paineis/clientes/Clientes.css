@@ -1,0 +1,635 @@
+/* Clientes e atendimentos no padrão visual M3.8 (prefixo cl-), portado do pacote 08 do mockup (M3.7.0). Só o
+   que é de Clientes: o comum (cartão grande, legenda, dica, listrado, base dos gráficos, tabela, blocos lado a
+   lado) está em src/components/padrao/, e as colunas (vd-col) em vendas/Vendas.css. Só variáveis de
+   tokens.css; só o tema claro (o mockup também tinha o escuro). */
+
+/* ---------- arranjo da tela: um cartão por linha; os pares lado a lado ---------- */
+.cl-painel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+.cl-painel .card {
+  grid-column: auto;
+  min-width: 0;
+}
+.cl-pares {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cl-pares > * {
+  min-width: 0;
+}
+@media (max-width: 1000px) {
+  .cl-pares {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- comuns ---------- */
+.cl-card .vd-leitura {
+  max-width: 82ch;
+}
+.vgx-ch text.cl-in {
+  font:
+    600 12px 'Poppins',
+    sans-serif;
+  fill: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+.vgx-ch text.cl-in.forte {
+  font-weight: 700;
+}
+.vgx-ch text.cl-in.escuro {
+  fill: var(--ink);
+}
+.cl-media {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+.vgx-ch text.cl-fim-media {
+  fill: var(--ink-3);
+}
+.cl-l-orc {
+  fill: none;
+  stroke: var(--warn-mark);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.vgx-ch text.cl-ln-n {
+  font:
+    600 13.5px 'Poppins',
+    sans-serif;
+  fill: var(--ink-2);
+}
+.vgx-ch text.cl-ln-t {
+  font-size: 12.5px;
+  fill: var(--ink-3);
+}
+.vgx-ch text.cl-ln-n,
+.vgx-ch text.cl-ln-t {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.cl-leg-txt {
+  white-space: nowrap;
+}
+
+/* marcadores de legenda */
+.vd-card .vgx-leg .vgx-mk.cl-ate-q,
+.vd-card .vgx-leg .vgx-mk.cl-tom-q {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--ok);
+}
+.vgx-mk.cl-media {
+  border-top: 2px dashed var(--ink-3);
+}
+.vd-card .vgx-leg .vgx-mk.cl-tom-q.k0 {
+  background: var(--series);
+}
+.vd-card .vgx-leg .vgx-mk.cl-tom-q.k1 {
+  background: var(--c1);
+}
+.vd-card .vgx-leg .vgx-mk.cl-tom-q.k2 {
+  background: var(--c2);
+}
+.vd-card .vgx-leg .vgx-mk.cl-tom-q.k3 {
+  background: var(--c3);
+}
+
+/* dica (fixas, como as outras: a dica é sempre escura) */
+.vgx-tip-l.cl-ate i,
+.vgx-tip-l.cl-mes i,
+.vgx-tip-l.cl-proj i,
+.vgx-tip-l.cl-tom i {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 2px;
+}
+.vgx-tip-l.cl-ate i {
+  background: #7ab3ea;
+}
+.vgx-tip-l.cl-mes i {
+  background: #c4c4c4;
+}
+.vgx-tip-l.cl-proj i {
+  background: repeating-linear-gradient(135deg, #7ab3ea 0 1.2px, transparent 1.2px 4px);
+  box-shadow: inset 0 0 0 1px rgba(122, 179, 234, 0.55);
+}
+.vgx-tip-l.cl-media i {
+  border-top: 2px dashed #bdbdbd;
+}
+.vgx-tip-l.cl-acum i {
+  border-top: 2px solid #f2f2f2;
+}
+.vgx-tip-l.dica0 i {
+  visibility: hidden;
+}
+.vgx-tip-l.cl-tom i {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.vgx-tip-l.cl-tom.k0 i {
+  background: var(--series);
+}
+.vgx-tip-l.cl-tom.k1 i {
+  background: var(--c1);
+}
+.vgx-tip-l.cl-tom.k2 i {
+  background: var(--c2);
+}
+.vgx-tip-l.cl-tom.k3 i {
+  background: var(--c3);
+}
+
+/* ---------- Atendimentos e ticket médio ---------- */
+.cl-col-ate {
+  fill: var(--ok);
+}
+.cl-at-ch,
+.cl-ln-ch {
+  min-height: 220px;
+}
+
+/* ---------- faixas ligadas (composição em degradê de cinza) ---------- */
+.cl-seg {
+  stroke: var(--surface);
+  stroke-width: 1;
+}
+.cl-seg.k0,
+.cl-fx.k0,
+.cl-item.k0,
+.cl-fq-f.k0 {
+  fill: var(--series);
+}
+.cl-seg.k1,
+.cl-fx.k1,
+.cl-item.k1,
+.cl-fq-f.k1 {
+  fill: var(--c1);
+}
+.cl-seg.k2,
+.cl-fx.k2,
+.cl-item.k2,
+.cl-fq-f.k2 {
+  fill: var(--c2);
+}
+.cl-seg.k3,
+.cl-fx.k3,
+.cl-item.k3,
+.cl-fq-f.k3 {
+  fill: var(--c3);
+}
+.cl-fx {
+  fill-opacity: 0.18;
+  stroke: none;
+}
+.cl-fx.leque {
+  fill-opacity: 0.11;
+}
+
+/* ---------- Curva ABC ---------- */
+/* proporção dos blocos por variável (manual 9: nunca grid-template-columns no estilo) */
+.cl-abc-b {
+  --blocos-cols: minmax(0, 5fr) minmax(0, 7fr);
+}
+.cl-peso-ch,
+.cl-par-ch {
+  min-height: 262px;
+}
+.cl-corte {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.vgx-ch text.cl-zona {
+  font:
+    600 13px 'Poppins',
+    sans-serif;
+  fill: var(--ink-2);
+}
+.vgx-ch text.cl-zona.forte {
+  fill: var(--ink);
+}
+.cl-l-acum {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.cl-p-corte {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.vgx-ch text.cl-corte-t {
+  font:
+    800 14px 'Saira',
+    sans-serif;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.cl-p-dez {
+  fill: var(--ink);
+}
+.vgx-ch text.cl-dez-t {
+  font:
+    600 13px 'Poppins',
+    sans-serif;
+  fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* quadros A/B/C: o padrão dos quadros de faixa (borda fina, filete no tom da curva, número em tinta) */
+.cl-q {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.cl-q-i {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 16px 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.cl-q-i:disabled {
+  cursor: default;
+}
+.cl-q-i:not(:disabled):hover {
+  border-color: var(--ink-3);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+.cl-q-i:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.cl-q-i::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--vgx-filete-recuo);
+  bottom: var(--vgx-filete-recuo);
+  width: var(--vgx-filete);
+  border-radius: 0 3px 3px 0;
+}
+.cl-q-i.k0::before {
+  background: var(--series);
+}
+.cl-q-i.k1::before {
+  background: var(--c1);
+}
+.cl-q-i.k2::before {
+  background: var(--c2);
+}
+.cl-q-i.k3::before {
+  background: var(--c3);
+}
+.cl-q-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cl-q-h b {
+  font:
+    800 16px 'Saira',
+    sans-serif;
+  color: var(--ink);
+}
+.cl-q-h span {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.cl-q-v {
+  font:
+    800 26px/1.2 'Saira',
+    sans-serif;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.cl-q-n {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 2px 0 4px;
+}
+.cl-q-n > span {
+  display: flex;
+  flex-direction: column;
+}
+.cl-q-n small {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.cl-q-n b {
+  font:
+    800 19px 'Saira',
+    sans-serif;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.cl-q-t {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.cl-q-m {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.cl-q-go {
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--link);
+}
+
+/* ---------- Itens da curva ---------- */
+.cl-it-ancora {
+  min-width: 0;
+  scroll-margin-top: 12px;
+}
+.cl-it-sub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: -4px 0 8px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.cl-it-sub b {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.cl-tb-w {
+  overflow-x: auto;
+}
+.vd-tb.cl-tb th,
+.vd-tb.cl-tb td {
+  vertical-align: middle;
+}
+.vd-tb.cl-tb thead th {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.vd-tb.cl-tb td.cl-tb-r,
+.vd-tb.cl-tb th.cl-tb-r {
+  position: relative;
+  width: 30px;
+  padding-left: 12px;
+  text-align: left;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+.vd-tb.cl-tb th.cl-tb-i {
+  text-align: left;
+  white-space: normal;
+}
+.cl-tb-n {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cl-tb-s {
+  display: block;
+  margin-top: 1px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.cl-tb-mot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 10px;
+  font-weight: 500;
+}
+.cl-tb-mot.t-warn {
+  color: var(--warn);
+}
+.cl-tb-mot .vgx-t-st {
+  margin: 0;
+}
+/* linha com alerta: filete de 3 px (lista de ação, manual 5.11) */
+.vd-tb.cl-tb tr.st-warn td.cl-tb-r::before,
+.vd-tb.cl-tb tr.st-crit td.cl-tb-r::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: var(--vgx-filete);
+  border-radius: 0 3px 3px 0;
+  background: var(--warn-mark);
+}
+.vd-tb.cl-tb tr.st-crit td.cl-tb-r::before {
+  background: var(--crit);
+}
+.vd-tb-pb.cl-tb-pb {
+  width: 72px;
+}
+.vd-tb-pb.cl-tb-pb i {
+  background: var(--c2);
+}
+.cl-tb-rv {
+  min-width: 74px;
+  text-align: right;
+}
+.vd-tb.cl-tb .cl-tb-ac {
+  color: var(--ink-2);
+}
+.vd-tb.cl-tb .cl-tb-m {
+  font-weight: 600;
+}
+.vd-tb.cl-tb .cl-tb-g {
+  width: 92px;
+}
+.vd-tb.cl-tb .cl-tb-d {
+  font-size: 13px;
+  font-weight: 600;
+}
+.cl-mg {
+  display: block;
+  margin-left: auto;
+}
+.cl-mg polyline {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.cl-mg circle {
+  fill: var(--series);
+}
+.cl-mais {
+  all: unset;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--link);
+}
+.cl-mais:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cl-mais:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.cl-it .vd-gh .seg button {
+  white-space: nowrap;
+}
+
+/* ---------- os dois cartões de meia largura (dia da semana e faixas de ticket) ---------- */
+.cl-par {
+  display: flex;
+  flex-direction: column;
+}
+.cl-par > .vd-gh {
+  align-content: flex-start;
+}
+.cl-par-b {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.cl-ds-ch,
+.cl-fx-ch {
+  min-height: 312px;
+}
+.vgx-ch text.cl-ds-v {
+  font:
+    800 16px 'Saira',
+    sans-serif;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.vgx-ch text.cl-ds-e {
+  font:
+    500 13.5px 'Poppins',
+    sans-serif;
+  fill: var(--ink-2);
+}
+.vgx-ch text.cl-ds-e.forte {
+  font-weight: 600;
+  fill: var(--ink);
+}
+.vgx-ch text.cl-ds-tv {
+  font:
+    600 13px 'Poppins',
+    sans-serif;
+  fill: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.vgx-ch text.cl-ds-lt {
+  font-size: 13.5px;
+  fill: var(--ink-3);
+}
+.cl-ds-l {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+}
+
+/* quadros das faixas de ticket */
+.cl-fq-r {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.vgx-ch text.cl-fq-n {
+  font-size: 12.5px;
+  fill: var(--ink-2);
+}
+.vgx-ch text.cl-fq-v {
+  font:
+    800 19px 'Saira',
+    sans-serif;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.vgx-ch text.cl-fq-v2 {
+  font:
+    800 15px 'Saira',
+    sans-serif;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.vgx-ch text.cl-fq-u2 {
+  font-size: 11.5px;
+  fill: var(--ink-3);
+}
+
+/* ---------- telas menores ---------- */
+@media (max-width: 1240px) {
+  .vd-card.cl-par > .vd-gh .vgx-leg {
+    flex-wrap: wrap;
+  }
+  .vd-card .vgx-leg span.cl-leg-txt {
+    white-space: normal;
+  }
+}
+@media (max-width: 1100px) {
+  .cl-abc-b {
+    --blocos-cols: minmax(0, 1fr);
+  }
+  .cl-q {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .cl-tb .cl-tb-ac,
+  .cl-tb .cl-tb-g,
+  .cl-tb .cl-tb-d,
+  .cl-tb .cl-tb-pb {
+    display: none;
+  }
+  .cl-tb-rv {
+    min-width: 0;
+  }
+  .cl-tb-mot {
+    display: flex;
+    margin: 2px 0 0;
+  }
+  .vd-tb.cl-tb td.cl-tb-r,
+  .vd-tb.cl-tb th.cl-tb-r {
+    padding-left: 10px;
+    width: 22px;
+  }
+}

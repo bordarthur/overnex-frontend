@@ -83,8 +83,8 @@ export function IndicadorGauge({ indicador, periodos, periodo, onPeriodo, destin
       <MiniTendencia
         rotulos={tendencia.rotulos}
         real={tendencia.real}
-        referencia={tendencia.referencia}
-        faixa={tendencia.faixa}
+        referencia={tendencia.referencia?.filter((v): v is number => v != null) ?? []}
+        faixa={tendencia.faixa ?? undefined}
         status={p.status}
         formatar={(v) => formatarRotulo(v, tendencia.unidade, tendencia.casas)}
       />

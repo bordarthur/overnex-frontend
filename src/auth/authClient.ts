@@ -33,6 +33,8 @@ export function criarAuthHttp({ fetch = globalThis.fetch }: OpcoesAuthHttp = {})
       headers,
       body: JSON.stringify(corpo),
       credentials: 'same-origin',
+      // Sem Referer: na tela /definir-senha, a URL já pode ter tido o token do link (relatório de 05/12/2026).
+      referrerPolicy: 'no-referrer',
     });
   }
 

@@ -60,6 +60,10 @@
   --areafill: rgba(47, 47, 47, 0.05);
   --rangefill: rgba(47, 47, 47, 0.07);
   --bok: rgba(42, 111, 176, 0.2);
+  /* padrão visual M3.8 (componentes de src/components/padrao): faixa saudável do minigráfico e fundo do
+     que falta (área entre a projeção e o que precisava, quadro de fator crítico) */
+  --band: rgba(42, 111, 176, 0.08);
+  --negfill: rgba(179, 52, 42, 0.14);
   /* quadrantes da Matriz BCG (mockup M3.1.0): categoria, não status; os tons do mockup */
   --bcg-estrela: #2a6fb0;
   --bcg-vaca: #5e5e5e;
@@ -73,4 +77,11 @@
   --sc-badge: #2f2f2f;
   /* links verdes */
   --link: var(--verde-texto);
+  /* medidas do padrão visual M3.8 (manual, seção 4): filete, sinal e os dois números de cartão */
+  --vgx-filete: 3px;
+  --vgx-filete-recuo: 12px;
+  --vgx-sinal: 15px;
+  --vgx-sinal-texto: 10px;
+  --vgx-num-1: 34px;
+  --vgx-num-2: 26px;
 }

@@ -1,0 +1,62 @@
+/* Minigráfico de 6 meses do padrão M3.8 (manual 5.2), portado de .vgx-fx e .vgx-col do mockup (pacote 06). */
+.vgx-fx svg {
+  overflow: visible;
+}
+.vgx-fx-real {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+}
+.vgx-fx-ref {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 3;
+}
+.vgx-fx-banda {
+  fill: var(--band);
+}
+.vgx-fx-dot {
+  fill: var(--series);
+}
+.vgx-fx-last.ok {
+  fill: var(--ok);
+}
+.vgx-fx-last.warn {
+  fill: var(--warn-mark);
+}
+.vgx-fx-last.crit {
+  fill: var(--crit);
+}
+.vgx-fx-last.neu {
+  fill: var(--series);
+}
+.vgx-fx-vl {
+  font:
+    600 12px 'Poppins',
+    sans-serif;
+  fill: var(--ink);
+}
+
+/* tendência em colunas (valores em R$ do Resultado): meses em cinza, o último no status, orçado tracejado */
+.vgx-col {
+  fill: var(--series-3);
+}
+.vgx-col.ult.ok {
+  fill: var(--ok);
+}
+.vgx-col.ult.warn {
+  fill: var(--warn-mark);
+}
+.vgx-col.ult.crit {
+  fill: var(--crit);
+}
+.vgx-col.ult.neu {
+  fill: var(--series);
+}
+.vgx-col-ref {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}

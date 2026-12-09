@@ -1,10 +1,13 @@
 # Cabeçalhos dos arquivos do site no Cloudflare (as respostas de /api/* são da API).
 # CSP restritiva: nada de domínio externo, data: URI, Google Fonts ou HTML cru. Ver README.md.
+# HSTS de 1 ano, sem includeSubDomains nem preload: os subdomínios ainda não foram conferidos.
+# O HTTP → HTTPS é o "Always Use HTTPS" do painel do Cloudflare (DEPLOY.md).
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=31536000
 
 # Arquivos do build com hash no nome: podem ficar no cache para sempre.
 /assets/*

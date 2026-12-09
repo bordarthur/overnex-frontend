@@ -7,6 +7,7 @@ import { useSessao } from '../api/useSessao';
 import { useAuth } from '../auth/auth';
 import { EstadoTela } from '../components/EstadoTela';
 import { MarcaDagua } from '../components/MarcaDagua';
+import { CaixasExplicativas } from '../components/padrao/CaixasExplicativas';
 import { Rail } from '../components/Rail';
 import { CODIGO_DA_TELA, ehTelaApp } from '../contracts/telas';
 import { TODAS_AS_TELAS } from './menu';
@@ -65,10 +66,13 @@ export function Moldura() {
             <EstadoTela tipo="sem-permissao" onSair={() => void sair()} />
           ) : (
             // key: trocar de empresa monta a tela de novo, sem os filtros (mês, CNPJ) da anterior;
-            // Suspense: as telas vêm num arquivo à parte (telas.ts)
-            <Suspense fallback={<EstadoTela tipo="carregando" />}>
-              <Outlet key={clienteSlug} />
-            </Suspense>
+            // Suspense: as telas vêm num arquivo à parte (telas.ts); CaixasExplicativas: uma caixa
+            // explicativa aberta por vez na tela (padrão M3.8)
+            <CaixasExplicativas>
+              <Suspense fallback={<EstadoTela tipo="carregando" />}>
+                <Outlet key={clienteSlug} />
+              </Suspense>
+            </CaixasExplicativas>
           )}
         </main>
       </div>

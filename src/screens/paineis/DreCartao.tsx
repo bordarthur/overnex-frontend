@@ -19,6 +19,8 @@ export function DreCartao({ cartao }: { cartao: CartaoDre }) {
       { valor: v, unidade: escala.unidade, casas: escala.casas, sufixo: escala.sufixo },
       { comSinal },
     );
+  // o nome da coluna da tendência, que vai em cada célula (a tabela que vira cartões no Resultado)
+  const rotuloTendencia = `6 meses · - - ${cartao.rotuloComparacao.toLowerCase()}`;
   const maiorNivel = Math.max(...cartao.niveis) as Nivel;
 
   const controle = (
@@ -77,19 +79,26 @@ export function DreCartao({ cartao }: { cartao: CartaoDre }) {
                     onAlternar={alternar}
                     recuo={20}
                   />
-                  <td>{numero(l.realizado)}</td>
-                  <td className="muted">{formatarPct(l.percentualReceitaBruta)}</td>
-                  <td>{numero(l.comparacao)}</td>
-                  <td className={`${tom ? `t-${tom}` : ''}${fundo}`}>{numero(l.diferenca, true)}</td>
-                  <td className={l.destacarDiferenca && tom ? `t-${tom}${fundo}` : 'muted'}>
+                  <td data-label="Realizado">{numero(l.realizado)}</td>
+                  <td className="muted" data-label="% receita bruta">
+                    {formatarPct(l.percentualReceitaBruta)}
+                  </td>
+                  <td data-label={cartao.rotuloComparacao}>{numero(l.comparacao)}</td>
+                  <td className={`${tom ? `t-${tom}` : ''}${fundo}`} data-label="Diferença">
+                    {numero(l.diferenca, true)}
+                  </td>
+                  <td
+                    className={l.destacarDiferenca && tom ? `t-${tom}${fundo}` : 'muted'}
+                    data-label="Dif. %"
+                  >
                     {l.diferencaPercentual == null
                       ? '–'
                       : formatarValor({ valor: l.diferencaPercentual, unidade: 'pct' }, { comSinal: true })}
                   </td>
-                  <td className="l">
+                  <td className="l" data-label="Farol">
                     <Pill status={l.status} />
                   </td>
-                  <td>
+                  <td data-label={rotuloTendencia}>
                     <span className="dre-tend">
                       {l.tendencia.unidade && (
                         <span

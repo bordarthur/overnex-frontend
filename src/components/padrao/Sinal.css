@@ -1,0 +1,48 @@
+/* Sinal de status do padrão M3.8 (manual 5.5), portado de .vgx-t-st do mockup (pacote 06).
+   A cor vem das utilidades .t-ok e .t-crit (base.css); a atenção usa a cor de marca, não a de texto. */
+.vgx-t-st {
+  display: inline-flex;
+  line-height: 0;
+  margin-top: 3px;
+}
+.vgx-t-st svg {
+  width: var(--vgx-sinal);
+  height: var(--vgx-sinal);
+}
+.vgx-t-st.t-warn {
+  color: var(--warn-mark);
+}
+/* junto de um texto (motivo, chance, legenda): 10 px, sem o recuo de cima */
+.vgx-t-st.texto {
+  margin: 0;
+}
+.vgx-t-st.texto svg {
+  width: var(--vgx-sinal-texto);
+  height: var(--vgx-sinal-texto);
+}
+
+/* filete lateral de status (manual 5.6): 3 px, recuado 12 px do topo e da base, na cor do status. Vale em
+   toda caixa pequena com a classe do status (st-ok, st-warn, st-crit); st-neu e caixa sem status, nada. */
+.vgx-tile::before,
+.vgx-filete::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--vgx-filete-recuo);
+  bottom: var(--vgx-filete-recuo);
+  width: var(--vgx-filete);
+  border-radius: 0 3px 3px 0;
+  background: transparent;
+}
+.vgx-filete {
+  position: relative;
+}
+:is(.vgx-tile, .vgx-filete).st-ok::before {
+  background: var(--ok);
+}
+:is(.vgx-tile, .vgx-filete).st-warn::before {
+  background: var(--warn-mark);
+}
+:is(.vgx-tile, .vgx-filete).st-crit::before {
+  background: var(--crit);
+}
