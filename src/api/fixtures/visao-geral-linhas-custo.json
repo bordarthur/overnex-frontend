@@ -43,7 +43,8 @@
             "casas": 1
           },
           "deltaRuim": false,
-          "referencia": "da receita da linha, contra 64,0% orçado · R$ 260 mil de custo no mês"
+          "referencia": "da receita da linha, contra 64,0% orçado · R$ 260 mil de custo no mês",
+          "curto": "orçado 64,0%"
         },
         "ano": {
           "status": "saudavel",
@@ -59,7 +60,8 @@
             "casas": 1
           },
           "deltaRuim": false,
-          "referencia": "acumulado, contra 64,0% orçado · R$ 260 mil de custo no mês"
+          "referencia": "acumulado, contra 64,0% orçado · R$ 260 mil de custo no mês",
+          "curto": "orçado 64,0%"
         }
       },
       "tendencia": {
@@ -69,7 +71,8 @@
         "faixa": [60, 64.3],
         "unidade": "pct",
         "casas": 1
-      }
+      },
+      "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado."
     },
     {
       "id": "cmv-congelados",
@@ -114,7 +117,8 @@
             "casas": 1
           },
           "deltaRuim": true,
-          "referencia": "da receita da linha, contra 67,0% orçado · R$ 120 mil de custo no mês"
+          "referencia": "da receita da linha, contra 67,0% orçado · R$ 120 mil de custo no mês",
+          "curto": "orçado 67,0%"
         },
         "ano": {
           "status": "atencao",
@@ -130,7 +134,8 @@
             "casas": 1
           },
           "deltaRuim": true,
-          "referencia": "acumulado, contra 67,0% orçado · R$ 120 mil de custo no mês"
+          "referencia": "acumulado, contra 67,0% orçado · R$ 120 mil de custo no mês",
+          "curto": "orçado 67,0%"
         }
       },
       "tendencia": {
@@ -140,7 +145,8 @@
         "faixa": [63, 67.3],
         "unidade": "pct",
         "casas": 1
-      }
+      },
+      "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado."
     }
   ]
 }

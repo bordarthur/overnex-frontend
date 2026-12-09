@@ -1,0 +1,129 @@
+/* Caixa nos próximos dias em cascata vertical, portada de .vgx-jn do mockup (pacote 06; a mesma em
+   Receber e pagar, pacote 09). O cartão é o CartaoGrande; aqui, o gráfico e o fim da janela. */
+.vgx-jn-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vgx-jn-g {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 12px 28px;
+  align-items: center;
+  margin-top: 8px;
+}
+.vgx-jn-ch {
+  min-height: 230px;
+}
+/* barras: saldo em cinza, entra e sai nas cores do fluxo, o fim em tinta (ou no status, se ruim) */
+.vgx-jn-b.base {
+  fill: var(--series-3);
+}
+.vgx-jn-b.entra {
+  fill: var(--fluxo-entra);
+}
+.vgx-jn-b.sai {
+  fill: var(--fluxo-sai);
+}
+/* o que ainda não aconteceu: listrado leve (o padrão vem no estilo; o contorno de 1 px a 55%, daqui) */
+.vgx-jn-b.proj {
+  stroke-width: 1;
+  stroke-opacity: 0.55;
+}
+.vgx-jn-b.entra.proj {
+  stroke: var(--fluxo-entra);
+}
+.vgx-jn-b.sai.proj {
+  stroke: var(--fluxo-sai);
+}
+.vgx-jn-b.fim {
+  fill: var(--series);
+}
+.vgx-jn-b.fim.warn {
+  fill: var(--warn-mark);
+}
+.vgx-jn-b.fim.crit {
+  fill: var(--crit);
+}
+/* valores em cima das barras: o rótulo-destaque (Saira 800 14) */
+.vgx-ch text.vgx-jn-v {
+  font:
+    800 14px 'Saira',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+}
+.vgx-ch text.vgx-jn-v.entra {
+  fill: var(--fluxo-entra-texto);
+}
+.vgx-ch text.vgx-jn-v.sai {
+  fill: var(--fluxo-sai-texto);
+}
+.vgx-ch text.vgx-jn-v.pq {
+  font-size: 11.5px;
+}
+.vgx-ch text.vgx-jn-r {
+  font:
+    500 12.5px 'Poppins',
+    sans-serif;
+  fill: var(--ink-2);
+}
+.vgx-jn-liga {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+  opacity: 0.7;
+}
+/* caixa mínimo: linha vermelha tracejada e a legenda no alto */
+.vgx-jn-min line {
+  stroke: var(--crit);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+  opacity: 0.7;
+}
+.vgx-ch text.vgx-jn-mint {
+  font:
+    400 13.5px 'Poppins',
+    sans-serif;
+  fill: var(--crit);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+/* o fim da janela, à direita do gráfico */
+.vgx-jn-fim {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+.vgx-jn-fim span {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.vgx-jn-fim b {
+  white-space: nowrap;
+  font:
+    800 var(--vgx-num-1) 'Saira',
+    sans-serif;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.vgx-jn-fim em {
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 760px) {
+  .vgx-jn-g {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vgx-jn-fim {
+    border-left: 0;
+    padding-left: 0;
+  }
+}

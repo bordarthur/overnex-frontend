@@ -1,0 +1,303 @@
+/* Fluxo de caixa no padrão M3.8 (mockup M3.9.2, bloco .fc-layout do overnex-m3_9_2-10-fluxo-caixa).
+   Só o tema claro. */
+
+.fc-painel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+/* dois cartões lado a lado, em metades iguais */
+.fc-par {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.fc-par > * {
+  min-width: 0;
+}
+/* fora da grade de 12: a largura do cartão é a da linha (ou a da metade do par) */
+.fc-painel .card {
+  grid-column: auto;
+  min-width: 0;
+}
+.fc-painel .vgx-sub {
+  color: var(--ink-2);
+}
+.fc-painel .chart svg {
+  max-width: 100%;
+}
+/* o aviso, embaixo dos cartões */
+.panel > .fc-painel + .banner {
+  margin-top: 12px;
+}
+
+/* ---------- a linha de números do topo (os apoios): 5 colunas, 2 no celular ---------- */
+.panel:has(> .fc-painel) > .vgx-linha {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0 0 12px;
+  border: 0;
+}
+.panel:has(> .fc-painel) > .vgx-linha .vgx-li {
+  display: grid;
+  align-content: start;
+  align-items: start;
+  gap: 3px;
+  padding: 6px 14px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  min-width: 0;
+}
+.panel:has(> .fc-painel) > .vgx-linha .vgx-li:last-child {
+  border-right: 0;
+}
+.panel:has(> .fc-painel) > .vgx-linha .vgx-li-l,
+.panel:has(> .fc-painel) > .vgx-linha .vgx-li-c {
+  white-space: normal;
+  overflow: visible;
+}
+.panel:has(> .fc-painel) > .vgx-linha .vgx-li b {
+  display: block;
+}
+.panel:has(> .fc-painel) > .vgx-linha .vgx-li-c {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* ---------- De onde vem a projeção: entradas e saídas com o filete da cor do lado ---------- */
+.fc-painel .origem-grupo li {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.fc-painel .origem-grupo h3 {
+  border-left: 3px solid var(--fluxo-entra);
+  padding-left: 8px;
+}
+.fc-painel .origem-grupo + .origem-grupo h3 {
+  border-color: var(--fluxo-sai);
+}
+.fc-painel .origem-parte[tabindex] {
+  cursor: help;
+}
+
+/* ---------- Para onde vai o caixa: total previsto e uma barra por grupo ---------- */
+.fc-total {
+  display: grid;
+  margin: 10px 0 20px;
+  color: var(--ink-2);
+}
+.fc-total b {
+  font:
+    800 26px/1.25 Saira,
+    sans-serif;
+  color: var(--ink);
+}
+.fc-destinos {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fc-destinos li[tabindex] {
+  cursor: help;
+}
+.fc-destino {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 14px;
+}
+.fc-destino b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fc-trilho {
+  height: 7px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: var(--surface-2);
+}
+.fc-trilho i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--fluxo-sai);
+}
+
+/* ---------- Do saldo inicial ao saldo final: a ponte ---------- */
+.fc-ponte {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fc-ponte li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 55px;
+}
+.fc-ponte li[tabindex] {
+  cursor: help;
+}
+.fc-ponte li:last-child {
+  border-top: 1px solid var(--line);
+}
+.fc-passo {
+  display: grid;
+  font-size: 13.5px;
+}
+.fc-ponte li:first-child .fc-passo,
+.fc-ponte li:last-child .fc-passo {
+  font-weight: 600;
+}
+.fc-passo b {
+  font:
+    800 18px/1.3 Saira,
+    sans-serif;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.fc-escala {
+  position: relative;
+  height: 20px;
+}
+.fc-escala i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 3px;
+  background: var(--series);
+}
+.fc-escala i.positivo {
+  background: var(--fluxo-entra);
+}
+.fc-escala i.negativo {
+  background: var(--fluxo-sai);
+}
+/* o fio tracejado do fim de uma barra até a seguinte */
+.fc-ponte li:not(:last-child) .fc-escala::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: var(--fim);
+  height: 35px;
+  border-left: 1px dashed var(--ink-3);
+}
+
+/* ---------- os pares empilham ---------- */
+@media (max-width: 1150px) {
+  .fc-par {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* a linha de números em 3 colunas: com 5, os valores quebram */
+  .panel:has(> .fc-painel) > .vgx-linha {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+  .panel:has(> .fc-painel) > .vgx-linha .vgx-li:nth-child(3n) {
+    border-right: 0;
+  }
+}
+
+/* ---------- celular: tabelas viram cartões (cada célula com o nome da coluna) ---------- */
+@media (max-width: 1000px) {
+  .panel:has(> .fc-painel) > .vgx-linha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panel:has(> .fc-painel) > .vgx-linha .vgx-li {
+    border-right: 1px solid var(--line);
+  }
+  .panel:has(> .fc-painel) > .vgx-linha .vgx-li:nth-child(2n),
+  .panel:has(> .fc-painel) > .vgx-linha .vgx-li:last-child {
+    border-right: 0;
+  }
+  .fc-painel .origem-grupo li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .fc-painel .origem-tag {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .fc-painel .scroll-x {
+    overflow: visible;
+  }
+  .fc-painel .tbl,
+  .fc-painel .tbl tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .fc-painel .tbl thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .fc-painel .tbl tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 10px;
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .fc-painel .tbl tbody td,
+  .fc-painel .tbl tbody td.so-largo {
+    display: block;
+    min-width: 0;
+    padding: 3px !important;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .fc-painel .tbl td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font:
+      500 12px/1.4 Poppins,
+      sans-serif;
+    color: inherit;
+    opacity: 0.8;
+  }
+  /* a primeira célula (a semana) é o título do cartão; nas provisões, o grupo */
+  .fc-painel .tbl:not(.prov-tbl) td:first-child,
+  .fc-painel .tbl tbody th,
+  .fc-painel .prov-nome {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+  .fc-painel .tbl:not(.prov-tbl) td:first-child::before {
+    display: none;
+  }
+  .fc-painel .prov-nome {
+    grid-row: 1;
+  }
+  /* a listra passa da célula para o cartão inteiro (o farol do menor saldo continua na célula) */
+  .fc-painel .tbl-listrada tbody tr:nth-child(even) {
+    background: var(--surface-2);
+  }
+  .fc-painel .tbl-listrada tbody tr:nth-child(even) td:not([class*='cf-']) {
+    background: transparent;
+  }
+  .fc-painel .tbl-listrada td:first-child {
+    white-space: normal;
+  }
+  /* a conta da árvore deixa de ficar presa: vira o título do cartão, na largura toda */
+  .fc-painel .arvore-mensal td:first-child {
+    position: static;
+    max-width: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .panel:has(> .fc-painel) > .vgx-linha .vgx-li b {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,150 @@
+/* Linha de números do padrão M3.8 (manual 5.3), portada de .vgx-linha (pacote 06), .vd-linha (07) e, com
+   o minigráfico, .rp-pz (09). */
+.vgx-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 4px 0 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.vgx-li {
+  position: relative;
+  flex: 1 1 200px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+.vgx-li + .vgx-li {
+  border-left: 1px solid var(--line-soft);
+  border-radius: 0;
+}
+.vgx-li.vgx-click:hover,
+.vgx-li.vgx-on {
+  background: var(--surface-2);
+}
+.vgx-li-l {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-2);
+  width: 100%;
+  padding-right: 22px;
+  box-sizing: border-box;
+}
+.vgx-li b {
+  font-family: 'Saira', sans-serif;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--vgx-num-2);
+  color: var(--ink);
+}
+.vgx-li .vgx-t-d {
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.vgx-li > .vgx-t-st {
+  position: absolute;
+  top: 16px;
+  right: 17px;
+  margin: 0;
+}
+.vgx-li-c {
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+/* a linha do topo dos painéis: mais apertada (respiro 9 16 10) e sem quebra; a referência sempre na linha
+   de baixo, para os números ficarem com a mesma altura */
+.vd-linha {
+  margin-bottom: 12px;
+}
+.vd-linha .vgx-li {
+  padding: 9px 16px 10px;
+  row-gap: 0;
+}
+.vd-linha .vgx-li-l,
+.vd-linha .vgx-li-c {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+.vd-linha .vgx-li b {
+  line-height: 1.2;
+}
+.vd-linha .vgx-li-c {
+  flex-basis: 100%;
+}
+.vd-linha .vgx-li > .vgx-t-st {
+  top: 12px;
+}
+
+/* com o minigráfico (os prazos de Receber e pagar): itens da mesma largura, 4 numa linha acima de 1100
+   px, 2 × 2 até 760 px e 1 por linha no celular */
+.vgx-linha.rp-pz {
+  margin: 0;
+}
+.rp-pz .vgx-li {
+  flex: 1 1 0;
+  min-width: 0; /* o minigráfico mede a largura do item: sem isso, o primeiro desenho empurra a linha */
+  padding: 12px 16px 4px;
+  row-gap: 0;
+}
+.rp-pz .vgx-li-l {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rp-pz .vgx-li b {
+  line-height: 1.25;
+}
+.rp-pz .vgx-li-c {
+  flex-basis: 100%;
+}
+.rp-pz .vgx-li > .vgx-t-st {
+  top: 15px;
+}
+.rp-pz-g {
+  flex-basis: 100%;
+  min-width: 0;
+  margin-top: 4px;
+}
+.rp-pz-g .vgx-fx {
+  min-height: 60px;
+}
+/* entre dois grupos (a receber e a pagar), o filete é o da borda: um degrau mais forte */
+.rp-pz .vgx-li.rp-pz-novo {
+  border-left-color: var(--line);
+}
+
+@media (max-width: 1100px) {
+  .rp-pz .vgx-li {
+    flex: 1 1 calc(50% - 1px);
+  }
+  .rp-pz .vgx-li.rp-pz-novo {
+    border-left: 0;
+  }
+  .rp-pz .vgx-li:nth-child(n + 3) {
+    border-top: 1px solid var(--line-soft);
+  }
+}
+@media (max-width: 760px) {
+  .vgx-li {
+    flex-basis: 100%;
+  }
+  .vgx-li + .vgx-li {
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .rp-pz .vgx-li {
+    flex-basis: 100%;
+  }
+  .rp-pz .vgx-li + .vgx-li {
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+}

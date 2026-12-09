@@ -1,10 +1,43 @@
-import { screen } from '@testing-library/react';
+import { QueryClient } from '@tanstack/react-query';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { StrictMode } from 'react';
+import { MemoryRouter, useLocation } from 'react-router';
+import { describe, expect, it, vi } from 'vitest';
+import { ApiErro } from '../../api/client';
+import { criarMockClient } from '../../api/mockClient';
+import { App } from '../../app/App';
+import { Providers } from '../../app/Providers';
+import type { AuthClient } from '../../auth/authClient';
 import { criarAuthFake, LINK_VENCIDO_FAKE } from '../../auth/authFake';
 import { renderizarApp } from '../../test/renderizar';
 
 const abrir = (rota: string) => renderizarApp(rota, undefined, undefined, criarAuthFake());
+
+/** O endereço atual do roteador, para conferir que o token saiu da URL. */
+function Endereco() {
+  const { pathname, search } = useLocation();
+  return <output data-testid="endereco">{pathname + search}</output>;
+}
+
+/** Abre o app no StrictMode (o efeito roda duas vezes, como no dev), mostrando o endereço atual. */
+function abrirVendoEndereco(rota: string, authClient: AuthClient) {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <StrictMode>
+      <MemoryRouter initialEntries={[rota]}>
+        <Providers
+          apiClient={criarMockClient({ atrasoMs: 0 })}
+          authClient={authClient}
+          queryClient={queryClient}
+        >
+          <App />
+          <Endereco />
+        </Providers>
+      </MemoryRouter>
+    </StrictMode>,
+  );
+}
 
 async function salvar(senha: string, repetir: string | null = senha) {
   const user = userEvent.setup();
@@ -76,5 +109,39 @@ describe('Definir senha', () => {
     abrir('/definir-senha?token_hash=abc&type=recovery');
     await salvar('Segredo123');
     expect(await screen.findByRole('heading', { level: 3, name: 'Vendas' })).toBeInTheDocument();
+  });
+
+  it('tira o token da URL logo depois de ler e o formulário continua na tela', async () => {
+    const fake = criarAuthFake();
+    const definirSenha = vi.spyOn(fake, 'definirSenha');
+    abrirVendoEndereco('/definir-senha?token_hash=abc&type=recovery', fake);
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Crie uma senha nova' })).toBeInTheDocument();
+    expect(screen.getByTestId('endereco')).toHaveTextContent(/^\/definir-senha$/);
+
+    await salvar('Segredo123');
+    expect(definirSenha).toHaveBeenCalledWith(
+      expect.objectContaining({ tokenHash: 'abc', tipo: 'recuperacao' }),
+    );
+  });
+
+  it('depois de um 400 da API, a nova tentativa usa o mesmo token guardado', async () => {
+    const fake = criarAuthFake();
+    const definirSenha = vi
+      .spyOn(fake, 'definirSenha')
+      .mockRejectedValueOnce(new ApiErro(400, 'A senha ainda não cumpre os três requisitos.'));
+    abrirVendoEndereco('/definir-senha?token_hash=abc&type=recovery', fake);
+
+    await salvar('Segredo123');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'A senha ainda não cumpre os três requisitos.',
+    );
+    expect(screen.getByTestId('endereco')).toHaveTextContent(/^\/definir-senha$/);
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Salvar senha' }));
+    expect(await screen.findByRole('heading', { level: 3, name: 'Vendas' })).toBeInTheDocument();
+    expect(definirSenha).toHaveBeenCalledTimes(2);
+    expect(definirSenha.mock.calls.map(([p]) => p.tokenHash)).toEqual(['abc', 'abc']);
   });
 });

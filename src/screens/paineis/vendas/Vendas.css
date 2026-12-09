@@ -1,0 +1,488 @@
+/* Vendas no padrão visual M3.8 (prefixo vd-), portado do pacote 07 do mockup (M3.6.4). Só o que é de Vendas:
+   o comum (cartão grande, legenda, dica, listrado, base dos gráficos, tabela, blocos lado a lado) está em
+   src/components/padrao/. Só variáveis de tokens.css; só o tema claro. */
+
+.vd-num {
+  display: block;
+  font-family: 'Saira', sans-serif;
+  font-weight: 800;
+  font-size: var(--vgx-num-1);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* ---------- colunas contra a meta: a cor do status de cada uma (azul bateu, laranja abaixo) ---------- */
+.vd-col {
+  fill: var(--series-3);
+}
+.vd-col.st.ok {
+  fill: var(--ok);
+}
+.vd-col.st.warn {
+  fill: var(--warn-mark);
+}
+.vd-col.st.crit {
+  fill: var(--crit);
+}
+
+/* ---------- Como o mês está andando ---------- */
+.vd-and-b {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.vd-rg {
+  padding-top: 20px;
+}
+.vd-rg-bar {
+  position: relative;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.vd-rg-t {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.vd-rg-t.real {
+  background: var(--ok);
+  border-radius: 8px 0 0 8px;
+}
+/* listrado leve (manual 6.3): 1,5 px na régua e nos canais, contorno de 1 px a 55% */
+.vd-rg-t.proj {
+  background: repeating-linear-gradient(135deg, var(--ok) 0 1.5px, transparent 1.5px 6px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 55%, transparent);
+}
+.vd-rg-t.falta {
+  background: repeating-linear-gradient(135deg, var(--crit) 0 1.5px, transparent 1.5px 6px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--crit) 55%, transparent);
+}
+.vd-rg-mk {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--warn-mark);
+  z-index: 2;
+}
+.vd-rg-mk em {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  font:
+    600 13.5px 'Poppins',
+    sans-serif;
+  font-style: normal;
+  color: var(--warn);
+  white-space: nowrap;
+}
+/* rótulo da meta perto do fim da barra: alinhado à direita do traço, para não sair do cartão */
+.vd-rg-mk.meta.fim em {
+  transform: translateX(-100%);
+  left: 2px;
+}
+.vd-rg-mk.proj {
+  top: 0;
+  bottom: -7px;
+  background: var(--ok);
+}
+.vd-rg-mk.proj em {
+  color: var(--ok);
+  bottom: auto;
+  top: calc(100% + 2px);
+  transform: translateX(-100%);
+  left: 2px;
+}
+.vd-rg-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 26px; /* abaixo do rótulo da projeção */
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.vd-rg-leg span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.vd-rg-leg b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.vd-rg-leg .falta b {
+  color: var(--crit);
+}
+.vd-rg-leg i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--ok);
+}
+.vd-rg-leg .proj i {
+  background: repeating-linear-gradient(135deg, var(--ok) 0 1.2px, transparent 1.2px 4px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 55%, transparent);
+}
+.vd-rg-leg .falta i {
+  background: repeating-linear-gradient(135deg, var(--crit) 0 1.2px, transparent 1.2px 4px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--crit) 55%, transparent);
+}
+.vd-rg-fim {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+.vd-acum {
+  min-height: 300px; /* 360 px; 300 abaixo de 620 px de largura */
+}
+.vd-l-real {
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.vd-l-prev {
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+}
+.vd-l-meta {
+  fill: none;
+  stroke: var(--warn-mark);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.vd-l-nec {
+  fill: none;
+  stroke: var(--crit);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+}
+.vd-p-real {
+  fill: var(--ok);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.vd-p-sup {
+  fill: var(--ink-3);
+}
+.vgx-ch text.vd-fim.meta {
+  fill: var(--warn);
+}
+.vgx-ch text.vd-fim.prev {
+  fill: var(--ok);
+}
+
+/* ---------- Por que a meta escorrega (quadro de fator, manual 5.10) ---------- */
+.vd-ft-b {
+  display: flex;
+  flex-direction: column;
+}
+.vd-ft-tot {
+  display: flex;
+  flex-direction: column;
+}
+.vd-ft-l {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.vd-ft-tot .vd-num {
+  margin-top: 2px;
+}
+.vd-ft-tot .vgx-t-c {
+  margin: 2px 0 0;
+}
+.vd-ft-eq {
+  margin: 16px 0 8px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.vd-ft-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vd-ft-q {
+  position: relative;
+  padding: 10px 14px 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.vd-ft-q::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--vgx-filete-recuo);
+  bottom: var(--vgx-filete-recuo);
+  width: var(--vgx-filete);
+  border-radius: 0 3px 3px 0;
+  background: transparent;
+}
+.vd-ft-q.st-ok::before {
+  background: var(--ok);
+}
+.vd-ft-q.st-warn::before {
+  background: var(--warn-mark);
+}
+.vd-ft-q.st-crit::before {
+  background: var(--crit);
+}
+/* exceção à regra do fundo neutro: atenção em âmbar claro, crítico em vermelho claro */
+.vd-ft-q.st-warn {
+  background: color-mix(in srgb, var(--warn-mark) 11%, var(--surface));
+  border-color: color-mix(in srgb, var(--warn-mark) 35%, var(--line));
+}
+.vd-ft-q.st-crit {
+  background: var(--negfill);
+  border-color: color-mix(in srgb, var(--crit) 35%, var(--line));
+}
+.vd-ft-op {
+  margin-right: 6px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.vd-ft-n {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.vd-ft-c {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+.vd-ft-c div {
+  display: flex;
+  flex-direction: column;
+}
+.vd-ft-c span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.vd-ft-c b {
+  font:
+    800 19px 'Saira',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.vd-ft-c b.t-crit {
+  color: var(--crit);
+}
+.vd-ft-c b.t-warn {
+  color: var(--warn);
+}
+.vd-ft-c b.t-ok {
+  color: var(--ok);
+}
+.vd-ft-c b.vd-neutro {
+  color: var(--ink-3);
+}
+
+/* ---------- Ritmo por dia útil ---------- */
+.vd-rt {
+  min-height: 300px; /* 360 px; 300 abaixo de 480 px de largura */
+}
+/* nova meta do dia: listrado vermelho quando subiu, cinza quando não baixou (o contorno é o vgx-lst-c) */
+.vgx-ch text.vd-sem {
+  font-size: 11px;
+  fill: var(--ink-3);
+}
+.vgx-ch text.vd-sem.marca {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.vd-rt-b > .vgx-cx {
+  margin: 8px 0 0;
+  box-shadow: none;
+}
+
+/* ---------- Os outros meses, no mesmo ponto ---------- */
+.vd-om-ch {
+  min-height: 184px;
+}
+.vd-om-sf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--crit);
+}
+.vd-om-falta {
+  stroke: var(--crit);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 4;
+}
+
+/* ---------- Linhas de produto (a tabela é a .vd-tb da base) ---------- */
+.vd-tb .t-ok {
+  color: var(--ok);
+}
+.vd-tb .t-crit {
+  color: var(--crit);
+}
+
+/* ---------- Canais ---------- */
+.vd-cn-b {
+  display: flex;
+  flex-direction: column;
+}
+.vd-cn-i {
+  padding: 4px 0 14px;
+}
+.vd-cn-i + .vd-cn-i {
+  border-top: 1px solid var(--line-soft);
+  padding-top: 14px;
+}
+.vd-cn-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vd-cn-n {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.vd-cn-p {
+  font:
+    800 19px 'Saira',
+    sans-serif;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.vd-cn-p small {
+  font:
+    400 12.5px 'Poppins',
+    sans-serif;
+  color: var(--ink-3);
+}
+.vd-cn-bar {
+  position: relative;
+  height: 12px;
+  margin: 10px 0 9px;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.vd-cn-bar .vd-rg-t.real {
+  border-radius: 6px 0 0 6px;
+}
+/* a meta do canal é laranja, como na régua do mês */
+.vd-cn-mk {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--warn-mark);
+  border-radius: 1px;
+  z-index: 2;
+}
+.vd-cn-l,
+.vd-cn-l2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.vd-cn-l b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.vd-cn-l .vgx-t-d {
+  font-size: 13.5px;
+}
+.vd-cn-l2 {
+  margin-top: 2px;
+  font-size: 12.5px;
+}
+.vd-cn .vd-leitura {
+  margin-top: 4px;
+}
+
+/* ---------- Vendas nos últimos 12 meses ---------- */
+.vd-dz-ch {
+  min-height: 230px;
+}
+.vd-dz-lr {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+}
+.vgx-ch text.vd-dz-lt {
+  font-size: 13.5px;
+  fill: var(--ink-3);
+}
+
+/* ---------- Participação (manual 6.7: degradê de cinza, a destacada embaixo no mais escuro) ---------- */
+.vd-pt-ch {
+  min-height: 260px;
+}
+.vd-pt-s {
+  stroke: var(--surface);
+  stroke-width: 1;
+}
+.vd-pt-s.k0 {
+  fill: var(--series);
+}
+.vd-pt-s.k1 {
+  fill: var(--c1);
+}
+.vd-pt-s.k2 {
+  fill: var(--c2);
+}
+.vd-pt-s.k3 {
+  fill: var(--c3);
+}
+.vd-pt-s.k4 {
+  fill: color-mix(in srgb, var(--c3) 72%, var(--surface));
+}
+.vd-pt-s.k5 {
+  fill: color-mix(in srgb, var(--c3) 50%, var(--surface));
+}
+.vd-pt-s.k6 {
+  fill: color-mix(in srgb, var(--c3) 30%, var(--surface));
+  stroke: var(--line);
+}
+.vgx-ch text.vd-pt-in {
+  font:
+    500 12px 'Poppins',
+    sans-serif;
+  fill: var(--surface);
+}
+.vgx-ch text.vd-pt-in.forte {
+  font-weight: 700;
+}
+.vgx-ch text.vd-pt-r {
+  font-size: 13.5px;
+  fill: var(--ink-3);
+}
+.vgx-ch text.vd-pt-r.forte {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 760px) {
+  .vd-ft-c b {
+    font-size: 17px;
+  }
+}

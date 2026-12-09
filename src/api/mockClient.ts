@@ -65,6 +65,7 @@ import fixturePessoasNomes from './fixtures/pessoas-cargos-salarios-nomes.json';
 import fixtureReceberPagar from './fixtures/receber-pagar.json';
 import fixtureResultado from './fixtures/resultado.json';
 import fixtureVendas from './fixtures/vendas.json';
+import fixtureVendasAcimaMeta from './fixtures/vendas-acima-meta.json';
 import fixtureLinhasCusto from './fixtures/visao-geral-linhas-custo.json';
 import fixture from './fixtures/visao-geral.json';
 
@@ -239,10 +240,19 @@ function aplicarEscolha(secao: Secao, escolha: string | undefined): Secao {
   const n = escolha === 'auto' ? secao.indicadores.length - 1 : Number(escolha);
   // na fixture, além das 7 linhas há outras 9 pequenas, que vão sempre no "Outros"
   const resto = linhas.length - n + 9;
+  const indicadores = [...linhas.slice(0, n), { ...outros, nome: `Outros (${resto} linhas)` }];
+  // o botão "Ver também" diz o que está escondido, como o back mandaria
+  const escondidos = secao.mostrarPrimeiros ? indicadores.slice(secao.mostrarPrimeiros) : [];
   return {
     ...secao,
     seletor: { ...seletor, valor: escolha },
-    indicadores: [...linhas.slice(0, n), { ...outros, nome: `Outros (${resto} linhas)` }],
+    indicadores,
+    rotuloMais: escondidos.length
+      ? `Ver também ${escondidos
+          .map((i) => i.nome.replace(/^CMV de /, ''))
+          .join(', ')
+          .replace(/, ([^,]*)$/, ' e $1')}`
+      : null,
   };
 }
 
@@ -255,8 +265,12 @@ export const SLUG_DEMO = 'demo';
  * - vazio: sem seções e sem data de carga ("Ainda não há dados para este período.")
  * - erro: falha de servidor
  * - sem-permissao: 403, como a API real responderia
+ * - acima-meta: como o completo, mas Vendas com a venda acima da meta (o cenário do mockup M3.6.4)
  */
-export type CenarioMock = 'completo' | 'vazio' | 'erro' | 'sem-permissao';
+export type CenarioMock = 'completo' | 'vazio' | 'erro' | 'sem-permissao' | 'acima-meta';
+
+/** Vendas com a venda acima da meta (VITE_MOCK_CENARIO=acima-meta). */
+export const fixtureVendasAcima = fixtureVendasAcimaMeta as unknown as PainelPayload;
 
 /**
  * Cliente de desenvolvimento. Os filtros (mês e CNPJ) não mudam os números: a fixture é uma só, e
@@ -384,7 +398,10 @@ export function criarMockClient({
       await esperar(opcoes?.signal);
       falharPeloCenario(MSG.negado);
       const s = await abrirTela(cliente, tela, filtros.unidades);
-      const painel = daEmpresa(paineis[tela], s.cliente);
+      const painel = daEmpresa(
+        cenario === 'acima-meta' && tela === 'vendas' ? fixtureVendasAcima : paineis[tela],
+        s.cliente,
+      );
       // painel de um setor sem nenhuma unidade pedida dele: como a API, só o escopo e o aviso
       const doSetor = painel.escopo
         ? new Set(

@@ -6,7 +6,14 @@
 // e diferença vem pronto. O front formata os números pela unidade e calcula só geometria
 // (largura de barra, escala dos eixos), nunca regra de negócio.
 
+import type { CartaoClientes } from './clientes';
+import type { CartaoEquipe } from './equipe';
+import type { CartaoFluxoCaixa } from './fluxoCaixa';
 import type { EscopoSetor } from './negocios';
+import type { ItemVgx } from './padrao';
+import type { CartaoPessoas } from './pessoas';
+import type { CartaoReceberPagar } from './receberPagar';
+import type { CartaoVendas } from './vendas';
 import type { Kpi, Status, Trecho, Unidade, Valor } from './visaoGeral';
 
 export type { Kpi, Status, Trecho, Unidade, Valor };
@@ -41,6 +48,12 @@ export interface ItemValor {
   // lugar de `valor` (por enquanto só nas estatísticas do andamento do mês)
   partes?: Exibicao[] | null;
 }
+
+/**
+ * Destaque ou apoio do topo do painel: o formato antigo (`ItemValor`) ou o do padrão visual M3.8
+ * (`ItemVgx`, com `padrao: 'vgx'`), que desenha os cartões pequenos e a linha de números.
+ */
+export type ItemDestaque = ItemValor | ItemVgx;
 
 /** Filtro próprio da tela (Canal, Supervisor...). O valor escolhido vai na consulta: ?{id}={opcao.id}. */
 /** Opção de um filtro da tela. `grupo`, `sub` e `curvaA` só valem no seletor com busca. */
@@ -134,7 +147,8 @@ export interface GraficoCombo extends Escala {
   escalaLinha?: Escala;
 }
 
-export type EstiloLinha = 'principal' | 'secundaria' | 'pontilhada';
+// 'projecao': a linha azul tracejada do que ainda vai acontecer (o saldo projetado do Fluxo de caixa)
+export type EstiloLinha = 'principal' | 'secundaria' | 'pontilhada' | 'projecao';
 
 export interface GraficoLinhas extends Escala {
   tipo: 'linhas';
@@ -364,10 +378,13 @@ export interface LinkTela {
 
 // ---------- cartões ----------
 
-interface CartaoBase {
+/** Colunas da grade de 12 que o cartão ocupa. */
+export type LarguraCartao = 4 | 5 | 6 | 7 | 8 | 12;
+
+export interface CartaoBase {
   id: string;
   // colunas da grade de 12
-  largura: 4 | 5 | 6 | 7 | 8 | 12;
+  largura: LarguraCartao;
   titulo: string;
   subtitulo?: string;
   // pílula de status ao lado do título
@@ -378,6 +395,9 @@ interface CartaoBase {
   nota?: string;
   // o que o gráfico mostra e como ler, em linguagem simples; com ele, o título ganha o botão "i"
   explicacao?: string;
+  // 'vgx': o cabeçalho do padrão visual M3.8 (título em Saira que abre a caixa com a explicação, o "i",
+  // legenda e chaves à direita, subtítulo embaixo); ausente: o cabeçalho de sempre
+  cabecalho?: 'vgx' | null;
 }
 
 /** Régua do mês, estatísticas do mês e o acumulado dia a dia (com uma visão por unidade: valor, volume). */
@@ -737,8 +757,9 @@ export interface CartaoArvoreMensal extends CartaoBase {
 /** Uma barra dividida em partes (ponto de equilíbrio e folga), com a escala e um texto. */
 export interface CartaoBarraPartes extends CartaoBase {
   tipo: 'barra-partes';
-  // proporções somam 1
-  partes: { rotulo: string; proporcao: number; estilo: 'serie-clara' | Status }[];
+  // proporções somam 1; `dica`: o texto pronto ao passar o mouse ou focar a parte (o Resultado, padrão
+  // M3.8: "Ponto de equilíbrio · R$ 4.720.000 · 69% da receita líquida"); sem ela, a parte não tem dica
+  partes: { rotulo: string; proporcao: number; estilo: 'serie-clara' | Status; dica?: string | null }[];
   escala: { inicio: string; fim: string };
   texto?: Trecho[];
 }
@@ -869,7 +890,8 @@ export interface CartaoCicloCaixa extends CartaoBase {
 export interface CartaoOrigemProjecao extends CartaoBase {
   tipo: 'origem-projecao';
   // proporções somam 1; `lancado` grafite, `nao-lancado` bege
-  barra: { rotulo: string; proporcao: number; estilo: 'lancado' | 'nao-lancado' }[];
+  // `dica`: o texto ao passar o mouse ou focar a parte ("Lançado · R$ 9,33 mi · 36,1% do movimento em 60 dias")
+  barra: { rotulo: string; proporcao: number; estilo: 'lancado' | 'nao-lancado'; dica?: string | null }[];
   // embaixo da barra ("Ainda não lançado: −R$ 1,96 mi de efeito líquido…")
   texto?: Trecho[];
   grupos: {
@@ -1260,7 +1282,18 @@ export type Cartao =
   | CartaoBcg
   | CartaoAcoesBcg
   | CartaoRealIdeal
-  | CartaoSaudeEstoque;
+  | CartaoSaudeEstoque
+  // padrão visual M3.8: os cartões vd- (vendas.ts) e rp- (receberPagar.ts)
+  | CartaoVendas
+  | CartaoReceberPagar
+  // Clientes e atendimentos (clientes.ts)
+  | CartaoClientes
+  // Equipe comercial (equipe.ts)
+  | CartaoEquipe
+  // Pessoas (pessoas.ts)
+  | CartaoPessoas
+  // Fluxo de caixa (fluxoCaixa.ts)
+  | CartaoFluxoCaixa;
 
 /** Corpo de PUT /api/telas/{tela}/cartoes/{cartao}/periodo (cartão de provisões). */
 export interface MudancaPeriodoProvisoes {
@@ -1290,10 +1323,11 @@ export interface PainelPayload {
   // painel que só vale em alguns setores (o Estoque, na Distribuidora); null ou ausente = todos
   escopo?: EscopoSetor | null;
   aviso?: Aviso;
-  // números grandes do topo (até 3)
-  destaques: ItemValor[];
+  // números grandes do topo (até 3); com `padrao: 'vgx'`, os cartões pequenos do padrão M3.8 (até 4 por linha)
+  destaques: ItemDestaque[];
   // linha de KPIs (no lugar dos destaques, em Clientes)
   kpis: Kpi[];
-  apoios: ItemValor[];
+  // com `padrao: 'vgx'`, a linha de números do padrão M3.8
+  apoios: ItemDestaque[];
   cartoes: Cartao[];
 }

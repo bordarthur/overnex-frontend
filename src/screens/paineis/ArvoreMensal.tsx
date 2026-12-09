@@ -59,7 +59,8 @@ export function ArvoreMensal({ cartao }: { cartao: CartaoArvoreMensal }) {
                       .filter(Boolean)
                       .join(' ');
                     return (
-                      <td key={i} className={classes || undefined}>
+                      // o mês em cada célula: no celular, a tabela vira cartões (Fluxo de caixa M3.9.2)
+                      <td key={i} className={classes || undefined} data-label={c.rotulo}>
                         {v == null ? '' : numero(v)}
                       </td>
                     );

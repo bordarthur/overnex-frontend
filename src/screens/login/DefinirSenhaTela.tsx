@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { ApiErro } from '../../api/client';
 import { useAuth } from '../../auth/auth';
@@ -36,12 +36,25 @@ const TEXTOS: Record<
 /**
  * /definir-senha (mockup Login M2.0.0): primeiro acesso (convite) e senha nova (recuperação), abertas
  * pelo link do e-mail. Link sem token ou recusado pela API (410) mostra "Este link não vale mais".
+ *
+ * O token sai da barra de endereço logo depois de lido (relatório de segurança de 05/12/2026): fica
+ * guardado no estado, lido só na primeira renderização, e a URL é trocada por /definir-senha sem nova
+ * entrada no histórico. Assim ele não vai no Referer nem fica no histórico. No StrictMode, o efeito
+ * roda duas vezes, mas o estado é o mesmo e limpar a URL já limpa não muda nada.
  */
 export function DefinirSenhaTela() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
+  const [link] = useState(() => ({
+    tokenHash: params.get('token_hash'),
+    tipo: TIPO_DO_LINK[params.get('type') ?? ''],
+  }));
   const [vencido, setVencido] = useState(false);
-  const tokenHash = params.get('token_hash');
-  const tipo = TIPO_DO_LINK[params.get('type') ?? ''];
+  const { tokenHash, tipo } = link;
+  const temParams = params.toString() !== '';
+
+  useEffect(() => {
+    if (temParams) setParams({}, { replace: true });
+  }, [temParams, setParams]);
 
   if (!tokenHash || !tipo || vencido) return <LinkVencido />;
   return <FormSenha tokenHash={tokenHash} tipo={tipo} onVencido={() => setVencido(true)} />;

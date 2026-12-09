@@ -3,11 +3,19 @@ import type { TelaPainel } from '../../contracts/painel';
 /**
  * Rótulos de tela (título e pergunta do cabeçalho), como nos mockups Total M2.0.1, M2.1.1 e M3.1.0. `comparar`:
  * a tela aceita o chip global "Comparar com" na consulta; `semComparar`: a tela não mostra esse chip;
- * `semPeriodo`: nem o "Período" (o retrato do dia, como o Estoque), e o mês não vai na consulta.
+ * `semPeriodo`: nem o "Período" (o retrato do dia, como o Estoque), e o mês não vai na consulta;
+ * `avisoNoFim`: o aviso da API fica embaixo dos cartões, não em cima (o Fluxo de caixa do mockup M3.9.2).
  */
 export const TELAS_PAINEL: Record<
   TelaPainel,
-  { titulo: string; pergunta: string; comparar?: boolean; semComparar?: boolean; semPeriodo?: boolean }
+  {
+    titulo: string;
+    pergunta: string;
+    comparar?: boolean;
+    semComparar?: boolean;
+    semPeriodo?: boolean;
+    avisoNoFim?: boolean;
+  }
 > = {
   vendas: {
     titulo: 'Vendas',
@@ -40,6 +48,7 @@ export const TELAS_PAINEL: Record<
     titulo: 'Fluxo de caixa',
     pergunta: 'Quanto caixa vou ter nos próximos 60 dias e quanto a operação gerou?',
     semComparar: true,
+    avisoNoFim: true,
   },
   pessoas: {
     titulo: 'Pessoas',

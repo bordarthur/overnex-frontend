@@ -1,3 +1,4 @@
+import { useDicaDeTexto } from '../../components/padrao/DicaDeTexto';
 import { Trechos } from '../../components/Trechos';
 import type { CartaoOrigemProjecao } from '../../contracts/painel';
 import { formatarPct, formatarValor } from '../../format';
@@ -10,21 +11,23 @@ import './OrigemProjecao.css';
  */
 export function OrigemProjecao({ cartao }: { cartao: CartaoOrigemProjecao }) {
   const { barra, texto, grupos } = cartao;
+  // com a dica pronta em cada parte (padrão M3.8), as partes abrem a dica ao passar o mouse ou focar
+  const comDica = barra.some((p) => p.dica);
+  const { alvo, dica } = useDicaDeTexto();
+  const resumo = barra.map((p) => `${p.rotulo}: ${formatarPct(p.proporcao * 100, 0)}`).join('; ');
   return (
     <CaixaCartao cartao={cartao}>
-      <div
-        className="origem-barra"
-        role="img"
-        aria-label={barra.map((p) => `${p.rotulo}: ${formatarPct(p.proporcao * 100, 0)}`).join('; ')}
-      >
+      <div className="origem-barra" role={comDica ? 'group' : 'img'} aria-label={resumo}>
         {barra.map((p) => (
           <span
             key={p.rotulo}
             className={`origem-parte ${p.estilo}`}
             style={{ width: `${p.proporcao * 100}%` }}
+            {...alvo(p.dica)}
           />
         ))}
       </div>
+      {comDica && dica}
       {texto && texto.length > 0 && (
         <p className="origem-texto">
           <Trechos trechos={texto} />

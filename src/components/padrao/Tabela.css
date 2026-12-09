@@ -1,0 +1,90 @@
+/* Tabela simples do padrão M3.8, portada de .vd-tb do mockup (pacotes 07, 08 e 09): números à direita,
+   primeira coluna à esquerda, cabeçalho em 12 px cinza, divisórias finas. Sem componente: use
+   <table className="vd-tb"> e importe este arquivo. As variações de cada painel (rp-tb, rp-sf-tb...) ficam
+   no CSS do cartão. */
+.vd-tb {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.vd-tb th,
+.vd-tb td {
+  padding: 9px 10px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--ink);
+}
+.vd-tb th:first-child,
+.vd-tb td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.vd-tb th:last-child,
+.vd-tb td:last-child {
+  padding-right: 0;
+}
+.vd-tb thead th {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+  padding-top: 0;
+  border-bottom-color: var(--line);
+}
+.vd-tb tbody th {
+  font-weight: 600;
+}
+.vd-tb .vd-tb-m {
+  font-weight: 600;
+}
+.vd-tb .vd-tb-d {
+  font-size: 13px;
+  font-weight: 600;
+}
+.vd-tb .vd-tb-d .vd-neutro {
+  font-weight: 500;
+}
+/* participação com a barrinha cinza */
+.vd-tb-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.vd-tb-pv {
+  min-width: 36px;
+  text-align: right;
+}
+.vd-tb-pb {
+  display: inline-block;
+  width: 56px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.vd-tb-pb i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--series-3);
+}
+.vd-tb tfoot th,
+.vd-tb tfoot td {
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .vd-tb .vd-tb-d,
+  .vd-tb .vd-tb-dh,
+  .vd-tb .vd-tb-pb {
+    display: none;
+  }
+  .vd-tb th,
+  .vd-tb td {
+    padding: 8px 6px;
+    font-size: 13.5px;
+  }
+}

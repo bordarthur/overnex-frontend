@@ -1,0 +1,118 @@
+/* Legendas do padrão M3.8 (manual 6.5), portadas de .vgx-leg e .vgx-mk do mockup (pacotes 06, 07 e 09).
+   Texto 13,5 px --ink-3; marcadores quadrados de 11 px (canto 2), linhas de 14 × 2 px, traço da meta
+   vertical, listrados de 11 px. */
+.vgx-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.vgx-leg > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* linhas (14 × 2) */
+.vgx-mk {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  border-top: 2px solid var(--series);
+}
+.vgx-mk.real {
+  border-top-color: var(--series);
+}
+.vgx-mk.meta {
+  border-top-color: var(--warn-mark);
+}
+.vgx-mk.prev {
+  border-top: 2px dashed var(--ok);
+}
+.vgx-mk.nec,
+.vgx-mk.vd-falta-l {
+  border-top: 2px dashed var(--crit);
+}
+.vgx-mk.vend,
+.vgx-mk.vd-real {
+  border-top: 3px solid var(--ok);
+}
+.vgx-mk.tk,
+.vgx-mk.orc,
+.vgx-mk.vd-tk {
+  width: 14px;
+  border-top: 2px dashed var(--ink);
+}
+.vgx-mk.vd-sup {
+  border-top: 2px dotted var(--warn-mark);
+}
+.vgx-mk.rp-media {
+  border-top: 2px dashed var(--ink-3);
+}
+
+/* quadrados (11 px, canto 2) */
+.vgx-mk:is(
+  .ok,
+  .warn,
+  .crit,
+  .cbar,
+  .acima,
+  .fut,
+  .fut-n,
+  .vd-real-q,
+  .vd-proj-q,
+  .vd-falta-q,
+  .vd-fut,
+  .vd-fut-n,
+  .vd-proj-n
+) {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--ok);
+}
+.vgx-mk.warn,
+.vgx-mk.acima {
+  background: var(--warn-mark);
+}
+.vgx-mk.crit {
+  background: var(--crit);
+}
+.vgx-mk.cbar {
+  background: var(--series-3);
+}
+
+/* listrados (o que ainda não aconteceu): linhas finas na cor, sem fundo, contorno de 1 px a 55% */
+.vgx-mk.vd-proj-q {
+  background: repeating-linear-gradient(135deg, var(--ok) 0 1.2px, transparent 1.2px 4px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 55%, transparent);
+}
+.vgx-mk:is(.fut, .vd-falta-q, .vd-fut) {
+  background: repeating-linear-gradient(135deg, var(--crit) 0 1.2px, transparent 1.2px 4px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--crit) 55%, transparent);
+}
+/* listrado neutro: "Projeção" quando a cor da barra é a do status, e a nova meta que não subiu */
+.vgx-mk:is(.fut-n, .vd-fut-n, .vd-proj-n) {
+  background: repeating-linear-gradient(135deg, var(--ink-3) 0 1.2px, transparent 1.2px 4px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-3) 55%, transparent);
+}
+
+/* traços verticais: o ideal (preto) e a meta (laranja) */
+.vgx-mk.ideal {
+  width: 3px;
+  height: 13px;
+  border: 0;
+  background: var(--ink);
+  vertical-align: -1px;
+}
+.vgx-mk.vd-mk-meta {
+  width: 2px;
+  height: 13px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--warn-mark);
+  vertical-align: -1px;
+}
