@@ -52,7 +52,7 @@ function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: 
   const familias = onAbrir != null;
 
   // a geometria só muda com os dados e o tamanho: a dica (o foco) não a recalcula
-  const { W, H, P, iw, ih, X, Y, xt, yt, xm, ym, cantos, medXEsquerda, bolhas, rotulos } = useMemo(
+  const { W, H, P, iw, ih, X, Y, xt, yt, xm, ym, cantos, medXEsquerda, yMedX, bolhas, rotulos } = useMemo(
     () => geometria(cartao, pontos, familias, largura),
     [cartao, pontos, familias, largura],
   );
@@ -120,7 +120,7 @@ function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: 
           <text
             className="medl"
             x={medXEsquerda ? xm - 5 : xm + 5}
-            y={P.t + ih - 6}
+            y={yMedX}
             textAnchor={medXEsquerda ? 'end' : undefined}
           >
             {corteX.rotulo}
@@ -246,9 +246,15 @@ function geometria(cartao: Props['cartao'], pontos: PontoBcg[], familias: boolea
   // (mediana perto da borda, como num recorte só de Abacaxi), vai para a esquerda
   const wx = larguraMediana(corteX.rotulo);
   const cantoDireito = cantos.find((c) => c.id === 'vaca-leiteira')?.caixa;
-  const medXEsquerda = cantoDireito != null && xm + 5 + wx + 6 > cantoDireito.x;
+  const cantoEsquerdo = cantos.find((c) => c.id === 'abacaxi')?.caixa;
+  const bateDireita = cantoDireito != null && xm + 5 + wx + 6 > cantoDireito.x;
+  const bateEsquerda = cantoEsquerdo != null && xm - 5 - wx - 6 < cantoEsquerdo.x + cantoEsquerdo.w;
+  // encosta nos dois cantos (gráfico estreito, no celular): fica à direita do traço, acima dos cantos
+  const medXAcima = bateDireita && bateEsquerda;
+  const medXEsquerda = bateDireita && !medXAcima;
+  const yMedX = medXAcima ? P.t + ih - 36 : P.t + ih - 6;
   const medianas: Caixa[] = [
-    { x: medXEsquerda ? xm - 5 - wx : xm + 5, y: P.t + ih - 6 - 11, w: wx, h: 13 },
+    { x: medXEsquerda ? xm - 5 - wx : xm + 5, y: yMedX - 11, w: wx, h: 13 },
     {
       x: W - P.r - 4 - larguraMediana(corteY.rotulo),
       y: ym - 6 - 11,
@@ -267,5 +273,5 @@ function geometria(cartao: Props['cartao'], pontos: PontoBcg[], familias: boolea
     { x: P.l, y: P.t, w: iw, h: ih },
     [...cantos.map((c) => c.caixa), ...medianas],
   );
-  return { W, H, P, iw, ih, X, Y, xt, yt, xm, ym, cantos, medXEsquerda, bolhas, rotulos };
+  return { W, H, P, iw, ih, X, Y, xt, yt, xm, ym, cantos, medXEsquerda, yMedX, bolhas, rotulos };
 }

@@ -140,8 +140,11 @@ export interface GraficoCombo extends Escala {
     titulo?: string;
     valor: number;
     referencia?: number;
-    // crítico pinta a barra de vermelho (mês pior que a referência)
+    // sem `cor`: atenção ou crítico pinta a coluna de laranja; o resto, de azul
     status?: Status;
+    // cor da coluna, fora de status; quando vem, vale ela (Compras: acima da régua em azul, pedido do
+    // usuário em 11/12/2026)
+    cor?: 'azul' | 'laranja' | null;
     linha?: number;
   }[];
   escalaLinha?: Escala;

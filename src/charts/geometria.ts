@@ -78,6 +78,22 @@ export function quebrarRotulo(rotulo: string): [string, string] {
   return [palavras.slice(0, meio).join(' '), palavras.slice(meio).join(' ')];
 }
 
+/**
+ * Âncora de um texto centrado em `x` que não sai do gráfico (de 0 a `largura`): perto da borda, ele
+ * encosta nela por dentro. `porLetra`: largura aproximada de cada letra (Poppins 11px: 6,2).
+ */
+export function dentroDaLargura(
+  x: number,
+  texto: string,
+  largura: number,
+  porLetra = 6.2,
+): { x: number; ancora: 'start' | 'middle' | 'end' } {
+  const meio = (texto.length * porLetra) / 2;
+  if (x - meio < 0) return { x: 1, ancora: 'start' };
+  if (x + meio > largura) return { x: largura - 1, ancora: 'end' };
+  return { x, ancora: 'middle' };
+}
+
 /** Largura aproximada do maior rótulo do eixo x (Poppins 11px: cerca de 6,2px por letra), com folga. */
 export function larguraDoRotulo(rotulos: string[]): number {
   return Math.max(0, ...rotulos.map((r) => r.length)) * 6.2 + 8;

@@ -23,14 +23,18 @@ export function ConteudoCelula({ celula: c, curto = false }: { celula: Celula; c
           {c.quadrante.rotulo}
         </span>
       )}
-      {c.valor != null && (
-        <>
-          {seta}
-          {curto && typeof c.valor !== 'string'
-            ? formatarRotulo(c.valor.valor, c.valor.unidade, c.valor.casas)
-            : formatarExibicao(c.valor, { comSinal: c.comSinal })}
-        </>
-      )}
+      {c.valor != null &&
+        (typeof c.valor === 'string' ? (
+          c.valor
+        ) : (
+          // o número não quebra no meio ("R$ 2,39 mi") quando a célula quebra o texto, no celular
+          <span className="cel-num">
+            {seta}
+            {curto
+              ? formatarRotulo(c.valor.valor, c.valor.unidade, c.valor.casas)
+              : formatarExibicao(c.valor, { comSinal: c.comSinal })}
+          </span>
+        ))}
       {c.etiqueta && (
         <span className={c.tomEtiqueta === 'vermelho' ? 'tagn vermelha' : 'tagn'}>{c.etiqueta}</span>
       )}

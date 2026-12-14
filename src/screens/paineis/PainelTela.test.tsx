@@ -309,7 +309,7 @@ describe('Painéis financeiros', () => {
       'Lucro líquido',
     ]);
     expect(within(doze).getByText('Leitura rápida:', { exact: false }).closest('.callout')).toHaveClass(
-      'crit',
+      'warn',
     );
 
     const desvios = cartao('Maiores desvios contra o orçado');
@@ -622,7 +622,9 @@ describe('Fluxo de caixa', () => {
     expect(quadros[0]).toHaveTextContent('Próximos 30 dias58% da média paga');
     expect(quadros[1]).not.toHaveClass('warn');
     expect(within(pago).getByText('R$ 3,66 mi').tagName).toBe('B');
-    expect(pago.querySelectorAll('.bar.warnb')).toHaveLength(1);
+    // sem vermelho em barra contra referência (11/12/2026): o lançado crítico também vem em atenção
+    expect(pago.querySelectorAll('.bar.warnb')).toHaveLength(2);
+    expect(pago.querySelector('.bar.critb, .bar.crit')).toBeNull();
     expect(pago.querySelector('.legend i.quadrado-laranja')).not.toBeNull();
   });
 
@@ -981,7 +983,7 @@ describe('Painel Pessoas', () => {
     ).toBeInTheDocument();
     // a comparação com 6 meses vem com o tom pronto
     const comercial = within(produtividade).getByRole('button', { name: 'Comercial' }).closest('tr')!;
-    expect(within(comercial).getByText(`${MENOS}1,3%`)).toHaveClass('t-crit');
+    expect(within(comercial).getByText(`${MENOS}1,3%`).closest('td')).toHaveClass('t-crit');
 
     await user.click(within(produtividade).getByRole('button', { name: 'Logística' }));
     expect(within(produtividade).getByRole('button', { name: 'Logística' })).toHaveAttribute(

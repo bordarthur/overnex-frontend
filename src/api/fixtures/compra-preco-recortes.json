@@ -3,30 +3,8 @@
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Bovinos · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
-    "chamada": {
-      "status": "critico",
-      "texto": [
-        {
-          "texto": "Bovinos: custo "
-        },
-        {
-          "texto": "+13,0%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+6,0%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 32,9% para 28,5% (a média de 12 meses é 31,9%)."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -38,7 +16,7 @@
         "marca": "linha-laranja"
       },
       {
-        "nome": "Alta do custo não repassada",
+        "nome": "Custo não repassado",
         "marca": "area-alta"
       },
       {
@@ -168,36 +146,35 @@
           ]
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "critico",
+    "rodape": [
+      {
+        "texto": "Bovinos: custo "
+      },
+      {
+        "texto": "+13,0%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+6,0%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 32,9% para 28,5% (a média de 12 meses é 31,9%)."
+      }
     ]
   },
   "aves": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Aves · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
-    "chamada": {
-      "status": "saudavel",
-      "texto": [
-        {
-          "texto": "Aves: custo "
-        },
-        {
-          "texto": "+5,6%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+4,3%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 34,8% para 34,0% . O preço acompanhou o custo."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -209,7 +186,7 @@
         "marca": "linha-laranja"
       },
       {
-        "nome": "Alta do custo não repassada",
+        "nome": "Custo não repassado",
         "marca": "area-alta"
       },
       {
@@ -339,36 +316,35 @@
           ]
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "saudavel",
+    "rodape": [
+      {
+        "texto": "Aves: custo "
+      },
+      {
+        "texto": "+5,6%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+4,3%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 34,8% para 34,0% . O preço acompanhou o custo."
+      }
     ]
   },
   "embutidos": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Embutidos · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
-    "chamada": {
-      "status": "saudavel",
-      "texto": [
-        {
-          "texto": "Embutidos: custo "
-        },
-        {
-          "texto": "+4,2%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+3,5%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 40,2% para 39,8% . O preço acompanhou o custo."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -380,7 +356,7 @@
         "marca": "linha-laranja"
       },
       {
-        "nome": "Alta do custo não repassada",
+        "nome": "Custo não repassado",
         "marca": "area-alta"
       },
       {
@@ -510,36 +486,35 @@
           ]
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "saudavel",
+    "rodape": [
+      {
+        "texto": "Embutidos: custo "
+      },
+      {
+        "texto": "+4,2%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+3,5%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 40,2% para 39,8% . O preço acompanhou o custo."
+      }
     ]
   },
   "suinos": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Suínos · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
-    "chamada": {
-      "status": "atencao",
-      "texto": [
-        {
-          "texto": "Suínos: custo "
-        },
-        {
-          "texto": "+9,4%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+6,2%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 33,2% para 31,2% (a média de 12 meses é 32,5%)."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -551,7 +526,7 @@
         "marca": "linha-laranja"
       },
       {
-        "nome": "Alta do custo não repassada",
+        "nome": "Custo não repassado",
         "marca": "area-alta"
       },
       {
@@ -681,36 +656,35 @@
           ]
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "atencao",
+    "rodape": [
+      {
+        "texto": "Suínos: custo "
+      },
+      {
+        "texto": "+9,4%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+6,2%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 33,2% para 31,2% (a média de 12 meses é 32,5%)."
+      }
     ]
   },
   "peixes": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Peixes · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
-    "chamada": {
-      "status": "saudavel",
-      "texto": [
-        {
-          "texto": "Peixes: custo "
-        },
-        {
-          "texto": "+3,0%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+3,5%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 38,2% para 38,5% . O preço acompanhou o custo."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -722,7 +696,7 @@
         "marca": "linha-laranja"
       },
       {
-        "nome": "Alta do custo não repassada",
+        "nome": "Custo não repassado",
         "marca": "area-alta"
       },
       {
@@ -852,36 +826,35 @@
           ]
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "saudavel",
+    "rodape": [
+      {
+        "texto": "Peixes: custo "
+      },
+      {
+        "texto": "+3,0%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+3,5%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 38,2% para 38,5% . O preço acompanhou o custo."
+      }
     ]
   },
   "laticinios": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Laticínios · quanto o preço médio e o custo médio subiram desde out-25, na mesma cesta de itens",
-    "chamada": {
-      "status": "saudavel",
-      "texto": [
-        {
-          "texto": "Laticínios: custo "
-        },
-        {
-          "texto": "+6,2%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+5,0%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 36,8% para 36,1% . O preço acompanhou o custo."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -893,7 +866,7 @@
         "marca": "linha-laranja"
       },
       {
-        "nome": "Alta do custo não repassada",
+        "nome": "Custo não repassado",
         "marca": "area-alta"
       },
       {
@@ -1023,36 +996,35 @@
           ]
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "saudavel",
+    "rodape": [
+      {
+        "texto": "Laticínios: custo "
+      },
+      {
+        "texto": "+6,2%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+5,0%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 36,8% para 36,1% . O preço acompanhou o custo."
+      }
     ]
   },
   "peito": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Peito de frango · Aves · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "saudavel",
-      "texto": [
-        {
-          "texto": "Peito de frango: custo "
-        },
-        {
-          "texto": "+5,0%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+6,4%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 30,5% para 31,4%. O principal fornecedor é o Avícola Sertão: R$ 2,20 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -1195,36 +1167,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "saudavel",
+    "rodape": [
+      {
+        "texto": "Peito de frango: custo "
+      },
+      {
+        "texto": "+5,0%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+6,4%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 30,5% para 31,4%. O principal fornecedor é o Avícola Sertão: R$ 2,20 mi comprados em 12 meses."
+      }
     ]
   },
   "contrafile": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Contrafilé · Bovinos · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "critico",
-      "texto": [
-        {
-          "texto": "Contrafilé: custo "
-        },
-        {
-          "texto": "+12,8%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+6,8%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 25,1% para 20,9%. O principal fornecedor é o Frigorífico Boi Bom: R$ 2,40 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -1367,36 +1338,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "critico",
+    "rodape": [
+      {
+        "texto": "Contrafilé: custo "
+      },
+      {
+        "texto": "+12,8%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+6,8%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 25,1% para 20,9%. O principal fornecedor é o Frigorífico Boi Bom: R$ 2,40 mi comprados em 12 meses."
+      }
     ]
   },
   "picanha": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Picanha · Bovinos · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "critico",
-      "texto": [
-        {
-          "texto": "Picanha: custo "
-        },
-        {
-          "texto": "+12,2%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+6,4%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 37,0% para 33,6%. O principal fornecedor é o Frigorífico Boi Bom: R$ 1,60 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -1539,36 +1509,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "critico",
+    "rodape": [
+      {
+        "texto": "Picanha: custo "
+      },
+      {
+        "texto": "+12,2%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+6,4%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 37,0% para 33,6%. O principal fornecedor é o Frigorífico Boi Bom: R$ 1,60 mi comprados em 12 meses."
+      }
     ]
   },
   "coxa": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Coxa e sobrecoxa · Aves · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "saudavel",
-      "texto": [
-        {
-          "texto": "Coxa e sobrecoxa: custo "
-        },
-        {
-          "texto": "+4,6%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+5,6%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 30,3% para 31,0%. O principal fornecedor é o Avícola Sertão: R$ 1,40 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -1711,36 +1680,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "saudavel",
+    "rodape": [
+      {
+        "texto": "Coxa e sobrecoxa: custo "
+      },
+      {
+        "texto": "+4,6%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+5,6%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 30,3% para 31,0%. O principal fornecedor é o Avícola Sertão: R$ 1,40 mi comprados em 12 meses."
+      }
     ]
   },
   "alcatra": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Alcatra · Bovinos · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "critico",
-      "texto": [
-        {
-          "texto": "Alcatra: custo "
-        },
-        {
-          "texto": "+12,6%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+6,5%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 29,8% para 25,8%. O principal fornecedor é o Frigorífico Norte: R$ 1,10 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -1883,36 +1851,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "critico",
+    "rodape": [
+      {
+        "texto": "Alcatra: custo "
+      },
+      {
+        "texto": "+12,6%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+6,5%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 29,8% para 25,8%. O principal fornecedor é o Frigorífico Norte: R$ 1,10 mi comprados em 12 meses."
+      }
     ]
   },
   "patinho": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Patinho · Bovinos · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "critico",
-      "texto": [
-        {
-          "texto": "Patinho: custo "
-        },
-        {
-          "texto": "+12,4%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+6,9%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 27,2% para 23,5%. O principal fornecedor é o Frigorífico Boi Bom: R$ 0,98 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -2055,36 +2022,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "critico",
+    "rodape": [
+      {
+        "texto": "Patinho: custo "
+      },
+      {
+        "texto": "+12,4%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+6,9%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 27,2% para 23,5%. O principal fornecedor é o Frigorífico Boi Bom: R$ 0,98 mi comprados em 12 meses."
+      }
     ]
   },
   "frango-inteiro": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Frango inteiro · Aves · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "saudavel",
-      "texto": [
-        {
-          "texto": "Frango inteiro: custo "
-        },
-        {
-          "texto": "+6,0%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+4,8%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 26,8% para 26,0%. O principal fornecedor é o Granja Feliz: R$ 0,90 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -2227,36 +2193,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "saudavel",
+    "rodape": [
+      {
+        "texto": "Frango inteiro: custo "
+      },
+      {
+        "texto": "+6,0%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+4,8%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 26,8% para 26,0%. O principal fornecedor é o Granja Feliz: R$ 0,90 mi comprados em 12 meses."
+      }
     ]
   },
   "mucarela": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Muçarela · Laticínios · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "critico",
-      "texto": [
-        {
-          "texto": "Muçarela: custo "
-        },
-        {
-          "texto": "+7,4%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+4,4%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 32,5% para 30,6%. O principal fornecedor é o Laticínios Serra: R$ 1,05 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -2399,36 +2364,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "critico",
+    "rodape": [
+      {
+        "texto": "Muçarela: custo "
+      },
+      {
+        "texto": "+7,4%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+4,4%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 32,5% para 30,6%. O principal fornecedor é o Laticínios Serra: R$ 1,05 mi comprados em 12 meses."
+      }
     ]
   },
   "pernil": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Pernil · Suínos · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "critico",
-      "texto": [
-        {
-          "texto": "Pernil: custo "
-        },
-        {
-          "texto": "+10,2%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+6,1%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 28,2% para 25,4%. O principal fornecedor é o Suínos Cariri: R$ 0,45 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -2571,36 +2535,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "critico",
+    "rodape": [
+      {
+        "texto": "Pernil: custo "
+      },
+      {
+        "texto": "+10,2%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+6,1%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 28,2% para 25,4%. O principal fornecedor é o Suínos Cariri: R$ 0,45 mi comprados em 12 meses."
+      }
     ]
   },
   "acem": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Acém · Bovinos · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "critico",
-      "texto": [
-        {
-          "texto": "Acém: custo "
-        },
-        {
-          "texto": "+13,5%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+7,4%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 23,9% para 19,6%. O principal fornecedor é o Frigorífico Norte: R$ 0,74 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -2743,36 +2706,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "critico",
+    "rodape": [
+      {
+        "texto": "Acém: custo "
+      },
+      {
+        "texto": "+13,5%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+7,4%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 23,9% para 19,6%. O principal fornecedor é o Frigorífico Norte: R$ 0,74 mi comprados em 12 meses."
+      }
     ]
   },
   "costela": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Costela bovina · Bovinos · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "critico",
-      "texto": [
-        {
-          "texto": "Costela bovina: custo "
-        },
-        {
-          "texto": "+11,0%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+7,5%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 26,4% para 24,0%. O principal fornecedor é o Carnes Sertanejas: R$ 0,38 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -2915,36 +2877,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "critico",
+    "rodape": [
+      {
+        "texto": "Costela bovina: custo "
+      },
+      {
+        "texto": "+11,0%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+7,5%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 26,4% para 24,0%. O principal fornecedor é o Carnes Sertanejas: R$ 0,38 mi comprados em 12 meses."
+      }
     ]
   },
   "linguica": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Linguiça toscana · Embutidos · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "saudavel",
-      "texto": [
-        {
-          "texto": "Linguiça toscana: custo "
-        },
-        {
-          "texto": "+4,4%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+3,9%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 40,8% para 40,5%. O principal fornecedor é o Embutidos Real: R$ 0,62 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -3087,36 +3048,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "saudavel",
+    "rodape": [
+      {
+        "texto": "Linguiça toscana: custo "
+      },
+      {
+        "texto": "+4,4%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+3,9%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 40,8% para 40,5%. O principal fornecedor é o Embutidos Real: R$ 0,62 mi comprados em 12 meses."
+      }
     ]
   },
   "fraldinha": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Fraldinha · Bovinos · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "critico",
-      "texto": [
-        {
-          "texto": "Fraldinha: custo "
-        },
-        {
-          "texto": "+10,8%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+7,0%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 32,6% para 30,2%. O principal fornecedor é o Frigorífico Norte: R$ 0,52 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -3259,36 +3219,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "critico",
+    "rodape": [
+      {
+        "texto": "Fraldinha: custo "
+      },
+      {
+        "texto": "+10,8%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+7,0%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 32,6% para 30,2%. O principal fornecedor é o Frigorífico Norte: R$ 0,52 mi comprados em 12 meses."
+      }
     ]
   },
   "tilapia": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Filé de tilápia · Peixes · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "saudavel",
-      "texto": [
-        {
-          "texto": "Filé de tilápia: custo "
-        },
-        {
-          "texto": "+3,2%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+3,8%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 37,4% para 37,8%. O principal fornecedor é o Pescados do Mar: R$ 0,85 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -3431,36 +3390,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "saudavel",
+    "rodape": [
+      {
+        "texto": "Filé de tilápia: custo "
+      },
+      {
+        "texto": "+3,2%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+3,8%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 37,4% para 37,8%. O principal fornecedor é o Pescados do Mar: R$ 0,85 mi comprados em 12 meses."
+      }
     ]
   },
   "queijo-coalho": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Queijo coalho · Laticínios · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "saudavel",
-      "texto": [
-        {
-          "texto": "Queijo coalho: custo "
-        },
-        {
-          "texto": "+6,0%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+4,8%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 35,9% para 35,2%. O principal fornecedor é o Queijaria Jaguaribe: R$ 0,40 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -3603,36 +3561,35 @@
           "sufixo": "por kg"
         }
       }
+    ],
+    "cabecalho": "vgx",
+    "status": "saudavel",
+    "rodape": [
+      {
+        "texto": "Queijo coalho: custo "
+      },
+      {
+        "texto": "+6,0%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+4,8%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 35,9% para 35,2%. O principal fornecedor é o Queijaria Jaguaribe: R$ 0,40 mi comprados em 12 meses."
+      }
     ]
   },
   "costelinha": {
     "id": "preco-custo",
     "largura": 12,
     "titulo": "Preço e custo, mês a mês",
-    "explicacao": "Cada linha mostra quanto o preço médio e o custo médio subiram desde o primeiro mês do gráfico, sempre na mesma cesta de itens: item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. Quando o custo sobe mais que o preço, a margem cai, e é isso que a faixa de baixo mostra. Escolhendo um item, o gráfico passa a mostrar o preço e o custo em reais. O último mês pode estar aberto: vai até o dia da carga.",
+    "explicacao": "Pense no carrinho do mês: os mesmos itens, nas mesmas quantidades, comprados todo mês. As linhas mostram quanto o preço de venda (azul) e o custo (laranja) desse carrinho subiram desde out-25; item novo ou que saiu fica fora, para a troca de mix não parecer reajuste. A área entre as duas é a alta do custo que não foi para o preço, e a linha de baixo é a margem bruta, com o tracejado da média de 12 meses. O sinal no canto segue o repasse: azul se o preço subiu tanto quanto o custo, laranja de 55% a 100%, vermelho abaixo de 55%. Escolha uma seção ou um item no seletor para ver de perto.",
     "subtitulo": "Costelinha suína · Suínos · preço médio e custo médio por kg, em reais",
-    "chamada": {
-      "status": "critico",
-      "texto": [
-        {
-          "texto": "Costelinha suína: custo "
-        },
-        {
-          "texto": "+8,8%",
-          "destaque": true
-        },
-        {
-          "texto": " e preço "
-        },
-        {
-          "texto": "+6,0%",
-          "destaque": true
-        },
-        {
-          "texto": " em 12 meses; margem de 31,9% para 30,1%. O principal fornecedor é o Frigorífico Norte: R$ 0,30 mi comprados em 12 meses."
-        }
-      ]
-    },
     "tipo": "graficos",
     "legenda": [
       {
@@ -3774,6 +3731,27 @@
           ],
           "sufixo": "por kg"
         }
+      }
+    ],
+    "cabecalho": "vgx",
+    "status": "critico",
+    "rodape": [
+      {
+        "texto": "Costelinha suína: custo "
+      },
+      {
+        "texto": "+8,8%",
+        "destaque": true
+      },
+      {
+        "texto": " e preço "
+      },
+      {
+        "texto": "+6,0%",
+        "destaque": true
+      },
+      {
+        "texto": " em 12 meses; margem de 31,9% para 30,1%. O principal fornecedor é o Frigorífico Norte: R$ 0,30 mi comprados em 12 meses."
       }
     ]
   }
