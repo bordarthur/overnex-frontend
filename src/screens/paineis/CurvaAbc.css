@@ -40,11 +40,13 @@
 
 @media (max-width: 1240px) {
   .abcw {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): o texto mais largo não estica a coluna além do cartão */
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 760px) {
   .abcs {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): o texto mais largo não estica a coluna além do cartão */
+    grid-template-columns: minmax(0, 1fr);
   }
 }

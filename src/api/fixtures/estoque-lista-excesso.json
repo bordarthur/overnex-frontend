@@ -4,7 +4,7 @@
     "largura": 12,
     "titulo": "Excesso e parados: o dinheiro preso",
     "subtitulo": "Valor acima do ideal e produtos sem venda há 90 dias ou mais",
-    "explicacao": "Excesso: principal produto com mais de 1,5 vez o ideal; o dinheiro preso é o que passa do ideal, em reais a custo. Parado: produto com estoque e sem venda há 90 dias ou mais (vale o estoque inteiro). A ação sai da Classe BCG do produto.",
+    "explicacao": "Pense no dinheiro que ficou na prateleira em vez de no caixa. Excesso: principal produto com mais de 1,5 vez o ideal; conta só o que passa do ideal. Parado: produto com estoque e sem venda há 90 dias ou mais; conta o estoque inteiro, na barra laranja mais escura. A ação sugerida sai da Classe BCG do produto; comece pelos maiores valores, no topo.",
     "tipo": "tabela",
     "colunas": [
       {
@@ -919,6 +919,7 @@
       {
         "texto": " presos. Mais 34 produtos com excesso fora dos principais: R$ 195 mil."
       }
-    ]
+    ],
+    "cabecalho": "vgx"
   }
 ]

@@ -18,7 +18,7 @@ describe('Compra × preço', () => {
     expect(menu.indexOf('Compra × preço')).toBe(menu.indexOf('Compras') + 1);
     expect(within(precoCusto()).getByRole('img', { name: /Preço e custo, mês a mês/ })).toBeInTheDocument();
     // a legenda vem da API
-    for (const n of ['Preço médio', 'Custo médio', 'Alta do custo não repassada', 'Mês aberto, até 12/10'])
+    for (const n of ['Preço médio', 'Custo médio', 'Custo não repassado', 'Mês aberto, até 12/10'])
       expect(within(precoCusto()).getByText(n)).toBeInTheDocument();
     // o recorte não fica na barra de filtros: mora no cartão. E a tela não tem mês nem comparação
     const barra = screen.getByRole('group', { name: 'Filtros' });

@@ -32,8 +32,9 @@ function legendaDo(b: BlocoPar): ReactNode {
     case 'compras-mes':
       return (
         <>
-          <ItemLegenda marca="cbar" nome={b.legenda.comprado} />
-          {b.acima.some(Boolean) && <ItemLegenda marca="acima" nome={b.legenda.acima} />}
+          {/* dentro da mediana, em azul (azul e laranja, 11/12/2026) */}
+          <ItemLegenda marca="warn" nome={b.legenda.comprado} />
+          {b.acima.some(Boolean) && <ItemLegenda marca="ok" nome={b.legenda.acima} />}
           <ItemLegenda marca="orc" nome={b.legenda.orcado} />
           {b.parcial && b.projetado != null && <ItemLegenda marca="fut-n" nome={b.legenda.projecao} />}
         </>

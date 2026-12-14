@@ -141,12 +141,13 @@
   fill: var(--ink-2);
 }
 
-/* combo: barra, traço da referência e linha em cima */
+/* combo: barra, traço da referência e linha em cima. Azul e laranja (11/12/2026): a coluna sem status em
+   azul, a em atenção em laranja; sem cinza nem vermelho */
 .cb {
-  fill: var(--c1);
+  fill: var(--ok);
 }
-.cb.bad {
-  fill: var(--crit);
+.cb.warn {
+  fill: var(--warn-mark);
 }
 .co {
   stroke: var(--ink);
@@ -157,8 +158,8 @@
   font-size: 10px;
   fill: var(--ink-2);
 }
-.cv.bad {
-  fill: var(--crit);
+.cv.warn {
+  fill: var(--warn);
 }
 .cpl {
   fill: none;

@@ -8,9 +8,9 @@ import type { CartaoGraficos } from './painel';
 
 /** Uma opção de cores do gráfico mensal ("Azul e laranja", "Cinza e vermelho"); a primeira é a padrão. */
 export interface PaletaResultado {
-  // 'azul-laranja': a barra no orçamento em azul e a pior em laranja (o padrão do app);
-  // 'cinza-vermelho': as cores de antes (cinza e vermelho)
-  id: 'azul-laranja' | 'cinza-vermelho';
+  // 'azul-laranja': a barra no orçamento em azul e a pior em laranja. É a única desde 11/12/2026 (o
+  // "cinza-vermelho" saiu, a pedido do usuário); com uma só, a chave não aparece
+  id: 'azul-laranja';
   rotulo: string;
 }
 

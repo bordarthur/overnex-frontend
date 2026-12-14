@@ -1,7 +1,7 @@
 import type { GraficoCombo } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarEixo, formatarNaDica, useFoco } from './escala';
-import { passoDosRotulos } from './geometria';
+import { dentroDaLargura, passoDosRotulos } from './geometria';
 import { useLargura } from './useLargura';
 import './charts.css';
 
@@ -11,7 +11,7 @@ interface Props {
   altura?: number;
 }
 
-/** Barras com o traço da referência e uma linha em cima (comboChart do mockup). */
+/** Barras com o traço da referência e uma linha em cima (comboChart do mockup), em azul e laranja. */
 export function Combo(props: Props) {
   const [ref, largura] = useLargura<HTMLDivElement>();
   return (
@@ -60,7 +60,8 @@ function Desenho({ grafico, aria, altura = 220, largura }: Props & { largura: nu
     // rótulo de cada ponto só se couber; senão um sim, um não, e o último sempre
     const largo = Math.max(...vals.map((v) => fmtLinha(v).length)) * 5.6 + 4;
     const mostrar = (i: number) => slot >= largo || (slot * 2 >= largo && i % 2 === 1) || i === n - 1;
-    const py = (v: number) => 8 + (1 - (v - pl) / (ph - pl || 1)) * (topo - 26);
+    // o ponto mais alto fica a 16 px do topo: o número em cima dele não sai do gráfico
+    const py = (v: number) => 16 + (1 - (v - pl) / (ph - pl || 1)) * (topo - 32);
     linha = (
       <g>
         <polyline
@@ -87,14 +88,20 @@ function Desenho({ grafico, aria, altura = 220, largura }: Props & { largura: nu
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria}>
         <line className="ref zero" x1={P.l} x2={W - P.r} y1={y(0)} y2={y(0)} />
         {pontos.map((p, i) => {
-          const ruim = p.status === 'critico';
+          // azul e laranja (padrão M3.8, 11/12/2026): a `cor` da API, quando vem; sem ela, sem status ou
+          // saudável em azul, e atenção em laranja (crítico também, por segurança: a API não manda mais)
+          const laranja = p.cor ? p.cor === 'laranja' : p.status === 'atencao' || p.status === 'critico';
+          const cor = laranja ? ' warn' : '';
           const t0 = y(Math.max(0, p.valor));
           const b0 = y(Math.min(0, p.valor));
           const yr = p.referencia != null ? y(p.referencia) : t0;
+          // na borda, o número e o mês encostam nela por dentro, sem sair do gráfico
+          const numero = dentroDaLargura(cx(i), rotulo(p.valor), W, 5.6);
+          const mes = dentroDaLargura(cx(i), p.rotulo, W);
           return (
             <g key={i}>
               <rect
-                className={`cb${ruim ? ' bad' : ''}`}
+                className={`cb${cor}`}
                 x={cx(i) - bw / 2}
                 y={t0}
                 width={bw}
@@ -106,16 +113,16 @@ function Desenho({ grafico, aria, altura = 220, largura }: Props & { largura: nu
               )}
               {(slot > 30 || i % 2 === 1) && (
                 <text
-                  className={`cv${ruim ? ' bad' : ''}`}
-                  x={cx(i)}
+                  className={`cv${cor}`}
+                  x={numero.x}
                   y={p.valor >= 0 ? Math.min(t0, yr) - 5 : b0 + 12}
-                  textAnchor="middle"
+                  textAnchor={numero.ancora}
                 >
                   {rotulo(p.valor)}
                 </text>
               )}
               {i % passoEixo === 0 && (
-                <text className="ax" x={cx(i)} y={H - 7} textAnchor="middle">
+                <text className="ax" x={mes.x} y={H - 7} textAnchor={mes.ancora}>
                   {p.rotulo}
                 </text>
               )}
