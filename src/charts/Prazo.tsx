@@ -53,7 +53,8 @@ function Desenho({ grafico, aria, altura = 280, largura }: Props & { largura: nu
   const vals = pontos.map((p) => p.linha);
   const lo = Math.min(...vals);
   const hi = Math.max(...vals);
-  const py = (v: number) => 14 + (1 - (v - lo) / (hi - lo || 1)) * (FAIXA_LINHA - 22);
+  // o ponto mais alto fica a 20 px do topo: o número em cima dele não sai do gráfico
+  const py = (v: number) => 20 + (1 - (v - lo) / (hi - lo || 1)) * (FAIXA_LINHA - 28);
   // com pouco espaço, o número só em meses alternados, contados do último
   const comNumero = (i: number) => slot >= 26 || (n - 1 - i) % 2 === 0;
   const pts = pontos.map((p, i) => [cx(i), py(p.linha)] as const);

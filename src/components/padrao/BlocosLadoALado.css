@@ -10,6 +10,9 @@
 .vd-om-p {
   display: grid;
   grid-row: span 3;
+  /* a coluna não cresce com o gráfico medido (o SVG tem a largura em px): sem isso, depois de a tela
+     alargar, o bloco não encolhe mais e passa da borda do cartão */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: subgrid;
   align-content: start;
   min-width: 0;

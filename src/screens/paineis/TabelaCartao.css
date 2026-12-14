@@ -35,21 +35,25 @@
   border-top-color: transparent;
 }
 .tbl {
+  /* recuo entre as colunas: encolhe nas telas menores (abaixo), para a tabela não rolar para o lado */
+  --tbl-recuo: 10px;
   width: 100%;
   border-collapse: collapse;
   font-size: 13.5px;
   font-variant-numeric: tabular-nums;
 }
+/* o cabeçalho quebra entre as palavras quando falta espaço: a tabela não rola para o lado por causa
+   dele (manual M3.8.2, seção 12) */
 .tbl th {
   font-size: 12px;
   color: var(--ink-3);
   font-weight: 500;
   text-align: right;
-  padding: 0 10px 10px;
-  white-space: nowrap;
+  padding: 0 var(--tbl-recuo) 10px;
+  vertical-align: bottom;
 }
 .tbl td {
-  padding: 9px 10px;
+  padding: 9px var(--tbl-recuo);
   border-top: 1px solid var(--line-soft);
   text-align: right;
   white-space: nowrap;
@@ -83,6 +87,9 @@
 }
 .cel-sub {
   display: block;
+}
+.cel-num {
+  white-space: nowrap;
 }
 /* célula com farol encosta no conteúdo: sem o recuo da borda da tabela */
 .tbl td.cf-ok,
@@ -188,6 +195,13 @@
 .tbl-calor th.l {
   text-align: left;
 }
+/* o farol da célula (cf-*) não aumenta o recuo do calor: as 8 idades cabem sem rolar */
+.tbl.tbl-calor td.cf-ok,
+.tbl.tbl-calor td.cf-warn,
+.tbl.tbl-calor td.cf-crit {
+  padding-left: 6px;
+  padding-right: 6px;
+}
 
 @media (max-width: 1400px) {
   .tbl-compacta td,
@@ -196,9 +210,40 @@
     padding-right: 6px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 1400px) {
+  .tbl {
+    --tbl-recuo: 8px;
+  }
+}
+@media (max-width: 1100px) {
+  .tbl {
+    --tbl-recuo: 6px;
+  }
+}
+/* as colunas de apoio (ocultarNoCelular) saem no celular e no tablet em pé */
+@media (max-width: 900px) {
   .tbl .so-largo {
     display: none;
+  }
+}
+@media (max-width: 760px) {
+  /* no celular nenhuma tabela rola para o lado: as células quebram o texto (o número fica inteiro,
+     que fica numa peça só, .cel-num) */
+  .tbl th,
+  .tbl td,
+  .tbl.tbl-compacta td:first-child,
+  .tbl.tbl-tendencia td:first-child,
+  .tbl.tbl-listrada td:first-child {
+    white-space: normal;
+  }
+  /* a pílula da situação desce em duas linhas, mais estreita, com o canto menos redondo */
+  .tbl td .pill {
+    white-space: normal;
+    border-radius: 10px;
+    line-height: 1.35;
+    padding: 2px 6px;
+    gap: 4px;
+    font-size: 11.5px;
   }
 }
 

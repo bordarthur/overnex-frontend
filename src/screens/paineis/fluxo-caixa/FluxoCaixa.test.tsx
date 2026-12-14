@@ -28,7 +28,7 @@ describe('Fluxo de caixa no padrão M3.9.2', () => {
     const topo = variacao.closest('.vgx-grid') as HTMLElement;
     expect(
       [...topo.querySelectorAll('.vgx-tile')].map((t) => t.querySelector('.vgx-t-l')?.textContent),
-    ).toEqual(['Saldo inicial', 'Saldo final de setembro', 'Variação do caixa', 'Geração operacional (FCO)']);
+    ).toEqual(['Saldo inicial', 'Saldo final de setembro', 'Variação do caixa', 'Geração operacional']);
     expect(topo.querySelectorAll('svg').length).toBeGreaterThanOrEqual(4);
     expect(document.querySelector('.tela-compacta')).not.toBeNull();
     const linha = document.querySelector('.vgx-linha') as HTMLElement;

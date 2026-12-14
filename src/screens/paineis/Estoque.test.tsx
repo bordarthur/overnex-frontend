@@ -155,10 +155,11 @@ const realIdeal = () => screen.getByRole('article', { name: /Estoque real contra
 const linhasDe = (cartao: HTMLElement) => within(cartao).getAllByRole('row').slice(1);
 
 describe('Estoque: o resto do painel', () => {
-  it('mostra os KPIs e o aviso da API', async () => {
+  it('mostra o topo e o aviso da API', async () => {
     abrir();
-    const kpis = fixturesPainel.estoque.kpis;
-    for (const k of kpis) expect((await screen.findAllByText(k.rotulo)).length).toBeGreaterThan(0);
+    const { destaques, kpis } = fixturesPainel.estoque;
+    expect(kpis).toEqual([]);
+    for (const d of destaques ?? []) expect((await screen.findAllByText(d.rotulo)).length).toBeGreaterThan(0);
     expect(screen.getByText(/Retrato do estoque de hoje/)).toBeInTheDocument();
   });
 
@@ -256,17 +257,24 @@ describe('Estoque: o resto do painel', () => {
     expect(within(criticos).getByText(/fora dos principais/)).toBeInTheDocument();
   });
 
-  it('excesso e parados: as 10 primeiras, ver todas, e a chave troca a lista', async () => {
+  it('excesso e parados: os principais, a chave troca a lista, e as 10 primeiras com ver todas', async () => {
     const user = userEvent.setup();
     const { api } = abrir();
     const consultar = vi.spyOn(api, 'obterPainel');
     const lista = () => screen.getByRole('article', { name: /Excesso e parados/ });
     await screen.findByRole('heading', { level: 2, name: /Excesso e parados/ });
-    const total = cartaoDaFixture<CartaoTabela>('tabela', 'excesso-parados').linhas.length;
-    expect(linhasDe(lista())).toHaveLength(10);
+    // o padrão traz só os principais, abaixo do limite: sem o "Ver todas"
+    const principais = cartaoDaFixture<CartaoTabela>('tabela', 'excesso-parados').linhas.length;
+    expect(linhasDe(lista())).toHaveLength(principais);
+    expect(within(lista()).queryByRole('button', { name: /^Ver todas/ })).toBeNull();
 
-    await user.click(within(lista()).getByRole('button', { name: `Ver todas as ${total}` }));
-    expect(linhasDe(lista())).toHaveLength(total);
+    await user.click(within(lista()).getByRole('button', { name: 'Excesso' }));
+    await waitFor(() =>
+      expect(consultar).toHaveBeenLastCalledWith('demo', 'estoque', { lista: 'excesso' }, expect.anything()),
+    );
+    await waitFor(() => expect(linhasDe(lista())).toHaveLength(10));
+    await user.click(within(lista()).getByRole('button', { name: 'Ver todas as 19' }));
+    expect(linhasDe(lista())).toHaveLength(19);
     expect(within(lista()).getByRole('button', { name: 'Mostrar só as 10 primeiras' })).toBeInTheDocument();
 
     await user.click(within(lista()).getByRole('button', { name: 'Parados' }));

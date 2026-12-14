@@ -199,10 +199,13 @@ describe('Visão geral', () => {
     const real = within(par).getByRole('img', {
       name: /^Bovinos: R\$ 1,85 mi, ideal R\$ 1,10 mi, \+68% acima/,
     });
-    expect(real.querySelector('.vgx-ri-b.crit')).not.toBeNull();
-    // só as cores desenhadas na legenda (nenhuma seção no ideal)
-    expect(within(par).queryByText('No ideal')).toBeNull();
-    expect(within(par).getByText('Muito acima')).toBeInTheDocument();
+    // duas cores só (11/12/2026): fora da faixa em laranja, nada em vermelho
+    expect(real.querySelector('.vgx-ri-b.warn')).not.toBeNull();
+    expect(par.querySelector('.vgx-ri-b.crit')).toBeNull();
+    // a legenda mostra só o que vier e estiver desenhado: sem o "Muito acima", que a API não manda mais
+    expect(within(par).queryByText('Muito acima')).toBeNull();
+    expect(within(par).getByText('Fora do ideal')).toBeInTheDocument();
+    expect(within(par).queryByText('No ideal')).toBeNull(); // nenhuma seção no ideal
     // saúde: o percentual pronto só nas maiores partes, sem cor de status
     const valor = within(par).getByRole('img', { name: /^Em valor:/ });
     expect([...valor.querySelectorAll('em')].map((e) => e.textContent)).toEqual(['49%', '46%']);

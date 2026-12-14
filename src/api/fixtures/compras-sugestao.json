@@ -3,9 +3,9 @@
     "id": "sugestao",
     "tipo": "lista",
     "largura": 12,
-    "titulo": "Sugestão de compras",
+    "titulo": "Sugestão de compra",
     "subtitulo": "O que comprar para cobrir a entrega do fornecedor e os próximos 15 dias, com o faturamento +10%, descontando estoque e trânsito",
-    "explicacao": "Sugestão de cada produto: venda média por dia dos últimos 3 meses, a preço de custo, vezes os dias a cobrir (a entrega do fornecedor mais o horizonte escolhido), menos o estoque e o que já foi pedido e não chegou. Dias de venda: quantos dias o estoque dura no ritmo atual. Mínimo: metade dos dias de estoque ideal da seção. Simular faturamento aumenta ou reduz a venda média. O aviso de caixa põe os pagamentos dos pedidos no saldo projetado do Fluxo de caixa (lançados e provisões) e compara com o caixa mínimo da empresa.",
+    "explicacao": "Pense na lista do mercado de casa: você anota o que precisa para durar até a próxima compra, sem contar o que ainda tem na despensa. Para cada produto, a conta é a venda média por dia dos últimos 3 meses, a preço de custo, vezes os dias até o pedido chegar mais os 15 dias do horizonte, menos o estoque e o que já está a caminho. Embaixo do nome vem o motivo: abaixo do mínimo é o estoque que dura menos que metade dos dias ideais da seção; zerado, com o fundo vermelho, é para comprar já. O sinal no canto e o aviso em cima dizem se os pagamentos desses pedidos cabem no caixa (azul), apertam (laranja) ou furam o caixa mínimo (vermelho).",
     "resumo": {
       "valor": {
         "valor": 754480,
@@ -12203,6 +12203,8 @@
       "rotulo": "Buscar produto"
     },
     "rotuloTotal": "produtos",
-    "vazio": "Nenhum produto com esse nome neste recorte."
+    "vazio": "Nenhum produto com esse nome neste recorte.",
+    "cabecalho": "vgx",
+    "status": "critico"
   }
 }

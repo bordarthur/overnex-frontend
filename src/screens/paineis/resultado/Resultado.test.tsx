@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { fixturesPainel } from '../../../api/mockClient';
@@ -15,10 +15,8 @@ describe('Resultado no padrão M3.8', () => {
       '.vgx-linha',
     ) as HTMLElement;
     expect(linha.querySelectorAll('.vgx-li')).toHaveLength(4);
-    expect(within(linha).getByText('R$ 2,25 mi de lucro bruto')).toBeInTheDocument();
-    expect(
-      within(linha).getByText('69% da receita líquida cobre os custos e as despesas'),
-    ).toBeInTheDocument();
+    expect(within(linha).getByText('lucro bruto R$ 2,25 mi')).toBeInTheDocument();
+    expect(within(linha).getByText('69% da receita líquida')).toBeInTheDocument();
     expect(screen.queryByText('Maior ofensor')).toBeNull();
     // os 3 destaques são os cartões pequenos, com o minigráfico
     expect(document.querySelector('.vgx-grid.vd-topo')).toHaveClass('n-3');
@@ -45,18 +43,14 @@ describe('Resultado no padrão M3.8', () => {
     expect(screen.getAllByRole('region', { name: /^Sobre / })).toHaveLength(1);
   });
 
-  it('mês a mês: a legenda da API e a chave de cores, que só troca o desenho', async () => {
-    const user = userEvent.setup();
+  it('mês a mês: a legenda da API, em azul e laranja, sem a chave de cores', async () => {
     renderizarApp('/demo/resultado');
     const doze = await cartao(/^Resultado mês a mês/);
     expect(within(doze).getByText('Pior que o orçamento')).toBeInTheDocument();
-    const cores = within(doze).getByRole('group', { name: 'Cores do gráfico mensal' });
-    const azul = within(cores).getByRole('button', { name: 'Azul e laranja' });
-    expect(azul).toHaveAttribute('aria-pressed', 'true');
-    expect(doze.querySelector('.res-cores-azul-laranja')).not.toBeNull();
-    await user.click(within(cores).getByRole('button', { name: 'Cinza e vermelho' }));
-    expect(azul).toHaveAttribute('aria-pressed', 'false');
-    expect(doze.querySelector('.res-cores-cinza-vermelho')).not.toBeNull();
+    // uma paleta só (azul e laranja, desde 11/12/2026): a chave não aparece
+    expect(within(doze).queryByRole('group', { name: 'Cores do gráfico mensal' })).toBeNull();
+    await waitFor(() => expect(doze.querySelectorAll('rect.cb').length).toBeGreaterThan(0));
+    expect(doze.querySelectorAll('rect.cb.warn').length).toBeGreaterThan(0);
     // os 6 gráficos continuam
     expect(within(doze).getAllByRole('heading', { level: 3 })).toHaveLength(6);
   });

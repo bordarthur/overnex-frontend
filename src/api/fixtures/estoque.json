@@ -2,8 +2,8 @@
   "tela": "estoque",
   "versaoContrato": "1.0",
   "cliente": {
-    "nome": "Cliente Demo",
-    "sigla": "CD",
+    "nome": "Distribuidora Overnex",
+    "sigla": "DO",
     "logoUrl": null
   },
   "dadosAte": "2026-10-12",
@@ -85,60 +85,83 @@
       "cartao": "excesso-parados"
     }
   ],
-  "escopo": {
-    "setores": ["distribuidora"],
-    "rotulo": "Este painel soma só a Distribuidora"
+  "aviso": {
+    "tom": "info",
+    "texto": [
+      {
+        "texto": "Retrato do estoque de hoje, 12/10, a custo. "
+      },
+      {
+        "texto": "O sistema ainda não guarda o estoque dia a dia, então tudo aqui se compara com o ideal da empresa, e não com o mês passado."
+      }
+    ]
   },
-  "destaques": [],
-  "kpis": [
+  "destaques": [
     {
       "rotulo": "Valor em estoque",
       "valor": {
-        "valor": 1458726.31,
+        "valor": 2109896.29,
         "unidade": "brl"
       },
-      "contexto": "a custo · ideal: R$ 1,37 mi"
+      "curto": "ideal R$ 2,54 mi",
+      "delta": "−17%",
+      "deltaRuim": false,
+      "explicacao": "Quanto dinheiro está em mercadoria hoje, a preço de custo (a quantidade vezes o custo do cadastro). O ideal é a venda média por dia dos últimos 12 meses vezes os dias de estoque ideais. O desvio fica vermelho acima do ideal (dinheiro parado) ou abaixo do mínimo, metade do ideal (risco de faltar).",
+      "padrao": "vgx"
     },
     {
       "rotulo": "Acima do ideal",
       "valor": {
-        "valor": 441551.75,
+        "valor": 84476.24,
         "unidade": "brl"
       },
-      "contexto": "30% do estoque, em 53 produtos",
-      "status": "critico"
+      "curto": "4% do estoque · 7 produtos",
+      "status": "saudavel",
+      "explicacao": "Pense no que sobra na prateleira além do que a venda pede. Soma o que passa do ideal nos produtos com mais de 1,5 vez o ideal, a custo: é dinheiro que poderia estar no caixa. A lista do dinheiro preso mostra quais são.",
+      "regra": "O que passa do ideal nos produtos em excesso, em % do estoque: saudável até 10%; atenção de 10% a 20%; crítico acima de 20%. Regra provisória: os limites vão ser ajustáveis por empresa.",
+      "padrao": "vgx"
     },
     {
       "rotulo": "Abaixo do mínimo",
       "valor": {
-        "valor": 28,
+        "valor": 18.0,
         "unidade": "qtd",
         "casas": 0,
         "sufixo": "produtos"
       },
-      "contexto": "12 deles zerados",
-      "status": "atencao"
+      "curto": "7 deles zerados",
+      "status": "atencao",
+      "explicacao": "Produtos que podem faltar na prateleira: zerados ou com estoque para menos da metade dos dias ideais. Conta todos os produtos com venda, não só os principais; os principais estão em \"Críticos: comprar já\".",
+      "regra": "Produtos zerados ou com estoque para menos da metade dos dias ideais: saudável com nenhum; atenção com algum. Regra provisória: ajustável por empresa.",
+      "padrao": "vgx"
     },
     {
       "rotulo": "Cobertura média",
       "valor": {
-        "valor": 12.7,
+        "valor": 9.9,
         "unidade": "dias",
         "casas": 0
       },
-      "contexto": "ideal da empresa: 12 dias",
-      "status": "saudavel"
+      "curto": "ideal da empresa: 12 dias",
+      "delta": "−2 dias",
+      "deltaRuim": false,
+      "status": "saudavel",
+      "explicacao": "Quantos dias a venda leva para esvaziar o estoque de hoje, se nada for comprado: o estoque dividido pela venda média por dia, a custo. O desvio compara com os dias ideais e fica vermelho acima deles (dinheiro parado) ou abaixo da metade (risco de faltar).",
+      "regra": "Dias de estoque contra os dias ideais: saudável entre o mínimo (metade do ideal) e 15% acima do ideal; atenção fora disso. Regra provisória: ajustável por empresa.",
+      "padrao": "vgx"
     }
   ],
+  "kpis": [],
   "apoios": [],
   "cartoes": [
     {
       "id": "matriz-bcg",
       "largura": 8,
       "titulo": "Matriz BCG: giro contra margem",
-      "subtitulo": "Famílias dos principais produtos (curva A do faturamento de 12 meses). Os cortes são as medianas dos produtos.",
+      "subtitulo": "Famílias dos principais produtos, 12 meses. Cortes nas medianas.",
       "nota": "1 produto sem estoque hoje fica na borda direita, como giro alto.",
-      "explicacao": "Cada bolha é uma família dos principais produtos (os que fazem 80% do faturamento de 12 meses); clique para ver os produtos dela. Para a direita, mais giro: o custo vendido por mês dividido pelo estoque de hoje a custo. Para cima, mais margem bruta. O tamanho é o faturamento de 12 meses. As linhas tracejadas são as medianas de todos os principais produtos e não mudam com os filtros. Com a Seção, só as famílias dela; com a Classe BCG, os produtos da classe. Produto sem estoque hoje fica na borda direita.",
+      "explicacao": "Pense numa vitrine: o produto que sai rápido e dá lucro merece o melhor lugar. Cada bolha é uma família dos principais produtos (80% do faturamento de 12 meses), e o tamanho é o faturamento. Para a direita, mais giro (o estoque sai mais rápido); para cima, mais margem bruta; as linhas tracejadas são as medianas e separam Estrela, Vaca leiteira, Interrogação e Abacaxi. Preocupe-se com bolha grande no Abacaxi, embaixo à esquerda: dinheiro em produto que vende pouco e rende pouco.",
+      "cabecalho": "vgx",
       "tipo": "bcg",
       "eixoX": {
         "unidade": "vezes",
@@ -181,9 +204,9 @@
           "id": "familia-cortes-nobres",
           "nome": "Cortes nobres",
           "quadrante": "estrela",
-          "x": 6,
-          "y": 37,
-          "tamanho": 22900000,
+          "x": 6.0,
+          "y": 37.0,
+          "tamanho": 22900000.0,
           "apagado": false,
           "rotular": true,
           "dica": [
@@ -194,7 +217,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 5,
+                "valor": 5.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -218,7 +241,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 22900000,
+                "valor": 22900000.0,
                 "unidade": "brl"
               }
             },
@@ -236,8 +259,8 @@
               "nome": "Picanha",
               "quadrante": "estrela",
               "x": 8.58,
-              "y": 38,
-              "tamanho": 6800000,
+              "y": 38.0,
+              "tamanho": 6800000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -260,7 +283,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 38,
+                    "valor": 38.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -268,14 +291,14 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 6800000,
+                    "valor": 6800000.0,
                     "unidade": "brl"
                   }
                 },
                 {
                   "rotulo": "Estoque hoje",
                   "valor": {
-                    "valor": 0,
+                    "valor": 0.0,
                     "unidade": "brl"
                   }
                 }
@@ -289,8 +312,8 @@
               "nome": "Contrafilé",
               "quadrante": "estrela",
               "x": 5.6,
-              "y": 36,
-              "tamanho": 5200000,
+              "y": 36.0,
+              "tamanho": 5200000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -313,7 +336,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 36,
+                    "valor": 36.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -321,7 +344,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 5200000,
+                    "valor": 5200000.0,
                     "unidade": "brl"
                   }
                 },
@@ -342,8 +365,8 @@
               "nome": "Alcatra",
               "quadrante": "estrela",
               "x": 4.8,
-              "y": 34,
-              "tamanho": 4600000,
+              "y": 34.0,
+              "tamanho": 4600000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -366,7 +389,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 34,
+                    "valor": 34.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -374,7 +397,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 4600000,
+                    "valor": 4600000.0,
                     "unidade": "brl"
                   }
                 },
@@ -395,8 +418,8 @@
               "nome": "Filé mignon",
               "quadrante": "interrogacao",
               "x": 3.1,
-              "y": 41,
-              "tamanho": 4200000,
+              "y": 41.0,
+              "tamanho": 4200000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -419,7 +442,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 41,
+                    "valor": 41.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -427,7 +450,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 4200000,
+                    "valor": 4200000.0,
                     "unidade": "brl"
                   }
                 },
@@ -448,8 +471,8 @@
               "nome": "Maminha",
               "quadrante": "interrogacao",
               "x": 3.6,
-              "y": 35,
-              "tamanho": 2100000,
+              "y": 35.0,
+              "tamanho": 2100000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -472,7 +495,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 35,
+                    "valor": 35.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -480,7 +503,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 2100000,
+                    "valor": 2100000.0,
                     "unidade": "brl"
                   }
                 },
@@ -498,7 +521,7 @@
             }
           ],
           "trilha": "Cortes nobres · 5 produtos",
-          "subtituloAberto": "Produtos da família Cortes nobres, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Cortes nobres, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-cortes-de-frango",
@@ -506,7 +529,7 @@
           "quadrante": "vaca-leiteira",
           "x": 4.63,
           "y": 27.6,
-          "tamanho": 10100000,
+          "tamanho": 10100000.0,
           "apagado": false,
           "rotular": true,
           "dica": [
@@ -517,7 +540,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 4,
+                "valor": 4.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -541,7 +564,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 10100000,
+                "valor": 10100000.0,
                 "unidade": "brl"
               }
             },
@@ -558,9 +581,9 @@
               "id": "1023",
               "nome": "Peito de frango",
               "quadrante": "vaca-leiteira",
-              "x": 5,
-              "y": 26,
-              "tamanho": 3600000,
+              "x": 5.0,
+              "y": 26.0,
+              "tamanho": 3600000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -583,7 +606,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 26,
+                    "valor": 26.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -591,14 +614,14 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 3600000,
+                    "valor": 3600000.0,
                     "unidade": "brl"
                   }
                 },
                 {
                   "rotulo": "Estoque hoje",
                   "valor": {
-                    "valor": 44400,
+                    "valor": 44400.0,
                     "unidade": "brl"
                   }
                 }
@@ -612,8 +635,8 @@
               "nome": "Coxa e sobrecoxa",
               "quadrante": "vaca-leiteira",
               "x": 5.5,
-              "y": 24,
-              "tamanho": 2900000,
+              "y": 24.0,
+              "tamanho": 2900000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -636,7 +659,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 24,
+                    "valor": 24.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -644,7 +667,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 2900000,
+                    "valor": 2900000.0,
                     "unidade": "brl"
                   }
                 },
@@ -665,8 +688,8 @@
               "nome": "Filé de peito",
               "quadrante": "interrogacao",
               "x": 4.1,
-              "y": 33,
-              "tamanho": 2200000,
+              "y": 33.0,
+              "tamanho": 2200000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -689,7 +712,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 33,
+                    "valor": 33.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -697,7 +720,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 2200000,
+                    "valor": 2200000.0,
                     "unidade": "brl"
                   }
                 },
@@ -718,8 +741,8 @@
               "nome": "Asa de frango",
               "quadrante": "abacaxi",
               "x": 3.4,
-              "y": 31,
-              "tamanho": 1400000,
+              "y": 31.0,
+              "tamanho": 1400000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -742,7 +765,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 31,
+                    "valor": 31.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -750,7 +773,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 1400000,
+                    "valor": 1400000.0,
                     "unidade": "brl"
                   }
                 },
@@ -768,7 +791,7 @@
             }
           ],
           "trilha": "Cortes de frango · 4 produtos",
-          "subtituloAberto": "Produtos da família Cortes de frango, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Cortes de frango, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-cortes-dianteiros",
@@ -776,7 +799,7 @@
           "quadrante": "vaca-leiteira",
           "x": 5.4,
           "y": 27.2,
-          "tamanho": 9300000,
+          "tamanho": 9300000.0,
           "apagado": false,
           "rotular": true,
           "dica": [
@@ -787,7 +810,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 3,
+                "valor": 3.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -811,7 +834,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 9300000,
+                "valor": 9300000.0,
                 "unidade": "brl"
               }
             },
@@ -829,8 +852,8 @@
               "nome": "Acém",
               "quadrante": "vaca-leiteira",
               "x": 6.2,
-              "y": 27,
-              "tamanho": 3900000,
+              "y": 27.0,
+              "tamanho": 3900000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -853,7 +876,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 27,
+                    "valor": 27.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -861,7 +884,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 3900000,
+                    "valor": 3900000.0,
                     "unidade": "brl"
                   }
                 },
@@ -882,8 +905,8 @@
               "nome": "Paleta",
               "quadrante": "vaca-leiteira",
               "x": 5.4,
-              "y": 26,
-              "tamanho": 3100000,
+              "y": 26.0,
+              "tamanho": 3100000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -906,7 +929,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 26,
+                    "valor": 26.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -914,7 +937,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 3100000,
+                    "valor": 3100000.0,
                     "unidade": "brl"
                   }
                 },
@@ -935,8 +958,8 @@
               "nome": "Músculo",
               "quadrante": "vaca-leiteira",
               "x": 4.4,
-              "y": 29,
-              "tamanho": 2300000,
+              "y": 29.0,
+              "tamanho": 2300000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -959,7 +982,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 29,
+                    "valor": 29.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -967,7 +990,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 2300000,
+                    "valor": 2300000.0,
                     "unidade": "brl"
                   }
                 },
@@ -985,7 +1008,7 @@
             }
           ],
           "trilha": "Cortes dianteiros · 3 produtos",
-          "subtituloAberto": "Produtos da família Cortes dianteiros, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Cortes dianteiros, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-frango-inteiro",
@@ -993,7 +1016,7 @@
           "quadrante": "vaca-leiteira",
           "x": 7.3,
           "y": 18.7,
-          "tamanho": 8600000,
+          "tamanho": 8600000.0,
           "apagado": false,
           "rotular": true,
           "dica": [
@@ -1004,7 +1027,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 2,
+                "valor": 2.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -1028,7 +1051,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 8600000,
+                "valor": 8600000.0,
                 "unidade": "brl"
               }
             },
@@ -1046,8 +1069,8 @@
               "nome": "Frango congelado",
               "quadrante": "vaca-leiteira",
               "x": 7.8,
-              "y": 18,
-              "tamanho": 5600000,
+              "y": 18.0,
+              "tamanho": 5600000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1070,7 +1093,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 18,
+                    "valor": 18.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1078,7 +1101,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 5600000,
+                    "valor": 5600000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1099,8 +1122,8 @@
               "nome": "Frango resfriado",
               "quadrante": "vaca-leiteira",
               "x": 6.5,
-              "y": 20,
-              "tamanho": 3000000,
+              "y": 20.0,
+              "tamanho": 3000000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1123,7 +1146,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 20,
+                    "valor": 20.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1131,7 +1154,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 3000000,
+                    "valor": 3000000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1149,7 +1172,7 @@
             }
           ],
           "trilha": "Frango inteiro · 2 produtos",
-          "subtituloAberto": "Produtos da família Frango inteiro, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Frango inteiro, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-embutidos",
@@ -1157,7 +1180,7 @@
           "quadrante": "estrela",
           "x": 5.05,
           "y": 35.3,
-          "tamanho": 7800000,
+          "tamanho": 7800000.0,
           "apagado": false,
           "rotular": true,
           "dica": [
@@ -1168,7 +1191,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 3,
+                "valor": 3.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -1192,7 +1215,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 7800000,
+                "valor": 7800000.0,
                 "unidade": "brl"
               }
             },
@@ -1210,8 +1233,8 @@
               "nome": "Linguiça toscana",
               "quadrante": "estrela",
               "x": 5.2,
-              "y": 37,
-              "tamanho": 3300000,
+              "y": 37.0,
+              "tamanho": 3300000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1234,7 +1257,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 37,
+                    "valor": 37.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1242,7 +1265,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 3300000,
+                    "valor": 3300000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1263,8 +1286,8 @@
               "nome": "Linguiça calabresa",
               "quadrante": "estrela",
               "x": 4.3,
-              "y": 39,
-              "tamanho": 2500000,
+              "y": 39.0,
+              "tamanho": 2500000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1287,7 +1310,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 39,
+                    "valor": 39.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1295,7 +1318,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 2500000,
+                    "valor": 2500000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1316,8 +1339,8 @@
               "nome": "Salsicha",
               "quadrante": "vaca-leiteira",
               "x": 5.9,
-              "y": 28,
-              "tamanho": 2000000,
+              "y": 28.0,
+              "tamanho": 2000000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1340,7 +1363,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 28,
+                    "valor": 28.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1348,7 +1371,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 2000000,
+                    "valor": 2000000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1366,7 +1389,7 @@
             }
           ],
           "trilha": "Embutidos · 3 produtos",
-          "subtituloAberto": "Produtos da família Embutidos, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Embutidos, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-cortes-suinos",
@@ -1374,7 +1397,7 @@
           "quadrante": "abacaxi",
           "x": 3.93,
           "y": 32.3,
-          "tamanho": 6900000,
+          "tamanho": 6900000.0,
           "apagado": false,
           "rotular": false,
           "dica": [
@@ -1385,7 +1408,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 3,
+                "valor": 3.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -1409,7 +1432,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 6900000,
+                "valor": 6900000.0,
                 "unidade": "brl"
               }
             },
@@ -1427,8 +1450,8 @@
               "nome": "Pernil",
               "quadrante": "vaca-leiteira",
               "x": 4.6,
-              "y": 30,
-              "tamanho": 2700000,
+              "y": 30.0,
+              "tamanho": 2700000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1451,7 +1474,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 30,
+                    "valor": 30.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1459,7 +1482,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 2700000,
+                    "valor": 2700000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1480,8 +1503,8 @@
               "nome": "Lombo",
               "quadrante": "interrogacao",
               "x": 3.9,
-              "y": 33,
-              "tamanho": 2400000,
+              "y": 33.0,
+              "tamanho": 2400000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1504,7 +1527,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 33,
+                    "valor": 33.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1512,7 +1535,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 2400000,
+                    "valor": 2400000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1533,8 +1556,8 @@
               "nome": "Costela suína",
               "quadrante": "interrogacao",
               "x": 3.2,
-              "y": 35,
-              "tamanho": 1800000,
+              "y": 35.0,
+              "tamanho": 1800000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1557,7 +1580,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 35,
+                    "valor": 35.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1565,7 +1588,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 1800000,
+                    "valor": 1800000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1583,7 +1606,7 @@
             }
           ],
           "trilha": "Cortes suínos · 3 produtos",
-          "subtituloAberto": "Produtos da família Cortes suínos, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Cortes suínos, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-frios-e-laticinios",
@@ -1591,7 +1614,7 @@
           "quadrante": "vaca-leiteira",
           "x": 4.41,
           "y": 31.6,
-          "tamanho": 6100000,
+          "tamanho": 6100000.0,
           "apagado": false,
           "rotular": false,
           "dica": [
@@ -1602,7 +1625,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 3,
+                "valor": 3.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -1626,7 +1649,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 6100000,
+                "valor": 6100000.0,
                 "unidade": "brl"
               }
             },
@@ -1644,8 +1667,8 @@
               "nome": "Mussarela",
               "quadrante": "vaca-leiteira",
               "x": 4.9,
-              "y": 30,
-              "tamanho": 2800000,
+              "y": 30.0,
+              "tamanho": 2800000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1668,7 +1691,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 30,
+                    "valor": 30.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1676,7 +1699,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 2800000,
+                    "valor": 2800000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1697,8 +1720,8 @@
               "nome": "Presunto",
               "quadrante": "interrogacao",
               "x": 3.7,
-              "y": 34,
-              "tamanho": 1700000,
+              "y": 34.0,
+              "tamanho": 1700000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1721,7 +1744,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 34,
+                    "valor": 34.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1729,7 +1752,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 1700000,
+                    "valor": 1700000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1750,8 +1773,8 @@
               "nome": "Mortadela",
               "quadrante": "vaca-leiteira",
               "x": 4.5,
-              "y": 32,
-              "tamanho": 1600000,
+              "y": 32.0,
+              "tamanho": 1600000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1774,7 +1797,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 32,
+                    "valor": 32.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1782,7 +1805,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 1600000,
+                    "valor": 1600000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1800,7 +1823,7 @@
             }
           ],
           "trilha": "Frios e laticínios · 3 produtos",
-          "subtituloAberto": "Produtos da família Frios e laticínios, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Frios e laticínios, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-moidas",
@@ -1808,7 +1831,7 @@
           "quadrante": "vaca-leiteira",
           "x": 6.95,
           "y": 27.8,
-          "tamanho": 4800000,
+          "tamanho": 4800000.0,
           "apagado": false,
           "rotular": false,
           "dica": [
@@ -1819,7 +1842,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 2,
+                "valor": 2.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -1843,7 +1866,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 4800000,
+                "valor": 4800000.0,
                 "unidade": "brl"
               }
             },
@@ -1861,8 +1884,8 @@
               "nome": "Patinho moído",
               "quadrante": "vaca-leiteira",
               "x": 7.1,
-              "y": 31,
-              "tamanho": 2600000,
+              "y": 31.0,
+              "tamanho": 2600000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1885,7 +1908,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 31,
+                    "valor": 31.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1893,7 +1916,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 2600000,
+                    "valor": 2600000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1914,8 +1937,8 @@
               "nome": "Carne moída de 2ª",
               "quadrante": "vaca-leiteira",
               "x": 6.8,
-              "y": 24,
-              "tamanho": 2200000,
+              "y": 24.0,
+              "tamanho": 2200000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -1938,7 +1961,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 24,
+                    "valor": 24.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -1946,7 +1969,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 2200000,
+                    "valor": 2200000.0,
                     "unidade": "brl"
                   }
                 },
@@ -1964,7 +1987,7 @@
             }
           ],
           "trilha": "Moídas · 2 produtos",
-          "subtituloAberto": "Produtos da família Moídas, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Moídas, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-congelados",
@@ -1972,7 +1995,7 @@
           "quadrante": "interrogacao",
           "x": 2.91,
           "y": 33.3,
-          "tamanho": 3100000,
+          "tamanho": 3100000.0,
           "apagado": false,
           "rotular": false,
           "dica": [
@@ -1983,7 +2006,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 2,
+                "valor": 2.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -2007,7 +2030,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 3100000,
+                "valor": 3100000.0,
                 "unidade": "brl"
               }
             },
@@ -2024,9 +2047,9 @@
               "id": "1032",
               "nome": "Batata palito",
               "quadrante": "interrogacao",
-              "x": 3,
-              "y": 36,
-              "tamanho": 1900000,
+              "x": 3.0,
+              "y": 36.0,
+              "tamanho": 1900000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2049,7 +2072,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 36,
+                    "valor": 36.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2057,7 +2080,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 1900000,
+                    "valor": 1900000.0,
                     "unidade": "brl"
                   }
                 },
@@ -2078,8 +2101,8 @@
               "nome": "Hambúrguer",
               "quadrante": "abacaxi",
               "x": 2.8,
-              "y": 29,
-              "tamanho": 1200000,
+              "y": 29.0,
+              "tamanho": 1200000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2102,7 +2125,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 29,
+                    "valor": 29.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2110,7 +2133,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 1200000,
+                    "valor": 1200000.0,
                     "unidade": "brl"
                   }
                 },
@@ -2128,7 +2151,7 @@
             }
           ],
           "trilha": "Congelados · 2 produtos",
-          "subtituloAberto": "Produtos da família Congelados, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Congelados, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-bacon-e-defumados",
@@ -2136,7 +2159,7 @@
           "quadrante": "interrogacao",
           "x": 2.42,
           "y": 43.3,
-          "tamanho": 2600000,
+          "tamanho": 2600000.0,
           "apagado": false,
           "rotular": false,
           "dica": [
@@ -2147,7 +2170,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 2,
+                "valor": 2.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -2171,7 +2194,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 2600000,
+                "valor": 2600000.0,
                 "unidade": "brl"
               }
             },
@@ -2189,8 +2212,8 @@
               "nome": "Bacon manta",
               "quadrante": "interrogacao",
               "x": 2.6,
-              "y": 42,
-              "tamanho": 1500000,
+              "y": 42.0,
+              "tamanho": 1500000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2213,7 +2236,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 42,
+                    "valor": 42.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2221,7 +2244,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 1500000,
+                    "valor": 1500000.0,
                     "unidade": "brl"
                   }
                 },
@@ -2242,8 +2265,8 @@
               "nome": "Bacon fatiado",
               "quadrante": "interrogacao",
               "x": 2.2,
-              "y": 45,
-              "tamanho": 1100000,
+              "y": 45.0,
+              "tamanho": 1100000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2266,7 +2289,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 45,
+                    "valor": 45.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2274,7 +2297,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 1100000,
+                    "valor": 1100000.0,
                     "unidade": "brl"
                   }
                 },
@@ -2292,7 +2315,7 @@
             }
           ],
           "trilha": "Bacon e defumados · 2 produtos",
-          "subtituloAberto": "Produtos da família Bacon e defumados, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Bacon e defumados, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-empanados",
@@ -2300,7 +2323,7 @@
           "quadrante": "interrogacao",
           "x": 2.22,
           "y": 39.2,
-          "tamanho": 2200000,
+          "tamanho": 2200000.0,
           "apagado": false,
           "rotular": false,
           "dica": [
@@ -2311,7 +2334,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 2,
+                "valor": 2.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -2335,7 +2358,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 2200000,
+                "valor": 2200000.0,
                 "unidade": "brl"
               }
             },
@@ -2353,8 +2376,8 @@
               "nome": "Nuggets",
               "quadrante": "interrogacao",
               "x": 2.4,
-              "y": 40,
-              "tamanho": 1300000,
+              "y": 40.0,
+              "tamanho": 1300000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2377,7 +2400,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 40,
+                    "valor": 40.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2385,7 +2408,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 1300000,
+                    "valor": 1300000.0,
                     "unidade": "brl"
                   }
                 },
@@ -2405,9 +2428,9 @@
               "id": "1028",
               "nome": "Empanado de frango",
               "quadrante": "interrogacao",
-              "x": 2,
-              "y": 38,
-              "tamanho": 900000,
+              "x": 2.0,
+              "y": 38.0,
+              "tamanho": 900000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2430,7 +2453,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 38,
+                    "valor": 38.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2438,14 +2461,14 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 900000,
+                    "valor": 900000.0,
                     "unidade": "brl"
                   }
                 },
                 {
                   "rotulo": "Estoque hoje",
                   "valor": {
-                    "valor": 23250,
+                    "valor": 23250.0,
                     "unidade": "brl"
                   }
                 }
@@ -2456,7 +2479,7 @@
             }
           ],
           "trilha": "Empanados · 2 produtos",
-          "subtituloAberto": "Produtos da família Empanados, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Empanados, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-pescados",
@@ -2464,7 +2487,7 @@
           "quadrante": "interrogacao",
           "x": 1.75,
           "y": 32.8,
-          "tamanho": 1800000,
+          "tamanho": 1800000.0,
           "apagado": false,
           "rotular": false,
           "dica": [
@@ -2475,7 +2498,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 2,
+                "valor": 2.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -2499,7 +2522,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 1800000,
+                "valor": 1800000.0,
                 "unidade": "brl"
               }
             },
@@ -2517,8 +2540,8 @@
               "nome": "Filé de tilápia",
               "quadrante": "interrogacao",
               "x": 1.9,
-              "y": 35,
-              "tamanho": 1000000,
+              "y": 35.0,
+              "tamanho": 1000000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2541,7 +2564,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 35,
+                    "valor": 35.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2549,7 +2572,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 1000000,
+                    "valor": 1000000.0,
                     "unidade": "brl"
                   }
                 },
@@ -2570,8 +2593,8 @@
               "nome": "Merluza",
               "quadrante": "abacaxi",
               "x": 1.6,
-              "y": 30,
-              "tamanho": 800000,
+              "y": 30.0,
+              "tamanho": 800000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2594,7 +2617,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 30,
+                    "valor": 30.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2602,7 +2625,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 800000,
+                    "valor": 800000.0,
                     "unidade": "brl"
                   }
                 },
@@ -2620,7 +2643,7 @@
             }
           ],
           "trilha": "Pescados · 2 produtos",
-          "subtituloAberto": "Produtos da família Pescados, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Pescados, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-temperos-e-carvao",
@@ -2628,7 +2651,7 @@
           "quadrante": "interrogacao",
           "x": 3.67,
           "y": 42.3,
-          "tamanho": 1700000,
+          "tamanho": 1700000.0,
           "apagado": false,
           "rotular": false,
           "dica": [
@@ -2639,7 +2662,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 2,
+                "valor": 2.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -2663,7 +2686,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 1700000,
+                "valor": 1700000.0,
                 "unidade": "brl"
               }
             },
@@ -2680,9 +2703,9 @@
               "id": "1036",
               "nome": "Carvão",
               "quadrante": "interrogacao",
-              "x": 4,
-              "y": 41,
-              "tamanho": 950000,
+              "x": 4.0,
+              "y": 41.0,
+              "tamanho": 950000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2705,7 +2728,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 41,
+                    "valor": 41.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2713,7 +2736,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 950000,
+                    "valor": 950000.0,
                     "unidade": "brl"
                   }
                 },
@@ -2734,8 +2757,8 @@
               "nome": "Sal grosso",
               "quadrante": "interrogacao",
               "x": 3.3,
-              "y": 44,
-              "tamanho": 750000,
+              "y": 44.0,
+              "tamanho": 750000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2758,7 +2781,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 44,
+                    "valor": 44.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2766,7 +2789,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 750000,
+                    "valor": 750000.0,
                     "unidade": "brl"
                   }
                 },
@@ -2784,7 +2807,7 @@
             }
           ],
           "trilha": "Temperos e carvão · 2 produtos",
-          "subtituloAberto": "Produtos da família Temperos e carvão, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Temperos e carvão, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-miudos",
@@ -2792,7 +2815,7 @@
           "quadrante": "abacaxi",
           "x": 1.96,
           "y": 23.3,
-          "tamanho": 1600000,
+          "tamanho": 1600000.0,
           "apagado": false,
           "rotular": false,
           "dica": [
@@ -2803,7 +2826,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 2,
+                "valor": 2.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -2827,7 +2850,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 1600000,
+                "valor": 1600000.0,
                 "unidade": "brl"
               }
             },
@@ -2845,8 +2868,8 @@
               "nome": "Fígado bovino",
               "quadrante": "abacaxi",
               "x": 2.1,
-              "y": 22,
-              "tamanho": 900000,
+              "y": 22.0,
+              "tamanho": 900000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2869,7 +2892,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 22,
+                    "valor": 22.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2877,7 +2900,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 900000,
+                    "valor": 900000.0,
                     "unidade": "brl"
                   }
                 },
@@ -2898,8 +2921,8 @@
               "nome": "Bucho",
               "quadrante": "abacaxi",
               "x": 1.8,
-              "y": 25,
-              "tamanho": 700000,
+              "y": 25.0,
+              "tamanho": 700000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -2922,7 +2945,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 25,
+                    "valor": 25.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -2930,7 +2953,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 700000,
+                    "valor": 700000.0,
                     "unidade": "brl"
                   }
                 },
@@ -2948,15 +2971,15 @@
             }
           ],
           "trilha": "Miúdos · 2 produtos",
-          "subtituloAberto": "Produtos da família Miúdos, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Miúdos, 12 meses. Cortes nas mesmas medianas."
         },
         {
           "id": "familia-bebidas",
           "nome": "Bebidas",
           "quadrante": "vaca-leiteira",
-          "x": 6,
-          "y": 22,
-          "tamanho": 1000000,
+          "x": 6.0,
+          "y": 22.0,
+          "tamanho": 1000000.0,
           "apagado": false,
           "rotular": false,
           "dica": [
@@ -2967,7 +2990,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 1,
+                "valor": 1.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -2983,7 +3006,7 @@
             {
               "rotulo": "Margem",
               "valor": {
-                "valor": 22,
+                "valor": 22.0,
                 "unidade": "pct",
                 "casas": 1
               }
@@ -2991,7 +3014,7 @@
             {
               "rotulo": "Faturamento 12m",
               "valor": {
-                "valor": 1000000,
+                "valor": 1000000.0,
                 "unidade": "brl"
               }
             },
@@ -3008,9 +3031,9 @@
               "id": "1038",
               "nome": "Refrigerante 2 l",
               "quadrante": "vaca-leiteira",
-              "x": 6,
-              "y": 22,
-              "tamanho": 1000000,
+              "x": 6.0,
+              "y": 22.0,
+              "tamanho": 1000000.0,
               "apagado": false,
               "rotular": true,
               "dica": [
@@ -3033,7 +3056,7 @@
                 {
                   "rotulo": "Margem",
                   "valor": {
-                    "valor": 22,
+                    "valor": 22.0,
                     "unidade": "pct",
                     "casas": 1
                   }
@@ -3041,7 +3064,7 @@
                 {
                   "rotulo": "Faturamento 12m",
                   "valor": {
-                    "valor": 1000000,
+                    "valor": 1000000.0,
                     "unidade": "brl"
                   }
                 },
@@ -3059,7 +3082,7 @@
             }
           ],
           "trilha": "Bebidas · 1 produto",
-          "subtituloAberto": "Produtos da família Bebidas, 12 meses. Os cortes continuam nas medianas do recorte."
+          "subtituloAberto": "Produtos da família Bebidas, 12 meses. Cortes nas mesmas medianas."
         }
       ],
       "trilha": "15 famílias · 38 principais produtos · clique numa bolha para abrir",
@@ -3070,7 +3093,9 @@
       "largura": 4,
       "titulo": "O que fazer em cada quadrante",
       "subtitulo": "Principais produtos, 12 meses. Clique para filtrar a matriz.",
-      "explicacao": "Quantos dos principais produtos caem em cada quadrante, quanto faturaram em 12 meses e quanto têm em estoque hoje, a custo. Respeita o filtro de seção. O estoque fica vermelho quando os Abacaxis passam de 20% do estoque ou quando alguma Estrela está abaixo do mínimo (menos da metade dos dias ideais de cobertura).",
+      "status": "critico",
+      "explicacao": "É a lista de tarefas da matriz: cada quadrante com o que fazer com ele. Conta os principais produtos, quanto faturaram em 12 meses e quanto têm em estoque hoje, a custo. O estoque fica em vermelho quando os Abacaxis passam de 20% do estoque ou quando alguma Estrela está abaixo do mínimo (pode faltar o que mais vende). Clique num quadrante para ver só os produtos dele na matriz.",
+      "cabecalho": "vgx",
       "tipo": "acoes-bcg",
       "itens": [
         {
@@ -3082,7 +3107,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 5,
+                "valor": 5.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -3090,7 +3115,7 @@
             {
               "rotulo": "Faturado 12m",
               "valor": {
-                "valor": 22400000,
+                "valor": 22400000.0,
                 "unidade": "brl"
               }
             },
@@ -3114,7 +3139,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 14,
+                "valor": 14.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -3122,7 +3147,7 @@
             {
               "rotulo": "Faturado 12m",
               "valor": {
-                "valor": 39300000,
+                "valor": 39300000.0,
                 "unidade": "brl"
               }
             },
@@ -3145,7 +3170,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 14,
+                "valor": 14.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -3153,7 +3178,7 @@
             {
               "rotulo": "Faturado 12m",
               "valor": {
-                "valor": 23800000,
+                "valor": 23800000.0,
                 "unidade": "brl"
               }
             },
@@ -3176,7 +3201,7 @@
             {
               "rotulo": "Produtos",
               "valor": {
-                "valor": 5,
+                "valor": 5.0,
                 "unidade": "qtd",
                 "casas": 0
               }
@@ -3184,7 +3209,7 @@
             {
               "rotulo": "Faturado 12m",
               "valor": {
-                "valor": 5000000,
+                "valor": 5000000.0,
                 "unidade": "brl"
               }
             },
@@ -3204,26 +3229,23 @@
       "id": "real-ideal",
       "largura": 7,
       "titulo": "Estoque real contra ideal",
-      "subtitulo": "Por seção, do maior desvio para o menor. Clique para abrir as famílias e os produtos.",
-      "explicacao": "A barra é o estoque de hoje, a custo. O traço preto é o ideal: a venda média por dia (custo vendido em 12 meses ÷ 365) vezes os dias de estoque ideais da empresa. Azul até o ideal; laranja até 1,5 vez o ideal; vermelho acima disso ou abaixo do mínimo (metade do ideal). Quando tudo na linha é vendido a peso, os quilos em estoque vêm embaixo do valor.",
+      "subtitulo": "Por seção, do maior desvio para o menor. Clique para abrir.",
       "legenda": [
         {
-          "nome": "Até o ideal",
+          "nome": "Na faixa ideal",
           "marca": "quadrado-saudavel"
         },
         {
-          "nome": "Até 1,5× o ideal",
+          "nome": "Excesso ou falta",
           "marca": "quadrado-atencao"
-        },
-        {
-          "nome": "Mais de 1,5× ou abaixo do mínimo",
-          "marca": "quadrado-critico"
         },
         {
           "nome": "Ideal",
           "marca": "traco"
         }
       ],
+      "explicacao": "Pense numa despensa: o traço preto é quanto deveria ter para os dias ideais de venda, e a barra é quanto há hoje, a custo. Laranja é risco de faltar ou dinheiro parado: preocupe-se com as linhas laranja do topo, as de maior desvio, e clique para ver as famílias e os produtos. Seção e família: azul de 10% abaixo a 15% acima do ideal; laranja fora disso. Produto: azul entre o mínimo (metade do ideal) e 1,5 vez o ideal; laranja zerado, abaixo do mínimo ou acima de 1,5 vez. Regra provisória: ajustável por empresa.",
+      "cabecalho": "vgx",
       "tipo": "real-ideal",
       "escala": {
         "unidade": "brl"
@@ -3233,837 +3255,739 @@
           "id": "mercearia",
           "nome": "Mercearia",
           "sub": "ideal de 12 dias",
-          "real": 297282.57999999996,
-          "ideal": 180003,
-          "outros": null,
+          "real": 567745.24,
+          "ideal": 413418.08,
+          "diferenca": "+R$ 154 mil · 1,4×",
+          "status": "atencao",
           "itens": [
             {
-              "id": "familia-1032",
-              "nome": "Congelados",
-              "sub": "2 produtos",
-              "real": 59134.92,
-              "ideal": 29770,
-              "outros": null,
-              "itens": [
-                {
-                  "id": "1032",
-                  "nome": "Batata palito",
-                  "sub": "cobertura 21,5 dias · ideal 12",
-                  "real": 33777.78,
-                  "ideal": 18818,
-                  "diferenca": "+R$ 15 mil · 1,8×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null
-                },
-                {
-                  "id": "1033",
-                  "nome": "Hambúrguer",
-                  "sub": "cobertura 27,8 dias · ideal 12",
-                  "real": 25357.14,
-                  "ideal": 10952,
-                  "diferenca": "+R$ 14 mil · 2,3×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null
-                }
-              ],
-              "subtituloAberto": "Produtos da família Congelados, do maior desvio para o menor.",
-              "diferenca": "+R$ 29 mil · 2,0×",
-              "status": "critico"
-            },
-            {
-              "id": "familia-1034",
+              "id": "familia-pescados",
               "nome": "Pescados",
               "sub": "2 produtos",
               "real": 57675.44,
-              "ideal": 28450,
-              "outros": null,
+              "ideal": 39780.82,
+              "diferenca": "+R$ 18 mil · 1,4×",
+              "status": "atencao",
               "itens": [
                 {
                   "id": "1035",
                   "nome": "Merluza",
-                  "sub": "cobertura 27,8 dias · ideal 12",
+                  "sub": "cobertura 19,0 dias · ideal 12",
                   "real": 29166.67,
-                  "ideal": 12585,
-                  "diferenca": "+R$ 17 mil · 2,3×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null
+                  "ideal": 18410.96,
+                  "diferenca": "+R$ 11 mil · 1,6×",
+                  "status": "atencao",
+                  "itens": null
                 },
                 {
                   "id": "1034",
                   "nome": "Filé de tilápia",
-                  "sub": "cobertura 21,6 dias · ideal 12",
+                  "sub": "cobertura 16,0 dias · ideal 12",
                   "real": 28508.77,
-                  "ideal": 15865,
-                  "diferenca": "+R$ 13 mil · 1,8×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null
+                  "ideal": 21369.86,
+                  "diferenca": "+R$ 7 mil · 1,3×",
+                  "status": "saudavel",
+                  "itens": null
                 }
               ],
-              "subtituloAberto": "Produtos da família Pescados, do maior desvio para o menor.",
-              "diferenca": "+R$ 29 mil · 2,0×",
-              "status": "critico"
+              "subtituloAberto": "Produtos da família Pescados, do maior desvio para o menor."
             },
             {
-              "id": "familia-1029",
-              "nome": "Frios e laticínios",
-              "sub": "3 produtos",
-              "real": 78751.75,
-              "ideal": 60690,
-              "outros": null,
+              "id": "familia-congelados",
+              "nome": "Congelados",
+              "sub": "2 produtos",
+              "real": 59134.92,
+              "ideal": 67989.04,
+              "diferenca": "−R$ 9 mil · 0,9×",
+              "status": "atencao",
               "itens": [
                 {
-                  "id": "1030",
-                  "nome": "Presunto",
-                  "sub": "cobertura 21,5 dias · ideal 12",
-                  "real": 25270.27,
-                  "ideal": 14094,
-                  "diferenca": "+R$ 11 mil · 1,8×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null
+                  "id": "1033",
+                  "nome": "Hambúrguer",
+                  "sub": "cobertura 10,9 dias · ideal 12",
+                  "real": 25357.14,
+                  "ideal": 28010.96,
+                  "diferenca": "−R$ 3 mil · 0,9×",
+                  "status": "saudavel",
+                  "itens": null
                 },
                 {
-                  "id": "1029",
-                  "nome": "Mussarela",
-                  "sub": "cobertura 13,7 dias · ideal 12",
-                  "real": 33333.33,
-                  "ideal": 29173,
-                  "diferenca": "+R$ 4 mil · 1,1×",
-                  "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null
-                },
-                {
-                  "id": "1031",
-                  "nome": "Mortadela",
-                  "sub": "cobertura 13,9 dias · ideal 12",
-                  "real": 20148.15,
-                  "ideal": 17423,
-                  "diferenca": "+R$ 3 mil · 1,2×",
-                  "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null
+                  "id": "1032",
+                  "nome": "Batata palito",
+                  "sub": "cobertura 10,1 dias · ideal 12",
+                  "real": 33777.78,
+                  "ideal": 39978.08,
+                  "diferenca": "−R$ 6 mil · 0,8×",
+                  "status": "saudavel",
+                  "itens": null
                 }
               ],
-              "subtituloAberto": "Produtos da família Frios e laticínios, do maior desvio para o menor.",
-              "diferenca": "+R$ 18 mil · 1,3×",
-              "status": "atencao"
+              "subtituloAberto": "Produtos da família Congelados, do maior desvio para o menor."
             },
             {
-              "id": "familia-1036",
+              "id": "familia-temperos-e-carvao",
               "nome": "Temperos e carvão",
               "sub": "2 produtos",
               "real": 22283.14,
-              "ideal": 12383,
-              "outros": null,
+              "ideal": 32235.62,
+              "diferenca": "−R$ 10 mil · 0,7×",
+              "status": "atencao",
               "itens": [
-                {
-                  "id": "1036",
-                  "nome": "Carvão",
-                  "sub": "cobertura 21,6 dias · ideal 12",
-                  "real": 11677.08,
-                  "ideal": 6491,
-                  "diferenca": "+R$ 5 mil · 1,8×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null
-                },
                 {
                   "id": "1037",
                   "nome": "Sal grosso",
-                  "sub": "cobertura 21,6 dias · ideal 12",
+                  "sub": "cobertura 9,2 dias · ideal 12",
                   "real": 10606.06,
-                  "ideal": 5892,
-                  "diferenca": "+R$ 5 mil · 1,8×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null
+                  "ideal": 13808.22,
+                  "diferenca": "−R$ 3 mil · 0,8×",
+                  "status": "saudavel",
+                  "itens": null
+                },
+                {
+                  "id": "1036",
+                  "nome": "Carvão",
+                  "sub": "cobertura 7,6 dias · ideal 12",
+                  "real": 11677.08,
+                  "ideal": 18427.4,
+                  "diferenca": "−R$ 7 mil · 0,6×",
+                  "status": "saudavel",
+                  "itens": null
                 }
               ],
-              "subtituloAberto": "Produtos da família Temperos e carvão, do maior desvio para o menor.",
-              "diferenca": "+R$ 10 mil · 1,8×",
-              "status": "critico"
+              "subtituloAberto": "Produtos da família Temperos e carvão, do maior desvio para o menor."
             },
             {
-              "id": "familia-1038",
+              "id": "familia-bebidas",
               "nome": "Bebidas",
               "sub": "1 produto",
               "real": 10833.33,
-              "ideal": 9334,
-              "outros": null,
+              "ideal": 25643.84,
+              "diferenca": "abaixo do mínimo",
+              "status": "atencao",
               "itens": [
                 {
                   "id": "1038",
                   "nome": "Refrigerante 2 l",
-                  "sub": "cobertura 13,9 dias · ideal 12",
+                  "sub": "cobertura 5,1 dias · ideal 12",
                   "real": 10833.33,
-                  "ideal": 9334,
-                  "diferenca": "+R$ 1 mil · 1,2×",
+                  "ideal": 25643.84,
+                  "diferenca": "abaixo do mínimo",
                   "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null
+                  "itens": null
                 }
               ],
-              "subtituloAberto": "Produtos da família Bebidas, do maior desvio para o menor.",
-              "diferenca": "+R$ 1 mil · 1,2×",
-              "status": "atencao"
+              "subtituloAberto": "Produtos da família Bebidas, do maior desvio para o menor."
             },
             {
-              "id": "outros-mercearia",
+              "id": "familia-frios-e-laticinios",
+              "nome": "Frios e laticínios",
+              "sub": "3 produtos",
+              "real": 78751.75,
+              "ideal": 137095.89,
+              "diferenca": "−R$ 58 mil · 0,6×",
+              "status": "atencao",
+              "itens": [
+                {
+                  "id": "1030",
+                  "nome": "Presunto",
+                  "sub": "cobertura 8,2 dias · ideal 12",
+                  "real": 25270.27,
+                  "ideal": 36887.67,
+                  "diferenca": "−R$ 12 mil · 0,7×",
+                  "status": "saudavel",
+                  "itens": null
+                },
+                {
+                  "id": "1031",
+                  "nome": "Mortadela",
+                  "sub": "cobertura 6,8 dias · ideal 12",
+                  "real": 20148.15,
+                  "ideal": 35769.86,
+                  "diferenca": "−R$ 16 mil · 0,6×",
+                  "status": "saudavel",
+                  "itens": null
+                },
+                {
+                  "id": "1029",
+                  "nome": "Mussarela",
+                  "sub": "cobertura 6,2 dias · ideal 12",
+                  "real": 33333.33,
+                  "ideal": 64438.36,
+                  "diferenca": "−R$ 31 mil · 0,5×",
+                  "status": "saudavel",
+                  "itens": null
+                }
+              ],
+              "subtituloAberto": "Produtos da família Frios e laticínios, do maior desvio para o menor."
+            },
+            {
+              "id": "mercearia-outros",
               "nome": "Outros produtos da seção",
               "sub": "fora dos principais",
-              "real": 68604,
-              "ideal": 39376,
+              "real": 339066.66,
+              "ideal": 110672.88,
+              "diferenca": "+R$ 228 mil · 3,1×",
+              "status": "atencao",
               "outros": true,
-              "itens": null,
-              "subtituloAberto": null,
-              "diferenca": "+R$ 29 mil · 1,7×",
-              "status": "critico"
+              "itens": null
             }
           ],
-          "subtituloAberto": "Famílias da seção Mercearia, do maior desvio para o menor. Clique para abrir os produtos.",
-          "diferenca": "+R$ 117 mil · 1,7×",
-          "status": "critico"
-        },
-        {
-          "id": "aves",
-          "nome": "Aves",
-          "sub": "ideal de 12 dias",
-          "real": 340070.15,
-          "ideal": 248588,
-          "outros": null,
-          "itens": [
-            {
-              "id": "familia-1023",
-              "nome": "Cortes de frango",
-              "sub": "4 produtos",
-              "real": 131429.76,
-              "ideal": 95617,
-              "outros": null,
-              "itens": [
-                {
-                  "id": "1026",
-                  "nome": "Asa de frango",
-                  "sub": "cobertura 27,4 dias · ideal 12",
-                  "real": 23676.47,
-                  "ideal": 10377,
-                  "diferenca": "+R$ 13 mil · 2,3×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.890 kg"
-                },
-                {
-                  "id": "1025",
-                  "nome": "Filé de peito",
-                  "sub": "cobertura 21,2 dias · ideal 12",
-                  "real": 29959.35,
-                  "ideal": 16955,
-                  "diferenca": "+R$ 13 mil · 1,8×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "2.400 kg"
-                },
-                {
-                  "id": "1023",
-                  "nome": "Peito de frango",
-                  "sub": "cobertura 13,7 dias · ideal 12",
-                  "real": 44400,
-                  "ideal": 38982,
-                  "diferenca": "+R$ 5 mil · 1,1×",
-                  "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "3.550 kg"
-                },
-                {
-                  "id": "1024",
-                  "nome": "Coxa e sobrecoxa",
-                  "sub": "cobertura 13,7 dias · ideal 12",
-                  "real": 33393.94,
-                  "ideal": 29303,
-                  "diferenca": "+R$ 4 mil · 1,1×",
-                  "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "2.670 kg"
-                }
-              ],
-              "subtituloAberto": "Produtos da família Cortes de frango, do maior desvio para o menor.",
-              "diferenca": "+R$ 36 mil · 1,4×",
-              "status": "atencao",
-              "quantidade": "10.510 kg"
-            },
-            {
-              "id": "familia-1027",
-              "nome": "Empanados",
-              "sub": "2 produtos",
-              "real": 50333.33,
-              "ideal": 28446,
-              "outros": null,
-              "itens": [
-                {
-                  "id": "1027",
-                  "nome": "Nuggets",
-                  "sub": "cobertura 21,2 dias · ideal 12",
-                  "real": 27083.33,
-                  "ideal": 15310,
-                  "diferenca": "+R$ 12 mil · 1,8×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "2.170 kg"
-                },
-                {
-                  "id": "1028",
-                  "nome": "Empanado de frango",
-                  "sub": "cobertura 21,2 dias · ideal 12",
-                  "real": 23250,
-                  "ideal": 13136,
-                  "diferenca": "+R$ 10 mil · 1,8×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.860 kg"
-                }
-              ],
-              "subtituloAberto": "Produtos da família Empanados, do maior desvio para o menor.",
-              "diferenca": "+R$ 22 mil · 1,8×",
-              "status": "critico",
-              "quantidade": "4.030 kg"
-            },
-            {
-              "id": "familia-1021",
-              "nome": "Frango inteiro",
-              "sub": "2 produtos",
-              "real": 79829.06,
-              "ideal": 70146,
-              "outros": null,
-              "itens": [
-                {
-                  "id": "1021",
-                  "nome": "Frango congelado",
-                  "sub": "cobertura 13,7 dias · ideal 12",
-                  "real": 49059.83,
-                  "ideal": 43118,
-                  "diferenca": "+R$ 6 mil · 1,1×",
-                  "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "3.920 kg"
-                },
-                {
-                  "id": "1022",
-                  "nome": "Frango resfriado",
-                  "sub": "cobertura 13,7 dias · ideal 12",
-                  "real": 30769.23,
-                  "ideal": 27028,
-                  "diferenca": "+R$ 4 mil · 1,1×",
-                  "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "2.460 kg"
-                }
-              ],
-              "subtituloAberto": "Produtos da família Frango inteiro, do maior desvio para o menor.",
-              "diferenca": "+R$ 10 mil · 1,1×",
-              "status": "atencao",
-              "quantidade": "6.390 kg"
-            },
-            {
-              "id": "outros-aves",
-              "nome": "Outros produtos da seção",
-              "sub": "fora dos principais",
-              "real": 78478,
-              "ideal": 54379,
-              "outros": true,
-              "itens": null,
-              "subtituloAberto": null,
-              "diferenca": "+R$ 24 mil · 1,4×",
-              "status": "atencao",
-              "quantidade": "6.280 kg"
-            }
-          ],
-          "subtituloAberto": "Famílias da seção Aves, do maior desvio para o menor. Clique para abrir os produtos.",
-          "diferenca": "+R$ 91 mil · 1,4×",
-          "status": "atencao",
-          "quantidade": "27.210 kg"
+          "subtituloAberto": "Famílias da seção Mercearia, do maior desvio para o menor. Clique para abrir os produtos."
         },
         {
           "id": "suinos",
           "nome": "Suínos",
           "sub": "ideal de 12 dias",
-          "real": 303002.69,
-          "ideal": 320485,
-          "outros": null,
+          "real": 364612.02,
+          "ideal": 456371.51,
+          "quantidade": "20.256 kg",
+          "diferenca": "−R$ 92 mil · 0,8×",
+          "status": "atencao",
           "itens": [
             {
-              "id": "familia-1013",
+              "id": "familia-bacon-e-defumados",
+              "nome": "Bacon e defumados",
+              "sub": "2 produtos",
+              "real": 50801.29,
+              "ideal": 48493.15,
+              "quantidade": "2.822 kg",
+              "diferenca": "+R$ 2 mil · 1,0×",
+              "status": "saudavel",
+              "itens": [
+                {
+                  "id": "1020",
+                  "nome": "Bacon fatiado",
+                  "sub": "cobertura 13,8 dias · ideal 12",
+                  "real": 22916.67,
+                  "ideal": 19890.41,
+                  "quantidade": "1.273 kg",
+                  "diferenca": "+R$ 3 mil · 1,2×",
+                  "status": "saudavel",
+                  "itens": null
+                },
+                {
+                  "id": "1019",
+                  "nome": "Bacon manta",
+                  "sub": "cobertura 11,7 dias · ideal 12",
+                  "real": 27884.62,
+                  "ideal": 28602.74,
+                  "quantidade": "1.549 kg",
+                  "diferenca": "−R$ 718 · 1,0×",
+                  "status": "saudavel",
+                  "itens": null
+                }
+              ],
+              "subtituloAberto": "Produtos da família Bacon e defumados, do maior desvio para o menor."
+            },
+            {
+              "id": "familia-cortes-suinos",
               "nome": "Cortes suínos",
               "sub": "3 produtos",
               "real": 99066.85,
-              "ideal": 67914,
-              "outros": null,
+              "ideal": 153468.49,
+              "quantidade": "5.504 kg",
+              "diferenca": "−R$ 54 mil · 0,6×",
+              "status": "atencao",
               "itens": [
-                {
-                  "id": "1014",
-                  "nome": "Lombo",
-                  "sub": "cobertura 20,8 dias · ideal 12",
-                  "real": 34358.97,
-                  "ideal": 19803,
-                  "diferenca": "+R$ 15 mil · 1,7×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "2.020 kg"
-                },
                 {
                   "id": "1015",
                   "nome": "Costela suína",
-                  "sub": "cobertura 20,8 dias · ideal 12",
+                  "sub": "cobertura 9,5 dias · ideal 12",
                   "real": 30468.75,
-                  "ideal": 17551,
-                  "diferenca": "+R$ 13 mil · 1,7×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.790 kg"
+                  "ideal": 38465.75,
+                  "quantidade": "1.693 kg",
+                  "diferenca": "−R$ 8 mil · 0,8×",
+                  "status": "saudavel",
+                  "itens": null
+                },
+                {
+                  "id": "1014",
+                  "nome": "Lombo",
+                  "sub": "cobertura 7,8 dias · ideal 12",
+                  "real": 34358.97,
+                  "ideal": 52865.75,
+                  "quantidade": "1.909 kg",
+                  "diferenca": "−R$ 19 mil · 0,6×",
+                  "status": "saudavel",
+                  "itens": null
                 },
                 {
                   "id": "1013",
                   "nome": "Pernil",
-                  "sub": "cobertura 13,4 dias · ideal 12",
+                  "sub": "cobertura 6,6 dias · ideal 12",
                   "real": 34239.13,
-                  "ideal": 30560,
-                  "diferenca": "+R$ 4 mil · 1,1×",
-                  "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "2.010 kg"
+                  "ideal": 62136.99,
+                  "quantidade": "1.902 kg",
+                  "diferenca": "−R$ 28 mil · 0,6×",
+                  "status": "saudavel",
+                  "itens": null
                 }
               ],
-              "subtituloAberto": "Produtos da família Cortes suínos, do maior desvio para o menor.",
-              "diferenca": "+R$ 31 mil · 1,5×",
-              "status": "atencao",
-              "quantidade": "5.830 kg"
+              "subtituloAberto": "Produtos da família Cortes suínos, do maior desvio para o menor."
             },
             {
-              "id": "familia-1019",
-              "nome": "Bacon e defumados",
-              "sub": "2 produtos",
-              "real": 50801.28999999999,
-              "ideal": 29032,
-              "outros": null,
-              "itens": [
-                {
-                  "id": "1019",
-                  "nome": "Bacon manta",
-                  "sub": "cobertura 20,9 dias · ideal 12",
-                  "real": 27884.62,
-                  "ideal": 16026,
-                  "diferenca": "+R$ 12 mil · 1,7×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.640 kg"
-                },
-                {
-                  "id": "1020",
-                  "nome": "Bacon fatiado",
-                  "sub": "cobertura 21,1 dias · ideal 12",
-                  "real": 22916.67,
-                  "ideal": 13006,
-                  "diferenca": "+R$ 10 mil · 1,8×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.350 kg"
-                }
-              ],
-              "subtituloAberto": "Produtos da família Bacon e defumados, do maior desvio para o menor.",
-              "diferenca": "+R$ 22 mil · 1,7×",
-              "status": "critico",
-              "quantidade": "2.990 kg"
-            },
-            {
-              "id": "familia-1016",
+              "id": "familia-embutidos",
               "nome": "Embutidos",
               "sub": "3 produtos",
-              "real": 83210.54999999999,
-              "ideal": 153433,
-              "outros": null,
+              "real": 83210.55,
+              "ideal": 165830.14,
+              "quantidade": "4.623 kg",
+              "diferenca": "−R$ 83 mil · 0,5×",
+              "status": "atencao",
               "itens": [
-                {
-                  "id": "1018",
-                  "nome": "Salsicha",
-                  "sub": "cobertura 13,5 dias · ideal 12",
-                  "real": 20338.98,
-                  "ideal": 18105,
-                  "diferenca": "+R$ 2 mil · 1,1×",
-                  "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.200 kg"
-                },
                 {
                   "id": "1017",
                   "nome": "Linguiça calabresa",
-                  "sub": "cobertura 5,6 dias · ideal 12",
+                  "sub": "cobertura 7,1 dias · ideal 12",
                   "real": 29554.26,
-                  "ideal": 63636,
+                  "ideal": 50136.99,
+                  "quantidade": "1.642 kg",
+                  "diferenca": "−R$ 21 mil · 0,6×",
+                  "status": "saudavel",
+                  "itens": null
+                },
+                {
+                  "id": "1018",
+                  "nome": "Salsicha",
+                  "sub": "cobertura 5,2 dias · ideal 12",
+                  "real": 20338.98,
+                  "ideal": 47342.47,
+                  "quantidade": "1.130 kg",
                   "diferenca": "abaixo do mínimo",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.740 kg"
+                  "status": "atencao",
+                  "itens": null
                 },
                 {
                   "id": "1016",
                   "nome": "Linguiça toscana",
-                  "sub": "cobertura 5,6 dias · ideal 12",
+                  "sub": "cobertura 5,8 dias · ideal 12",
                   "real": 33317.31,
-                  "ideal": 71692,
+                  "ideal": 68350.68,
+                  "quantidade": "1.851 kg",
                   "diferenca": "abaixo do mínimo",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.960 kg"
+                  "status": "atencao",
+                  "itens": null
                 }
               ],
-              "subtituloAberto": "Produtos da família Embutidos, do maior desvio para o menor.",
-              "diferenca": "−R$ 70 mil · 0,5×",
-              "status": "saudavel",
-              "quantidade": "4.890 kg"
+              "subtituloAberto": "Produtos da família Embutidos, do maior desvio para o menor."
             },
             {
-              "id": "outros-suinos",
+              "id": "suinos-outros",
               "nome": "Outros produtos da seção",
               "sub": "fora dos principais",
-              "real": 69924,
-              "ideal": 70106,
+              "real": 131533.33,
+              "ideal": 88579.73,
+              "quantidade": "7.307 kg",
+              "diferenca": "+R$ 43 mil · 1,5×",
+              "status": "atencao",
               "outros": true,
-              "itens": null,
-              "subtituloAberto": null,
-              "diferenca": "−R$ 182 · 1,0×",
-              "status": "saudavel",
-              "quantidade": "4.110 kg"
+              "itens": null
             }
           ],
-          "subtituloAberto": "Famílias da seção Suínos, do maior desvio para o menor. Clique para abrir os produtos.",
-          "diferenca": "−R$ 17 mil · 0,9×",
-          "status": "saudavel",
-          "quantidade": "17.820 kg"
+          "subtituloAberto": "Famílias da seção Suínos, do maior desvio para o menor. Clique para abrir os produtos."
         },
         {
           "id": "bovinos",
           "nome": "Bovinos",
           "sub": "ideal de 12 dias",
-          "real": 518370.8900000001,
-          "ideal": 624776,
-          "outros": null,
+          "real": 825413.55,
+          "ideal": 1072316.71,
+          "quantidade": "25.794 kg",
+          "diferenca": "−R$ 247 mil · 0,8×",
+          "status": "atencao",
           "itens": [
             {
-              "id": "familia-1011",
+              "id": "familia-miudos",
               "nome": "Miúdos",
               "sub": "2 produtos",
               "real": 52162.7,
-              "ideal": 23298,
-              "outros": null,
+              "ideal": 40339.73,
+              "quantidade": "1.630 kg",
+              "diferenca": "+R$ 12 mil · 1,3×",
+              "status": "atencao",
               "itens": [
-                {
-                  "id": "1011",
-                  "nome": "Fígado bovino",
-                  "sub": "cobertura 26,9 dias · ideal 12",
-                  "real": 27857.14,
-                  "ideal": 12445,
-                  "diferenca": "+R$ 15 mil · 2,2×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "733 kg"
-                },
                 {
                   "id": "1012",
                   "nome": "Bucho",
-                  "sub": "cobertura 26,9 dias · ideal 12",
+                  "sub": "cobertura 16,9 dias · ideal 12",
                   "real": 24305.56,
-                  "ideal": 10853,
-                  "diferenca": "+R$ 13 mil · 2,2×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "640 kg"
-                }
-              ],
-              "subtituloAberto": "Produtos da família Miúdos, do maior desvio para o menor.",
-              "diferenca": "+R$ 29 mil · 2,2×",
-              "status": "critico",
-              "quantidade": "1.370 kg"
-            },
-            {
-              "id": "familia-1006",
-              "nome": "Cortes dianteiros",
-              "sub": "3 produtos",
-              "real": 104595.39,
-              "ideal": 94729,
-              "outros": null,
-              "itens": [
-                {
-                  "id": "1006",
-                  "nome": "Acém",
-                  "sub": "cobertura 13,2 dias · ideal 12",
-                  "real": 38266.13,
-                  "ideal": 34674,
-                  "diferenca": "+R$ 4 mil · 1,1×",
-                  "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.010 kg"
+                  "ideal": 17260.27,
+                  "quantidade": "760 kg",
+                  "diferenca": "+R$ 7 mil · 1,4×",
+                  "status": "saudavel",
+                  "itens": null
                 },
                 {
-                  "id": "1007",
-                  "nome": "Paleta",
-                  "sub": "cobertura 13,3 dias · ideal 12",
-                  "real": 35401.23,
-                  "ideal": 32061,
-                  "diferenca": "+R$ 3 mil · 1,1×",
-                  "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "932 kg"
-                },
-                {
-                  "id": "1008",
-                  "nome": "Músculo",
-                  "sub": "cobertura 13,3 dias · ideal 12",
-                  "real": 30928.03,
-                  "ideal": 27994,
-                  "diferenca": "+R$ 3 mil · 1,1×",
-                  "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "814 kg"
+                  "id": "1011",
+                  "nome": "Fígado bovino",
+                  "sub": "cobertura 14,5 dias · ideal 12",
+                  "real": 27857.14,
+                  "ideal": 23079.45,
+                  "quantidade": "871 kg",
+                  "diferenca": "+R$ 5 mil · 1,2×",
+                  "status": "saudavel",
+                  "itens": null
                 }
               ],
-              "subtituloAberto": "Produtos da família Cortes dianteiros, do maior desvio para o menor.",
-              "diferenca": "+R$ 10 mil · 1,1×",
-              "status": "atencao",
-              "quantidade": "2.750 kg"
+              "subtituloAberto": "Produtos da família Miúdos, do maior desvio para o menor."
             },
             {
-              "id": "familia-1009",
+              "id": "familia-moidas",
               "nome": "Moídas",
               "sub": "2 produtos",
               "real": 41546.54,
-              "ideal": 37367,
-              "outros": null,
+              "ideal": 113950.68,
+              "quantidade": "1.298 kg",
+              "diferenca": "abaixo do mínimo",
+              "status": "atencao",
               "itens": [
                 {
                   "id": "1010",
                   "nome": "Carne moída de 2ª",
-                  "sub": "cobertura 13,4 dias · ideal 12",
+                  "sub": "cobertura 4,5 dias · ideal 12",
                   "real": 20490.2,
-                  "ideal": 18318,
-                  "diferenca": "+R$ 2 mil · 1,1×",
+                  "ideal": 54969.86,
+                  "quantidade": "640 kg",
+                  "diferenca": "abaixo do mínimo",
                   "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "539 kg"
+                  "itens": null
                 },
                 {
                   "id": "1009",
                   "nome": "Patinho moído",
-                  "sub": "cobertura 13,3 dias · ideal 12",
+                  "sub": "cobertura 4,3 dias · ideal 12",
                   "real": 21056.34,
-                  "ideal": 19049,
-                  "diferenca": "+R$ 2 mil · 1,1×",
+                  "ideal": 58980.82,
+                  "quantidade": "658 kg",
+                  "diferenca": "abaixo do mínimo",
                   "status": "atencao",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "554 kg"
+                  "itens": null
                 }
               ],
-              "subtituloAberto": "Produtos da família Moídas, do maior desvio para o menor.",
-              "diferenca": "+R$ 4 mil · 1,1×",
-              "status": "atencao",
-              "quantidade": "1.090 kg"
+              "subtituloAberto": "Produtos da família Moídas, do maior desvio para o menor."
             },
             {
-              "id": "familia-1001",
-              "nome": "Cortes nobres",
-              "sub": "5 produtos",
-              "real": 200442.25999999998,
-              "ideal": 332712,
-              "outros": null,
+              "id": "familia-cortes-dianteiros",
+              "nome": "Cortes dianteiros",
+              "sub": "3 produtos",
+              "real": 104595.39,
+              "ideal": 222706.85,
+              "quantidade": "3.269 kg",
+              "diferenca": "abaixo do mínimo",
+              "status": "atencao",
               "itens": [
                 {
-                  "id": "1004",
-                  "nome": "Filé mignon",
-                  "sub": "cobertura 20,4 dias · ideal 12",
-                  "real": 66612.9,
-                  "ideal": 39092,
-                  "diferenca": "+R$ 28 mil · 1,7×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.750 kg"
+                  "id": "1008",
+                  "nome": "Músculo",
+                  "sub": "cobertura 6,9 dias · ideal 12",
+                  "real": 30928.03,
+                  "ideal": 53687.67,
+                  "quantidade": "967 kg",
+                  "diferenca": "−R$ 23 mil · 0,6×",
+                  "status": "saudavel",
+                  "itens": null
                 },
+                {
+                  "id": "1007",
+                  "nome": "Paleta",
+                  "sub": "cobertura 5,6 dias · ideal 12",
+                  "real": 35401.23,
+                  "ideal": 75419.18,
+                  "quantidade": "1.106 kg",
+                  "diferenca": "abaixo do mínimo",
+                  "status": "atencao",
+                  "itens": null
+                },
+                {
+                  "id": "1006",
+                  "nome": "Acém",
+                  "sub": "cobertura 4,9 dias · ideal 12",
+                  "real": 38266.13,
+                  "ideal": 93600.0,
+                  "quantidade": "1.196 kg",
+                  "diferenca": "abaixo do mínimo",
+                  "status": "atencao",
+                  "itens": null
+                }
+              ],
+              "subtituloAberto": "Produtos da família Cortes dianteiros, do maior desvio para o menor."
+            },
+            {
+              "id": "familia-cortes-nobres",
+              "nome": "Cortes nobres",
+              "sub": "5 produtos",
+              "real": 200442.26,
+              "ideal": 474180.82,
+              "quantidade": "6.264 kg",
+              "diferenca": "abaixo do mínimo",
+              "status": "atencao",
+              "itens": [
                 {
                   "id": "1005",
                   "nome": "Maminha",
-                  "sub": "cobertura 20,5 dias · ideal 12",
+                  "sub": "cobertura 8,4 dias · ideal 12",
                   "real": 31597.22,
-                  "ideal": 18532,
-                  "diferenca": "+R$ 13 mil · 1,7×",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "832 kg"
+                  "ideal": 44876.71,
+                  "quantidade": "987 kg",
+                  "diferenca": "−R$ 13 mil · 0,7×",
+                  "status": "saudavel",
+                  "itens": null
                 },
                 {
-                  "id": "1002",
-                  "nome": "Contrafilé",
-                  "sub": "cobertura 5,7 dias · ideal 12",
-                  "real": 49523.81,
-                  "ideal": 104139,
-                  "diferenca": "abaixo do mínimo",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.300 kg"
+                  "id": "1004",
+                  "nome": "Filé mignon",
+                  "sub": "cobertura 9,8 dias · ideal 12",
+                  "real": 66612.9,
+                  "ideal": 81468.49,
+                  "quantidade": "2.082 kg",
+                  "diferenca": "−R$ 15 mil · 0,8×",
+                  "status": "saudavel",
+                  "itens": null
                 },
                 {
                   "id": "1003",
                   "nome": "Alcatra",
-                  "sub": "cobertura 5,7 dias · ideal 12",
+                  "sub": "cobertura 6,3 dias · ideal 12",
                   "real": 52708.33,
-                  "ideal": 110909,
+                  "ideal": 99813.7,
+                  "quantidade": "1.647 kg",
+                  "diferenca": "−R$ 47 mil · 0,5×",
+                  "status": "saudavel",
+                  "itens": null
+                },
+                {
+                  "id": "1002",
+                  "nome": "Contrafilé",
+                  "sub": "cobertura 5,4 dias · ideal 12",
+                  "real": 49523.81,
+                  "ideal": 109413.7,
+                  "quantidade": "1.548 kg",
                   "diferenca": "abaixo do mínimo",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null,
-                  "quantidade": "1.390 kg"
+                  "status": "atencao",
+                  "itens": null
                 },
                 {
                   "id": "1001",
                   "nome": "Picanha",
                   "sub": "sem estoque · ideal 12 dias",
-                  "real": 0,
-                  "ideal": 60040,
+                  "real": 0.0,
+                  "ideal": 138608.22,
+                  "quantidade": "0 kg",
                   "diferenca": "zerado",
-                  "status": "critico",
-                  "outros": null,
-                  "itens": null,
-                  "subtituloAberto": null
+                  "status": "atencao",
+                  "itens": null
                 }
               ],
-              "subtituloAberto": "Produtos da família Cortes nobres, do maior desvio para o menor.",
-              "diferenca": "−R$ 132 mil · 0,6×",
-              "status": "saudavel",
-              "quantidade": "5.270 kg"
+              "subtituloAberto": "Produtos da família Cortes nobres, do maior desvio para o menor."
             },
             {
-              "id": "outros-bovinos",
+              "id": "bovinos-outros",
               "nome": "Outros produtos da seção",
               "sub": "fora dos principais",
-              "real": 119624,
-              "ideal": 136670,
+              "real": 426666.66,
+              "ideal": 221138.63,
+              "quantidade": "13.333 kg",
+              "diferenca": "+R$ 206 mil · 1,9×",
+              "status": "atencao",
               "outros": true,
-              "itens": null,
-              "subtituloAberto": null,
-              "diferenca": "−R$ 17 mil · 0,9×",
-              "status": "saudavel",
-              "quantidade": "3.150 kg"
+              "itens": null
             }
           ],
-          "subtituloAberto": "Famílias da seção Bovinos, do maior desvio para o menor. Clique para abrir os produtos.",
-          "diferenca": "−R$ 106 mil · 0,8×",
-          "status": "saudavel",
-          "quantidade": "13.640 kg"
+          "subtituloAberto": "Famílias da seção Bovinos, do maior desvio para o menor. Clique para abrir os produtos."
+        },
+        {
+          "id": "aves",
+          "nome": "Aves",
+          "sub": "ideal de 12 dias",
+          "real": 352125.48,
+          "ideal": 602498.63,
+          "quantidade": "32.012 kg",
+          "diferenca": "−R$ 250 mil · 0,6×",
+          "status": "atencao",
+          "itens": [
+            {
+              "id": "familia-empanados",
+              "nome": "Empanados",
+              "sub": "2 produtos",
+              "real": 50333.33,
+              "ideal": 43989.04,
+              "quantidade": "4.576 kg",
+              "diferenca": "+R$ 6 mil · 1,1×",
+              "status": "saudavel",
+              "itens": [
+                {
+                  "id": "1028",
+                  "nome": "Empanado de frango",
+                  "sub": "cobertura 15,2 dias · ideal 12",
+                  "real": 23250.0,
+                  "ideal": 18345.21,
+                  "quantidade": "2.114 kg",
+                  "diferenca": "+R$ 5 mil · 1,3×",
+                  "status": "saudavel",
+                  "itens": null
+                },
+                {
+                  "id": "1027",
+                  "nome": "Nuggets",
+                  "sub": "cobertura 12,7 dias · ideal 12",
+                  "real": 27083.33,
+                  "ideal": 25643.84,
+                  "quantidade": "2.462 kg",
+                  "diferenca": "+R$ 1 mil · 1,1×",
+                  "status": "saudavel",
+                  "itens": null
+                }
+              ],
+              "subtituloAberto": "Produtos da família Empanados, do maior desvio para o menor."
+            },
+            {
+              "id": "familia-cortes-de-frango",
+              "nome": "Cortes de frango",
+              "sub": "4 produtos",
+              "real": 131429.76,
+              "ideal": 240263.01,
+              "quantidade": "11.948 kg",
+              "diferenca": "−R$ 109 mil · 0,5×",
+              "status": "atencao",
+              "itens": [
+                {
+                  "id": "1026",
+                  "nome": "Asa de frango",
+                  "sub": "cobertura 8,9 dias · ideal 12",
+                  "real": 23676.47,
+                  "ideal": 31758.9,
+                  "quantidade": "2.152 kg",
+                  "diferenca": "−R$ 8 mil · 0,7×",
+                  "status": "saudavel",
+                  "itens": null
+                },
+                {
+                  "id": "1025",
+                  "nome": "Filé de peito",
+                  "sub": "cobertura 7,4 dias · ideal 12",
+                  "real": 29959.35,
+                  "ideal": 48460.27,
+                  "quantidade": "2.724 kg",
+                  "diferenca": "−R$ 19 mil · 0,6×",
+                  "status": "saudavel",
+                  "itens": null
+                },
+                {
+                  "id": "1024",
+                  "nome": "Coxa e sobrecoxa",
+                  "sub": "cobertura 5,5 dias · ideal 12",
+                  "real": 33393.94,
+                  "ideal": 72460.27,
+                  "quantidade": "3.036 kg",
+                  "diferenca": "abaixo do mínimo",
+                  "status": "atencao",
+                  "itens": null
+                },
+                {
+                  "id": "1023",
+                  "nome": "Peito de frango",
+                  "sub": "cobertura 6,1 dias · ideal 12",
+                  "real": 44400.0,
+                  "ideal": 87583.56,
+                  "quantidade": "4.036 kg",
+                  "diferenca": "−R$ 43 mil · 0,5×",
+                  "status": "saudavel",
+                  "itens": null
+                }
+              ],
+              "subtituloAberto": "Produtos da família Cortes de frango, do maior desvio para o menor."
+            },
+            {
+              "id": "familia-frango-inteiro",
+              "nome": "Frango inteiro",
+              "sub": "2 produtos",
+              "real": 79829.06,
+              "ideal": 229873.97,
+              "quantidade": "7.257 kg",
+              "diferenca": "abaixo do mínimo",
+              "status": "atencao",
+              "itens": [
+                {
+                  "id": "1022",
+                  "nome": "Frango resfriado",
+                  "sub": "cobertura 4,7 dias · ideal 12",
+                  "real": 30769.23,
+                  "ideal": 78904.11,
+                  "quantidade": "2.797 kg",
+                  "diferenca": "abaixo do mínimo",
+                  "status": "atencao",
+                  "itens": null
+                },
+                {
+                  "id": "1021",
+                  "nome": "Frango congelado",
+                  "sub": "cobertura 3,9 dias · ideal 12",
+                  "real": 49059.83,
+                  "ideal": 150969.86,
+                  "quantidade": "4.460 kg",
+                  "diferenca": "abaixo do mínimo",
+                  "status": "atencao",
+                  "itens": null
+                }
+              ],
+              "subtituloAberto": "Produtos da família Frango inteiro, do maior desvio para o menor."
+            },
+            {
+              "id": "aves-outros",
+              "nome": "Outros produtos da seção",
+              "sub": "fora dos principais",
+              "real": 90533.33,
+              "ideal": 88372.6,
+              "quantidade": "8.230 kg",
+              "diferenca": "+R$ 2 mil · 1,0×",
+              "status": "saudavel",
+              "outros": true,
+              "itens": null
+            }
+          ],
+          "subtituloAberto": "Famílias da seção Aves, do maior desvio para o menor. Clique para abrir os produtos."
         }
       ],
-      "rotuloRaiz": "Todas as seções",
-      "aberto": null
+      "rotuloRaiz": "Todas as seções"
     },
     {
       "id": "saude-estoque",
       "largura": 5,
       "titulo": "Saúde do estoque",
       "subtitulo": "Onde está cada real e cada produto",
-      "explicacao": "Zerado: sem saldo. Abaixo do mínimo: cobertura abaixo de metade dos dias ideais. Ideal: entre o mínimo e 1,5 vez o ideal. Excesso: acima de 1,5 vez o ideal. Parado: 90 dias ou mais sem venda. Conta todos os produtos com estoque ou venda, não só os principais.",
+      "explicacao": "Pense no estoque como uma prateleira dividida em três: o que falta, o que está no ponto e o que sobra. A barra de cima pesa pelo dinheiro e a de baixo conta os produtos com estoque ou venda, não só os principais. Vermelho é falta (zerado ou abaixo do mínimo, metade do ideal); azul está no ponto; laranja é sobra (acima de 1,5 vez o ideal, ou parado há 90 dias ou mais, no tom mais escuro). Preocupe-se quando o vermelho cresce nos produtos ou o laranja no dinheiro.",
+      "cabecalho": "vgx",
       "tipo": "saude-estoque",
       "barras": [
         {
           "rotulo": "Em valor",
           "total": {
-            "valor": 2130726.31,
+            "valor": 2109896.29,
             "unidade": "brl"
           },
           "partes": [
             {
               "faixa": "abaixo",
-              "valor": 206104
+              "valor": 342450.0
             },
             {
               "faixa": "ideal",
-              "valor": 658299
+              "valor": 1131279.0
             },
             {
               "faixa": "excesso",
-              "valor": 635324
+              "valor": 169167.0
             },
             {
               "faixa": "parado",
-              "valor": 631000
+              "valor": 467000.0
             }
           ]
         },
         {
           "rotulo": "Em produtos",
           "total": {
-            "valor": 306,
+            "valor": 88.0,
             "unidade": "qtd",
             "casas": 0,
             "sufixo": "produtos"
@@ -4071,23 +3995,23 @@
           "partes": [
             {
               "faixa": "zerado",
-              "valor": 12
+              "valor": 7.0
             },
             {
               "faixa": "abaixo",
-              "valor": 16
+              "valor": 11.0
             },
             {
               "faixa": "ideal",
-              "valor": 204
+              "valor": 59.0
             },
             {
               "faixa": "excesso",
-              "valor": 53
+              "valor": 7.0
             },
             {
               "faixa": "parado",
-              "valor": 21
+              "valor": 4.0
             }
           ]
         }
@@ -4102,7 +4026,7 @@
               "sub": "sem saldo",
               "estilo": "critico",
               "produtos": {
-                "valor": 12,
+                "valor": 7.0,
                 "unidade": "qtd",
                 "casas": 0,
                 "sufixo": "produtos"
@@ -4112,16 +4036,16 @@
             {
               "id": "abaixo",
               "rotulo": "Abaixo do mínimo",
-              "sub": "cobertura abaixo de metade do ideal",
+              "sub": "menos da metade do ideal",
               "estilo": "critico-claro",
               "produtos": {
-                "valor": 16,
+                "valor": 11.0,
                 "unidade": "qtd",
                 "casas": 0,
                 "sufixo": "produtos"
               },
               "valor": {
-                "valor": 206103.71,
+                "valor": 342450.33,
                 "unidade": "brl"
               }
             }
@@ -4136,13 +4060,13 @@
               "sub": "entre o mínimo e 1,5× o ideal",
               "estilo": "saudavel",
               "produtos": {
-                "valor": 204,
+                "valor": 59.0,
                 "unidade": "qtd",
                 "casas": 0,
                 "sufixo": "produtos"
               },
               "valor": {
-                "valor": 658298.85,
+                "valor": 1131279.31,
                 "unidade": "brl"
               }
             }
@@ -4157,13 +4081,13 @@
               "sub": "acima de 1,5× o ideal",
               "estilo": "atencao",
               "produtos": {
-                "valor": 53,
+                "valor": 7.0,
                 "unidade": "qtd",
                 "casas": 0,
                 "sufixo": "produtos"
               },
               "valor": {
-                "valor": 635323.75,
+                "valor": 169166.65,
                 "unidade": "brl"
               }
             },
@@ -4173,13 +4097,13 @@
               "sub": "90 dias ou mais sem venda",
               "estilo": "atencao-escura",
               "produtos": {
-                "valor": 21,
+                "valor": 4.0,
                 "unidade": "qtd",
                 "casas": 0,
                 "sufixo": "produtos"
               },
               "valor": {
-                "valor": 631000,
+                "valor": 467000.0,
                 "unidade": "brl"
               }
             }
@@ -4191,8 +4115,10 @@
       "id": "criticos",
       "largura": 12,
       "titulo": "Críticos: comprar já",
-      "subtitulo": "Principais produtos zerados ou abaixo do mínimo, contando o que já está em trânsito",
-      "explicacao": "Os principais produtos (curva A do faturamento) com cobertura abaixo de metade dos dias ideais. O em trânsito são os pedidos de compra ainda sem recebimento; a segunda linha diz para quantos dias de cobertura o produto vai quando eles chegarem.",
+      "subtitulo": "Principais produtos zerados ou abaixo do mínimo",
+      "nota": "Em trânsito: o DW ainda não tem os pedidos de compra sem recebimento.",
+      "explicacao": "É a lista de compras urgentes: os principais produtos (os que fazem 80% do faturamento) sem estoque ou com estoque para menos da metade dos dias ideais. Os zerados vêm primeiro, depois a menor cobertura, que diz para quantos dias de venda o estoque de hoje dá. Vermelho é zerado; laranja, abaixo do mínimo. Preocupe-se com qualquer zerado: é venda perdida; em Compras está quanto pedir.",
+      "cabecalho": "vgx",
       "tipo": "tabela",
       "colunas": [
         {
@@ -4203,8 +4129,8 @@
         {
           "rotulo": "Classe BCG",
           "alinhar": "esquerda",
-          "ordenavel": true,
-          "ocultarNoCelular": true
+          "ocultarNoCelular": true,
+          "ordenavel": true
         },
         {
           "rotulo": "Estoque",
@@ -4212,8 +4138,8 @@
         },
         {
           "rotulo": "Mínimo",
-          "ordenavel": true,
-          "ocultarNoCelular": true
+          "ocultarNoCelular": true,
+          "ordenavel": true
         },
         {
           "rotulo": "Cobertura",
@@ -4221,8 +4147,8 @@
         },
         {
           "rotulo": "Em trânsito",
-          "ordenavel": true,
-          "ocultarNoCelular": true
+          "ocultarNoCelular": true,
+          "ordenavel": true
         },
         {
           "rotulo": "Situação",
@@ -4235,7 +4161,7 @@
           "celulas": [
             {
               "valor": "Picanha",
-              "sub": "Cortes nobres · Bovinos",
+              "sub": "zerado · Cortes nobres",
               "ordem": "Picanha"
             },
             {
@@ -4243,38 +4169,37 @@
                 "id": "estrela",
                 "rotulo": "Estrela"
               },
-              "ordem": 0
+              "ordem": 0.0
             },
             {
               "valor": {
-                "valor": 0,
+                "valor": 0.0,
                 "unidade": "brl"
               },
               "sub": "0 kg",
-              "ordem": 0
+              "ordem": 0.0
             },
             {
               "valor": {
-                "valor": 30020,
+                "valor": 69304.11,
                 "unidade": "brl"
               },
-              "ordem": 30020
+              "ordem": 69304.1096
             },
             {
               "valor": {
-                "valor": 0,
+                "valor": 0.0,
                 "unidade": "dias",
                 "casas": 1
               },
-              "tom": "critico",
-              "negrito": true,
               "sub": "mínimo 6 · ideal 12",
-              "ordem": 0
+              "negrito": true,
+              "ordem": 0.0
             },
             {
               "valor": "—",
               "tom": "apagado",
-              "ordem": 0
+              "ordem": 0.0
             },
             {
               "pill": {
@@ -4285,54 +4210,53 @@
                 "rotulo": "Comprar →",
                 "tela": "compras"
               },
-              "ordem": 0
+              "ordem": 0.0
             }
           ]
         },
         {
           "celulas": [
             {
-              "valor": "Linguiça calabresa",
-              "sub": "Embutidos · Suínos",
-              "ordem": "Linguiça calabresa"
+              "valor": "Frango congelado",
+              "sub": "abaixo do mínimo · Frango inteiro",
+              "ordem": "Frango congelado"
             },
             {
               "quadrante": {
-                "id": "estrela",
-                "rotulo": "Estrela"
+                "id": "vaca-leiteira",
+                "rotulo": "Vaca leiteira"
               },
-              "ordem": 0
+              "ordem": 1.0
             },
             {
               "valor": {
-                "valor": 29554.26,
+                "valor": 49059.83,
                 "unidade": "brl"
               },
-              "sub": "1.738 kg",
-              "ordem": 29554.26
+              "sub": "4.460 kg",
+              "ordem": 49059.83
             },
             {
               "valor": {
-                "valor": 31818,
+                "valor": 75484.93,
                 "unidade": "brl"
               },
-              "ordem": 31818
+              "ordem": 75484.9315
             },
             {
               "valor": {
-                "valor": 5.6,
+                "valor": 3.9,
                 "unidade": "dias",
                 "casas": 1
               },
-              "tom": "critico",
-              "negrito": true,
               "sub": "mínimo 6 · ideal 12",
-              "ordem": 5.5731208749764285
+              "negrito": true,
+              "ordem": 3.8996
             },
             {
               "valor": "—",
               "tom": "apagado",
-              "ordem": 0
+              "ordem": 0.0
             },
             {
               "pill": {
@@ -4343,54 +4267,53 @@
                 "rotulo": "Comprar →",
                 "tela": "compras"
               },
-              "ordem": 1
+              "ordem": 1.0
             }
           ]
         },
         {
           "celulas": [
             {
-              "valor": "Linguiça toscana",
-              "sub": "Embutidos · Suínos",
-              "ordem": "Linguiça toscana"
+              "valor": "Patinho moído",
+              "sub": "abaixo do mínimo · Moídas",
+              "ordem": "Patinho moído"
             },
             {
               "quadrante": {
-                "id": "estrela",
-                "rotulo": "Estrela"
+                "id": "vaca-leiteira",
+                "rotulo": "Vaca leiteira"
               },
-              "ordem": 0
+              "ordem": 1.0
             },
             {
               "valor": {
-                "valor": 33317.31,
+                "valor": 21056.34,
                 "unidade": "brl"
               },
-              "sub": "1.960 kg",
-              "ordem": 33317.31
+              "sub": "658 kg",
+              "ordem": 21056.34
             },
             {
               "valor": {
-                "valor": 35846,
+                "valor": 29490.41,
                 "unidade": "brl"
               },
-              "ordem": 35846
+              "ordem": 29490.411
             },
             {
               "valor": {
-                "valor": 5.6,
+                "valor": 4.3,
                 "unidade": "dias",
                 "casas": 1
               },
-              "tom": "critico",
-              "negrito": true,
               "sub": "mínimo 6 · ideal 12",
-              "ordem": 5.576741058974502
+              "negrito": true,
+              "ordem": 4.284
             },
             {
               "valor": "—",
               "tom": "apagado",
-              "ordem": 0
+              "ordem": 0.0
             },
             {
               "pill": {
@@ -4401,54 +4324,53 @@
                 "rotulo": "Comprar →",
                 "tela": "compras"
               },
-              "ordem": 1
+              "ordem": 1.0
             }
           ]
         },
         {
           "celulas": [
             {
-              "valor": "Alcatra",
-              "sub": "Cortes nobres · Bovinos",
-              "ordem": "Alcatra"
+              "valor": "Carne moída de 2ª",
+              "sub": "abaixo do mínimo · Moídas",
+              "ordem": "Carne moída de 2ª"
             },
             {
               "quadrante": {
-                "id": "estrela",
-                "rotulo": "Estrela"
+                "id": "vaca-leiteira",
+                "rotulo": "Vaca leiteira"
               },
-              "ordem": 0
+              "ordem": 1.0
             },
             {
               "valor": {
-                "valor": 52708.33,
+                "valor": 20490.2,
                 "unidade": "brl"
               },
-              "sub": "1.387 kg",
-              "ordem": 52708.33
+              "sub": "640 kg",
+              "ordem": 20490.2
             },
             {
               "valor": {
-                "valor": 55454.5,
+                "valor": 27484.93,
                 "unidade": "brl"
               },
-              "ordem": 55454.5
+              "ordem": 27484.9315
             },
             {
               "valor": {
-                "valor": 5.7,
+                "valor": 4.5,
                 "unidade": "dias",
                 "casas": 1
               },
-              "tom": "critico",
-              "negrito": true,
               "sub": "mínimo 6 · ideal 12",
-              "ordem": 5.70287316628948
+              "negrito": true,
+              "ordem": 4.473
             },
             {
               "valor": "—",
               "tom": "apagado",
-              "ordem": 0
+              "ordem": 0.0
             },
             {
               "pill": {
@@ -4459,7 +4381,234 @@
                 "rotulo": "Comprar →",
                 "tela": "compras"
               },
-              "ordem": 1
+              "ordem": 1.0
+            }
+          ]
+        },
+        {
+          "celulas": [
+            {
+              "valor": "Frango resfriado",
+              "sub": "abaixo do mínimo · Frango inteiro",
+              "ordem": "Frango resfriado"
+            },
+            {
+              "quadrante": {
+                "id": "vaca-leiteira",
+                "rotulo": "Vaca leiteira"
+              },
+              "ordem": 1.0
+            },
+            {
+              "valor": {
+                "valor": 30769.23,
+                "unidade": "brl"
+              },
+              "sub": "2.797 kg",
+              "ordem": 30769.23
+            },
+            {
+              "valor": {
+                "valor": 39452.05,
+                "unidade": "brl"
+              },
+              "ordem": 39452.0548
+            },
+            {
+              "valor": {
+                "valor": 4.7,
+                "unidade": "dias",
+                "casas": 1
+              },
+              "sub": "mínimo 6 · ideal 12",
+              "negrito": true,
+              "ordem": 4.6795
+            },
+            {
+              "valor": "—",
+              "tom": "apagado",
+              "ordem": 0.0
+            },
+            {
+              "pill": {
+                "status": "atencao",
+                "rotulo": "Abaixo do mínimo"
+              },
+              "link": {
+                "rotulo": "Comprar →",
+                "tela": "compras"
+              },
+              "ordem": 1.0
+            }
+          ]
+        },
+        {
+          "celulas": [
+            {
+              "valor": "Acém",
+              "sub": "abaixo do mínimo · Cortes dianteiros",
+              "ordem": "Acém"
+            },
+            {
+              "quadrante": {
+                "id": "vaca-leiteira",
+                "rotulo": "Vaca leiteira"
+              },
+              "ordem": 1.0
+            },
+            {
+              "valor": {
+                "valor": 38266.13,
+                "unidade": "brl"
+              },
+              "sub": "1.196 kg",
+              "ordem": 38266.13
+            },
+            {
+              "valor": {
+                "valor": 46800.0,
+                "unidade": "brl"
+              },
+              "ordem": 46800.0
+            },
+            {
+              "valor": {
+                "valor": 4.9,
+                "unidade": "dias",
+                "casas": 1
+              },
+              "sub": "mínimo 6 · ideal 12",
+              "negrito": true,
+              "ordem": 4.9059
+            },
+            {
+              "valor": "—",
+              "tom": "apagado",
+              "ordem": 0.0
+            },
+            {
+              "pill": {
+                "status": "atencao",
+                "rotulo": "Abaixo do mínimo"
+              },
+              "link": {
+                "rotulo": "Comprar →",
+                "tela": "compras"
+              },
+              "ordem": 1.0
+            }
+          ]
+        },
+        {
+          "celulas": [
+            {
+              "valor": "Refrigerante 2 l",
+              "sub": "abaixo do mínimo · Bebidas",
+              "ordem": "Refrigerante 2 l"
+            },
+            {
+              "quadrante": {
+                "id": "vaca-leiteira",
+                "rotulo": "Vaca leiteira"
+              },
+              "ordem": 1.0
+            },
+            {
+              "valor": {
+                "valor": 10833.33,
+                "unidade": "brl"
+              },
+              "ordem": 10833.33
+            },
+            {
+              "valor": {
+                "valor": 12821.92,
+                "unidade": "brl"
+              },
+              "ordem": 12821.9178
+            },
+            {
+              "valor": {
+                "valor": 5.1,
+                "unidade": "dias",
+                "casas": 1
+              },
+              "sub": "mínimo 6 · ideal 12",
+              "negrito": true,
+              "ordem": 5.0694
+            },
+            {
+              "valor": "—",
+              "tom": "apagado",
+              "ordem": 0.0
+            },
+            {
+              "pill": {
+                "status": "atencao",
+                "rotulo": "Abaixo do mínimo"
+              },
+              "link": {
+                "rotulo": "Comprar →",
+                "tela": "compras"
+              },
+              "ordem": 1.0
+            }
+          ]
+        },
+        {
+          "celulas": [
+            {
+              "valor": "Salsicha",
+              "sub": "abaixo do mínimo · Embutidos",
+              "ordem": "Salsicha"
+            },
+            {
+              "quadrante": {
+                "id": "vaca-leiteira",
+                "rotulo": "Vaca leiteira"
+              },
+              "ordem": 1.0
+            },
+            {
+              "valor": {
+                "valor": 20338.98,
+                "unidade": "brl"
+              },
+              "sub": "1.130 kg",
+              "ordem": 20338.98
+            },
+            {
+              "valor": {
+                "valor": 23671.23,
+                "unidade": "brl"
+              },
+              "ordem": 23671.2329
+            },
+            {
+              "valor": {
+                "valor": 5.2,
+                "unidade": "dias",
+                "casas": 1
+              },
+              "sub": "mínimo 6 · ideal 12",
+              "negrito": true,
+              "ordem": 5.1554
+            },
+            {
+              "valor": "—",
+              "tom": "apagado",
+              "ordem": 0.0
+            },
+            {
+              "pill": {
+                "status": "atencao",
+                "rotulo": "Abaixo do mínimo"
+              },
+              "link": {
+                "rotulo": "Comprar →",
+                "tela": "compras"
+              },
+              "ordem": 1.0
             }
           ]
         },
@@ -4467,7 +4616,7 @@
           "celulas": [
             {
               "valor": "Contrafilé",
-              "sub": "Cortes nobres · Bovinos",
+              "sub": "abaixo do mínimo · Cortes nobres",
               "ordem": "Contrafilé"
             },
             {
@@ -4475,38 +4624,37 @@
                 "id": "estrela",
                 "rotulo": "Estrela"
               },
-              "ordem": 0
+              "ordem": 0.0
             },
             {
               "valor": {
                 "valor": 49523.81,
                 "unidade": "brl"
               },
-              "sub": "1.303 kg",
+              "sub": "1.548 kg",
               "ordem": 49523.81
             },
             {
               "valor": {
-                "valor": 52069.5,
+                "valor": 54706.85,
                 "unidade": "brl"
               },
-              "ordem": 52069.5
+              "ordem": 54706.8493
             },
             {
               "valor": {
-                "valor": 5.7,
+                "valor": 5.4,
                 "unidade": "dias",
                 "casas": 1
               },
-              "tom": "critico",
-              "negrito": true,
               "sub": "mínimo 6 · ideal 12",
-              "ordem": 5.706658600524299
+              "negrito": true,
+              "ordem": 5.4315
             },
             {
               "valor": "—",
               "tom": "apagado",
-              "ordem": 0
+              "ordem": 0.0
             },
             {
               "pill": {
@@ -4517,7 +4665,178 @@
                 "rotulo": "Comprar →",
                 "tela": "compras"
               },
-              "ordem": 1
+              "ordem": 1.0
+            }
+          ]
+        },
+        {
+          "celulas": [
+            {
+              "valor": "Coxa e sobrecoxa",
+              "sub": "abaixo do mínimo · Cortes de frango",
+              "ordem": "Coxa e sobrecoxa"
+            },
+            {
+              "quadrante": {
+                "id": "vaca-leiteira",
+                "rotulo": "Vaca leiteira"
+              },
+              "ordem": 1.0
+            },
+            {
+              "valor": {
+                "valor": 33393.94,
+                "unidade": "brl"
+              },
+              "sub": "3.036 kg",
+              "ordem": 33393.94
+            },
+            {
+              "valor": {
+                "valor": 36230.14,
+                "unidade": "brl"
+              },
+              "ordem": 36230.137
+            },
+            {
+              "valor": {
+                "valor": 5.5,
+                "unidade": "dias",
+                "casas": 1
+              },
+              "sub": "mínimo 6 · ideal 12",
+              "negrito": true,
+              "ordem": 5.5303
+            },
+            {
+              "valor": "—",
+              "tom": "apagado",
+              "ordem": 0.0
+            },
+            {
+              "pill": {
+                "status": "atencao",
+                "rotulo": "Abaixo do mínimo"
+              },
+              "link": {
+                "rotulo": "Comprar →",
+                "tela": "compras"
+              },
+              "ordem": 1.0
+            }
+          ]
+        },
+        {
+          "celulas": [
+            {
+              "valor": "Paleta",
+              "sub": "abaixo do mínimo · Cortes dianteiros",
+              "ordem": "Paleta"
+            },
+            {
+              "quadrante": {
+                "id": "vaca-leiteira",
+                "rotulo": "Vaca leiteira"
+              },
+              "ordem": 1.0
+            },
+            {
+              "valor": {
+                "valor": 35401.23,
+                "unidade": "brl"
+              },
+              "sub": "1.106 kg",
+              "ordem": 35401.23
+            },
+            {
+              "valor": {
+                "valor": 37709.59,
+                "unidade": "brl"
+              },
+              "ordem": 37709.589
+            },
+            {
+              "valor": {
+                "valor": 5.6,
+                "unidade": "dias",
+                "casas": 1
+              },
+              "sub": "mínimo 6 · ideal 12",
+              "negrito": true,
+              "ordem": 5.6327
+            },
+            {
+              "valor": "—",
+              "tom": "apagado",
+              "ordem": 0.0
+            },
+            {
+              "pill": {
+                "status": "atencao",
+                "rotulo": "Abaixo do mínimo"
+              },
+              "link": {
+                "rotulo": "Comprar →",
+                "tela": "compras"
+              },
+              "ordem": 1.0
+            }
+          ]
+        },
+        {
+          "celulas": [
+            {
+              "valor": "Linguiça toscana",
+              "sub": "abaixo do mínimo · Embutidos",
+              "ordem": "Linguiça toscana"
+            },
+            {
+              "quadrante": {
+                "id": "estrela",
+                "rotulo": "Estrela"
+              },
+              "ordem": 0.0
+            },
+            {
+              "valor": {
+                "valor": 33317.31,
+                "unidade": "brl"
+              },
+              "sub": "1.851 kg",
+              "ordem": 33317.31
+            },
+            {
+              "valor": {
+                "valor": 34175.34,
+                "unidade": "brl"
+              },
+              "ordem": 34175.3425
+            },
+            {
+              "valor": {
+                "valor": 5.8,
+                "unidade": "dias",
+                "casas": 1
+              },
+              "sub": "mínimo 6 · ideal 12",
+              "negrito": true,
+              "ordem": 5.8494
+            },
+            {
+              "valor": "—",
+              "tom": "apagado",
+              "ordem": 0.0
+            },
+            {
+              "pill": {
+                "status": "atencao",
+                "rotulo": "Abaixo do mínimo"
+              },
+              "link": {
+                "rotulo": "Comprar →",
+                "tela": "compras"
+              },
+              "ordem": 1.0
             }
           ]
         }
@@ -4525,24 +4844,31 @@
       "vazio": "Nenhum produto crítico neste recorte.",
       "rodape": [
         {
-          "texto": "Mais 23 produtos abaixo do mínimo fora dos principais "
+          "texto": "12 principais produtos para comprar já",
+          "destaque": true
         },
         {
-          "texto": "(11 zerados)."
+          "texto": ", 1 zerado. "
+        },
+        {
+          "texto": "Mais 6 produtos abaixo do mínimo fora dos principais "
+        },
+        {
+          "texto": "(6 zerados)."
         }
       ],
       "link": {
         "rotulo": "Ver sugestão de compra em Compras →",
         "tela": "compras"
-      },
-      "nota": "Em trânsito: o DW ainda não tem os pedidos de compra sem recebimento."
+      }
     },
     {
       "id": "excesso-parados",
       "largura": 12,
       "titulo": "Excesso e parados: o dinheiro preso",
       "subtitulo": "Valor acima do ideal e produtos sem venda há 90 dias ou mais",
-      "explicacao": "Excesso: principal produto com mais de 1,5 vez o ideal; o dinheiro preso é o que passa do ideal, em reais a custo. Parado: produto com estoque e sem venda há 90 dias ou mais (vale o estoque inteiro). A ação sai da Classe BCG do produto.",
+      "explicacao": "Pense no dinheiro que ficou na prateleira em vez de no caixa. Excesso: principal produto com mais de 1,5 vez o ideal; conta só o que passa do ideal. Parado: produto com estoque e sem venda há 90 dias ou mais; conta o estoque inteiro, na barra laranja mais escura. A ação sugerida sai da Classe BCG do produto; comece pelos maiores valores, no topo.",
+      "cabecalho": "vgx",
       "tipo": "tabela",
       "colunas": [
         {
@@ -4553,8 +4879,8 @@
         {
           "rotulo": "Classe BCG",
           "alinhar": "esquerda",
-          "ordenavel": true,
-          "ocultarNoCelular": true
+          "ocultarNoCelular": true,
+          "ordenavel": true
         },
         {
           "rotulo": "Dinheiro preso",
@@ -4562,8 +4888,8 @@
         },
         {
           "rotulo": "Cobertura",
-          "ordenavel": true,
-          "ocultarNoCelular": true
+          "ocultarNoCelular": true,
+          "ordenavel": true
         },
         {
           "rotulo": "Sem venda há",
@@ -4580,7 +4906,7 @@
           "celulas": [
             {
               "valor": "Charque ponta de agulha",
-              "sub": "fora dos principais · Bovinos",
+              "sub": "parado · fora dos principais",
               "ordem": "Charque ponta de agulha"
             },
             {
@@ -4588,35 +4914,35 @@
                 "id": "abacaxi",
                 "rotulo": "Abacaxi"
               },
-              "ordem": 3
+              "ordem": 3.0
             },
             {
               "valor": {
-                "valor": 212000,
+                "valor": 212000.0,
                 "unidade": "brl"
               },
-              "sub": "5.579 kg",
+              "sub": "6.625 kg",
               "negrito": true,
               "barra": {
-                "proporcao": 1,
+                "proporcao": 1.0,
                 "estilo": "atencao-escura"
               },
-              "ordem": 212000
+              "ordem": 212000.0
             },
             {
               "valor": "—",
-              "tom": "apagado",
               "sub": "ideal 12",
-              "ordem": 9999
+              "tom": "apagado",
+              "ordem": 9999.0
             },
             {
               "valor": {
-                "valor": 124,
+                "valor": 124.0,
                 "unidade": "dias",
                 "casas": 0
               },
               "negrito": true,
-              "ordem": 124
+              "ordem": 124.0
             },
             {
               "valor": "Liquidar: promoção com os vendedores"
@@ -4627,7 +4953,7 @@
           "celulas": [
             {
               "valor": "Queijo coalho em barra",
-              "sub": "fora dos principais · Mercearia",
+              "sub": "parado · fora dos principais",
               "ordem": "Queijo coalho em barra"
             },
             {
@@ -4635,11 +4961,11 @@
                 "id": "abacaxi",
                 "rotulo": "Abacaxi"
               },
-              "ordem": 3
+              "ordem": 3.0
             },
             {
               "valor": {
-                "valor": 118000,
+                "valor": 118000.0,
                 "unidade": "brl"
               },
               "negrito": true,
@@ -4647,22 +4973,22 @@
                 "proporcao": 0.557,
                 "estilo": "atencao-escura"
               },
-              "ordem": 118000
+              "ordem": 118000.0
             },
             {
               "valor": "—",
-              "tom": "apagado",
               "sub": "ideal 12",
-              "ordem": 9999
+              "tom": "apagado",
+              "ordem": 9999.0
             },
             {
               "valor": {
-                "valor": 92,
+                "valor": 92.0,
                 "unidade": "dias",
                 "casas": 0
               },
               "negrito": true,
-              "ordem": 92
+              "ordem": 92.0
             },
             {
               "valor": "Liquidar: promoção com os vendedores"
@@ -4673,7 +4999,7 @@
           "celulas": [
             {
               "valor": "Kani-kama",
-              "sub": "fora dos principais · Mercearia",
+              "sub": "parado · fora dos principais",
               "ordem": "Kani-kama"
             },
             {
@@ -4681,11 +5007,11 @@
                 "id": "abacaxi",
                 "rotulo": "Abacaxi"
               },
-              "ordem": 3
+              "ordem": 3.0
             },
             {
               "valor": {
-                "valor": 96000,
+                "valor": 96000.0,
                 "unidade": "brl"
               },
               "negrito": true,
@@ -4693,22 +5019,18 @@
                 "proporcao": 0.453,
                 "estilo": "atencao-escura"
               },
-              "ordem": 96000
+              "ordem": 96000.0
             },
             {
               "valor": "—",
-              "tom": "apagado",
               "sub": "ideal 12",
-              "ordem": 9999
+              "tom": "apagado",
+              "ordem": 9999.0
             },
             {
-              "valor": {
-                "valor": 97,
-                "unidade": "dias",
-                "casas": 0
-              },
+              "valor": "mais de 1 ano",
               "negrito": true,
-              "ordem": 97
+              "ordem": 9999.0
             },
             {
               "valor": "Liquidar: promoção com os vendedores"
@@ -4718,92 +5040,47 @@
         {
           "celulas": [
             {
-              "valor": "Lagosta congelada",
-              "sub": "fora dos principais · Mercearia",
-              "ordem": "Lagosta congelada"
+              "valor": "Paio",
+              "sub": "parado · fora dos principais",
+              "ordem": "Paio"
             },
             {
               "quadrante": {
                 "id": "abacaxi",
                 "rotulo": "Abacaxi"
               },
-              "ordem": 3
+              "ordem": 3.0
             },
             {
               "valor": {
-                "valor": 92000,
+                "valor": 41000.0,
                 "unidade": "brl"
               },
+              "sub": "2.278 kg",
               "negrito": true,
               "barra": {
-                "proporcao": 0.434,
+                "proporcao": 0.193,
                 "estilo": "atencao-escura"
               },
-              "ordem": 92000
+              "ordem": 41000.0
             },
             {
               "valor": "—",
-              "tom": "apagado",
               "sub": "ideal 12",
-              "ordem": 9999
+              "tom": "apagado",
+              "ordem": 9999.0
             },
             {
               "valor": {
-                "valor": 140,
+                "valor": 150.0,
                 "unidade": "dias",
                 "casas": 0
               },
               "negrito": true,
-              "ordem": 140
+              "ordem": 150.0
             },
             {
               "valor": "Liquidar: promoção com os vendedores"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Filé mignon",
-              "sub": "Cortes nobres · Bovinos",
-              "ordem": "Filé mignon"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 27520.9,
-                "unidade": "brl"
-              },
-              "sub": "724 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.13,
-                "estilo": "atencao"
-              },
-              "ordem": 27520.899999999994
-            },
-            {
-              "valor": {
-                "valor": 20.4,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 20.448040519799445
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
             }
           ]
         },
@@ -4811,7 +5088,7 @@
           "celulas": [
             {
               "valor": "Merluza",
-              "sub": "Pescados · Mercearia",
+              "sub": "excesso · Pescados",
               "ordem": "Merluza"
             },
             {
@@ -4819,812 +5096,36 @@
                 "id": "abacaxi",
                 "rotulo": "Abacaxi"
               },
-              "ordem": 3
+              "ordem": 3.0
             },
             {
               "valor": {
-                "valor": 16581.67,
+                "valor": 10755.71,
                 "unidade": "brl"
               },
               "negrito": true,
               "barra": {
-                "proporcao": 0.078,
+                "proporcao": 0.051,
                 "estilo": "atencao"
               },
-              "ordem": 16581.67
+              "ordem": 10755.7111
             },
             {
               "valor": {
-                "valor": 27.8,
+                "valor": 19.0,
                 "unidade": "dias",
                 "casas": 0
               },
               "sub": "ideal 12",
-              "ordem": 27.810889153754466
+              "ordem": 19.0104
             },
             {
               "valor": "vende",
               "tom": "apagado",
-              "ordem": 0
+              "ordem": 0.0
             },
             {
               "valor": "Liquidar e não recomprar"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Fígado bovino",
-              "sub": "Miúdos · Bovinos",
-              "ordem": "Fígado bovino"
-            },
-            {
-              "quadrante": {
-                "id": "abacaxi",
-                "rotulo": "Abacaxi"
-              },
-              "ordem": 3
-            },
-            {
-              "valor": {
-                "valor": 15412.14,
-                "unidade": "brl"
-              },
-              "sub": "406 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.073,
-                "estilo": "atencao"
-              },
-              "ordem": 15412.14
-            },
-            {
-              "valor": {
-                "valor": 26.9,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 26.86104298915227
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Liquidar e não recomprar"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Batata palito",
-              "sub": "Congelados · Mercearia",
-              "ordem": "Batata palito"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 14959.78,
-                "unidade": "brl"
-              },
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.071,
-                "estilo": "atencao"
-              },
-              "ordem": 14959.779999999999
-            },
-            {
-              "valor": {
-                "valor": 21.5,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 21.539662025720055
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Lombo",
-              "sub": "Cortes suínos · Suínos",
-              "ordem": "Lombo"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 14555.97,
-                "unidade": "brl"
-              },
-              "sub": "856 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.069,
-                "estilo": "atencao"
-              },
-              "ordem": 14555.970000000001
-            },
-            {
-              "valor": {
-                "valor": 20.8,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 20.820463566126346
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Hambúrguer",
-              "sub": "Congelados · Mercearia",
-              "ordem": "Hambúrguer"
-            },
-            {
-              "quadrante": {
-                "id": "abacaxi",
-                "rotulo": "Abacaxi"
-              },
-              "ordem": 3
-            },
-            {
-              "valor": {
-                "valor": 14405.14,
-                "unidade": "brl"
-              },
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.068,
-                "estilo": "atencao"
-              },
-              "ordem": 14405.14
-            },
-            {
-              "valor": {
-                "valor": 27.8,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 27.783571950328707
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Liquidar e não recomprar"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Bucho",
-              "sub": "Miúdos · Bovinos",
-              "ordem": "Bucho"
-            },
-            {
-              "quadrante": {
-                "id": "abacaxi",
-                "rotulo": "Abacaxi"
-              },
-              "ordem": 3
-            },
-            {
-              "valor": {
-                "valor": 13452.56,
-                "unidade": "brl"
-              },
-              "sub": "354 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.063,
-                "estilo": "atencao"
-              },
-              "ordem": 13452.560000000001
-            },
-            {
-              "valor": {
-                "valor": 26.9,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 26.87429466506957
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Liquidar e não recomprar"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Asa de frango",
-              "sub": "Cortes de frango · Aves",
-              "ordem": "Asa de frango"
-            },
-            {
-              "quadrante": {
-                "id": "abacaxi",
-                "rotulo": "Abacaxi"
-              },
-              "ordem": 3
-            },
-            {
-              "valor": {
-                "valor": 13299.47,
-                "unidade": "brl"
-              },
-              "sub": "1.064 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.063,
-                "estilo": "atencao"
-              },
-              "ordem": 13299.470000000001
-            },
-            {
-              "valor": {
-                "valor": 27.4,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 27.379554784619835
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Liquidar e não recomprar"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Maminha",
-              "sub": "Cortes nobres · Bovinos",
-              "ordem": "Maminha"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 13065.22,
-                "unidade": "brl"
-              },
-              "sub": "344 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.062,
-                "estilo": "atencao"
-              },
-              "ordem": 13065.220000000001
-            },
-            {
-              "valor": {
-                "valor": 20.5,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 20.46010360457587
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Filé de peito",
-              "sub": "Cortes de frango · Aves",
-              "ordem": "Filé de peito"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 13004.35,
-                "unidade": "brl"
-              },
-              "sub": "1.040 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.061,
-                "estilo": "atencao"
-              },
-              "ordem": 13004.349999999999
-            },
-            {
-              "valor": {
-                "valor": 21.2,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 21.203904452963723
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Costela suína",
-              "sub": "Cortes suínos · Suínos",
-              "ordem": "Costela suína"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 12917.75,
-                "unidade": "brl"
-              },
-              "sub": "760 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.061,
-                "estilo": "atencao"
-              },
-              "ordem": 12917.75
-            },
-            {
-              "valor": {
-                "valor": 20.8,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 20.832146316449204
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Filé de tilápia",
-              "sub": "Pescados · Mercearia",
-              "ordem": "Filé de tilápia"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 12643.77,
-                "unidade": "brl"
-              },
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.06,
-                "estilo": "atencao"
-              },
-              "ordem": 12643.77
-            },
-            {
-              "valor": {
-                "valor": 21.6,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 21.56351969744721
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Bacon manta",
-              "sub": "Bacon e defumados · Suínos",
-              "ordem": "Bacon manta"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 11858.62,
-                "unidade": "brl"
-              },
-              "sub": "698 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.056,
-                "estilo": "atencao"
-              },
-              "ordem": 11858.619999999999
-            },
-            {
-              "valor": {
-                "valor": 20.9,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 20.8795357543991
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Nuggets",
-              "sub": "Empanados · Aves",
-              "ordem": "Nuggets"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 11773.33,
-                "unidade": "brl"
-              },
-              "sub": "942 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.056,
-                "estilo": "atencao"
-              },
-              "ordem": 11773.330000000002
-            },
-            {
-              "valor": {
-                "valor": 21.2,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 21.227952971913783
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Presunto",
-              "sub": "Frios e laticínios · Mercearia",
-              "ordem": "Presunto"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 11176.27,
-                "unidade": "brl"
-              },
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.053,
-                "estilo": "atencao"
-              },
-              "ordem": 11176.27
-            },
-            {
-              "valor": {
-                "valor": 21.5,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 21.51576841209025
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Empanado de frango",
-              "sub": "Empanados · Aves",
-              "ordem": "Empanado de frango"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 10114,
-                "unidade": "brl"
-              },
-              "sub": "809 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.048,
-                "estilo": "atencao"
-              },
-              "ordem": 10114
-            },
-            {
-              "valor": {
-                "valor": 21.2,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 21.239342265529842
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Bacon fatiado",
-              "sub": "Bacon e defumados · Suínos",
-              "ordem": "Bacon fatiado"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 9910.67,
-                "unidade": "brl"
-              },
-              "sub": "583 kg",
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.047,
-                "estilo": "atencao"
-              },
-              "ordem": 9910.669999999998
-            },
-            {
-              "valor": {
-                "valor": 21.1,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 21.144090419806243
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Carvão",
-              "sub": "Temperos e carvão · Mercearia",
-              "ordem": "Carvão"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 5186.08,
-                "unidade": "brl"
-              },
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.024,
-                "estilo": "atencao"
-              },
-              "ordem": 5186.08
-            },
-            {
-              "valor": {
-                "valor": 21.6,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 21.587576644584807
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
-            }
-          ]
-        },
-        {
-          "celulas": [
-            {
-              "valor": "Sal grosso",
-              "sub": "Temperos e carvão · Mercearia",
-              "ordem": "Sal grosso"
-            },
-            {
-              "quadrante": {
-                "id": "interrogacao",
-                "rotulo": "Interrogação"
-              },
-              "ordem": 2
-            },
-            {
-              "valor": {
-                "valor": 4714.06,
-                "unidade": "brl"
-              },
-              "negrito": true,
-              "barra": {
-                "proporcao": 0.022,
-                "estilo": "atencao"
-              },
-              "ordem": 4714.0599999999995
-            },
-            {
-              "valor": {
-                "valor": 21.6,
-                "unidade": "dias",
-                "casas": 0
-              },
-              "sub": "ideal 12",
-              "ordem": 21.600936863543787
-            },
-            {
-              "valor": "vende",
-              "tom": "apagado",
-              "ordem": 0
-            },
-            {
-              "valor": "Reduzir o próximo pedido"
             }
           ]
         }
@@ -5633,27 +5134,13 @@
       "limite": 10,
       "rodape": [
         {
-          "texto": "23 produtos somam "
-        },
-        {
-          "texto": "R$ 765 mil",
+          "texto": "R$ 478 mil presos em 5 produtos",
           "destaque": true
         },
         {
-          "texto": " presos. Mais 34 produtos com excesso fora dos principais: R$ 195 mil."
+          "texto": ". Mais 6 produtos com excesso fora dos principais: R$ 74 mil."
         }
       ]
     }
-  ],
-  "aviso": {
-    "tom": "info",
-    "texto": [
-      {
-        "texto": "Retrato do estoque de hoje, 12/10, a custo. "
-      },
-      {
-        "texto": "O sistema ainda não guarda o estoque dia a dia, então tudo aqui se compara com o ideal da empresa, e não com o mês passado."
-      }
-    ]
-  }
+  ]
 }

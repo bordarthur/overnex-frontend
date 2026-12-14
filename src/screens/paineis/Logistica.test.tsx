@@ -13,7 +13,7 @@ describe('Logística', () => {
     abrir();
     expect(await screen.findByRole('heading', { level: 1, name: 'Logística' })).toBeInTheDocument();
     await screen.findByRole('heading', { level: 2, name: /Prazo de entrega, 12 meses/ });
-    for (const k of ['Entregas em 30 dias', 'Entregues no prazo', 'Ocupação média da frota'])
+    for (const k of ['Entregas em 30 dias', 'Entregues no prazo', 'Ocupação da frota'])
       expect(screen.getByText(k)).toBeInTheDocument();
     const barra = screen.getByRole('group', { name: 'Filtros' });
     for (const f of [/Rota/, /Veículo/, /Motorista/, /Cidade/])
@@ -26,7 +26,7 @@ describe('Logística', () => {
     // o gráfico do prazo, com a legenda que vem no cartão
     const prazo = cartao(/Prazo de entrega/);
     expect(within(prazo).getByRole('img', { name: /Prazo de entrega/ })).toBeInTheDocument();
-    for (const n of ['Mesmo dia', 'D+1', 'D+3 ou mais', 'mês parcial'])
+    for (const n of ['Mesmo dia', 'D+1', 'Depois de D+1', 'Mês parcial'])
       expect(within(prazo).getByText(n)).toBeInTheDocument();
   });
 
@@ -42,8 +42,12 @@ describe('Logística', () => {
     expect(
       within(ocupacao).getByRole('img', { name: 'VUC 01: 86% da capacidade, 46 viagens' }),
     ).toBeInTheDocument();
-    // abaixo de 60%: o número em vermelho
-    expect(within(ocupacao).getByText('53%')).toHaveClass('t-crit');
+    // três faixas: abaixo de 80% e acima de 100% em laranja, 80 a 100% sem cor; nada em vermelho
+    expect(within(ocupacao).getByText('53%')).toHaveClass('t-warn');
+    expect(within(ocupacao).getByText('86%')).not.toHaveClass('t-warn');
+    for (const n of ['abaixo de 80%', '80 a 100%', 'acima de 100%'])
+      expect(within(ocupacao).getByText(n)).toBeInTheDocument();
+    expect(ocupacao.querySelector('.t-crit, .lo-st-crit')).toBeNull();
   });
 
   it('a rota abre as viagens, e a viagem abre os pedidos, um por vez em cada nível', async () => {
@@ -95,6 +99,38 @@ describe('Logística', () => {
       ),
     );
     expect(await within(cartao(/Onde mais volta/)).findByText(/Os 5 motoristas/)).toBeInTheDocument();
+  });
+
+  // As tabelas da Logística vêm com `limite: 10`: mostram as 10 primeiras e o botão abre o resto. O demo
+  // tem menos de 10 linhas; aqui as rotas e "Onde mais volta" ganham cópias para passar do limite.
+  it('Rotas e "Onde mais volta" mostram as 10 primeiras, com o botão para ver o resto', async () => {
+    const api = criarMockClient({ atrasoMs: 0 });
+    const original = api.obterPainel.bind(api);
+    vi.spyOn(api, 'obterPainel').mockImplementation(async (...args) => {
+      const p = await original(...args);
+      const cartoes = p.cartoes.map((c) => {
+        if (c.tipo === 'lista' && c.id === 'rotas')
+          return { ...c, linhas: [...c.linhas, ...c.linhas.map((l) => ({ ...l, id: `${l.id}-2` }))] };
+        if (c.tipo === 'tabela' && c.id === 'quem-devolve')
+          return { ...c, linhas: [...c.linhas, ...c.linhas, ...c.linhas] };
+        return c;
+      });
+      return { ...p, cartoes };
+    });
+    const { user } = abrir('/demo/logistica', api);
+    await screen.findByRole('heading', { level: 2, name: /^Rotas/ });
+    const rotas = cartao(/^Rotas/);
+    // cabeçalho + 10 linhas
+    expect(within(rotas).getAllByRole('row')).toHaveLength(11);
+    await user.click(within(rotas).getByRole('button', { name: 'Mostrar mais 6 rotas' }));
+    expect(within(rotas).getAllByRole('row')).toHaveLength(17);
+
+    const volta = cartao(/Onde mais volta/);
+    expect(within(volta).getAllByRole('row')).toHaveLength(11);
+    await user.click(within(volta).getByRole('button', { name: 'Ver todas as 15' }));
+    expect(within(volta).getAllByRole('row')).toHaveLength(16);
+    await user.click(within(volta).getByRole('button', { name: 'Mostrar só as 10 primeiras' }));
+    expect(within(volta).getAllByRole('row')).toHaveLength(11);
   });
 
   // Fora do demo, sem as tabelas de entregas: 200, sem cartões, KPIs nem filtros, com o `aviso` pronto

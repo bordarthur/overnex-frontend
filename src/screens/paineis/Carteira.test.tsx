@@ -32,7 +32,11 @@ describe('Carteira de clientes', () => {
     const menu = nomesDoMenu();
     expect(menu.indexOf('Carteira de clientes')).toBe(menu.indexOf('Clientes') + 1);
     // o gráfico novo de quem entrou e saiu
-    expect(within(cartao(/Entraram e saíram/)).getByRole('img')).toBeInTheDocument();
+    expect(
+      within(cartao(/Entraram e saíram/)).getByRole('img', { name: /^Entraram e saíram/ }),
+    ).toBeInTheDocument();
+    // o sinal no canto vem do status do cartão
+    expect(within(cartao(/Entraram e saíram/)).getByRole('img', { name: 'Crítico' })).toBeInTheDocument();
     expect(screen.getByText(/saem mais clientes do que entram/)).toBeInTheDocument();
   });
 
@@ -133,7 +137,9 @@ describe('Carteira de clientes', () => {
         expect.anything(),
       ),
     );
-    expect(await within(retencao()).findByText(/71% das safras de abril a junho/)).toBeInTheDocument();
+    // a leitura vem no rodapé, e o status no sinal do canto
+    expect(await within(retencao()).findByText(/71% das de abril a junho/)).toBeInTheDocument();
+    expect(within(retencao()).getByRole('img', { name: 'Atenção' })).toBeInTheDocument();
     expect(within(retencao()).queryByRole('table')).toBeNull();
   });
 });

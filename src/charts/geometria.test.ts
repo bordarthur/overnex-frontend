@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   anguloPonteiro,
+  dentroDaLargura,
   dominioComTicks,
   passoDosRotulos,
   quebrarRotulo,
@@ -105,5 +106,14 @@ describe('dominioComTicks', () => {
   it('valores iguais não dão domínio vazio', () => {
     const { lo, hi } = dominioComTicks([5, 5], { abaixo: 0.1, acima: 0.1 });
     expect(hi).toBeGreaterThan(lo);
+  });
+});
+
+describe('dentroDaLargura', () => {
+  it('centra o texto longe da borda e encosta nela por dentro quando sairia', () => {
+    expect(dentroDaLargura(100, 'out-25', 300)).toEqual({ x: 100, ancora: 'middle' });
+    // "out-25" tem cerca de 37 px: centrado em 10, sairia pela esquerda
+    expect(dentroDaLargura(10, 'out-25', 300)).toEqual({ x: 1, ancora: 'start' });
+    expect(dentroDaLargura(290, 'out-25', 300)).toEqual({ x: 299, ancora: 'end' });
   });
 });

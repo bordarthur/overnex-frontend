@@ -688,28 +688,29 @@
   color: var(--ink-3);
 }
 
-/* compras em 6 meses: sem vermelho nas barras; acima do orçado em laranja (decisão de 04/12) */
+/* compras em 6 meses: laranja na mediana ou abaixo, azul acima (pedido do usuário em 11/12/2026; sem
+   vermelho desde 04/12) */
 .vgx-cm {
   min-height: 300px;
 }
 .vgx-cm-b {
-  fill: var(--series-3);
+  fill: var(--warn-mark);
 }
 .vgx-cm-b.acima {
-  fill: var(--warn-mark);
+  fill: var(--ok);
 }
 .vgx-ch .vgx-cm-v {
   font:
     600 12px 'Poppins',
     sans-serif;
-  fill: var(--ink-2);
+  fill: var(--warn);
   paint-order: stroke;
   stroke: var(--surface);
   stroke-width: 3px;
   stroke-linejoin: round;
 }
 .vgx-ch .vgx-cm-v.acima {
-  fill: var(--warn);
+  fill: var(--ok);
 }
 .vgx-cm-orc {
   stroke: var(--ink);
@@ -717,21 +718,22 @@
   stroke-dasharray: 4 2;
 }
 .vgx-cm-p {
-  stroke: var(--ink-3);
+  stroke: var(--warn-mark);
   stroke-width: 1;
   stroke-opacity: 0.55;
 }
 .vgx-cm-p.acima {
-  stroke: var(--warn-mark);
+  stroke: var(--ok);
 }
 .vgx-ch .vgx-cm-in {
   font:
     700 11.5px 'Poppins',
     sans-serif;
-  fill: var(--ink);
+  /* escuro sobre a barra laranja; claro sobre a azul (acima) */
+  fill: var(--grafite-3);
 }
 .vgx-ch .vgx-cm-in.acima {
-  fill: var(--grafite-3);
+  fill: var(--surface);
 }
 .vgx-cm-in2 {
   font-size: 11px;

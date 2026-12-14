@@ -117,7 +117,7 @@ export function Saude({ b }: { b: BlocoSaude }) {
 
 /**
  * Compras dos últimos meses contra a régua (regra de exceção, manual 6.2): o orçado ou, sem ele, a mediana
- * (o nome vem na legenda). Dentro dela em cinza, acima em laranja (o `acima` vem da API); o traço preto
+ * (o nome vem na legenda). Acima dela em azul, dentro em laranja (o `acima` vem da API; pedido do usuário em 11/12/2026); o traço preto
  * tracejado é a régua. O mês corrente mostra o comprado até
  * hoje e, por cima, a projeção listrada na cor de onde vai chegar. Desenha pela altura do bloco (a base
  * desce até a da sugestão ao lado).
@@ -143,7 +143,7 @@ function Compras({ b, w, H }: { b: BlocoComprasMes; w: number; H: number }) {
   const x = (i: number) => P.l + i * passo + (passo - bw) / 2;
   const y = (v: number) => P.t + ih - (v / hi) * ih;
   const ultimoAcima = b.acima[n - 1] ?? false;
-  const lst = useIdListrado(ultimoAcima ? 'warn' : 'neu');
+  const lst = useIdListrado(ultimoAcima ? 'ok' : 'warn');
   const val = (v: number) => formatarValor({ valor: v, unidade: 'brl', compacto: true }).replace('R$ ', '');
   const xs = b.rotulos.map((_, i) => x(i) + bw / 2);
   const { ponto, eventos } = useDicaPorPonto(xs);
@@ -163,7 +163,7 @@ function Compras({ b, w, H }: { b: BlocoComprasMes; w: number; H: number }) {
           .join(', ')}${proj != null ? `; ${L.projecao.toLowerCase()} ${val(proj)}` : ''}`}
         {...eventos}
       >
-        <PadraoListrado id={lst.id} tipo={ultimoAcima ? 'warn' : 'neu'} />
+        <PadraoListrado id={lst.id} tipo={ultimoAcima ? 'ok' : 'warn'} />
         <line className="vgx-base" x1={P.l} x2={P.l + iw} y1={y(0)} y2={y(0)} />
         {b.real.map((v, k) => {
           const corrente = proj != null && k === n - 1;
@@ -246,12 +246,12 @@ function Compras({ b, w, H }: { b: BlocoComprasMes; w: number; H: number }) {
           {
             rotulo: correnteDica ? `${L.comprado} ${b.rotuloParcial}` : L.comprado,
             valor: `R$ ${val(b.real[i] ?? 0)}`,
-            classe: `st ${b.acima[i] ? 'warn' : 'neu'}`,
+            classe: `st ${b.acima[i] ? 'ok' : 'warn'}`,
           },
           correnteDica && {
             rotulo: L.projecao,
             valor: `R$ ${val(proj)}`,
-            classe: `lst ${b.acima[i] ? 'warn' : 'neu'}`,
+            classe: `lst ${b.acima[i] ? 'ok' : 'warn'}`,
           },
           { rotulo: L.orcado, valor: `R$ ${val(b.orcado[i] ?? 0)}`, classe: 'tk' },
         ]}
