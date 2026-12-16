@@ -126,17 +126,18 @@ h1 {
   outline-offset: 2px;
 }
 
-/* fundos de farol (células, estatísticas): só status usa --ok, --warn e --crit */
+/* fundos de farol, só nas tabelas em que a cor é o próprio dado (calor, tendência, semana a semana), nos
+   tons da célula da safra (manual M3.8 5.18): só status usa --ok, --warn e --crit */
 .cf-ok {
-  background: color-mix(in srgb, var(--ok) 18%, var(--surface));
+  background: color-mix(in srgb, var(--ok) 16%, var(--surface));
   color: var(--ink);
 }
 .cf-warn {
-  background: color-mix(in srgb, var(--warn-mark) 30%, var(--surface));
+  background: color-mix(in srgb, var(--warn-mark) 22%, var(--surface));
   color: var(--ink);
 }
 .cf-crit {
-  background: color-mix(in srgb, var(--crit) 26%, var(--surface));
+  background: color-mix(in srgb, var(--crit) 18%, var(--surface));
   color: var(--ink);
 }
 .muted {

@@ -2154,6 +2154,7 @@
     },
     {
       "id": "criticos",
+      "limite": 10,
       "largura": 12,
       "titulo": "Críticos: comprar já",
       "subtitulo": "Principais produtos zerados ou abaixo do ideal",

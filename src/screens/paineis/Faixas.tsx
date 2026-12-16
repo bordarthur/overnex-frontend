@@ -2,13 +2,16 @@ import { Legenda } from '../../components/Legenda';
 import { formatarEixo } from '../../charts/escala';
 import type { CartaoFaixas } from '../../contracts/painel';
 import { CaixaCartao } from './CaixaCartao';
+import { usePrimeiros } from './usePrimeiros';
+import { VerMais } from './VerMais';
 import './Faixas.css';
 
-/** Duas barras por faixa (ex.: participação nos atendimentos e na receita). */
+/** Duas barras por faixa (ex.: participação nos atendimentos e na receita). Com `limite`, só as primeiras. */
 export function Faixas({ cartao }: { cartao: CartaoFaixas }) {
   const fmt = formatarEixo(cartao.escala);
   // a maior barra ocupa a largura toda; só geometria
   const maior = Math.max(...cartao.linhas.flatMap((l) => l.valores), 1);
+  const { visiveis, escondidos, total, todos, alternar } = usePrimeiros(cartao.linhas, cartao.limite);
   return (
     <CaixaCartao cartao={cartao}>
       <Legenda
@@ -19,7 +22,7 @@ export function Faixas({ cartao }: { cartao: CartaoFaixas }) {
         ]}
       />
       <div className="faixas">
-        {cartao.linhas.map((l) => (
+        {visiveis.map((l) => (
           <div key={l.rotulo} className="fx">
             <span className="fx-n">{l.rotulo}</span>
             {l.valores.map((v, j) => (
@@ -39,6 +42,7 @@ export function Faixas({ cartao }: { cartao: CartaoFaixas }) {
           </div>
         ))}
       </div>
+      <VerMais escondidos={escondidos} total={total} todos={todos} onAlternar={alternar} />
     </CaixaCartao>
   );
 }

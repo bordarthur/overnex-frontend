@@ -63,9 +63,9 @@
   font-size: 13.5px;
   gap: 2px 12px;
 }
-/* a legenda não quebra no meio: se não couber ao lado do título, desce inteira (no celular e em cartão
-   estreito, quebra) */
-@media (min-width: 761px) {
+/* a legenda não quebra no meio: se não couber ao lado do título, desce inteira (no celular, no tablet e
+   em cartão estreito, quebra: assim não passa da borda do cartão) */
+@media (min-width: 1101px) {
   .vd-card:is(.s6, .s7, .s8, .s12) > .vd-gh .vgx-leg {
     flex-wrap: nowrap;
   }

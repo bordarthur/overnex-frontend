@@ -3,6 +3,8 @@ import type { CartaoEtapas } from '../../contracts/painel';
 import { formatarValor } from '../../format';
 import { STATUS } from '../../theme/status';
 import { CaixaCartao } from './CaixaCartao';
+import { usePrimeiros } from './usePrimeiros';
+import { VerMais } from './VerMais';
 import './Logistica.css';
 
 const numero = (v: number, casas: number) =>
@@ -11,6 +13,7 @@ const numero = (v: number, casas: number) =>
 /**
  * Onde o prazo se perde: uma barra por rota dividida nas etapas, numa escala comum (até o maior total
  * ou o prazo), com a linha tracejada do prazo. A soma das etapas é só a largura da barra (geometria).
+ * Com `mostrarPrimeiros`, só as primeiras rotas e o "Ver mais"; a escala continua a de todas.
  */
 export function EtapasCartao({ cartao }: { cartao: CartaoEtapas }) {
   const { escala, etapas, itens, limite } = cartao;
@@ -18,6 +21,7 @@ export function EtapasCartao({ cartao }: { cartao: CartaoEtapas }) {
   const fim =
     Math.max(limite?.valor ?? 0, ...itens.map((it) => it.valores.reduce((a, b) => a + b, 0))) * 1.04 || 1;
   const pos = (v: number) => `${(v / fim) * 100}%`;
+  const { visiveis, escondidos, total, todos, alternar } = usePrimeiros(itens, cartao.mostrarPrimeiros);
   return (
     <CaixaCartao cartao={cartao}>
       <Legenda
@@ -37,7 +41,7 @@ export function EtapasCartao({ cartao }: { cartao: CartaoEtapas }) {
         ]}
       />
       <ul className="lo-etapas">
-        {itens.map((it) => (
+        {visiveis.map((it) => (
           <li key={it.rotulo} className="lo-et-linha">
             <span className="lo-et-nome">
               {it.rotulo}
@@ -69,6 +73,7 @@ export function EtapasCartao({ cartao }: { cartao: CartaoEtapas }) {
           </li>
         ))}
       </ul>
+      <VerMais escondidos={escondidos} total={total} todos={todos} onAlternar={alternar} />
     </CaixaCartao>
   );
 }

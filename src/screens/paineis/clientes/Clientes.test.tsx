@@ -240,4 +240,29 @@ describe('Clientes e atendimentos no padrão M3.8', () => {
     expect(ce.querySelector('polyline.cl-media')).toBeNull();
     expect(legenda(ce)).toBe('Mês fechadoOutubro, até 12/10');
   });
+
+  it('Cesta com valores perto um do outro: o eixo não repete rótulo e o fim da média não encosta no último valor', async () => {
+    const valores = [1.79, 1.86, 1.81, 1.75, 1.82, 1.78, 1.82, 1.83, 1.78, 1.72, 1.79, 1.87, 1.79];
+    abrir(
+      comCartao<CartaoClCesta>('cl-cesta', (c) => ({
+        ...c,
+        itens: {
+          ...c.itens,
+          valores,
+          casas: 1,
+          referencia: { tipo: 'media', nome: 'Média', valores: valores.map(() => 1.8), rotulo: '1,8' },
+        },
+      })),
+    );
+    const ce = await cartao(/^Itens por atendimento e valor por item/);
+    const grafico = ce.querySelector('.cl-ln-ch')!;
+    const eixo = [...grafico.querySelectorAll('g.vgx-grade text')].map((t) => t.textContent);
+    expect(eixo.length).toBeGreaterThan(0);
+    expect(new Set(eixo).size).toBe(eixo.length);
+    // o último valor fica à direita do ponto (a linha chega descendo), e o rótulo da média sai de perto
+    const hoje = Number(grafico.querySelector('text.vgx-t-hoje')!.getAttribute('y'));
+    const fim = Number(grafico.querySelector('text.cl-fim-media')!.getAttribute('y'));
+    const encosta = fim - 11 < hoje + 2 + 4 && hoje - 11 < fim + 20 + 4;
+    expect(encosta).toBe(false);
+  });
 });

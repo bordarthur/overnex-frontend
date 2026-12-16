@@ -22,6 +22,7 @@ import {
   type OrdemTabela,
 } from './ordenarTabela';
 import './TabelaCartao.css';
+import { textoMais, textoMenos } from './usePrimeiros';
 
 type Tabela = Pick<CartaoTabela, 'colunas' | 'linhas' | 'variante' | 'ordenar' | 'busca' | 'filtros'>;
 
@@ -87,7 +88,13 @@ function TabelaComNomes({ cartao, rotulo, tela, filtros }: PropsComNomes) {
         : 'Carregando os nomes…';
     return (
       <CaixaCartao cartao={cartao} controle={chave}>
-        <Grade tabela={cartao} cartao={cartao} aviso={aviso} soAviso={ligada} />
+        <Grade
+          tabela={cartao}
+          cartao={cartao}
+          aviso={aviso}
+          soAviso={ligada}
+          limite={cartao.limite ?? undefined}
+        />
       </CaixaCartao>
     );
   }
@@ -98,6 +105,8 @@ function TabelaComNomes({ cartao, rotulo, tela, filtros }: PropsComNomes) {
         tabela={{ ...nomes, variante: cartao.variante, ordenar: cartao.ordenar }}
         cartao={cartao}
         aviso={nomes.vazio ?? 'Nada para mostrar com esses filtros.'}
+        // uma linha por pessoa: o mesmo corte da tabela por cargo
+        limite={cartao.limite ?? undefined}
       />
     </CaixaCartao>
   );
@@ -136,6 +145,8 @@ export function Grade({ tabela, cartao, aviso, soAviso = false, limite, rotulos 
 
   // a ordem da API é o sentido da tabela (as safras, os indicadores, a semana a semana)
   const ordena = tabela.ordenar !== false && variante !== 'tendencia' && variante !== 'listrada';
+  // tabela em que a cor da célula é o próprio dado, como a safra (manual 5.18): o fundo vira pílula clara
+  const matriz = variante === 'calor' || variante === 'tendencia' || variante === 'listrada';
   // O que só depende das linhas fica guardado entre os renders: a cada tecla da busca só se filtra e
   // ordena, sem formatar de novo todas as células.
   const { linhas, filtros: filtrosDaApi } = tabela;
@@ -223,10 +234,10 @@ export function Grade({ tabela, cartao, aviso, soAviso = false, limite, rotulos 
                   {linha.celulas.map((c, j) => (
                     <td
                       key={j}
-                      className={[classeDa(j), classeCelula(c)].filter(Boolean).join(' ')}
+                      className={[classeDa(j), classeCelula(c, matriz)].filter(Boolean).join(' ')}
                       data-label={rotulos ? colunas[j]?.rotulo : undefined}
                     >
-                      <ConteudoCelula celula={c} curto={variante === 'tendencia'} />
+                      <ConteudoCelula celula={c} curto={variante === 'tendencia'} matriz={matriz} />
                     </td>
                   ))}
                 </tr>
@@ -237,7 +248,7 @@ export function Grade({ tabela, cartao, aviso, soAviso = false, limite, rotulos 
       </div>
       {corta && (
         <button type="button" className="link tbl-mais" onClick={() => setTodas((t) => !t)}>
-          {todas ? `Mostrar só as ${limite} primeiras` : `Ver todas as ${ordenadas.length}`}
+          {todas ? textoMenos(limite) : textoMais(ordenadas.length)}
         </button>
       )}
     </>

@@ -23,6 +23,7 @@ import { LinkParaTela } from './LinkParaTela';
 import { ordenarPor, proximaOrdem, type OrdemTabela } from './ordenarTabela';
 import { BarraTabela, CabecalhoOrdenavel, type ListaSuspensa } from './partesTabela';
 import './Lista.css';
+import { textoMais, textoMenos } from './usePrimeiros';
 import './Segmentos.css';
 
 const contar = (n: number) => formatarValor({ valor: n, unidade: 'qtd' });
@@ -79,8 +80,8 @@ function ListaNoFront({ cartao }: { cartao: CartaoLista }) {
   );
   const ordenadas = ordem ? ordenarPor(passam, (l) => l.celulas[ordem.coluna], ordem.crescente) : passam;
   const limite = cartao.limite ?? null;
-  const corta = limite != null && !todas && ordenadas.length > limite;
-  const visiveis = corta ? ordenadas.slice(0, limite) : ordenadas;
+  const corta = limite != null && ordenadas.length > limite;
+  const visiveis = corta && !todas ? ordenadas.slice(0, limite) : ordenadas;
 
   // sem busca nem filtro da lista, o total vem da API (do segmento escolhido ou da lista toda)
   const total = filtrando
@@ -153,8 +154,8 @@ function ListaNoFront({ cartao }: { cartao: CartaoLista }) {
       />
       {corta && (
         <div className="lst-mais">
-          <button type="button" className="link" onClick={() => setTodas(true)}>
-            Mostrar mais {contar(ordenadas.length - visiveis.length)} {rotuloTotal}
+          <button type="button" className="link" onClick={() => setTodas((t) => !t)}>
+            {todas ? textoMenos(limite) : textoMais(ordenadas.length)}
           </button>
         </div>
       )}

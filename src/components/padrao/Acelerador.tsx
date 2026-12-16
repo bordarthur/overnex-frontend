@@ -2,7 +2,8 @@ import { useLargura } from '../../charts/useLargura';
 import type { Indicador, Status } from '../../contracts/visaoGeral';
 import { formatarRotulo } from '../../format';
 import { STATUS } from '../../theme/status';
-import { classeDoStatus } from '../../components/padrao/status';
+import { classeDoStatus } from './status';
+import './Acelerador.css';
 
 interface Props {
   gauge: Indicador['gauge'];
@@ -16,7 +17,7 @@ const ESPESSURA = 20;
 const VAO = 0.008;
 
 /**
- * Acelerador do cartão das linhas de custo (manual 5.8): o arco com as faixas do status (a do ponteiro acesa,
+ * Acelerador do cartão das linhas de custo da Visão geral e dos cartões de exemplo do site (manual 5.8): o arco com as faixas do status (a do ponteiro acesa,
  * as outras a 22%), o ponteiro preto com o miolo na cor do status, o traço preto da referência, o mínimo e o
  * máximo nas pontas, o status escrito e a referência embaixo. Faixas, ponteiro e status vêm da API; aqui é só
  * a posição no arco.

@@ -530,6 +530,7 @@
     },
     {
       "id": "onde-prazo",
+      "mostrarPrimeiros": 10,
       "tipo": "etapas",
       "largura": 5,
       "cabecalho": "vgx",
@@ -11596,6 +11597,7 @@
     },
     {
       "id": "ocupacao-veiculos",
+      "limite": 10,
       "tipo": "ocupacao",
       "largura": 6,
       "cabecalho": "vgx",
@@ -11841,6 +11843,7 @@
     },
     {
       "id": "devolucoes-motivo",
+      "limite": 10,
       "tipo": "barras-horizontais",
       "largura": 5,
       "cabecalho": "vgx",

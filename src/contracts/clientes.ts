@@ -123,6 +123,11 @@ export interface ClasseAbc {
   link: string;
 }
 
+/**
+ * O padrão de toda curva ABC (decisão de 16/12/2026): a dos itens, em Clientes, e a de clientes, na
+ * Carteira. "Item" no código é o que a curva ordena; os nomes na tela (`rotulos`, `rotuloItens`, `zona`)
+ * vêm da API ("Clientes", "214 clientes").
+ */
 export interface CartaoClAbc extends CartaoCl {
   tipo: 'cl-abc';
   classes: ClasseAbc[];

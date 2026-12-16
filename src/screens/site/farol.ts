@@ -6,15 +6,16 @@ import type { Faixa, Status } from '../../contracts/visaoGeral';
  * fixos em conteudo.ts. No app, toda projeção vem pronta da API.
  */
 
-/** O velocímetro de "Vendas contra a meta" do mockup: 80% a 110%, meta em 100%. */
+/** O acelerador de "Vendas contra a meta": 80% a 120%, com a meta (100%) no meio da escala (manual 5.8). */
 export const VELOCIMETRO_VENDAS = {
   min: 80,
-  max: 110,
+  max: 120,
   meta: 100,
+  unidade: 'pct' as const,
   faixas: [
     { de: 80, ate: 90, status: 'critico' },
     { de: 90, ate: 100, status: 'atencao' },
-    { de: 100, ate: 110, status: 'saudavel' },
+    { de: 100, ate: 120, status: 'saudavel' },
   ] as Faixa[],
 };
 

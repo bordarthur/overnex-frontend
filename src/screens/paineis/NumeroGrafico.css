@@ -4,25 +4,30 @@
   gap: 26px;
   align-items: center;
 }
+/* número principal (manual M3.8, seção 3): Saira 800 34 (30 no celular) */
 .fpc-big > b {
   font-family: 'Saira', sans-serif;
-  font-weight: 900;
-  font-size: 46px;
+  font-weight: 800;
+  font-size: 34px;
   line-height: 1;
   display: block;
   font-variant-numeric: tabular-nums;
 }
 .fpc-big p {
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
   margin: 8px 0;
 }
 .fpc-big p b {
   font-weight: 600;
+  color: var(--ink);
 }
+/* o desvio (▲ ▼): Poppins 600 13,5 */
 .fpc-arrow {
   display: block;
-  font-weight: 700;
-  font-size: 15px;
+  font-weight: 600;
+  font-size: 13.5px;
   margin-bottom: 6px;
 }
 
@@ -34,6 +39,6 @@
 }
 @media (max-width: 760px) {
   .fpc-big > b {
-    font-size: 38px;
+    font-size: 30px;
   }
 }

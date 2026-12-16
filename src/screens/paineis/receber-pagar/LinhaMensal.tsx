@@ -1,4 +1,4 @@
-import { ticksRedondos } from '../../../charts/geometria';
+import { longeDaLinha, ticksLegiveis, yDoRotuloFim } from '../../../charts/geometria';
 import { Dica } from '../../../components/padrao/Dica';
 import { useDicaPorPonto } from '../../../components/padrao/dicaPorPonto';
 import { centrado, pontosDe } from '../../../components/padrao/geometria';
@@ -46,7 +46,8 @@ function Desenho({ s, w, H }: { s: SerieMensal; w: number; H: number }) {
   const sp = hi - lo || 1;
   lo = s.piso != null ? Math.max(s.piso, lo - sp * 0.35) : lo - sp * 0.2;
   hi += sp * 0.22;
-  const ticks = ticksRedondos(lo, hi, 3).filter((t) => t > lo && t < hi);
+  // nada de rótulo repetido no eixo ("2%", "2%") quando o passo é menor que a casa mostrada
+  const ticks = ticksLegiveis(lo, hi, 3, fmtEixo);
   const x = (i: number) => P.l + (i * iw) / (n - 1);
   const y = (v: number) => P.t + ih - ((v - lo) / (hi - lo)) * ih;
   const pts = valores.map((v, i): [number, number] => [x(i), y(v)]);
@@ -55,6 +56,11 @@ function Desenho({ s, w, H }: { s: SerieMensal; w: number; H: number }) {
   const [px, py] = fechado[fechado.length - 1]!;
   const cada = iw / n >= 34 ? 2 : 3;
   const yr = media ? y(media.valor) : 0;
+  // os rótulos não encostam um no outro nem ficam atravessados pela linha da média (manual 6.4)
+  const yHoje = desce ? uy + 5 : longeDaLinha(uy - 12, media ? yr : null, false);
+  const yFim = media
+    ? yDoRotuloFim(yr, desce ? { topo: yHoje - 11, base: yHoje + 2 } : null, { topo: 0, base: H - P.b })
+    : 0;
   const xs = pts.map((p) => p[0]);
   const { ponto, eventos } = useDicaPorPonto(xs);
   const i = ponto?.indice ?? 0;
@@ -76,7 +82,7 @@ function Desenho({ s, w, H }: { s: SerieMensal; w: number; H: number }) {
         {media && (
           <>
             <line className="rp-media" x1={P.l} x2={P.l + iw + 4} y1={yr} y2={yr} />
-            <text className="vd-fim rp-fim-media" x={P.l + iw + 12} y={yr - 3}>
+            <text className="vd-fim rp-fim-media" x={P.l + iw + 12} y={yFim}>
               <tspan className="vd-fim-n" x={P.l + iw + 12}>
                 {media.nome}
               </tspan>
@@ -101,7 +107,7 @@ function Desenho({ s, w, H }: { s: SerieMensal; w: number; H: number }) {
               <text
                 className="vd-v"
                 {...centrado(p[0], m.rotulo, P.l + iw)}
-                y={p[1] + (m.embaixo ? 20 : -11)}
+                y={longeDaLinha(p[1] + (m.embaixo ? 20 : -11), media ? yr : null, !!m.embaixo)}
               >
                 {m.rotulo}
               </text>
@@ -110,11 +116,11 @@ function Desenho({ s, w, H }: { s: SerieMensal; w: number; H: number }) {
         })}
         {/* o último ponto: à direita quando a linha chega descendo; em cima e à esquerda quando sobe */}
         {desce ? (
-          <text className="vgx-t-hoje" x={ux + 9} y={uy + 5}>
+          <text className="vgx-t-hoje" x={ux + 9} y={yHoje}>
             {fmt(ultimo)}
           </text>
         ) : (
-          <text className="vgx-t-hoje" x={ux - 8} y={uy - 12} textAnchor="end">
+          <text className="vgx-t-hoje" x={ux - 8} y={yHoje} textAnchor="end">
             {fmt(ultimo)}
           </text>
         )}

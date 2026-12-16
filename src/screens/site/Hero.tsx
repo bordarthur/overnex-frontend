@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
-import { Gauge } from '../../charts/Gauge';
-import { Pill } from '../../components/Pill';
+import { Acelerador } from '../../components/padrao/Acelerador';
+import { Sinal } from '../../components/padrao/Sinal';
 import { formatarPct } from '../../format';
 import { CONTEUDO } from './conteudo';
 import { feixe, VELOCIMETRO_VENDAS } from './farol';
@@ -57,20 +57,17 @@ export function Hero() {
           <article className="s-pc">
             <div className="s-pc-h">
               <span>{k.nome}</span>
-              <Pill status={k.status} />
+              <Sinal status={k.status} />
             </div>
-            <Gauge
-              {...VELOCIMETRO_VENDAS}
-              unidade="pct"
-              ponteiro={k.pct}
-              rotuloAria={`${k.nome}: ${formatarPct(k.pct)}, projeção de ${k.projecao} contra meta de ${k.meta}`}
-            />
             <div className="s-pc-val">
               <b>{formatarPct(k.pct)}</b>
             </div>
             <p className="s-pc-ref">
               Projeção de fechamento <strong>{k.projecao}</strong> · meta {k.meta}
             </p>
+            <div className="s-pc-ac">
+              <Acelerador gauge={VELOCIMETRO_VENDAS} ponteiro={k.pct} status={k.status} rotuloMeta="meta" />
+            </div>
             <p className="s-pc-diz">{k.frase}</p>
             <div className="s-pc-pe">
               <span>{k.rodape[0]}</span>

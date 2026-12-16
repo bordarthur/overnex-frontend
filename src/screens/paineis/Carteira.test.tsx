@@ -27,7 +27,7 @@ const comLista = (lista: CartaoLista): PainelPayload => ({
   cartoes: base.cartoes.map((c) => (c.id === lista.id ? lista : c)),
 });
 // a lista como era antes da paginação (o front filtra e ordena o que veio): sem `paginada`, com o
-// "Mostrar mais" depois de 10 e o segmento só pela matriz
+// "Ver todos os N" depois de 10 e o segmento só pela matriz
 const naoPaginada = () =>
   criarMockClient({
     atrasoMs: 0,
@@ -120,12 +120,12 @@ describe('Carteira de clientes', () => {
     expect(clientes(lista)[0]).toMatch(/^Rede Vitória/);
   });
 
-  it('sem paginada: "Mostrar mais" mostra as linhas que passaram do limite', async () => {
+  it('sem paginada: "Ver todos os N" mostra as linhas que passaram do limite', async () => {
     const { user } = abrir('/demo/carteira', naoPaginada());
     await screen.findByRole('heading', { level: 2, name: /Clientes por segmento/ });
-    await user.click(within(porSegmento()).getByRole('button', { name: 'Mostrar mais 40 clientes' }));
+    await user.click(within(porSegmento()).getByRole('button', { name: 'Ver todos os 50' }));
     expect(within(porSegmento()).getAllByRole('row')).toHaveLength(51);
-    expect(within(porSegmento()).queryByRole('button', { name: /Mostrar mais/ })).toBeNull();
+    expect(within(porSegmento()).queryByRole('button', { name: /Ver todos os/ })).toBeNull();
   });
 
   it('o cliente sem comprar abre as compras de 12 meses na mesma tabela, um por vez', async () => {
@@ -171,6 +171,21 @@ describe('Carteira de clientes', () => {
     expect(await within(retencao()).findByText(/71% das de abril a junho/)).toBeInTheDocument();
     expect(within(retencao()).getByRole('img', { name: 'Atenção' })).toBeInTheDocument();
     expect(within(retencao()).queryByRole('table')).toBeNull();
+  });
+
+  it('a Curva ABC de clientes segue o padrão da de itens: o peso de cada curva e cada cliente na fila', async () => {
+    abrir();
+    await screen.findByRole('heading', { level: 2, name: /Curva ABC de clientes/ });
+    const abc = cartao(/^Curva ABC de clientes/);
+    expect(within(abc).getByText('Quanto cada curva pesa')).toBeInTheDocument();
+    expect(within(abc).getByText('Cada cliente, do que mais compra ao que menos compra')).toBeInTheDocument();
+    expect(abc.querySelector('text.cl-corte-t')).toHaveTextContent('70%');
+    // uma camada de barras por curva, com os 2.180 clientes
+    expect(abc.querySelectorAll('path.cl-item')).toHaveLength(3);
+    // sem a lista da curva na tela, os quadros não abrem nada e o link que a API manda não aparece
+    expect(within(abc).queryByRole('button', { name: /: Curva A$/ })).toBeNull();
+    expect(within(abc).queryByText(/Ver os 214 clientes/)).toBeNull();
+    expect(within(abc).getByText('9 entraram e 5 saíram em 3 meses')).toBeInTheDocument();
   });
 });
 
@@ -277,10 +292,10 @@ describe('Carteira de clientes: a lista paginada na API (resposta do back de 15/
     expect(within(lista()).getAllByRole('row')).toHaveLength(51);
     expect(within(paginas()).getByText('Página 1 de 44')).toBeInTheDocument();
     expect(within(paginas()).getByRole('button', { name: /Anterior/ })).toBeDisabled();
-    // o segmento é o primeiro filtro da barra, sem "Mostrar mais"
+    // o segmento é o primeiro filtro da barra, sem "Ver todos os N"
     const filtros = within(lista()).getAllByRole('combobox');
     expect(filtros.map((f) => f.getAttribute('aria-label'))).toEqual(['Segmento', 'Vendedor']);
-    expect(within(lista()).queryByRole('button', { name: /Mostrar mais/ })).toBeNull();
+    expect(within(lista()).queryByRole('button', { name: /Ver todos os/ })).toBeNull();
     expect(pedir).not.toHaveBeenCalled();
   });
 

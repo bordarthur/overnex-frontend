@@ -14808,6 +14808,7 @@
     },
     {
       "id": "negociar-prazo",
+      "limite": 10,
       "tipo": "tabela",
       "variante": "compacta",
       "largura": 5,
