@@ -23,22 +23,38 @@
   grid-column: span 12;
 }
 
+/* aviso com status (manual M3.8, regras 3 e 4): quadro de borda fina e fundo neutro, com o filete de 3 px
+   na cor do status; o texto é o da leitura (14 px, --ink-2, o que importa em negrito) */
 .callout {
-  border-radius: 12px;
-  padding: 12px 14px;
-  background: var(--warn-bg);
-  font-size: 13px;
-  line-height: 1.5;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px 10px 18px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.55;
   margin-top: 12px;
 }
-.callout.crit {
-  background: var(--crit-bg);
+.callout::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--vgx-filete-recuo);
+  bottom: var(--vgx-filete-recuo);
+  width: var(--vgx-filete);
+  border-radius: 0 3px 3px 0;
+  background: var(--warn-mark);
 }
-.callout.ok {
-  background: var(--ok-bg);
+.callout.crit::before {
+  background: var(--crit);
+}
+.callout.ok::before {
+  background: var(--ok);
 }
 .callout b {
   font-weight: 600;
+  color: var(--ink);
 }
 
 @media (max-width: 1240px) {

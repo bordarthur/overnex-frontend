@@ -44,7 +44,7 @@ export function AbaUnidades({ slug, unidades, podeEditar, setores }: Props) {
           : ' O cadastro é feito pela BORD.'}
       </p>
       <div className="scroll-x">
-        <table className="tbl gst-tbl">
+        <table className="tbl gst-tbl gst-empilha">
           <thead>
             <tr>
               <th scope="col" className="l">
@@ -76,11 +76,21 @@ export function AbaUnidades({ slug, unidades, podeEditar, setores }: Props) {
             {unidades.map((u) => (
               <tr key={u.id}>
                 <td className="l forte">{u.nome}</td>
-                <td className="l">{u.setor?.rotulo ?? SEM_VALOR}</td>
-                <td className="l">{u.segmento ?? SEM_VALOR}</td>
-                <td className="l">{u.grupo ?? SEM_VALOR}</td>
-                <td className="l">{local(u)}</td>
-                <td className="l">{[u.endereco, u.bairro].filter(Boolean).join(', ') || SEM_VALOR}</td>
+                <td className="l" data-rotulo="Setor">
+                  {u.setor?.rotulo ?? SEM_VALOR}
+                </td>
+                <td className="l" data-rotulo="Segmento">
+                  {u.segmento ?? SEM_VALOR}
+                </td>
+                <td className="l" data-rotulo="Grupo">
+                  {u.grupo ?? SEM_VALOR}
+                </td>
+                <td className="l" data-rotulo="Cidade">
+                  {local(u)}
+                </td>
+                <td className="l" data-rotulo="Endereço">
+                  {[u.endereco, u.bairro].filter(Boolean).join(', ') || SEM_VALOR}
+                </td>
                 {podeEditar && (
                   <td>
                     <button

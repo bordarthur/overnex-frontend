@@ -15,7 +15,6 @@ import { CicloCaixa } from './CicloCaixa';
 import { ContraMeta } from './ContraMeta';
 import { CartaoClientes } from './clientes/CartaoClientes';
 import { CartaoReceberPagar } from './receber-pagar/CartaoReceberPagar';
-import { CurvaAbc } from './CurvaAbc';
 import { DestaquesCartao } from './DestaquesCartao';
 import { Desvios } from './Desvios';
 import { DoisLados } from './DoisLados';
@@ -78,8 +77,6 @@ export const CartaoPainel = memo(function CartaoPainel({ cartao }: { cartao: Car
       return <GraficosCartao cartao={cartao} />;
     case 'faixas':
       return <Faixas cartao={cartao} />;
-    case 'curva-abc':
-      return <CurvaAbc cartao={cartao} />;
     case 'matriz':
       return <Matriz cartao={cartao} />;
     case 'dre':

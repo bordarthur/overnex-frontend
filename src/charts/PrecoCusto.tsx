@@ -196,13 +196,13 @@ function Desenho({ grafico, aria, altura = 330, largura }: Props & { largura: nu
         {/* eixo x: o mês aberto leva o "até" embaixo */}
         {pontos.map((p, i) =>
           (i % passo === 0 || i === n - 1) && !(i !== n - 1 && n - 1 - i < passo) ? (
-            <text key={i} className="ax" x={x(i)} y={H - 16} textAnchor="middle">
+            <text key={i} className="ax" x={x(i)} y={H - 19} textAnchor="middle">
               {p.rotulo}
             </text>
           ) : null,
         )}
         {parcial && grafico.parcial && (
-          <text className="ax pc-ax-parcial" x={x(n - 1)} y={H - 3} textAnchor={estreito ? 'end' : 'middle'}>
+          <text className="ax pc-ax-parcial" x={x(n - 1)} y={H - 4} textAnchor={estreito ? 'end' : 'middle'}>
             {grafico.parcial}
           </text>
         )}

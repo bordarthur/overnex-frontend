@@ -122,15 +122,67 @@ describe('Logística', () => {
     const rotas = cartao(/^Rotas/);
     // cabeçalho + 10 linhas
     expect(within(rotas).getAllByRole('row')).toHaveLength(11);
-    await user.click(within(rotas).getByRole('button', { name: 'Mostrar mais 6 rotas' }));
+    await user.click(within(rotas).getByRole('button', { name: 'Ver todos os 16' }));
     expect(within(rotas).getAllByRole('row')).toHaveLength(17);
 
     const volta = cartao(/Onde mais volta/);
     expect(within(volta).getAllByRole('row')).toHaveLength(11);
-    await user.click(within(volta).getByRole('button', { name: 'Ver todas as 15' }));
+    await user.click(within(volta).getByRole('button', { name: 'Ver todos os 15' }));
     expect(within(volta).getAllByRole('row')).toHaveLength(16);
-    await user.click(within(volta).getByRole('button', { name: 'Mostrar só as 10 primeiras' }));
+    await user.click(within(volta).getByRole('button', { name: 'Ver só os 10 primeiros' }));
     expect(within(volta).getAllByRole('row')).toHaveLength(11);
+  });
+
+  // Os gráficos de uma barra por rota, veículo ou motivo também cortam nos 10 primeiros (`mostrarPrimeiros`
+  // nas etapas, `limite` nos outros), com o "Ver mais"; o demo tem menos de 10, então ganham cópias.
+  it('etapas, ocupação e devoluções por motivo mostram os 10 primeiros, com "Ver todos os N" e "Ver só os 10 primeiros"', async () => {
+    const api = criarMockClient({ atrasoMs: 0 });
+    const original = api.obterPainel.bind(api);
+    const dobrar = <T extends { rotulo: string }>(itens: T[], extra: (i: T) => Partial<T> = () => ({})) => [
+      ...itens,
+      ...itens.map((i) => ({ ...i, rotulo: `${i.rotulo} 2`, ...extra(i) })),
+    ];
+    vi.spyOn(api, 'obterPainel').mockImplementation(async (...args) => {
+      const p = await original(...args);
+      const cartoes = p.cartoes.map((c) => {
+        if (c.tipo === 'etapas') return { ...c, itens: dobrar(c.itens) };
+        if (c.tipo === 'ocupacao') return { ...c, itens: dobrar(c.itens, (i) => ({ id: `${i.id}-2` })) };
+        if (c.tipo === 'barras-horizontais') return { ...c, itens: dobrar(dobrar(c.itens)) };
+        return c;
+      });
+      return { ...p, cartoes };
+    });
+    const { user } = abrir('/demo/logistica', api);
+    await screen.findByRole('heading', { level: 2, name: /Onde o prazo se perde/ });
+
+    // 8 rotas dobradas: 16, das quais 10 aparecem
+    const etapas = cartao(/Onde o prazo se perde/);
+    expect(within(etapas).getAllByRole('img')).toHaveLength(10);
+    const mais = within(etapas).getByRole('button', { name: 'Ver todos os 16' });
+    expect(mais).toHaveAttribute('aria-expanded', 'false');
+    await user.click(mais);
+    expect(within(etapas).getAllByRole('img')).toHaveLength(16);
+    await user.click(within(etapas).getByRole('button', { name: 'Ver só os 10 primeiros' }));
+    expect(within(etapas).getAllByRole('img')).toHaveLength(10);
+
+    // 7 veículos dobrados: 14
+    const ocupacao = cartao(/Ocupação dos veículos/);
+    expect(within(ocupacao).getAllByRole('img')).toHaveLength(10);
+    await user.click(within(ocupacao).getByRole('button', { name: 'Ver todos os 14' }));
+    expect(within(ocupacao).getAllByRole('img')).toHaveLength(14);
+
+    // 4 motivos, dobrados duas vezes: 16
+    const motivos = cartao(/Devoluções na entrega, por motivo/);
+    expect(within(motivos).getAllByRole('listitem')).toHaveLength(10);
+    await user.click(within(motivos).getByRole('button', { name: 'Ver todos os 16' }));
+    expect(within(motivos).getAllByRole('listitem')).toHaveLength(16);
+  });
+
+  it('com até 10 itens, os gráficos mostram tudo e não têm o "Ver mais"', async () => {
+    abrir();
+    await screen.findByRole('heading', { level: 2, name: /Onde o prazo se perde/ });
+    for (const nome of [/Onde o prazo se perde/, /Ocupação dos veículos/, /Devoluções na entrega/])
+      expect(within(cartao(nome)).queryByRole('button', { name: /^Ver mais/ })).toBeNull();
   });
 
   // Fora do demo, sem as tabelas de entregas: 200, sem cartões, KPIs nem filtros, com o `aviso` pronto

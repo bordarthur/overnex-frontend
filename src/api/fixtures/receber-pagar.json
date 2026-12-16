@@ -1181,7 +1181,7 @@
       "tipo": "rp-cobrar",
       "largura": 6,
       "titulo": "Quem cobrar hoje",
-      "primeiras": 6,
+      "primeiras": 10,
       "colunas": ["Cliente", "Vencido", "Atraso", "Chance", "Vendedor"],
       "linhas": [
         {
@@ -1400,6 +1400,7 @@
     },
     {
       "id": "limite",
+      "primeiras": 10,
       "tipo": "rp-limite",
       "largura": 6,
       "titulo": "Clientes acima do limite de crédito",

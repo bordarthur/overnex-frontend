@@ -273,15 +273,14 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
-  cursor: pointer;
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
 }
-.cl-q-i:disabled {
-  cursor: default;
+.cl-q-i.abre {
+  cursor: pointer;
 }
-.cl-q-i:not(:disabled):hover {
+.cl-q-i.abre:hover {
   border-color: var(--ink-3);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
@@ -613,13 +612,16 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@media (max-width: 760px) {
+/* as colunas de apoio saem antes de a tabela rolar para o lado (manual M3.8.2): no tablet em pé também */
+@media (max-width: 900px) {
   .cl-tb .cl-tb-ac,
   .cl-tb .cl-tb-g,
   .cl-tb .cl-tb-d,
   .cl-tb .cl-tb-pb {
     display: none;
   }
+}
+@media (max-width: 760px) {
   .cl-tb-rv {
     min-width: 0;
   }

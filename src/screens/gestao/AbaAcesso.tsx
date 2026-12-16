@@ -46,7 +46,7 @@ function QuemAcessa({ cliente, usuarios }: Pick<Props, 'cliente' | 'usuarios'>) 
         <ConvidarUsuario empresa={cliente.slug} rotulo={`Convidar para ${cliente.nome}`} />
       </div>
       <div className="scroll-x">
-        <table className="tbl gst-tbl">
+        <table className="tbl gst-tbl gst-empilha-media">
           <thead>
             <tr>
               <th scope="col" className="l">
@@ -76,17 +76,19 @@ function QuemAcessa({ cliente, usuarios }: Pick<Props, 'cliente' | 'usuarios'>) 
                 <td className="l">
                   <CelulaPessoa usuario={u} />
                 </td>
-                <td className="l gst-inteira">{u.perfil.rotulo}</td>
-                <td className="l">
+                <td className="l gst-quebra" data-rotulo="Perfil">
+                  {u.perfil.rotulo}
+                </td>
+                <td className="l" data-rotulo="Outras empresas">
                   <Empresas itens={u.outrosClientes} vazio="só esta" />
                 </td>
-                <td className="l">
+                <td className="l" data-rotulo="Sessão cai após">
                   <SessaoDaPessoa usuario={u} sessoes={sessoes} />
                 </td>
-                <td className="l">
+                <td className="l" data-rotulo="Situação">
                   <CelulaSituacao situacao={u.situacao} />
                 </td>
-                <td>{u.paineisQueVe}</td>
+                <td data-rotulo="Painéis que vê">{u.paineisQueVe}</td>
                 <td className="gst-acoes-linha">
                   <BotaoConvite usuario={u} />
                   <button
@@ -205,7 +207,7 @@ function Matriz({ slug, acesso }: { slug: string; acesso: MatrizDeAcesso }) {
         </p>
       )}
       <div className="scroll-x">
-        <table className="tbl gst-tbl gst-matriz">
+        <table className="tbl gst-tbl gst-matriz gst-empilha-media">
           <thead>
             <tr>
               <th scope="col" className="l" rowSpan={duasLinhas ? 2 : undefined}>
@@ -246,7 +248,7 @@ function Matriz({ slug, acesso }: { slug: string; acesso: MatrizDeAcesso }) {
                     {linha.nome}
                   </th>
                   {colunas.map((c) => (
-                    <td key={c.id} className="c">
+                    <td key={c.id} className="c" data-rotulo={c.rotulo}>
                       <Chave
                         rotulo={`${c.rotulo} vê ${linha.nome}`}
                         ocultarRotulo
@@ -271,7 +273,7 @@ function Matriz({ slug, acesso }: { slug: string; acesso: MatrizDeAcesso }) {
                       Vê os nomes
                     </th>
                     {colunas.map((c) => (
-                      <td key={c.id} className="c">
+                      <td key={c.id} className="c" data-rotulo={c.rotulo}>
                         {/* a chave só existe onde a coluna vê o painel */}
                         {valor('ve', c, linha) && (
                           <Chave

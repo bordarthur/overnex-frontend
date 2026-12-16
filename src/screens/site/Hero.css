@@ -118,7 +118,6 @@
   background: var(--surface);
   color: var(--ink);
   border-radius: 18px;
-  border-top: 4px solid var(--warn-mark);
   padding: 20px 22px 22px;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
 }
@@ -130,13 +129,11 @@
   font-size: 14px;
   font-weight: 500;
 }
-.s-pc .gauge {
-  max-width: 280px;
-  margin: 8px auto 0;
+.s-pc-ac {
+  margin-top: 14px;
 }
 .s-pc-val {
-  text-align: center;
-  margin-top: 2px;
+  margin-top: 10px;
 }
 .s-pc-val b {
   font-family: 'Saira', sans-serif;
@@ -146,7 +143,6 @@
   font-variant-numeric: tabular-nums;
 }
 .s-pc-ref {
-  text-align: center;
   font-size: 13.5px;
   color: var(--ink-2);
   margin-top: 2px;
@@ -155,15 +151,28 @@
   color: var(--ink);
   font-weight: 600;
 }
+/* a chamada do cartão como a do app: caixa neutra com o filete do status à esquerda (manual M3.8.2) */
 .s-pc-diz {
+  position: relative;
   margin-top: 16px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--warn-bg);
-  color: var(--warn);
-  font-size: 14.5px;
+  padding: 12px 14px 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.45;
+}
+.s-pc-diz::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--warn-mark);
 }
 .s-pc-pe {
   display: flex;

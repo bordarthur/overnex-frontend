@@ -13,7 +13,7 @@ export function AbaDados({ fontes }: { fontes: FonteDoCliente[] }) {
         Lido automaticamente depois da carga das 9h. É isso que decide o que pode ser ligado.
       </p>
       <div className="scroll-x">
-        <table className="tbl gst-tbl">
+        <table className="tbl gst-tbl gst-empilha">
           <thead>
             <tr>
               <th scope="col" className="l">
@@ -38,13 +38,19 @@ export function AbaDados({ fontes }: { fontes: FonteDoCliente[] }) {
             {fontes.map((f) => (
               <tr key={f.tabela}>
                 <td className="l forte">{f.tabela}</td>
-                <td className="l">{f.usadaPor.join(', ')}</td>
-                <td>{f.linhas == null ? SEM_VALOR : formatarInteiro(f.linhas)}</td>
-                <td className="l">{f.ultimaData ?? SEM_VALOR}</td>
-                <td className="l">
+                <td className="l" data-rotulo="Usada por">
+                  {f.usadaPor.join(', ')}
+                </td>
+                <td data-rotulo="Linhas">{f.linhas == null ? SEM_VALOR : formatarInteiro(f.linhas)}</td>
+                <td className="l" data-rotulo="Última data">
+                  {f.ultimaData ?? SEM_VALOR}
+                </td>
+                <td className="l" data-rotulo="Status">
                   <Pill status={f.status} rotulo={f.statusRotulo} />
                 </td>
-                <td className="l">{f.observacao}</td>
+                <td className="l" data-rotulo="Observação">
+                  {f.observacao}
+                </td>
               </tr>
             ))}
             {fontes.length === 0 && (
@@ -68,7 +74,7 @@ export function AbaCargas({ cargas }: { cargas: CargaDoCliente[] }) {
       <h2 id="gst-cargas-titulo">Últimas cargas</h2>
       <p className="sub">Cópia do DW para o banco do app, todo dia às 9h</p>
       <div className="scroll-x">
-        <table className="tbl gst-tbl">
+        <table className="tbl gst-tbl gst-empilha">
           <thead>
             <tr>
               <th scope="col" className="l">
@@ -93,13 +99,19 @@ export function AbaCargas({ cargas }: { cargas: CargaDoCliente[] }) {
             {cargas.map((c) => (
               <tr key={`${c.data} ${c.inicio}`}>
                 <td className="l">{c.data}</td>
-                <td className="l">{c.inicio}</td>
-                <td className="l">{c.duracao ?? SEM_VALOR}</td>
-                <td>{c.tabelas}</td>
-                <td className="l">
+                <td className="l" data-rotulo="Início">
+                  {c.inicio}
+                </td>
+                <td className="l" data-rotulo="Duração">
+                  {c.duracao ?? SEM_VALOR}
+                </td>
+                <td data-rotulo="Tabelas">{c.tabelas}</td>
+                <td className="l" data-rotulo="Status">
                   <Pill status={c.status} rotulo={c.statusRotulo} />
                 </td>
-                <td className="l">{c.observacao}</td>
+                <td className="l" data-rotulo="Observação">
+                  {c.observacao}
+                </td>
               </tr>
             ))}
             {cargas.length === 0 && (

@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  longeDaLinha,
   textosSemEncostar,
+  ticksLegiveis,
+  yDoRotuloFim,
   anguloPonteiro,
   dentroDaLargura,
   dominioComTicks,
@@ -145,5 +148,62 @@ describe('textosSemEncostar', () => {
       { x: 20, y: 50, texto: '' },
     ];
     expect(textosSemEncostar(t)).toEqual([true, false]);
+  });
+});
+
+describe('ticksLegiveis', () => {
+  const umaCasa = (v: number) => v.toFixed(1).replace('.', ',');
+
+  it('com uma casa, não repete o rótulo (1,8 e 1,9 uma vez cada)', () => {
+    const ticks = ticksLegiveis(1.74, 1.93, 3, umaCasa);
+    const rotulos = ticks.map(umaCasa);
+    expect(rotulos).toEqual(['1,8', '1,9']);
+  });
+
+  it('com espaço, dá os mesmos ticks de sempre', () => {
+    expect(ticksLegiveis(0, 100, 3, (v) => String(Math.round(v)))).toEqual(
+      ticksRedondos(0, 100, 3).filter((t) => t > 0 && t < 100),
+    );
+  });
+
+  it('amplitude menor que a casa mostrada: um rótulo só', () => {
+    expect(ticksLegiveis(1.801, 1.809, 3, umaCasa).length).toBeLessThanOrEqual(1);
+  });
+});
+
+describe('longeDaLinha', () => {
+  it('sem linha no caminho, fica onde estava', () => {
+    expect(longeDaLinha(100, 50, true)).toBe(100);
+    expect(longeDaLinha(100, null, false)).toBe(100);
+  });
+
+  it('linha atravessando o texto de baixo: ele desce para depois dela', () => {
+    expect(longeDaLinha(100, 95, true)).toBe(110);
+  });
+
+  it('linha atravessando o texto de cima: ele sobe para antes dela', () => {
+    expect(longeDaLinha(100, 95, false)).toBe(90);
+  });
+});
+
+describe('yDoRotuloFim', () => {
+  const limite = { topo: 0, base: 300 };
+
+  it('sem o número do último ponto ao lado, fica na altura da linha', () => {
+    expect(yDoRotuloFim(150, null, limite)).toBe(147);
+  });
+
+  it('encostando no número do último ponto, sai para o lado da linha', () => {
+    // a linha está abaixo do número: o rótulo vai para baixo dele
+    const yb = yDoRotuloFim(152, { topo: 140, base: 153 }, limite);
+    expect(yb - 11).toBeGreaterThanOrEqual(153 + 4);
+    // a linha está acima: vai para cima
+    const yc = yDoRotuloFim(141, { topo: 140, base: 153 }, limite);
+    expect(yc + 20).toBeLessThanOrEqual(140 - 4);
+  });
+
+  it('sem espaço do lado da linha, vai para o outro', () => {
+    const yb = yDoRotuloFim(290, { topo: 280, base: 293 }, limite);
+    expect(yb + 20).toBeLessThanOrEqual(280 - 4);
   });
 });

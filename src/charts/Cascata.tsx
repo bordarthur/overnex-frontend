@@ -2,7 +2,7 @@ import type { GraficoCascata } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarValor, MENOS } from '../format';
 import { formatarEixo, useFoco } from './escala';
-import { quebrarRotulo } from './geometria';
+import { dentroDaLargura, quebrarRotulo } from './geometria';
 import { useLargura } from './useLargura';
 import './charts.css';
 
@@ -16,8 +16,8 @@ interface Props {
 export function Cascata(props: Props) {
   const [ref, largura] = useLargura<HTMLDivElement>();
   return (
-    // no celular a cascata fica mais larga que o cartão e rola, em vez de encavalar os rótulos
-    <div className="chart chart-rolavel" ref={ref}>
+    // sem rolagem lateral (manual M3.8.2): quando os nomes não cabem lado a lado, descem em duas alturas
+    <div className="chart" ref={ref}>
       {largura > 0 && props.grafico.passos.length > 0 && <Desenho {...props} largura={largura} />}
     </div>
   );
@@ -31,15 +31,17 @@ function Desenho({ grafico, aria, altura = 290, largura }: Props & { largura: nu
 
   // largura mínima por barra, para os rótulos não se sobreporem: 56 px, ou mais quando dois rótulos
   // vizinhos longos ("Financiamentos", "Investimentos") não cabem lado a lado (cerca de 6,8 px por letra
-  // no tamanho do rótulo, cada um centrado na sua barra, com 10 px entre eles). Mais largo que o
-  // cartão, o gráfico rola.
+  // no tamanho do rótulo, cada um centrado na sua barra, com 10 px entre eles). O gráfico fica na
+  // largura do cartão: se não couber, os nomes se alternam em duas alturas (um sim, outro não) e só os
+  // totais e os valores que cabem na barra ficam escritos em cima (o resto, na dica).
   const larguraRotulo = passos.map(
     (p) => Math.max(...quebrarRotulo(p.rotulo).map((parte) => parte.length)) * 6.8,
   );
   const faixaMinima = Math.max(56, ...larguraRotulo.slice(1).map((w, i) => (w + larguraRotulo[i]!) / 2 + 10));
-  const W = Math.max(largura, passos.length * faixaMinima + 16);
+  const escalonar = largura < passos.length * faixaMinima + 16;
+  const W = largura;
   const H = altura;
-  const P = { l: 8, r: 8, t: 30, b: 46 };
+  const P = { l: 8, r: 8, t: 30, b: escalonar ? 76 : 46 };
   const iw = W - P.l - P.r;
   const ih = H - P.t - P.b;
   // só geometria: a escala vai do piso (ou do ponto mais baixo, nunca acima de zero) até o mais
@@ -59,6 +61,11 @@ function Desenho({ grafico, aria, altura = 290, largura }: Props & { largura: nu
   const rotulo = (p: GraficoCascata['passos'][number]) =>
     p.estilo === 'total' ? eixo(p.valor) : (p.valor > 0 ? '+' : MENOS) + eixo(Math.abs(p.valor));
   const passoFoco = foco ? passos[foco.i] : undefined;
+  // o valor em cima cabe no passo (Saira 14: cerca de 7,6 px por caractere)?
+  const valorCabe = (p: GraficoCascata['passos'][number]) =>
+    !escalonar || p.estilo === 'total' || rotulo(p).length * 7.6 + 6 <= slot;
+  // a linha dos nomes: em cima, ou, um sim outro não, 30 px mais acima
+  const baseNome = (i: number) => H - 26 - (escalonar && i % 2 === 0 ? 30 : 0);
 
   return (
     <>
@@ -69,6 +76,9 @@ function Desenho({ grafico, aria, altura = 290, largura }: Props & { largura: nu
           const base = y(Math.min(p.de, p.ate));
           const proximo = passos[i + 1];
           const [l1, l2] = quebrarRotulo(p.rotulo);
+          // perto da borda, o nome e o valor encostam nela por dentro (o nome pelo maior dos dois pedaços)
+          const nome = dentroDaLargura(cx(i), l1.length >= l2.length ? l1 : l2, W, 6.8);
+          const valor = dentroDaLargura(cx(i), rotulo(p), W, 7.6);
           return (
             <g key={i}>
               {proximo && (
@@ -88,20 +98,22 @@ function Desenho({ grafico, aria, altura = 290, largura }: Props & { largura: nu
                 height={Math.max(2, base - topo)}
                 rx={3}
               />
-              <text
-                className={`wf-val ${p.estilo}`}
-                x={cx(i)}
-                // barra toda abaixo de zero: o rótulo vai embaixo dela
-                y={Math.max(p.de, p.ate) <= 0 && Math.min(p.de, p.ate) < 0 ? base + 16 : topo - 8}
-                textAnchor="middle"
-              >
-                {rotulo(p)}
-              </text>
-              <text className="wf-lab" x={cx(i)} y={H - 26} textAnchor="middle">
+              {valorCabe(p) && (
+                <text
+                  className={`wf-val ${p.estilo}`}
+                  x={valor.x}
+                  // barra toda abaixo de zero: o rótulo vai embaixo dela
+                  y={Math.max(p.de, p.ate) <= 0 && Math.min(p.de, p.ate) < 0 ? base + 16 : topo - 8}
+                  textAnchor={valor.ancora}
+                >
+                  {rotulo(p)}
+                </text>
+              )}
+              <text className="wf-lab" x={nome.x} y={baseNome(i)} textAnchor={nome.ancora}>
                 {l1}
               </text>
               {l2 && (
-                <text className="wf-lab" x={cx(i)} y={H - 11} textAnchor="middle">
+                <text className="wf-lab" x={nome.x} y={baseNome(i) + 15} textAnchor={nome.ancora}>
                   {l2}
                 </text>
               )}

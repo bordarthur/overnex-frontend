@@ -5,7 +5,7 @@ import { LinhaDeNumeros } from '../../components/padrao/LinhaDeNumeros';
 import { colunasDaGrade } from '../../components/grade';
 import { Segmentado } from '../../components/Segmentado';
 import type { Indicador, PeriodoId, Secao } from '../../contracts/visaoGeral';
-import { Acelerador } from './Acelerador';
+import { Acelerador } from '../../components/padrao/Acelerador';
 import { fraseDaReferencia, indicadorComoItem } from './itensVg';
 
 interface Props {

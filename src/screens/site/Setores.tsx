@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { Gauge } from '../../charts/Gauge';
-import { Pill } from '../../components/Pill';
+import { Acelerador } from '../../components/padrao/Acelerador';
+import { Sinal } from '../../components/padrao/Sinal';
 import type { Status } from '../../contracts/visaoGeral';
 import { STATUS } from '../../theme/status';
 import { CONTEUDO } from './conteudo';
@@ -102,8 +102,8 @@ const EXEMPLOS: Record<string, () => ReactNode> = {
   ),
   comercial: () => (
     <>
-      <Topo titulo="Vendas contra a meta" lado={<Pill status="atencao" />} />
-      <Gauge {...VELOCIMETRO_VENDAS} unidade="pct" ponteiro={94.8} rotuloAria="Vendas contra a meta: 94,8%" />
+      <Topo titulo="Vendas contra a meta" lado={<Sinal status="atencao" />} />
+      <Acelerador gauge={VELOCIMETRO_VENDAS} ponteiro={94.8} status="atencao" rotuloMeta="meta" />
       <div className="s-barras s-barras-depois">
         <Barra rotulo="Vendedor A" valor="112%" pct={(100 * 112) / 130} marca={(100 * 100) / 130} tom="ok" />
         <Barra rotulo="Vendedor B" valor="97%" pct={(100 * 97) / 130} marca={(100 * 100) / 130} tom="warn" />
@@ -137,7 +137,7 @@ const EXEMPLOS: Record<string, () => ReactNode> = {
   ),
   operacao: () => (
     <>
-      <Topo titulo="Estoque" lado={<Pill status="saudavel" />} />
+      <Topo titulo="Estoque" lado={<Sinal status="saudavel" />} />
       <div className="s-barras">
         <Barra rotulo="Cobertura de estoque" valor="38 dias" pct={63} marca={50} tom="ok" />
         <Barra rotulo="Vendas perdidas por falta de produto" valor="1,2%" pct={30} marca={35} tom="ok" />

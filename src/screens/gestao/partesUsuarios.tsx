@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { useGravarGestao } from '../../api/useGestao';
 import { Pill } from '../../components/Pill';
 import { Selecao } from '../../components/Selecao';
@@ -16,9 +17,25 @@ export function CelulaPessoa({ usuario }: { usuario: UsuarioGestao }) {
   return (
     <div className="gst-pessoa">
       <b>{usuario.nome}</b>
-      <span>{usuario.email}</span>
+      <span>
+        <EmailQuebravel email={usuario.email} />
+      </span>
     </div>
   );
+}
+
+/**
+ * O e-mail pode quebrar depois do "@" e antes de cada ponto, nunca no meio de um pedaço: a coluna fica
+ * estreita sem a tabela rolar para o lado.
+ */
+function EmailQuebravel({ email }: { email: string }) {
+  const pedacos = email.split(/(?=\.)|(?<=@)/);
+  return pedacos.map((p, i) => (
+    <Fragment key={i}>
+      {i > 0 && <wbr />}
+      {p}
+    </Fragment>
+  ));
 }
 
 /** A situação (pílula) e, embaixo, desde quando ("último acesso hoje, 9h14"). */

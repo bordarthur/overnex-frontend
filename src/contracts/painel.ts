@@ -454,6 +454,8 @@ export interface CartaoContraMeta extends CartaoBase {
   // "meta", escrito no traço
   rotuloMeta: string;
   itens: ItemContraMeta[];
+  // mostra só os primeiros itens, na ordem da API, com o botão "Ver mais" para o resto
+  limite?: number | null;
 }
 
 export interface Celula {
@@ -659,20 +661,8 @@ export interface CartaoFaixas extends CartaoBase {
   series: [string, string];
   linhas: { rotulo: string; valores: [number, number] }[];
   escala: Escala;
-}
-
-export interface CartaoCurvaAbc extends CartaoBase {
-  tipo: 'curva-abc';
-  classes: {
-    rotulo: string;
-    acao: string;
-    quantidade: Exibicao;
-    textos: Trecho[][];
-    // sem status: borda neutra
-    status?: Status;
-  }[];
-  grafico: GraficoLinhas;
-  notaGrafico?: string;
+  // mostra só os primeiros itens, na ordem da API, com o botão "Ver mais" para o resto
+  limite?: number | null;
 }
 
 /** Matriz de contagens (curva de receita × curva de margem). */
@@ -827,6 +817,8 @@ export interface CartaoBarrasHorizontais extends CartaoBase {
   tipo: 'barras-horizontais';
   escala: Escala;
   itens: { rotulo: string; sub?: string; valor: number; status?: Status }[];
+  // mostra só os primeiros itens, na ordem da API, com o botão "Ver mais" para o resto
+  limite?: number | null;
 }
 
 /** Um número grande com o texto que o explica, ao lado de um gráfico (faturamento por colaborador). */
@@ -1234,6 +1226,8 @@ export interface CartaoEtapas extends CartaoBase {
   limite?: { valor: number; rotulo: string } | null;
   // na ordem da API (o maior total primeiro); um valor por etapa
   itens: { rotulo: string; sub?: string | null; valores: number[]; total: Valor; status?: Status | null }[];
+  // mostra só os primeiros itens, com o botão "Ver mais" (o `limite` daqui é o prazo)
+  mostrarPrimeiros?: number | null;
 }
 
 /**
@@ -1259,6 +1253,8 @@ export interface CartaoOcupacao extends CartaoBase {
     status?: Status | null;
     sobrecarga?: boolean | null;
   }[];
+  // mostra só os primeiros itens, na ordem da API, com o botão "Ver mais" para o resto
+  limite?: number | null;
 }
 
 export type Cartao =
@@ -1274,7 +1270,6 @@ export type Cartao =
   | CartaoDestaques
   | CartaoGraficos
   | CartaoFaixas
-  | CartaoCurvaAbc
   | CartaoMatriz
   | CartaoDre
   | CartaoArvoreMensal

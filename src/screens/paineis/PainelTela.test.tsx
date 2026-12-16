@@ -241,7 +241,10 @@ describe('Painéis comerciais', () => {
       criarMockClient({ atrasoMs: 0, paineis: { ...fixturesPainel, vendas: payload } }),
     );
     expect(await screen.findByRole('heading', { level: 2, name: 'Cartão de teste' })).toBeInTheDocument();
-    expect(screen.getByRole('cell', { name: '12,5%' })).toHaveClass('cf-crit');
+    // fora das tabelas de calor, o farol da célula é o sinal antes do número, sem fundo (manual M3.8)
+    const celula = screen.getByRole('cell', { name: /12,5%/ });
+    expect(celula).not.toHaveClass('cf-crit');
+    expect(within(celula).getByRole('img', { name: 'Crítico' })).toBeInTheDocument();
     expect(screen.queryByText('Por que a meta escorrega')).toBeNull();
   });
 
@@ -1074,6 +1077,19 @@ describe('Mostrar nomes (Cargos e salários)', () => {
     expect(within(cargos).queryByText('Renato Albuquerque')).toBeNull();
     expect(within(cargos).getByRole('columnheader', { name: 'Cargo' })).toBeInTheDocument();
     expect(within(cargos).getByText('Agregado por cargo. Nomes só no perfil de RH.')).toBeInTheDocument();
+  });
+
+  it('com a chave desligada, o agregado mostra só as 10 primeiras linhas (`limite`) e abre o resto', async () => {
+    const user = userEvent.setup();
+    renderizarApp('/demo/pessoas', undefined, criarMockClient({ atrasoMs: 0 }));
+    const cargos = await waitFor(() => cartao('Cargos e salários'));
+    const total = fixturesPainel.pessoas.cartoes.find((c) => c.id === 'cargos-salarios');
+    const n = total?.tipo === 'tabela' ? total.linhas.length : 0;
+    expect(n).toBeGreaterThan(10);
+    // cabeçalho + 10 linhas
+    expect(within(cargos).getAllByRole('row')).toHaveLength(11);
+    await user.click(within(cargos).getByRole('button', { name: `Ver todos os ${n}` }));
+    expect(within(cargos).getAllByRole('row')).toHaveLength(n + 1);
   });
 
   it('sem `nomes` no cartão (quem não pode ver dado nominal), não há chave', async () => {

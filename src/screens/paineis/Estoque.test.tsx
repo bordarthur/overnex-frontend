@@ -201,7 +201,7 @@ describe('Estoque: o resto do painel', () => {
     expect(zerado).toHaveTextContent('—');
   });
 
-  it('a lista de críticos ordena pelo cabeçalho e mostra os atalhos para o Compras', async () => {
+  it('a lista de críticos ordena pelo cabeçalho, mostra as 10 primeiras e os atalhos para o Compras', async () => {
     const user = userEvent.setup();
     abrir();
     const criticos = await screen.findByRole('article', { name: /Críticos: comprar já/ });
@@ -217,8 +217,11 @@ describe('Estoque: o resto do painel', () => {
       'aria-sort',
       'descending',
     );
-    expect(nomes()).toEqual(porEstoque);
+    // a ordem vale para a lista toda, e o corte (`limite: 10`) vem depois dela
+    expect(nomes()).toEqual(porEstoque.slice(0, 10));
     await user.click(within(criticos).getByRole('button', { name: /^Estoque/ }));
+    expect(nomes()).toEqual([...porEstoque].reverse().slice(0, 10));
+    await user.click(within(criticos).getByRole('button', { name: `Ver todos os ${porEstoque.length}` }));
     expect(nomes()).toEqual([...porEstoque].reverse());
 
     // os atalhos para o Compras levam a escolha de Negócios junto
@@ -247,9 +250,9 @@ describe('Estoque: o resto do painel', () => {
       expect(consultar).toHaveBeenLastCalledWith('demo', 'estoque', { lista: 'excesso' }, expect.anything()),
     );
     await waitFor(() => expect(linhasDe(lista())).toHaveLength(10));
-    await user.click(within(lista()).getByRole('button', { name: 'Ver todas as 19' }));
+    await user.click(within(lista()).getByRole('button', { name: 'Ver todos os 19' }));
     expect(linhasDe(lista())).toHaveLength(19);
-    expect(within(lista()).getByRole('button', { name: 'Mostrar só as 10 primeiras' })).toBeInTheDocument();
+    expect(within(lista()).getByRole('button', { name: 'Ver só os 10 primeiros' })).toBeInTheDocument();
 
     await user.click(within(lista()).getByRole('button', { name: 'Parados' }));
     await waitFor(() =>

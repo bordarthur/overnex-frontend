@@ -65,7 +65,11 @@ describe('tabelas dos painéis: ordenação e busca', () => {
     expect(within(produtos).queryByRole('searchbox')).toBeNull();
     // o Farol ordena pelo `ordem` da API: o mais grave primeiro
     await user.click(within(produtos).getByRole('button', { name: /^Farol/ }));
-    const farois = linhas(produtos).map((l) => within(l).getAllByRole('cell')[2]!.textContent);
+    // o farol é só o sinal (manual M3.8, 5.5): o nome do status fica no rótulo da imagem
+    const farois = linhas(produtos).map(
+      (l) =>
+        within(l).getAllByRole('cell')[2]!.querySelector('[role="img"]')?.getAttribute('aria-label') ?? '',
+    );
     expect(farois[0]).toMatch(/Crítico/i);
     expect(within(produtos).getByRole('button', { name: /^Receita/ })).toBeInTheDocument();
   });
