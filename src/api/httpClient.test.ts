@@ -70,6 +70,27 @@ describe('cliente HTTP', () => {
     expect(fetch.mock.calls[0]![0]).toBe('/api/telas/vendas?cliente=pj-cortes&canal=varejo');
   });
 
+  it('pede a página da lista com mes, unidades, a ordem e um filtro=id:valor por filtro', async () => {
+    const { api, fetch } = criar(json({ linhas: [], total: 0, pagina: 2, porPagina: 50 }));
+    await api.obterLinhas(
+      'pj-cortes',
+      'carteira',
+      'clientes-segmento',
+      {
+        pagina: 2,
+        busca: 'são josé',
+        ordem: 1,
+        direcao: 'asc',
+        filtros: { segmento: 'risco', vendedor: 'ana-lima' },
+      },
+      { mes: '2026-09', unidades: 'e1,e2' },
+    );
+    expect(fetch.mock.calls[0]![0]).toBe(
+      '/api/telas/carteira/cartoes/clientes-segmento/linhas?cliente=pj-cortes&mes=2026-09&unidades=e1%2Ce2' +
+        '&pagina=2&busca=s%C3%A3o+jos%C3%A9&ordem=1&direcao=asc&filtro=segmento%3Arisco&filtro=vendedor%3Aana-lima',
+    );
+  });
+
   it('pede os nomes de um cartão na rota dele, com o cliente e os filtros do painel', async () => {
     const { api, fetch } = criar(json({ colunas: [], linhas: [] }));
     await api.obterNomes('pj-cortes', 'pessoas', 'cargos-salarios', { mes: '2026-09', unidades: 'e1,e2' });

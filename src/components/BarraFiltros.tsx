@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { CalendarioMeses } from './CalendarioMeses';
 import { Chip } from './Chip';
 import { useFecharFora } from './foco';
 import './BarraFiltros.css';
@@ -9,7 +10,17 @@ export interface FiltroDef {
   rotulo: string;
   opcoes: string[];
   padrao: string;
+  /**
+   * Opções em sequência, da mais recente para a mais antiga (como o período): põe setas ao lado do
+   * chip para ir à opção vizinha sem abrir o menu. Os textos são os nomes das setas para o leitor de tela.
+   */
+  setas?: { voltar: string; avancar: string };
+  /** Ids AAAA-MM das opções, na mesma ordem: o menu vira o calendário de meses (ano com setas e grade 3×4). */
+  meses?: string[];
 }
+
+/** Altura máxima do menu; com mais opções, ele rola por dentro. */
+const ALTURA_MENU = 360;
 
 interface PropsBarraFiltros {
   filtros: FiltroDef[];
@@ -46,7 +57,7 @@ export function BarraFiltros({ filtros, valores, onMudar, onLimpar }: PropsBarra
     <div className="filterbar" role="group" aria-label="Filtros">
       {filtros.map((f) => {
         const valor = valores[f.id] ?? f.padrao;
-        return (
+        const chip = (
           <Chip
             key={f.id}
             ref={(el) => {
@@ -60,6 +71,37 @@ export function BarraFiltros({ filtros, valores, onMudar, onLimpar }: PropsBarra
             idMenu={`${idBase}-menu`}
             onClick={() => (menu?.id === f.id ? fechar(false) : abrir(f.id))}
           />
+        );
+        if (!f.setas) return chip;
+        const i = f.opcoes.indexOf(valor);
+        const mais = f.opcoes[i + 1];
+        const menos = i > 0 ? f.opcoes[i - 1] : undefined;
+        return (
+          <span key={f.id} className="chip-setas">
+            <button
+              type="button"
+              className="seta"
+              aria-label={f.setas.voltar}
+              disabled={i < 0 || !mais}
+              onClick={() => mais && onMudar(f.id, mais)}
+            >
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M10 4L6 8l4 4" />
+              </svg>
+            </button>
+            {chip}
+            <button
+              type="button"
+              className="seta"
+              aria-label={f.setas.avancar}
+              disabled={!menos}
+              onClick={() => menos && onMudar(f.id, menos)}
+            >
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M6 4l4 4-4 4" />
+              </svg>
+            </button>
+          </span>
         );
       })}
       {alterado && (
@@ -104,10 +146,15 @@ function MenuSuspenso({ id, filtro, valor, posicao, obterChip, onEscolher, onFec
     atual.current = { obterChip, onFechar };
   });
 
-  // Foco no item marcado ao abrir; fecha com clique fora, rolagem ou redimensionamento (como o mockup).
+  // Foco no item marcado ao abrir, rolando o menu até ele (no meio, quando dá); fecha com clique fora,
+  // rolagem da página ou redimensionamento (como o mockup). A rolagem do próprio menu não fecha.
   // O menu é montado de novo a cada abertura (key no pai), então este efeito roda uma vez por abertura.
   useEffect(() => {
-    ref.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
+    const caixa = ref.current;
+    const marcado = caixa?.querySelector<HTMLButtonElement>('[aria-checked="true"]');
+    if (!caixa || !marcado) return;
+    caixa.scrollTop = marcado.offsetTop - (caixa.clientHeight - marcado.offsetHeight) / 2;
+    marcado.focus({ preventScroll: true });
   }, []);
   useFecharFora(
     true,
@@ -116,6 +163,14 @@ function MenuSuspenso({ id, filtro, valor, posicao, obterChip, onEscolher, onFec
   );
 
   const teclado = (e: KeyboardEvent<HTMLDivElement>) => {
+    // no calendário, a grade cuida das setas; aqui só Esc e Tab
+    if (filtro.meses) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onFechar(true);
+      } else if (e.key === 'Tab') onFechar(false);
+      return;
+    }
     const itens = Array.from(
       ref.current?.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]') ?? [],
     );
@@ -138,27 +193,35 @@ function MenuSuspenso({ id, filtro, valor, posicao, obterChip, onEscolher, onFec
     <div
       ref={ref}
       id={id}
-      className="menu open"
+      className={`menu open${filtro.meses ? ' menu-meses' : ''}`}
       role="menu"
       aria-label={filtro.rotulo}
-      style={{ left: posicao.left, top: posicao.top }}
+      style={{
+        left: posicao.left,
+        top: posicao.top,
+        maxHeight: `min(${ALTURA_MENU}px, calc(100dvh - ${posicao.top + 16}px))`,
+      }}
       onKeyDown={teclado}
     >
       <div className="mh" aria-hidden="true">
         {filtro.rotulo}
       </div>
-      {filtro.opcoes.map((o) => (
-        <button
-          key={o}
-          type="button"
-          role="menuitemradio"
-          aria-checked={o === valor}
-          tabIndex={-1}
-          onClick={() => onEscolher(o)}
-        >
-          {o}
-        </button>
-      ))}
+      {filtro.meses ? (
+        <CalendarioMeses opcoes={filtro.opcoes} meses={filtro.meses} valor={valor} onEscolher={onEscolher} />
+      ) : (
+        filtro.opcoes.map((o) => (
+          <button
+            key={o}
+            type="button"
+            role="menuitemradio"
+            aria-checked={o === valor}
+            tabIndex={-1}
+            onClick={() => onEscolher(o)}
+          >
+            {o}
+          </button>
+        ))
+      )}
     </div>,
     document.body,
   );

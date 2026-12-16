@@ -6,10 +6,10 @@ import { CaixaCartao } from './CaixaCartao';
 import './Bcg.css';
 
 /**
- * Matriz BCG do Estoque: as famílias e, com o clique numa delas (na bolha ou no botão dela embaixo),
- * os produtos dela no mesmo gráfico, com a trilha para voltar. A família aberta continua aberta quando
- * os filtros mudam, se ela ainda vier na resposta. Com a Classe BCG, a API manda os produtos da classe
- * direto, e nada abre.
+ * Matriz BCG do Estoque: uma bolha por família. Uma família só abre (na bolha ou no botão dela embaixo)
+ * se a API mandar os produtos dela; aí eles aparecem no mesmo gráfico, com a trilha para voltar, e a
+ * família continua aberta quando os filtros mudam, se ainda vier na resposta. Pela regra do Power BI da
+ * PJ (15/12/2026), a API manda `produtos: null` e nada abre: sem bolha-botão nem a fileira "Abrir família".
  */
 export function BcgCartao({ cartao }: { cartao: CartaoBcg }) {
   const [aberta, setAberta] = useState<string | null>(null);
@@ -44,6 +44,7 @@ export function BcgCartao({ cartao }: { cartao: CartaoBcg }) {
       <MatrizBcg
         cartao={cartao}
         pontos={familia?.produtos ?? cartao.pontos}
+        produtos={familia != null}
         onAbrir={
           familia || familias.length === 0
             ? undefined

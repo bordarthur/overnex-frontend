@@ -91,8 +91,8 @@ describe('cartões de seção do padrão M3.8 na Visão geral', () => {
                   unidade: 'brl',
                   totalTexto: 'R$ 4,50 mi',
                   partes: [
-                    { nome: 'Adequado', valor: 2700000, percentual: 60, texto: 'R$ 2,70 mi' },
-                    { nome: 'Em excesso', valor: 1800000, percentual: 40, texto: 'R$ 1,80 mi' },
+                    { nome: 'Em excesso', valor: 2700000, percentual: 60, texto: 'R$ 2,70 mi' },
+                    { nome: 'Abaixo do ideal', valor: 1800000, percentual: 40, texto: 'R$ 1,80 mi' },
                   ],
                 },
               ],

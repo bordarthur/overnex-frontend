@@ -140,3 +140,20 @@ export function empilhar<T extends { v: number }>(
     return barras;
   }, []);
 }
+
+/**
+ * Se o número do eixo, escrito por dentro na esquerda (`x`, linha de base `yNumero`), ficaria sob o
+ * rótulo do realizado de hoje, que termina 10 px antes do ponto (`hx`, `hy`) e fica 12 px acima dele.
+ */
+export function eixoSobOHoje(
+  numero: string,
+  x: number,
+  yNumero: number,
+  hoje: string,
+  hx: number,
+  hy: number,
+) {
+  const fimNumero = x + numero.length * 6.6;
+  const inicioHoje = hx - 10 - hoje.length * 8.6;
+  return Math.abs(yNumero - (hy - 12)) < 16 && fimNumero + 4 > inicioHoje;
+}

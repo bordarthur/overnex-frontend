@@ -26,6 +26,12 @@ export function Acelerador({ gauge: g, ponteiro, status, rotuloMeta }: Props) {
   return (
     <div className="vgx-ch vgx-ac" ref={ref}>
       {w > 0 && <Arco w={w} g={g} ponteiro={ponteiro} status={status} rotuloMeta={rotuloMeta ?? 'orçado'} />}
+      {/* fora do SVG para quebrar linha: a API pode mandar uma frase longa no lugar de "orçado" */}
+      {w > 0 && (
+        <p className="vgx-ac-mt" aria-hidden="true">
+          {rotuloMeta ?? 'orçado'} {formatarRotulo(g.meta, g.unidade, g.unidade === 'pct' ? 1 : 0)}
+        </p>
+      )}
     </div>
   );
 }
@@ -46,7 +52,7 @@ function Arco({
   const r = Math.max(46, Math.min((w - 16) / 2, 86));
   const cx = w / 2;
   const cy = r + 6;
-  const H = cy + 46;
+  const H = cy + 30;
   const fr = (v: number) => Math.min(1, Math.max(0, (v - g.min) / (g.max - g.min || 1)));
   const pt = (f: number, raio: number): [number, number] => [
     cx + raio * Math.cos(Math.PI * (1 - f)),
@@ -108,9 +114,6 @@ function Arco({
           {STATUS[status].rotulo}
         </text>
       )}
-      <text className="vgx-ac-mt" x={cx} y={cy + 40} textAnchor="middle">
-        {rotuloMeta} {fmt(g.meta)}
-      </text>
     </svg>
   );
 }

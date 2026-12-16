@@ -2,12 +2,12 @@ import { Legenda } from '../components/Legenda';
 import type { GraficoEmpilhado } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarEixo, formatarNaDica, useFoco } from './escala';
-import { passoDosRotulos, ticksRedondos } from './geometria';
+import { passoDosRotulos, textosSemEncostar, ticksRedondos } from './geometria';
 import { useLargura } from './useLargura';
 import { GradeY } from './GradeY';
 import './charts.css';
 
-// Paleta categórica do mockup (--c0 a --c6), na ordem das séries; a de atraso tem 5 tons.
+// Paleta categórica (--cat-1 a --cat-7), na ordem das séries; a de atraso é sequência, com 5 tons.
 const CORES = { series: 7, atraso: 5 } as const;
 
 /** Classe de cor da série j: sc0…sc6 ou sa0…sa4. */
@@ -63,6 +63,15 @@ function Desenho({ grafico, aria, altura = 240, largura }: Props & { largura: nu
   const bw = Math.min(34, slot * 0.62);
   const passo = passoDosRotulos(rotulos, iw, { peloMenos: 2 });
   const totalFoco = foco ? totais?.[foco.i] : undefined;
+  // o total em cima de cada pilha, só os que não encostam no vizinho (contados da última)
+  const comTotal = textosSemEncostar(
+    rotulos.map((_, i) => ({
+      x: P.l + slot * i + slot / 2,
+      y: y(pilhas[i]!) - 5,
+      texto: totais?.[i] != null ? eixo(totais[i]) : '',
+    })),
+    6.6,
+  );
 
   return (
     <>
@@ -101,7 +110,7 @@ function Desenho({ grafico, aria, altura = 240, largura }: Props & { largura: nu
                   </g>
                 );
               })}
-              {totais?.[i] != null && (
+              {totais?.[i] != null && comTotal[i] && (
                 <text className="ax tot" x={x0 + bw / 2} y={y(acc) - 5} textAnchor="middle">
                   {eixo(totais[i])}
                 </text>

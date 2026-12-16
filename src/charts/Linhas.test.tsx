@@ -96,3 +96,32 @@ describe('linhas: rótulo do ponto marcado', () => {
     }
   });
 });
+
+describe('linhas: rótulo da referência', () => {
+  it('não fica em cima do rótulo do último ponto (turnover de Pessoas: "1,6%" sob a "média 2,5%")', () => {
+    const valores = [7.3, 2.4, 0.8, 1.6, 0.8, 4, 0.8, 0.8, 7.3, 0.8, 1.6, 1.6];
+    const grafico: GraficoLinhas = {
+      tipo: 'linhas',
+      unidade: 'pct',
+      rotulos: valores.map((_, k) => `m${k}`),
+      series: [{ nome: 'Turnover', estilo: 'principal', valores }],
+      marcadores: [{ serie: 0, i: valores.length - 1, rotulo: '1,6%' }],
+      referencia: { valor: 2.5, rotulo: 'média 2,5%', estilo: 'media' },
+    };
+    render(<Linhas grafico={grafico} aria="Turnover" />);
+    const svg = screen.getByRole('img', { name: 'Turnover' });
+    const caixa = (t: Element, letra: number) => {
+      const x = Number(t.getAttribute('x'));
+      const y = Number(t.getAttribute('y'));
+      const w = t.textContent!.length * letra;
+      const a = t.getAttribute('text-anchor');
+      const esq = a === 'end' ? x - w : a === 'middle' ? x - w / 2 : x;
+      return { esq, dir: esq + w, topo: y - 12, base: y + 2 };
+    };
+    const ref = caixa(svg.querySelector('text.reflabel')!, 6.5);
+    const marca = caixa(svg.querySelector('text.mklabel')!, 7);
+    const encostam =
+      ref.esq < marca.dir && marca.esq < ref.dir && ref.topo < marca.base && marca.topo < ref.base;
+    expect(encostam).toBe(false);
+  });
+});

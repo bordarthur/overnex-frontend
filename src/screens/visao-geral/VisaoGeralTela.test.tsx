@@ -206,10 +206,12 @@ describe('Visão geral', () => {
     expect(within(par).queryByText('Muito acima')).toBeNull();
     expect(within(par).getByText('Fora do ideal')).toBeInTheDocument();
     expect(within(par).queryByText('No ideal')).toBeNull(); // nenhuma seção no ideal
-    // saúde: o percentual pronto só nas maiores partes, sem cor de status
-    const valor = within(par).getByRole('img', { name: /^Em valor:/ });
-    expect([...valor.querySelectorAll('em')].map((e) => e.textContent)).toEqual(['49%', '46%']);
-    expect(valor.querySelector('.ok, .warn, .crit')).toBeNull();
+    // saúde, nos dois grupos do Power BI da PJ: o percentual pronto só onde cabe (10% ou mais), sem cor de status
+    // só a barra por produtos (15/12/2026): na de valor, um item caro (o bovino) tomava a barra inteira
+    expect(within(par).queryByRole('img', { name: /^Em valor:/ })).toBeNull();
+    const produtos = within(par).getByRole('img', { name: /^Em produtos:/ });
+    expect([...produtos.querySelectorAll('em')].map((e) => e.textContent)).toEqual(['85%', '15%']);
+    expect(produtos.querySelector('.ok, .warn, .crit')).toBeNull();
 
     const compras = within(secao('Compras')).getByRole('article', {
       name: 'Compras em 6 meses e sugestão de compra',
@@ -367,11 +369,12 @@ describe('Visão geral', () => {
     const periodo = await screen.findByRole('button', { name: /Período/ });
     expect(periodo).toHaveTextContent('Outubro de 2026');
     await user.click(periodo);
+    // o calendário de meses: só os meses com dados são clicáveis, na ordem da grade
     const meses = within(screen.getByRole('menu', { name: 'Período' })).getAllByRole('menuitemradio');
-    expect(meses.map((m) => m.textContent)).toEqual([
-      'Outubro de 2026',
-      'Setembro de 2026',
-      'Agosto de 2026',
+    expect(meses.map((m) => [m.textContent, m.getAttribute('aria-label')])).toEqual([
+      ['Ago', 'Agosto de 2026'],
+      ['Set', 'Setembro de 2026'],
+      ['Out', 'Outubro de 2026'],
     ]);
     await user.click(meses[1]!);
     // o mês vai como AAAA-MM (setembro já foi adiantado; ver adiantar.test.tsx)

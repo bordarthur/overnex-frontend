@@ -1,6 +1,6 @@
 /* Painel Estoque (mockup M3.1.0): real contra ideal, saúde e o que as listas usam. */
 
-/* tons das faixas de saúde: o farol, com o vermelho claro (abaixo do mínimo) e o laranja escuro (parado) */
+/* tons das faixas de saúde: o farol, com o vermelho claro (abaixo do ideal) e o laranja escuro (parado) */
 .ef-critico {
   background: var(--crit);
 }

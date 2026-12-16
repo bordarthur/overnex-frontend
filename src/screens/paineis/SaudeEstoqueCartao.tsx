@@ -4,8 +4,8 @@ import { CaixaCartao } from './CaixaCartao';
 import './Estoque.css';
 
 /**
- * Saúde do estoque: em valor e em produtos, quanto está em cada faixa (zerado, abaixo do mínimo,
- * ideal, excesso, parado), em duas barras empilhadas e na lista por grupo (Falta, No ponto, Sobra).
+ * Saúde do estoque: em valor e em produtos, quanto está em cada faixa (zerado, abaixo do ideal,
+ * excesso, parado), em duas barras empilhadas e na lista por grupo (Crítico e Excesso, desde 15/12/2026).
  */
 export function SaudeEstoqueCartao({ cartao }: { cartao: CartaoSaudeEstoque }) {
   const faixas = new Map(cartao.grupos.flatMap((g) => g.faixas.map((f) => [f.id, f])));

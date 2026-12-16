@@ -14,9 +14,7 @@ export function RfvCartao({ cartao }: { cartao: CartaoRfv }) {
   const porId = new Map(cartao.segmentos.map((s) => [s.id, s]));
   const sel = escolhido?.id ?? null;
   const alternar = (id: string) => {
-    const s = porId.get(id);
-    if (!s) return;
-    escolher(sel === id ? null : { id: s.id, nome: s.nome, estilo: s.estilo });
+    if (porId.has(id)) escolher(sel === id ? null : id);
   };
   const classe = (id: string) => {
     const s = porId.get(id);

@@ -184,11 +184,15 @@
 .vgx-ac-st.crit {
   fill: var(--crit);
 }
-.vgx-ch .vgx-ac-mt {
+.vgx-ac-mt {
+  margin: 2px 8px 0;
   font:
     500 11.5px 'Poppins',
     sans-serif;
-  fill: var(--ink-2);
+  line-height: 1.35;
+  color: var(--ink-2);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- cartões grandes da seção: um padrão só ---------- */

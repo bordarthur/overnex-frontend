@@ -175,27 +175,27 @@
   fill: var(--warn);
 }
 
-/* empilhado: paleta categórica */
+/* empilhado: paleta categórica (--cat-1 a --cat-7, na ordem das séries; decisão de 15/12/2026) */
 .sc0 {
-  fill: var(--c0);
+  fill: var(--cat-1);
 }
 .sc1 {
-  fill: var(--c1);
+  fill: var(--cat-2);
 }
 .sc2 {
-  fill: var(--c2);
+  fill: var(--cat-3);
 }
 .sc3 {
-  fill: var(--c3);
+  fill: var(--cat-4);
 }
 .sc4 {
-  fill: var(--c4);
+  fill: var(--cat-5);
 }
 .sc5 {
-  fill: var(--c5);
+  fill: var(--cat-6);
 }
 .sc6 {
-  fill: var(--c6);
+  fill: var(--cat-7);
 }
 
 /* empilhado: paleta de atraso, do amarelo ao vermelho */
@@ -419,25 +419,25 @@
   background: var(--ink);
 }
 .legend i.sq.c0 {
-  background: var(--c0);
+  background: var(--cat-1);
 }
 .legend i.sq.c1 {
-  background: var(--c1);
+  background: var(--cat-2);
 }
 .legend i.sq.c2 {
-  background: var(--c2);
+  background: var(--cat-3);
 }
 .legend i.sq.c3 {
-  background: var(--c3);
+  background: var(--cat-4);
 }
 .legend i.sq.c4 {
-  background: var(--c4);
+  background: var(--cat-5);
 }
 .legend i.sq.c5 {
-  background: var(--c5);
+  background: var(--cat-6);
 }
 .legend i.sq.c6 {
-  background: var(--c6);
+  background: var(--cat-7);
 }
 .legend i.media {
   border-top-style: dashed;

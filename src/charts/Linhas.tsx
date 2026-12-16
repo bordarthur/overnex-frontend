@@ -112,6 +112,45 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
     if (anterior && f.y - anterior.y < 15) f.y = anterior.y + 15;
   });
 
+  // o rótulo da referência vai para o primeiro lugar sem outro rótulo (dos pontos e do fim das linhas)
+  // e, se der, sem linha passando por cima: na ponta dele (direita na média, esquerda no mínimo), acima
+  // da linha e depois abaixo; se não, o mais perto dela ao longo da linha
+  const caixas = [
+    ...marcas.map((m, k) => {
+      const r = rotulosMarcas[k]!;
+      return caixaDoTexto(r.x, Math.max(TOPO_ROTULO, r.y), r.ancora, m.texto.length * 7);
+    }),
+    ...fins.map((f) => caixaDoTexto(f.x, f.y, 'start', f.texto.length * 7)),
+  ];
+  const rotuloRef = (() => {
+    if (!referencia) return null;
+    const yr = y(referencia.valor);
+    const larg = referencia.rotulo.length * 6.5;
+    const dir = { x: W - P.r, ancora: 'end' } as const;
+    const esq = { x: P.l + 8, ancora: 'start' } as const;
+    const [ponta, outra] = referencia.estilo === 'minimo' ? [esq, dir] : [dir, esq];
+    type Lugar = { x: number; y: number; ancora: 'start' | 'end' };
+    const caixaDe = (l: Lugar) => caixaDoTexto(l.x, l.y, l.ancora, larg);
+    const bate = (l: Lugar) => {
+      const c = caixaDe(l);
+      return caixas.some((o) => c.esq < o.dir + 4 && o.esq < c.dir + 4 && c.topo < o.base && o.topo < c.base);
+    };
+    // da ponta para a outra, de 8 em 8 px, acima e abaixo da linha da referência
+    const lugares: Lugar[] = [];
+    for (let d = 0; d <= iw - larg; d += 8) {
+      const x = ponta.ancora === 'end' ? ponta.x - d : ponta.x + d;
+      lugares.push({ ...ponta, x, y: yr - 6 }, { ...ponta, x, y: yr + 15 });
+    }
+    lugares.push({ ...outra, y: yr - 6 }, { ...outra, y: yr + 15 });
+    const dentro = (l: Lugar) => {
+      const c = caixaDe(l);
+      return c.esq >= P.l && c.dir <= W - P.r + 1;
+    };
+    const semRotulo = lugares.filter((l) => dentro(l) && !bate(l));
+    const semLinha = semRotulo.find((l) => !caminhos.some((pts) => cruzaCaixa(pts, caixaDe(l))));
+    return semLinha ?? semRotulo[0] ?? lugares[0]!;
+  })();
+
   return (
     <>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria}>
@@ -123,7 +162,7 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
             </text>
           ) : null,
         )}
-        {referencia && (
+        {referencia && rotuloRef && (
           // `minimo`: laranja, com o rótulo à esquerda (caixa mínimo); `media`: cinza, à direita
           <>
             <line
@@ -135,9 +174,9 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
             />
             <text
               className={referencia.estilo === 'minimo' ? 'reflabel min' : 'reflabel'}
-              x={referencia.estilo === 'minimo' ? P.l + 8 : W - P.r}
-              y={y(referencia.valor) - 6}
-              textAnchor={referencia.estilo === 'minimo' ? 'start' : 'end'}
+              x={rotuloRef.x}
+              y={rotuloRef.y}
+              textAnchor={rotuloRef.ancora}
             >
               {referencia.rotulo}
             </text>
@@ -202,4 +241,25 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
       </Tooltip>
     </>
   );
+}
+
+/** A caixa de um texto de uma linha (12 px de altura acima da linha de base), pela âncora. */
+function caixaDoTexto(x: number, base: number, ancora: 'start' | 'middle' | 'end', largura: number) {
+  const esq = ancora === 'end' ? x - largura : ancora === 'middle' ? x - largura / 2 : x;
+  return { esq, dir: esq + largura, topo: base - 12, base: base + 2 };
+}
+
+/** Se a linha (pontos em pixels) passa por dentro da caixa: amostra cada trecho a cada 2 px. */
+function cruzaCaixa(pts: [number, number][], c: { esq: number; dir: number; topo: number; base: number }) {
+  for (let k = 1; k < pts.length; k++) {
+    const [x0, y0] = pts[k - 1]!;
+    const [x1, y1] = pts[k]!;
+    const passos = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 2));
+    for (let p = 0; p <= passos; p++) {
+      const px = x0 + ((x1 - x0) * p) / passos;
+      const py = y0 + ((y1 - y0) * p) / passos;
+      if (px >= c.esq && px <= c.dir && py >= c.topo && py <= c.base) return true;
+    }
+  }
+  return false;
 }

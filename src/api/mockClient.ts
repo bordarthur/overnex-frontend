@@ -1,10 +1,13 @@
 import type {
   Cartao,
   CartaoBcg,
+  CartaoLista,
   CartaoProvisoes,
   IdQuadranteBcg,
   MudancaGrupoProvisao,
+  PaginaLista,
   PainelPayload,
+  PedidoPaginaLista,
   PontoBcg,
   TabelaNomes,
   TelaPainel,
@@ -13,7 +16,9 @@ import type { PersonaFake } from '../auth/personasFake';
 import type { SessaoPayload } from '../contracts/sessao';
 import { CODIGO_DA_TELA, type TelaApp } from '../contracts/telas';
 import type { Indicador, Secao, VisaoGeralPayload } from '../contracts/visaoGeral';
+import { ordenarPor } from '../screens/paineis/ordenarTabela';
 import { TELAS_PAINEL } from '../screens/paineis/telas';
+import { semAcento } from '../format';
 import { ApiErro, type ApiClient } from './client';
 import {
   MSG,
@@ -98,9 +103,9 @@ export const fixturesPainel: Record<TelaPainel, PainelPayload> = {
 };
 
 /**
- * Filtros do Estoque, como a API (mockup M3.2.0): as opções precisam existir (senão, 422), a Classe BCG
- * marca o item do "O que fazer", e a matriz fica só com o que passa nos filtros: as famílias da Seção
- * e, com a Classe BCG, os produtos dela no primeiro nível. Os outros números o mock não recalcula.
+ * Filtros do Estoque, como a API (regra do Power BI da PJ, 15/12/2026): as opções precisam existir
+ * (senão, 422), a Classe BCG marca o item do "O que fazer", e a matriz fica só com as famílias que passam
+ * nos filtros (da Seção e, com a Classe BCG, as dela). Os outros números o mock não recalcula.
  */
 function aplicarFiltrosEstoque(painel: PainelPayload, filtros: Record<string, string>): PainelPayload {
   for (const f of painel.filtros) {
@@ -115,32 +120,21 @@ function aplicarFiltrosEstoque(painel: PainelPayload, filtros: Record<string, st
   if (!classe && !secao) return painel;
 
   const daSecao = (p: PontoBcg) => !secao || p.dica.find((d) => d.rotulo === 'Seção')?.valor === secao;
-  // a nota do produto sem estoque só vale se ele estiver entre os mostrados
-  const semEstoque = (pontos: PontoBcg[]) =>
-    pontos.some((p) => p.dica.some((d) => d.valor === 'sem estoque hoje'));
+  const familias = (n: number) => (n === 1 ? '1 família' : `${n} famílias`);
   const matriz = (c: CartaoBcg): CartaoBcg => {
-    const familias = c.pontos.filter(daSecao);
-    if (!classe) {
-      const produtos = familias.flatMap((p) => p.produtos ?? []);
-      return {
-        ...c,
-        pontos: familias,
-        trilha: `${familias.length} famílias · ${produtos.length} principais produtos · clique numa bolha para abrir`,
-        nota: semEstoque(produtos) ? c.nota : undefined,
-      };
-    }
+    const daSecaoSo = c.pontos.filter(daSecao);
+    if (!classe)
+      return { ...c, pontos: daSecaoSo, trilha: `${familias(daSecaoSo.length)} vendidas em 12 meses` };
     const nome = rotuloDe('classe', classe);
-    const produtos = familias
-      .flatMap((p) => p.produtos ?? [])
+    const pontos = daSecaoSo
       .filter((p) => p.quadrante === classe)
       .sort((a, b) => b.tamanho - a.tamanho)
       .map((p, i) => ({ ...p, rotular: i < 8 }));
     return {
       ...c,
-      subtitulo: `Só os produtos ${nome}, 12 meses. Para voltar às famílias, toque de novo no quadrante escolhido.`,
-      pontos: produtos,
-      trilha: `${produtos.length} ${produtos.length === 1 ? 'produto' : 'produtos'} ${nome}`,
-      nota: semEstoque(produtos) ? c.nota : undefined,
+      subtitulo: `Só as famílias ${nome}, 12 meses. Toque no quadrante para voltar.`,
+      pontos,
+      trilha: `${familias(pontos.length)} ${nome}`,
     };
   };
   return {
@@ -188,6 +182,38 @@ function aplicarVariantes(painel: PainelPayload, tela: TelaPainel, filtros: Reco
   if (trocas.length === 0) return painel;
   const porId = new Map(trocas.map((c) => [c.id, c]));
   return { ...painel, cartoes: painel.cartoes.map((c) => porId.get(c.id) ?? c) };
+}
+
+/**
+ * Uma página de lista `paginada`, como a API: confere a coluna e os filtros (com os mesmos textos de
+ * erro), procura sem caixa e sem acento, filtra pelas `chaves`, ordena pelo `ordem` das células e corta.
+ * O mock só tem as linhas que vieram no cartão (a primeira página do demo do back, 50 de 2.180).
+ */
+export function paginaDaLista(lista: CartaoLista, pedido: PedidoPaginaLista): PaginaLista {
+  const porPagina = lista.paginada?.porPagina;
+  if (!porPagina) throw new ApiErro(404, 'Esta lista não tem páginas.');
+  const { pagina, busca, filtros = {} } = pedido;
+  const ordem = pedido.ordem ?? lista.ordenacao?.coluna;
+  const direcao = pedido.direcao ?? lista.ordenacao?.direcao ?? 'asc';
+  if (ordem != null && lista.colunas[ordem]?.ordenavel !== true) throw new ApiErro(422, 'Coluna sem ordem.');
+  for (const [id, valor] of Object.entries(filtros)) {
+    const filtro = (lista.filtros ?? []).find((f) => f.id === id);
+    if (!filtro) throw new ApiErro(422, `Filtro desconhecido: ${id}.`);
+    if (!filtro.opcoes.some((o) => o.id === valor)) throw new ApiErro(422, 'Filtro inválido.');
+  }
+  const q = semAcento((busca ?? '').trim());
+  const passam = lista.linhas.filter(
+    (l) =>
+      Object.entries(filtros).every(([id, valor]) => l.chaves?.[id] === valor) &&
+      (!q || semAcento(l.busca ?? '').includes(q)),
+  );
+  const ordenadas = ordem == null ? passam : ordenarPor(passam, (l) => l.celulas[ordem], direcao === 'asc');
+  return {
+    linhas: ordenadas.slice((pagina - 1) * porPagina, pagina * porPagina),
+    total: passam.length,
+    pagina,
+    porPagina,
+  };
 }
 
 /** Provisões gravadas no mock (PUT), como o back as guardaria para o cliente. */
@@ -469,6 +495,17 @@ export function criarMockClient({
       if (mudanca.valor != null && !(mudanca.valor >= 0))
         throw new ApiErro(422, 'O valor precisa ser zero ou mais.');
       estadoProvisoes(cliente, tela, cartao).grupos.set(grupo, mudanca);
+    },
+    async obterLinhas(cliente, tela, cartao, pedido, filtros = {}, opcoes) {
+      await esperar(opcoes?.signal);
+      falharPeloCenario(MSG.negado);
+      await abrirTela(cliente, tela, filtros.unidades);
+      const lista = paineis[tela].cartoes.find((c) => c.id === cartao);
+      if (lista?.tipo !== 'lista' || !lista.paginada) throw new ApiErro(404, 'Esta lista não tem páginas.');
+      // sem carga: como a API, a lista vazia, sem conferir a busca, a ordem e os filtros
+      if (cenario === 'vazio')
+        return { linhas: [], total: 0, pagina: pedido.pagina, porPagina: lista.paginada.porPagina };
+      return paginaDaLista(lista, pedido);
     },
     async obterNomes(cliente, tela, cartao, _filtros, opcoes) {
       await esperar(opcoes?.signal);

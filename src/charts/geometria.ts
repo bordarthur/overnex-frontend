@@ -112,3 +112,38 @@ export function passoDosRotulos(
   const espaco = Math.max(minimo, larguraDoRotulo(rotulos));
   return Math.max(1, Math.ceil(rotulos.length / Math.max(peloMenos, Math.floor(larguraUtil / espaco))));
 }
+
+/** Um número escrito no gráfico: centro em x, linha de base em y. */
+export interface TextoNoGrafico {
+  x: number;
+  y: number;
+  texto: string;
+}
+
+/**
+ * Quais números mostrar para nenhum encostar no outro: do último para o primeiro (o mês mais recente
+ * sempre aparece), cada um entra se a caixa dele não encosta na de um que já entrou. `letra`: largura
+ * média de uma letra no tamanho do texto; `altura`: da caixa, acima da linha de base.
+ */
+export function textosSemEncostar(textos: TextoNoGrafico[], letra = 6.2, altura = 11): boolean[] {
+  const VAO = 4;
+  const caixas = textos.map((t) => {
+    const w = t.texto.length * letra;
+    return { esq: t.x - w / 2, dir: t.x + w / 2, topo: t.y - altura, base: t.y };
+  });
+  const mostrar = textos.map(() => false);
+  const postos: number[] = [];
+  for (let i = caixas.length - 1; i >= 0; i--) {
+    if (!textos[i]!.texto) continue;
+    const c = caixas[i]!;
+    const bate = postos.some((j) => {
+      const o = caixas[j]!;
+      return c.esq < o.dir + VAO && o.esq < c.dir + VAO && c.topo < o.base + 2 && o.topo < c.base + 2;
+    });
+    if (!bate) {
+      mostrar[i] = true;
+      postos.push(i);
+    }
+  }
+  return mostrar;
+}

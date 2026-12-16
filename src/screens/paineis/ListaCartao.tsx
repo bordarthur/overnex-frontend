@@ -1,5 +1,7 @@
 import { Legenda } from '../../components/Legenda';
-import { useMemo, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { chaveDosFiltros, textoDaRecusa } from '../../api/client';
+import { useLinhasLista } from '../../api/useLinhasLista';
 import { IconeStatus } from '../../components/Pill';
 import { Trechos } from '../../components/Trechos';
 import { Grafico } from '../../charts/Grafico';
@@ -9,37 +11,53 @@ import type {
   CartaoLista,
   ColunaLista,
   LinhaLista,
+  PedidoPaginaLista,
 } from '../../contracts/painel';
 import { formatarExibicao, formatarValor, semAcento } from '../../format';
 import { STATUS } from '../../theme/status';
 import { CaixaCartao } from './CaixaCartao';
 import { ConteudoCelula } from './Celula';
 import { classeCelula, classeColuna } from './classeCelula';
-import { useSegmento } from './consultaPainel';
+import { useConsultaPainel, useSegmento, type SegmentoEscolhido } from './consultaPainel';
 import { LinkParaTela } from './LinkParaTela';
 import { ordenarPor, proximaOrdem, type OrdemTabela } from './ordenarTabela';
-import { BarraTabela, CabecalhoOrdenavel } from './partesTabela';
+import { BarraTabela, CabecalhoOrdenavel, type ListaSuspensa } from './partesTabela';
 import './Lista.css';
 import './Segmentos.css';
 
 const contar = (n: number) => formatarValor({ valor: n, unidade: 'qtd' });
 
+/** A espera depois da última tecla antes de pedir a busca à API (lista paginada). */
+export const ESPERA_BUSCA_MS = 300;
+
+/** A ordem de início da lista, que vem da API (o sentido em "asc"/"desc"). */
+const ordemInicial = (cartao: CartaoLista): OrdemTabela | null =>
+  cartao.ordenacao
+    ? { coluna: cartao.ordenacao.coluna, crescente: cartao.ordenacao.direcao === 'asc' }
+    : null;
+
 /**
- * Lista com busca, filtros, ordenação pelo cabeçalho, "Mostrar mais" e a linha que abre na própria
- * tabela, uma por vez (Carteira de clientes). Ligada a uma Matriz RFV (`segmento`), mostra só o
- * segmento escolhido nela, com o chip para tirar o filtro. O front só filtra e ordena o que veio.
+ * Lista com busca, filtros, ordenação pelo cabeçalho e a linha que abre na própria tabela, uma por vez
+ * (Carteira de clientes). Ligada a uma Matriz RFV (`segmento`), mostra só o segmento escolhido nela.
+ * Sem `paginada`, o front filtra e ordena o que veio, com "Mostrar mais"; com ela, a API faz isso sobre
+ * a lista inteira e manda uma página por vez.
  */
 export function ListaCartao({ cartao }: { cartao: CartaoLista }) {
-  const { colunas, rotuloTotal } = cartao;
+  return cartao.paginada ? (
+    <ListaPaginada cartao={cartao} porPagina={cartao.paginada.porPagina} />
+  ) : (
+    <ListaNoFront cartao={cartao} />
+  );
+}
+
+/** O front só filtra, procura e ordena as linhas que vieram. */
+function ListaNoFront({ cartao }: { cartao: CartaoLista }) {
+  const { rotuloTotal } = cartao;
   const { escolhido, escolher } = useSegmento(cartao.segmento?.cartao);
   const [busca, setBusca] = useState('');
   const [filtros, setFiltros] = useState<Record<string, string>>({});
-  // a ordem de início vem da API (o sentido em "asc"/"desc"); depois, a do cabeçalho
-  const [ordem, setOrdem] = useState<OrdemTabela | null>(() =>
-    cartao.ordenacao
-      ? { coluna: cartao.ordenacao.coluna, crescente: cartao.ordenacao.direcao === 'asc' }
-      : null,
-  );
+  // a ordem de início vem da API; depois, a do cabeçalho
+  const [ordem, setOrdem] = useState<OrdemTabela | null>(() => ordemInicial(cartao));
   const [aberta, setAberta] = useState<string | null>(null);
   const [todas, setTodas] = useState(false);
   // o botão de seção escolhido (null: "Todas")
@@ -85,24 +103,11 @@ export function ListaCartao({ cartao }: { cartao: CartaoLista }) {
       ),
     );
 
-  const alternar = (id: string) => setAberta((atual) => (atual === id ? null : id));
   const resumo = (secao && cartao.secoes?.opcoes.find((o) => o.id === secao)?.resumo) || cartao.resumo;
 
   return (
     <CaixaCartao cartao={cartao}>
-      {resumo && (
-        <div className="lst-resumo">
-          <b>{formatarValor(resumo.valor)}</b>
-          <span>
-            <Trechos trechos={resumo.texto} />
-          </span>
-        </div>
-      )}
-      {cartao.alerta && (
-        <div className={`callout lst-alerta ${STATUS[cartao.alerta.status].classe}`}>
-          <Trechos trechos={cartao.alerta.texto} />
-        </div>
-      )}
+      <TopoLista cartao={cartao} resumo={resumo} />
       {cartao.secoes && (
         <div className="lst-secoes" role="group" aria-label="Seção">
           {[
@@ -127,64 +132,25 @@ export function ListaCartao({ cartao }: { cartao: CartaoLista }) {
       )}
       <BarraTabela
         busca={cartao.busca ? { rotulo: cartao.busca.rotulo, valor: busca, onMudar: setBusca } : null}
-        listas={(cartao.filtros ?? []).map((f) => ({
-          chave: f.id,
-          rotulo: f.rotulo,
-          todos: f.todos,
-          opcoes: f.opcoes.map((o) => ({ valor: o.id, rotulo: o.rotulo })),
-          valor: filtros[f.id] ?? '',
-          onMudar: (valor) => setFiltros((atual) => ({ ...atual, [f.id]: valor })),
-        }))}
+        listas={listasDeFiltro(cartao, filtros, (id, valor) =>
+          setFiltros((atual) => ({ ...atual, [id]: valor })),
+        )}
       >
         <div className="lst-situacao">
-          {escolhido && (
-            <button
-              type="button"
-              className={`lst-chip seg-${escolhido.estilo}`}
-              aria-label={`Tirar o filtro do segmento ${escolhido.nome}`}
-              onClick={() => escolher(null)}
-            >
-              <i className="seg-amostra" aria-hidden="true" />
-              {escolhido.nome}
-              <span className="lst-chip-x" aria-hidden="true">
-                ×
-              </span>
-            </button>
-          )}
+          {escolhido && <ChipSegmento segmento={escolhido} onTirar={() => escolher(null)} />}
           <span className="lst-conta" role="status">
             {contagem}
           </span>
         </div>
       </BarraTabela>
-      <div className="scroll-x">
-        <table className="tbl tbl-compacta lst-tbl">
-          <CabecalhoOrdenavel
-            colunas={colunas}
-            ordem={ordem}
-            ordena={(j) => colunas[j]?.ordenavel === true}
-            onOrdenar={clicarColuna}
-          />
-          <tbody>
-            {visiveis.length === 0 ? (
-              <tr>
-                <td colSpan={colunas.length} className="l muted">
-                  {cartao.vazio ?? 'Nada para mostrar com esses filtros.'}
-                </td>
-              </tr>
-            ) : (
-              visiveis.map((l) => (
-                <Linha
-                  key={l.id}
-                  linha={l}
-                  colunas={colunas}
-                  aberta={aberta === l.id}
-                  onAlternar={() => alternar(l.id)}
-                />
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+      <TabelaLista
+        cartao={cartao}
+        linhas={visiveis}
+        ordem={ordem}
+        onOrdenar={clicarColuna}
+        aberta={aberta}
+        onAlternar={(id) => setAberta((atual) => (atual === id ? null : id))}
+      />
       {corta && (
         <div className="lst-mais">
           <button type="button" className="link" onClick={() => setTodas(true)}>
@@ -193,6 +159,288 @@ export function ListaCartao({ cartao }: { cartao: CartaoLista }) {
         </div>
       )}
     </CaixaCartao>
+  );
+}
+
+/** O valor depois de `ms` sem mudar (a busca só vai para a API quando a pessoa para de digitar). */
+function useValorAtrasado<T>(valor: T, ms: number): T {
+  const [atrasado, setAtrasado] = useState(valor);
+  useEffect(() => {
+    const t = setTimeout(() => setAtrasado(valor), ms);
+    return () => clearTimeout(t);
+  }, [valor, ms]);
+  return atrasado;
+}
+
+/**
+ * A API procura, filtra e ordena a lista inteira e manda uma página por vez. A primeira página sem
+ * busca, filtro nem outra ordem é a que veio com a tela; as outras são pedidas à parte. O segmento da
+ * matriz é o filtro `segmento` da barra: escolher num escolhe no outro.
+ */
+function ListaPaginada({ cartao, porPagina }: { cartao: CartaoLista; porPagina: number }) {
+  const { rotuloTotal } = cartao;
+  const consulta = useConsultaPainel();
+  const { escolhido, escolher } = useSegmento(cartao.segmento?.cartao);
+  const chaveSegmento = cartao.segmento?.chave;
+  const segmentoNaBarra = chaveSegmento != null && (cartao.filtros ?? []).some((f) => f.id === chaveSegmento);
+  const [busca, setBusca] = useState('');
+  const buscaPedida = useValorAtrasado(busca.trim(), ESPERA_BUSCA_MS);
+  // os filtros da barra, menos o segmento (que fica na escolha da matriz)
+  const [filtros, setFiltros] = useState<Record<string, string>>({});
+  const inicial = useMemo(() => ordemInicial(cartao), [cartao]);
+  const [ordem, setOrdem] = useState<OrdemTabela | null>(inicial);
+  const [pagina, setPagina] = useState(1);
+  const [aberta, setAberta] = useState<string | null>(null);
+  const topo = useRef<HTMLDivElement>(null);
+
+  const escolhas: Record<string, string> = Object.fromEntries(
+    Object.entries({
+      ...filtros,
+      ...(chaveSegmento && escolhido ? { [chaveSegmento]: escolhido.id } : {}),
+    }).filter(([, v]) => v),
+  );
+  // busca, filtro ou ordem nova: volta para a página 1 (ajuste durante a renderização, sem efeito)
+  const criterio = JSON.stringify([buscaPedida, chaveDosFiltros(escolhas), ordem]);
+  const [criterioAnterior, setCriterioAnterior] = useState(criterio);
+  if (criterio !== criterioAnterior) {
+    setCriterioAnterior(criterio);
+    setPagina(1);
+    setAberta(null);
+  }
+
+  const mesmaOrdem = ordem?.coluna === inicial?.coluna && ordem?.crescente === inicial?.crescente;
+  const daTela = pagina === 1 && !buscaPedida && Object.keys(escolhas).length === 0 && mesmaOrdem;
+  const pedido: PedidoPaginaLista = {
+    pagina,
+    busca: buscaPedida || undefined,
+    ordem: ordem?.coluna,
+    direcao: ordem ? (ordem.crescente ? 'asc' : 'desc') : undefined,
+    filtros: escolhas,
+  };
+  // 422 "Filtro inválido.": a opção sumiu (um vendedor saiu da carteira); limpa os filtros e volta à página 1
+  const resposta = useLinhasLista(consulta, cartao.id, pedido, !daTela, () => {
+    setFiltros({});
+    escolher(null);
+  });
+  const veio = resposta.data;
+
+  // página além do fim (a carteira mudou entre a tela e a página): volta para a última
+  if (!daTela && veio && !resposta.isPlaceholderData && veio.linhas.length === 0 && veio.total > 0) {
+    const ultima = Math.max(1, Math.ceil(veio.total / veio.porPagina));
+    if (ultima < pagina) setPagina(ultima);
+  }
+
+  const atual = daTela
+    ? { linhas: cartao.linhas, total: cartao.total ?? cartao.linhas.length }
+    : veio && !(resposta.isError && !resposta.isPlaceholderData)
+      ? veio
+      : null;
+  const linhas = atual?.linhas ?? [];
+  const ultimaPagina = atual ? Math.max(1, Math.ceil(atual.total / porPagina)) : pagina;
+  const primeira = (pagina - 1) * porPagina + 1;
+  const contagem = !atual
+    ? resposta.isError
+      ? ''
+      : 'Carregando…'
+    : linhas.length === 0
+      ? `${contar(atual.total)} ${rotuloTotal}`
+      : `${contar(primeira)}–${contar(primeira + linhas.length - 1)} de ${contar(atual.total)} ${rotuloTotal}`;
+
+  const irPara = (n: number) => {
+    setPagina(n);
+    setAberta(null);
+    topo.current?.scrollIntoView?.({ block: 'nearest' });
+  };
+  const clicarColuna = (j: number) =>
+    setOrdem((o) =>
+      proximaOrdem(
+        o,
+        j,
+        linhas.map((l) => l.celulas[j]),
+      ),
+    );
+
+  let semLinhas: ReactNode = undefined;
+  if (!atual && resposta.isError)
+    semLinhas = (
+      <>
+        {textoDaRecusa(resposta.error, 'Não deu para carregar a lista.')}{' '}
+        <button type="button" className="link" onClick={() => void resposta.refetch()}>
+          Tentar de novo
+        </button>
+      </>
+    );
+  else if (!atual) semLinhas = 'Carregando…';
+
+  return (
+    <CaixaCartao cartao={cartao}>
+      <TopoLista cartao={cartao} resumo={cartao.resumo} />
+      <div ref={topo}>
+        <BarraTabela
+          busca={cartao.busca ? { rotulo: cartao.busca.rotulo, valor: busca, onMudar: setBusca } : null}
+          listas={listasDeFiltro(
+            cartao,
+            { ...filtros, ...(segmentoNaBarra ? { [chaveSegmento]: escolhido?.id ?? '' } : {}) },
+            (id, valor) =>
+              id === chaveSegmento && segmentoNaBarra
+                ? escolher(valor || null)
+                : setFiltros((a) => ({ ...a, [id]: valor })),
+          )}
+        >
+          <div className="lst-situacao">
+            {escolhido && !segmentoNaBarra && (
+              <ChipSegmento segmento={escolhido} onTirar={() => escolher(null)} />
+            )}
+            <span className="lst-conta" role="status">
+              {contagem}
+            </span>
+          </div>
+        </BarraTabela>
+      </div>
+      <TabelaLista
+        cartao={cartao}
+        linhas={linhas}
+        ordem={ordem}
+        onOrdenar={clicarColuna}
+        aberta={aberta}
+        onAlternar={(id) => setAberta((a) => (a === id ? null : id))}
+        semLinhas={semLinhas}
+        carregando={!daTela && resposta.isFetching}
+      />
+      {atual && ultimaPagina > 1 && (
+        <nav className="lst-paginas" aria-label={`Páginas de ${cartao.titulo}`}>
+          <button type="button" className="link" disabled={pagina <= 1} onClick={() => irPara(pagina - 1)}>
+            ‹ Anterior
+          </button>
+          <span>
+            Página {contar(pagina)} de {contar(ultimaPagina)}
+          </span>
+          <button
+            type="button"
+            className="link"
+            disabled={pagina >= ultimaPagina}
+            onClick={() => irPara(pagina + 1)}
+          >
+            Próxima ›
+          </button>
+        </nav>
+      )}
+    </CaixaCartao>
+  );
+}
+
+/** As listas suspensas de `filtros` da lista, com o valor escolhido de cada uma. */
+function listasDeFiltro(
+  cartao: CartaoLista,
+  valores: Record<string, string>,
+  onMudar: (id: string, valor: string) => void,
+): ListaSuspensa[] {
+  return (cartao.filtros ?? []).map((f) => ({
+    chave: f.id,
+    rotulo: f.rotulo,
+    todos: f.todos,
+    opcoes: f.opcoes.map((o) => ({ valor: o.id, rotulo: o.rotulo })),
+    valor: valores[f.id] ?? '',
+    onMudar: (valor) => onMudar(f.id, valor),
+  }));
+}
+
+/** O total em cima da lista e o aviso logo abaixo dele. */
+function TopoLista({ cartao, resumo }: { cartao: CartaoLista; resumo: CartaoLista['resumo'] }) {
+  return (
+    <>
+      {resumo && (
+        <div className="lst-resumo">
+          <b>{formatarValor(resumo.valor)}</b>
+          <span>
+            <Trechos trechos={resumo.texto} />
+          </span>
+        </div>
+      )}
+      {cartao.alerta && (
+        <div className={`callout lst-alerta ${STATUS[cartao.alerta.status].classe}`}>
+          <Trechos trechos={cartao.alerta.texto} />
+        </div>
+      )}
+    </>
+  );
+}
+
+/** O chip do segmento escolhido na matriz, que tira o filtro. */
+function ChipSegmento({ segmento, onTirar }: { segmento: SegmentoEscolhido; onTirar: () => void }) {
+  return (
+    <button
+      type="button"
+      className={`lst-chip seg-${segmento.estilo}`}
+      aria-label={`Tirar o filtro do segmento ${segmento.nome}`}
+      onClick={onTirar}
+    >
+      <i className="seg-amostra" aria-hidden="true" />
+      {segmento.nome}
+      <span className="lst-chip-x" aria-hidden="true">
+        ×
+      </span>
+    </button>
+  );
+}
+
+interface PropsTabela {
+  cartao: CartaoLista;
+  linhas: LinhaLista[];
+  ordem: OrdemTabela | null;
+  onOrdenar: (coluna: number) => void;
+  aberta: string | null;
+  onAlternar: (id: string) => void;
+  /** no lugar das linhas (carregando, a falha); sem ele e sem linhas, o `vazio` da API */
+  semLinhas?: ReactNode;
+  /** a página nova a caminho: as linhas de antes ficam, apagadas */
+  carregando?: boolean;
+}
+
+function TabelaLista({
+  cartao,
+  linhas,
+  ordem,
+  onOrdenar,
+  aberta,
+  onAlternar,
+  semLinhas,
+  carregando,
+}: PropsTabela) {
+  const { colunas } = cartao;
+  return (
+    <div className="scroll-x">
+      <table
+        className={`tbl tbl-compacta lst-tbl${carregando ? ' lst-carregando' : ''}`}
+        aria-busy={carregando || undefined}
+      >
+        <CabecalhoOrdenavel
+          colunas={colunas}
+          ordem={ordem}
+          ordena={(j) => colunas[j]?.ordenavel === true}
+          onOrdenar={onOrdenar}
+        />
+        <tbody>
+          {semLinhas != null || linhas.length === 0 ? (
+            <tr>
+              <td colSpan={colunas.length} className="l muted">
+                {semLinhas ?? cartao.vazio ?? 'Nada para mostrar com esses filtros.'}
+              </td>
+            </tr>
+          ) : (
+            linhas.map((l) => (
+              <Linha
+                key={l.id}
+                linha={l}
+                colunas={colunas}
+                aberta={aberta === l.id}
+                onAlternar={() => onAlternar(l.id)}
+              />
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

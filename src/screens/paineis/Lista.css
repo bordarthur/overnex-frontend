@@ -295,6 +295,12 @@
   font-size: 12.5px;
   color: var(--warn);
 }
+/* sem tamanho, o svg do ícone ocupa o bloco inteiro (o triângulo gigante do Compras) */
+.lst-bloco-alerta svg {
+  width: 9px;
+  height: 9px;
+  flex: none;
+}
 .lst-links {
   grid-column: 1 / -1;
   display: flex;
@@ -347,4 +353,20 @@
   .lst-tbl .lst-sub tr.lst-det-linha > td {
     padding: 2px 4px 12px 6px;
   }
+}
+
+/* lista paginada: Anterior e Próxima embaixo; a página nova a caminho deixa a de antes apagada */
+.lst-paginas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.lst-carregando tbody {
+  opacity: 0.55;
+  transition: opacity 0.15s;
 }

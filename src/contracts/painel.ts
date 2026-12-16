@@ -366,7 +366,8 @@ export type MarcaLegenda =
 
 /**
  * Tons das faixas de saúde do estoque, que também pintam a barra pequena das listas: o vermelho
- * cheio e o claro (zerado e abaixo do mínimo), o azul (ideal) e o laranja e o escuro (excesso e parado).
+ * cheio e o claro (zerado e abaixo do ideal), o azul (o ideal, fora da saúde desde 15/12/2026) e o laranja
+ * e o escuro (excesso e parado).
  */
 export type EstiloFaixa = 'critico' | 'critico-claro' | 'saudavel' | 'atencao' | 'atencao-escura';
 
@@ -571,11 +572,11 @@ export interface CartaoRealIdeal extends CartaoBase {
   aberto?: string[] | null;
 }
 
-/** Uma faixa da saúde do estoque (zerado, abaixo do mínimo, ideal, excesso, parado). */
+/** Uma faixa da saúde do estoque (zerado, abaixo do ideal, excesso, parado). */
 export interface FaixaSaude {
   id: string;
   rotulo: string;
-  // "sem saldo", "cobertura abaixo de metade do ideal"
+  // "sem saldo", "menos que os dias ideais"
   sub: string;
   estilo: EstiloFaixa;
   // "38 produtos"
@@ -584,12 +585,13 @@ export interface FaixaSaude {
   valor: Valor | null;
 }
 
-/** Onde está cada real e cada produto: duas barras empilhadas e as faixas por grupo. */
+/** Onde está cada produto: a barra empilhada por produtos e as faixas por grupo, com o valor. */
 export interface CartaoSaudeEstoque extends CartaoBase {
   tipo: 'saude-estoque';
-  // "Em valor" e "Em produtos": a largura de cada parte é `valor` sobre a soma das partes
+  // a largura de cada parte é `valor` sobre a soma das partes. Desde 15/12/2026, só "Em produtos": na
+  // barra "Em valor", um item caro (o bovino) tomava a barra inteira; o valor de cada grupo fica na lista
   barras: { rotulo: string; total: Exibicao; partes: { faixa: string; valor: number }[] }[];
-  // "Falta", "No ponto", "Sobra"
+  // "Crítico" e "Excesso" (os dois grupos do Power BI da PJ, desde 15/12/2026)
   grupos: { rotulo: string; faixas: FaixaSaude[] }[];
 }
 
@@ -963,9 +965,9 @@ export interface PontoBcg {
   id: string;
   nome: string;
   quadrante: IdQuadranteBcg;
-  // giro de venda, vezes por mês (o produto sem estoque hoje fica na borda direita)
+  // na unidade de `eixoX` (desde 15/12/2026, o volume vendido por mês)
   x: number;
-  // margem bruta, %
+  // na unidade de `eixoY` (desde 15/12/2026, a margem por unidade vendida, em reais)
   y: number;
   // faturamento de 12 meses, em reais (área da bolha)
   tamanho: number;
@@ -975,27 +977,27 @@ export interface PontoBcg {
   // escreve o nome ao lado (os maiores do nível)
   rotular: boolean;
   dica: ItemValor[];
-  // só nas famílias: os produtos dela, para abrir com o clique; null nos produtos
+  // só nas famílias: os produtos dela, para abrir com o clique; null nos produtos e, desde 15/12/2026
+  // (regra do Power BI da PJ), também nas famílias, que não abrem mais
   produtos: PontoBcg[] | null;
   // só nas famílias: a trilha ("Cortes nobres · 5 produtos") e o subtítulo com ela aberta
   trilha: string | null;
   subtituloAberto: string | null;
 }
 
-/** Dispersão de bolhas, giro contra margem, com os cortes nas medianas dos produtos. */
+/** Dispersão de bolhas, uma por família: volume contra margem, com os cortes nas médias. */
 export interface CartaoBcg extends CartaoBase {
   tipo: 'bcg';
   eixoX: Escala & { rotulo: string };
   eixoY: Escala & { rotulo: string };
-  // { valor: 4.2, rotulo: "mediana 4,2×" }
+  // { valor: 26189, rotulo: "média 26.189 por mês" }
   corteX: { valor: number; rotulo: string };
   corteY: { valor: number; rotulo: string };
   // na ordem: Estrela, Vaca leiteira, Interrogação, Abacaxi
   quadrantes: { id: IdQuadranteBcg; rotulo: string }[];
-  // primeiro nível: as famílias, da maior para a menor, só as dos filtros Seção e Classe BCG; com a
-  // Classe BCG, os produtos dela
+  // as famílias, da maior para a menor, só as dos filtros Seção e Classe BCG
   pontos: PontoBcg[];
-  // "15 famílias · 38 principais produtos · clique numa bolha para abrir", "6 produtos Abacaxi"
+  // "16 famílias vendidas em 12 meses", "4 famílias Abacaxi"
   trilha: string;
   // "Todas as famílias"
   rotuloVoltar: string;
@@ -1144,9 +1146,10 @@ export interface LinhaLista {
 }
 
 /**
- * Lista com ordenação, busca, filtros e linha que abre na própria tabela (uma por vez). O front só
- * filtra, procura e ordena as linhas que vieram; `total` e `segmento.totais` dizem quantas existem
- * ("Mostrando 24 de 2.180 clientes").
+ * Lista com ordenação, busca, filtros e linha que abre na própria tabela (uma por vez). Sem
+ * `paginada`, o front só filtra, procura e ordena as linhas que vieram; `total` e `segmento.totais`
+ * dizem quantas existem ("Mostrando 24 de 2.180 clientes"). Com `paginada`, quem procura, filtra,
+ * ordena e corta em páginas é a API (GET /api/telas/{tela}/cartoes/{id}/linhas).
  */
 export interface CartaoLista extends CartaoBase {
   tipo: 'lista';
@@ -1157,6 +1160,9 @@ export interface CartaoLista extends CartaoBase {
   ordenacao?: { coluna: number; direcao: 'asc' | 'desc' } | null;
   // mostra só as primeiras, com o botão "Mostrar mais"
   limite?: number | null;
+  // a lista vem em páginas: `linhas` é a primeira (na `ordenacao` de início e sem filtro), `total` é
+  // quantas existem, e as outras páginas vêm de GET /api/telas/{tela}/cartoes/{id}/linhas
+  paginada?: { porPagina: number } | null;
   busca?: { rotulo: string } | null;
   // listas suspensas, pelo `chaves` das linhas
   filtros?: { id: string; rotulo: string; todos: string; opcoes: { id: string; rotulo: string }[] }[] | null;
@@ -1297,6 +1303,30 @@ export type Cartao =
   | CartaoPessoas
   // Fluxo de caixa (fluxoCaixa.ts)
   | CartaoFluxoCaixa;
+
+/**
+ * O pedido de uma página de lista `paginada` (GET /api/telas/{tela}/cartoes/{cartao}/linhas). `ordem` é
+ * o índice de uma coluna `ordenavel`; `filtros`, pelo `id` de `filtros` da lista e o `id` da opção
+ * (vão como `filtro=id:valor`, um por filtro escolhido).
+ */
+export interface PedidoPaginaLista {
+  pagina: number;
+  busca?: string;
+  ordem?: number;
+  direcao?: 'asc' | 'desc';
+  filtros?: Record<string, string>;
+}
+
+/**
+ * Resposta de GET /api/telas/{tela}/cartoes/{cartao}/linhas. `total`: quantas linhas passam pela busca
+ * e pelos filtros. Página além do fim: `linhas` vazia, com o `total`.
+ */
+export interface PaginaLista {
+  linhas: LinhaLista[];
+  total: number;
+  pagina: number;
+  porPagina: number;
+}
 
 /** Corpo de PUT /api/telas/{tela}/cartoes/{cartao}/periodo (cartão de provisões). */
 export interface MudancaPeriodoProvisoes {
