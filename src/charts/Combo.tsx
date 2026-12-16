@@ -31,7 +31,7 @@ function Desenho({ grafico, aria, altura = 220, largura }: Props & { largura: nu
 
   const W = Math.max(240, largura);
   const H = altura;
-  const topo = temLinha ? 46 : 18;
+  const topo = temLinha ? 50 : 18;
   const P = { l: 4, r: 4, t: topo, b: 24 };
   const iw = W - P.l - P.r;
   const ih = H - P.t - P.b;
@@ -50,6 +50,12 @@ function Desenho({ grafico, aria, altura = 220, largura }: Props & { largura: nu
   );
   const bw = Math.min(26, slot * 0.62);
   const cx = (i: number) => P.l + slot * i + slot / 2;
+  // um número a cada `passo` barras, contado do último mês (que sempre aparece), para dois vizinhos
+  // nunca se encostarem: o passo sai da largura do maior texto (Poppins 600 12px, ~7,2 px por letra)
+  const passoDe = (textos: string[]) =>
+    Math.max(1, Math.ceil((Math.max(...textos.map((t) => t.length)) * 7.2 + 12) / slot));
+  const passoValor = passoDe(pontos.map((p) => rotulo(p.valor)));
+  const mostrarValor = (i: number) => (n - 1 - i) % passoValor === 0;
 
   let linha = null;
   if (temLinha && escalaLinha) {
@@ -57,27 +63,30 @@ function Desenho({ grafico, aria, altura = 220, largura }: Props & { largura: nu
     const vals = pontos.map((p) => p.linha ?? 0);
     const pl = Math.min(...vals);
     const ph = Math.max(...vals);
-    // rótulo de cada ponto só se couber; senão um sim, um não, e o último sempre
-    const largo = Math.max(...vals.map((v) => fmtLinha(v).length)) * 5.6 + 4;
-    const mostrar = (i: number) => slot >= largo || (slot * 2 >= largo && i % 2 === 1) || i === n - 1;
-    // o ponto mais alto fica a 16 px do topo: o número em cima dele não sai do gráfico
-    const py = (v: number) => 16 + (1 - (v - pl) / (ph - pl || 1)) * (topo - 32);
+    const passoLinha = passoDe(vals.map(fmtLinha));
+    const mostrar = (i: number) => (n - 1 - i) % passoLinha === 0;
+    // o ponto mais alto fica a 20 px do topo: o número em cima dele (12 px) não sai do gráfico
+    const py = (v: number) => 20 + (1 - (v - pl) / (ph - pl || 1)) * (topo - 36);
     linha = (
       <g>
         <polyline
           className="cpl"
           points={vals.map((v, i) => `${cx(i).toFixed(1)},${py(v).toFixed(1)}`).join(' ')}
         />
-        {vals.map((v, i) => (
-          <g key={i}>
-            <circle className="cpd" cx={cx(i)} cy={py(v)} r={2.4} />
-            {mostrar(i) && (
-              <text className="cpt" x={cx(i)} y={py(v) - 6} textAnchor="middle">
-                {fmtLinha(v)}
-              </text>
-            )}
-          </g>
-        ))}
+        {vals.map((v, i) => {
+          // na borda, o número encosta nela por dentro
+          const t = dentroDaLargura(cx(i), fmtLinha(v), W, 7.2);
+          return (
+            <g key={i}>
+              <circle className="cpd" cx={cx(i)} cy={py(v)} r={2.4} />
+              {mostrar(i) && (
+                <text className="cpt" x={t.x} y={py(v) - 6} textAnchor={t.ancora}>
+                  {fmtLinha(v)}
+                </text>
+              )}
+            </g>
+          );
+        })}
       </g>
     );
   }
@@ -96,7 +105,7 @@ function Desenho({ grafico, aria, altura = 220, largura }: Props & { largura: nu
           const b0 = y(Math.min(0, p.valor));
           const yr = p.referencia != null ? y(p.referencia) : t0;
           // na borda, o número e o mês encostam nela por dentro, sem sair do gráfico
-          const numero = dentroDaLargura(cx(i), rotulo(p.valor), W, 5.6);
+          const numero = dentroDaLargura(cx(i), rotulo(p.valor), W, 7.2);
           const mes = dentroDaLargura(cx(i), p.rotulo, W);
           return (
             <g key={i}>
@@ -111,7 +120,7 @@ function Desenho({ grafico, aria, altura = 220, largura }: Props & { largura: nu
               {p.referencia != null && (
                 <line className="co" x1={cx(i) - bw / 2 - 3} x2={cx(i) + bw / 2 + 3} y1={yr} y2={yr} />
               )}
-              {(slot > 30 || i % 2 === 1) && (
+              {mostrarValor(i) && (
                 <text
                   className={`cv${cor}`}
                   x={numero.x}

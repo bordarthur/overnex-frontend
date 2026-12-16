@@ -7,11 +7,14 @@
   color: var(--ink-3);
 }
 /* ações da linha: mandar o convite de novo e editar */
-.gst-acoes-linha {
+/* um link embaixo do outro, para a coluna não alargar a tabela */
+.gst-acoes-linha .link {
+  display: block;
+  margin-left: auto;
   white-space: nowrap;
 }
 .gst-acoes-linha .link + .link {
-  margin-left: 14px;
+  margin-top: 6px;
 }
 .gst-acoes-linha .gst-sessao-erro {
   display: block;

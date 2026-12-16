@@ -20,7 +20,7 @@ const CHAVES = { itens: 'pctItens', receita: 'pctReceita', margem: 'pctMargem' }
 /**
  * Curva ABC dos itens: o peso de cada curva em itens, receita e margem (três barras ligadas por faixas),
  * cada item do que mais vende ao que menos vende com a receita acumulada, e os quadros A, B e C, que
- * abrem a lista da curva logo abaixo.
+ * abrem a lista da curva logo abaixo quando a tela tem essa lista (Clientes; a Carteira não tem).
  */
 export function AbcCl({ cartao: c }: { cartao: CartaoClAbc }) {
   const tons = tonsDasCurvas(c.classes.length);
@@ -66,41 +66,55 @@ export function AbcCl({ cartao: c }: { cartao: CartaoClAbc }) {
           </Bloco>
         </BlocosLadoALado>
         <div className="cl-q">
-          {c.classes.map((k, i) => (
-            <button
-              key={k.id}
-              type="button"
-              className={`cl-q-i ${tons[i]}`}
-              aria-label={`${k.link}: ${k.nome}`}
-              disabled={!escolha}
-              onClick={() => escolha?.escolher(k.id, true)}
-            >
-              <span className="cl-q-h">
-                <b>{k.nome}</b>
-                <span>{k.acao}</span>
-              </span>
-              <span className="cl-q-v">{k.rotuloItens}</span>
-              <span className="cl-q-n">
-                <span>
-                  <small>{c.rotulos.itens}</small>
-                  <b>{k.pctItens}%</b>
+          {c.classes.map((k, i) => {
+            const conteudo = (
+              <>
+                <span className="cl-q-h">
+                  <b>{k.nome}</b>
+                  <span>{k.acao}</span>
                 </span>
-                <span>
-                  <small>{c.rotulos.receita}</small>
-                  <b>{k.pctReceita}%</b>
-                </span>
-                {k.pctMargem != null && (
+                <span className="cl-q-v">{k.rotuloItens}</span>
+                <span className="cl-q-n">
                   <span>
-                    <small>{c.rotulos.margem}</small>
-                    <b>{k.pctMargem}%</b>
+                    <small>{c.rotulos.itens}</small>
+                    <b>{k.pctItens}%</b>
                   </span>
-                )}
-              </span>
-              <span className="cl-q-t">{k.texto}</span>
-              {k.mudou && <span className="cl-q-m">{k.mudou}</span>}
-              {escolha && <span className="cl-q-go">{k.link} ↓</span>}
-            </button>
-          ))}
+                  <span>
+                    <small>{c.rotulos.receita}</small>
+                    <b>{k.pctReceita}%</b>
+                  </span>
+                  {k.pctMargem != null && (
+                    <span>
+                      <small>{c.rotulos.margem}</small>
+                      <b>{k.pctMargem}%</b>
+                    </span>
+                  )}
+                </span>
+                <span className="cl-q-t">{k.texto}</span>
+                {k.mudou && <span className="cl-q-m">{k.mudou}</span>}
+              </>
+            );
+            // sem a lista da curva na tela (a Curva ABC de clientes, na Carteira), o quadro não abre nada
+            // e o `link` que a API manda não aparece
+            if (!escolha)
+              return (
+                <div key={k.id} className={`cl-q-i ${tons[i]}`}>
+                  {conteudo}
+                </div>
+              );
+            return (
+              <button
+                key={k.id}
+                type="button"
+                className={`cl-q-i abre ${tons[i]}`}
+                aria-label={`${k.link}: ${k.nome}`}
+                onClick={() => escolha.escolher(k.id, true)}
+              >
+                {conteudo}
+                <span className="cl-q-go">{k.link} ↓</span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </CartaoGrande>
@@ -207,6 +221,12 @@ function Peso({ c, tons, w }: { c: CartaoClAbc; tons: Tom[]; w: number }) {
   );
 }
 
+/**
+ * O rótulo inteiro da zona ("A · 214 clientes") cabe entre os cortes sem encostar no da zona seguinte
+ * (Poppins 600 13px: cerca de 7,4 px por letra, mais o recuo de 6 e um vão)? Se não, fica só a letra.
+ */
+const cabeNaZona = (zona: string, largura: number) => zona.length * 7.4 + 14 <= largura;
+
 /** Cada item, do que mais vende ao que menos vende: uma barra por item e a linha da receita acumulada. */
 function Pareto({ c, tons, w }: { c: CartaoClAbc; tons: Tom[]; w: number }) {
   const p = c.pareto;
@@ -280,7 +300,7 @@ function Pareto({ c, tons, w }: { c: CartaoClAbc; tons: Tom[]; w: number }) {
           if (de == null || ate == null) return null;
           return (
             <text key={`z${k.id}`} className={`cl-zona${z === 0 ? ' forte' : ''}`} x={de + 6} y={P.t - 14}>
-              {ate - de > 70 ? k.zona : k.id}
+              {cabeNaZona(k.zona, ate - de) ? k.zona : k.id}
             </text>
           );
         })}

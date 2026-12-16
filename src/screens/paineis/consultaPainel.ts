@@ -52,18 +52,20 @@ export interface SegmentoEscolhido {
 }
 
 /**
- * A escolha de segmento de cada Matriz RFV da tela, pelo id do cartão. Fica na tela, não vai para a
- * API: a matriz e as listas ligadas a ela (`segmento.cartao`) se redesenham juntas.
+ * A escolha de segmento de cada Matriz RFV da tela, pelo id do cartão (o nome e a cor saem do cartão
+ * `rfv`). A matriz e as listas ligadas a ela (`segmento.cartao`) se redesenham juntas; numa lista
+ * `paginada`, o segmento é o filtro `segmento` da barra e vai para a API.
  */
 export const SegmentosContext = createContext<{
   escolhidos: Record<string, SegmentoEscolhido | null>;
-  escolher: (cartao: string, segmento: SegmentoEscolhido | null) => void;
+  // pelo id do segmento; null tira a escolha
+  escolher: (cartao: string, segmento: string | null) => void;
 }>({ escolhidos: {}, escolher: () => {} });
 
 export function useSegmento(cartao: string | undefined) {
   const { escolhidos, escolher } = useContext(SegmentosContext);
   return {
     escolhido: cartao ? (escolhidos[cartao] ?? null) : null,
-    escolher: (segmento: SegmentoEscolhido | null) => cartao && escolher(cartao, segmento),
+    escolher: (segmento: string | null) => cartao && escolher(cartao, segmento),
   };
 }

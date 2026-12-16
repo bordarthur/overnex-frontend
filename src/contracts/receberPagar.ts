@@ -289,6 +289,10 @@ export interface CartaoRpLimite extends CartaoRpBase {
     aberto: number;
     excesso: number;
   }[];
+  // linhas mostradas antes do botão, como no "Quem cobrar hoje"; sem ele, todas
+  primeiras?: number | null;
+  // "Ver todos os 23" e "Ver só os maiores"; sem eles, "Ver mais N" e "Ver menos"
+  botoes?: { todos: string; menos: string } | null;
   // "Cliente sem limite cadastrado fica fora da lista."
   nota: string;
   leitura: Trecho[];

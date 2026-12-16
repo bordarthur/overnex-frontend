@@ -74,3 +74,16 @@ export function formatarDataHora(iso: string): string {
   const p = partes(new Date(iso));
   return `${p.dia}/${p.mes}/${p.ano} às ${hora(p)}`;
 }
+
+const MESES_CURTOS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
+/** "2026-12" (o id do período) → ano "2026" e mês 12. */
+export function partesDoMes(id: string): { ano: string; mes: number } {
+  const [ano = '', mes = ''] = id.split('-');
+  return { ano, mes: Number(mes) };
+}
+
+/** 12 → "Dez", para a grade do calendário de meses. */
+export function nomeMesCurto(mes: number): string {
+  return MESES_CURTOS[mes - 1] ?? '';
+}

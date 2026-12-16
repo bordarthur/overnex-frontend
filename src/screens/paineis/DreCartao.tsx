@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Faisca } from '../../charts/Faisca';
-import { Pill } from '../../components/Pill';
+import { Sinal } from '../../components/padrao/Sinal';
 import type { CartaoDre } from '../../contracts/painel';
 import { formatarPct, formatarValor } from '../../format';
 import { STATUS } from '../../theme/status';
@@ -69,7 +69,6 @@ export function DreCartao({ cartao }: { cartao: CartaoDre }) {
             {linhasVisiveis(linhas, abertas, soDesvios).map((l) => {
               const aberta = abertas.has(l.id);
               const tom = l.tomDiferenca ? STATUS[l.tomDiferenca].classe : null;
-              const fundo = l.destacarDiferenca && tom ? ` cfl-${tom}` : '';
               return (
                 <tr key={l.id} className={classeDaLinha(l, aberta)}>
                   <CelulaConta
@@ -84,19 +83,17 @@ export function DreCartao({ cartao }: { cartao: CartaoDre }) {
                     {formatarPct(l.percentualReceitaBruta)}
                   </td>
                   <td data-label={cartao.rotuloComparacao}>{numero(l.comparacao)}</td>
-                  <td className={`${tom ? `t-${tom}` : ''}${fundo}`} data-label="Diferença">
+                  {/* a diferença leva a cor, sem fundo (manual M3.8, regras 1 e 4) */}
+                  <td className={tom ? `t-${tom}` : undefined} data-label="Diferença">
                     {numero(l.diferenca, true)}
                   </td>
-                  <td
-                    className={l.destacarDiferenca && tom ? `t-${tom}${fundo}` : 'muted'}
-                    data-label="Dif. %"
-                  >
+                  <td className={l.destacarDiferenca && tom ? `t-${tom}` : 'muted'} data-label="Dif. %">
                     {l.diferencaPercentual == null
                       ? '–'
                       : formatarValor({ valor: l.diferencaPercentual, unidade: 'pct' }, { comSinal: true })}
                   </td>
                   <td className="l" data-label="Farol">
-                    <Pill status={l.status} />
+                    <Sinal status={l.status} tamanho="texto" />
                   </td>
                   <td data-label={rotuloTendencia}>
                     <span className="dre-tend">

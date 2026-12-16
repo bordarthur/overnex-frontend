@@ -1,4 +1,4 @@
-import { Pill } from '../../components/Pill';
+import { Sinal } from '../../components/padrao/Sinal';
 import { CONTEUDO } from './conteudo';
 import { TituloSecao } from './partes';
 import './LinguagemFarol.css';
@@ -52,7 +52,7 @@ export function LinguagemFarol() {
               <div className="s-tile">
                 <div className="s-tile-h">
                   <span>{c.cartao.nome}</span>
-                  <Pill status={c.status} />
+                  <Sinal status={c.status} />
                 </div>
                 <div className="s-tile-v">
                   <b>{c.cartao.valor}</b>

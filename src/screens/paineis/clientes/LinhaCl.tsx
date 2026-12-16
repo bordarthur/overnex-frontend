@@ -1,4 +1,4 @@
-import { ticksRedondos } from '../../../charts/geometria';
+import { longeDaLinha, ticksLegiveis, yDoRotuloFim } from '../../../charts/geometria';
 import { useLargura } from '../../../charts/useLargura';
 import { Dica } from '../../../components/padrao/Dica';
 import { useDicaPorPonto } from '../../../components/padrao/dicaPorPonto';
@@ -37,7 +37,8 @@ function Desenho({ s, w, H }: { s: SerieLinhaCl; w: number; H: number }) {
   const sp = hi - lo || 1;
   lo -= sp * 0.18;
   hi += sp * 0.22;
-  const ticks = ticksRedondos(lo, hi, 3).filter((t) => t > lo && t < hi);
+  // o eixo usa as mesmas casas do valor: nada de "1,8" duas vezes
+  const ticks = ticksLegiveis(lo, hi, 3, fmt);
   const x = (i: number) => P.l + (i * iw) / (n - 1);
   const y = (v: number) => P.t + ih - ((v - lo) / (hi - lo)) * ih;
   const pts = valores.map((v, i): [number, number] => [x(i), y(v)]);
@@ -46,6 +47,20 @@ function Desenho({ s, w, H }: { s: SerieLinhaCl; w: number; H: number }) {
   const [px, py] = fechado[fechado.length - 1]!;
   const refPts = refs.map((v, i): [number, number] => [x(i), y(v)]);
   const ultRef = refPts[refPts.length - 1];
+  // os rótulos não encostam um no outro nem ficam atravessados pela linha de referência (manual 6.4)
+  const primeiroEmbaixo = valores[1]! >= valores[0]!;
+  const yPrimeiro = longeDaLinha(
+    primeiroEmbaixo ? pts[0]![1] + 20 : pts[0]![1] - 10,
+    refPts[0]?.[1],
+    primeiroEmbaixo,
+  );
+  const yHoje = desce ? uy + 5 : longeDaLinha(uy - 12, ultRef?.[1], false);
+  const yFim = ultRef
+    ? yDoRotuloFim(ultRef[1], desce ? { topo: yHoje - 11, base: yHoje + 2 } : null, {
+        topo: 0,
+        base: H - P.b,
+      })
+    : 0;
   const cada = iw / n >= 34 ? 2 : 3;
   const orcado = ref?.tipo === 'orcado';
   const xs = pts.map((p) => p[0]);
@@ -70,11 +85,7 @@ function Desenho({ s, w, H }: { s: SerieLinhaCl; w: number; H: number }) {
           <polyline className={orcado ? 'cl-l-orc' : 'cl-media'} points={pontosDe(refPts)} />
         )}
         {ref && ultRef && (
-          <text
-            className={`vgx-fim vd-fim ${orcado ? 'meta' : 'cl-fim-media'}`}
-            x={ultRef[0] + 12}
-            y={ultRef[1] - 3}
-          >
+          <text className={`vgx-fim vd-fim ${orcado ? 'meta' : 'cl-fim-media'}`} x={ultRef[0] + 12} y={yFim}>
             <tspan className="vd-fim-n" x={ultRef[0] + 12}>
               {ref.nome}
             </tspan>
@@ -90,21 +101,16 @@ function Desenho({ s, w, H }: { s: SerieLinhaCl; w: number; H: number }) {
         ))}
         <circle className="vgx-p-proj" cx={ux} cy={uy} r={4.5} />
         {/* 1º ponto: embaixo se a linha sobe dali, em cima se desce */}
-        <text
-          className="vd-v"
-          x={pts[0]![0] - 4}
-          y={valores[1]! >= valores[0]! ? pts[0]![1] + 20 : pts[0]![1] - 10}
-          textAnchor="start"
-        >
+        <text className="vd-v" x={pts[0]![0] - 4} y={yPrimeiro} textAnchor="start">
           {fmt(valores[0]!)}
         </text>
         {/* o último ponto: à direita quando a linha chega descendo; em cima e à esquerda quando sobe */}
         {desce ? (
-          <text className="vgx-t-hoje" x={ux + 9} y={uy + 5}>
+          <text className="vgx-t-hoje" x={ux + 9} y={yHoje}>
             {fmt(valores[n - 1]!)}
           </text>
         ) : (
-          <text className="vgx-t-hoje" x={ux - 8} y={uy - 12} textAnchor="end">
+          <text className="vgx-t-hoje" x={ux - 8} y={yHoje} textAnchor="end">
             {fmt(valores[n - 1]!)}
           </text>
         )}

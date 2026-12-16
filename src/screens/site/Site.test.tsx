@@ -68,16 +68,16 @@ describe('site institucional', () => {
   it('o farol: arrastar o dia muda a projeção, o status e a frase', async () => {
     abrir('/');
     const dia = await screen.findByRole('slider', { name: 'Dia do mês' });
-    const cartao = screen.getByText('Vendas contra a meta · projeção').parentElement!;
+    const cartao = screen.getByText('Vendas contra a meta · projeção').closest<HTMLElement>('.s-ff-luz')!;
 
     // dia 13: 94,8%, atenção, faltando R$ 337 mil por dia útil
     expect(dia).toHaveValue('13');
     expect(within(cartao).getByText('94,8%')).toBeInTheDocument();
-    expect(within(cartao).getByText('Atenção')).toBeInTheDocument();
+    expect(within(cartao).getByRole('img', { name: 'Atenção' })).toBeInTheDocument();
     expect(cartao).toHaveTextContent('você fecha R$ 360 mil abaixo da meta. Faltam R$ 337 mil por dia útil.');
 
     fireEvent.change(dia, { target: { value: '1' } });
-    expect(within(cartao).getByText('Saudável')).toBeInTheDocument();
+    expect(within(cartao).getByRole('img', { name: 'Saudável' })).toBeInTheDocument();
     expect(cartao).toHaveTextContent('acima da meta');
 
     fireEvent.change(dia, { target: { value: '22' } });
@@ -95,7 +95,9 @@ describe('site institucional', () => {
     await user.click(screen.getByRole('tab', { name: 'Comercial' }));
     const comercial = screen.getByRole('tabpanel', { name: 'Comercial' });
     expect(comercial).toHaveTextContent('Vendedor A');
-    expect(within(comercial).getByRole('img', { name: 'Vendas contra a meta: 94,8%' })).toBeInTheDocument();
+    // o acelerador mede a largura para desenhar (sem largura no jsdom); fica o título com o sinal
+    expect(within(comercial).getByText('Vendas contra a meta')).toBeInTheDocument();
+    expect(within(comercial).getByRole('img', { name: 'Atenção' })).toBeInTheDocument();
 
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('tab', { name: 'Financeiro' })).toHaveFocus();

@@ -54,8 +54,11 @@ describe('Equipe comercial no padrão M3.8', () => {
     expect(ranking.parentElement).toContainElement(await cartao(/^Rampa dos vendedores novos/));
     expect(ranking.querySelectorAll('.ab-v.ok')).toHaveLength(2);
     expect(ranking.querySelectorAll('.ab-v.warn')).toHaveLength(2);
-    // o crítico pinta o texto do atingimento, e a barra fica laranja pelo CSS
-    expect(within(ranking).getByText('82%').closest('.pct')).toHaveClass('t-crit');
+    // o crítico vai no sinal antes do atingimento, com o número em tinta (manual M3.8, regra 1); a barra
+    // fica laranja pelo CSS
+    const pct = within(ranking).getByText('82%').closest<HTMLElement>('.pct')!;
+    expect(pct).not.toHaveClass('t-crit');
+    expect(within(pct).getByRole('img', { name: 'Crítico' })).toBeInTheDocument();
 
     await user.click(within(ranking).getByRole('button', { name: 'Ranking por projeção' }));
     expect(screen.getByRole('region', { name: 'Sobre Ranking por projeção' })).toHaveTextContent(
@@ -79,6 +82,19 @@ describe('Equipe comercial no padrão M3.8', () => {
     expect(cabecalhos(ind)).toEqual(['Vendedor', 'Margem', 'Vencido na carteira', 'Prazo de recebimento']);
     // o filtro de Canal só vale no grupo que tem a coluna
     expect(within(ind).queryByRole('combobox', { name: 'Canal' })).toBeNull();
+  });
+
+  it('"Indicadores por vendedor": a legenda do farol das células vem da API', async () => {
+    abrir();
+    const ind = await cartao(/^Indicadores por vendedor/);
+    const legenda = ind.querySelector('.legend')!;
+    expect([...legenda.querySelectorAll('span')].map((s) => s.textContent)).toEqual([
+      'No ritmo da meta',
+      'Perto da meta',
+      'Abaixo da meta',
+    ]);
+    expect(legenda.querySelector('i.quadrado-saudavel')).not.toBeNull();
+    expect(legenda.querySelector('i.quadrado-critico')).not.toBeNull();
   });
 });
 

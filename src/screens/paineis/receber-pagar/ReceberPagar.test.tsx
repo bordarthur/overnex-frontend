@@ -192,5 +192,21 @@ describe('Módulo Distribuidora', () => {
     const cartao = screen.getByRole('article', { name: c.titulo });
     expect(within(cartao).getByText('+R$ 82.000')).toHaveClass('rp-exc');
     expect(within(cartao).getByText(c.nota)).toHaveClass('rp-nota');
+    // 5 clientes, abaixo das `primeiras` (10): sem o botão
+    expect(within(cartao).queryByRole('button', { name: /^Ver (mais|todos)/ })).toBeNull();
+  });
+
+  it('acima do limite com mais clientes que as `primeiras`: só as primeiras e o botão para o resto', async () => {
+    const c = daFixture('rp-limite');
+    const linhas = [1, 2, 3].flatMap((k) => c.linhas.map((x) => ({ ...x, nome: `${x.nome} ${k}` })));
+    desenhar({ ...c, linhas });
+    const cartao = screen.getByRole('article', { name: c.titulo });
+    const corpo = () => within(cartao).getAllByRole('row').length - 1;
+    expect(corpo()).toBe(10);
+    // sem os textos da API, os do manual: "Ver todos os N" e "Ver só os N primeiros"
+    await userEvent.click(within(cartao).getByRole('button', { name: 'Ver todos os 15' }));
+    expect(corpo()).toBe(15);
+    await userEvent.click(within(cartao).getByRole('button', { name: 'Ver só os 10 primeiros' }));
+    expect(corpo()).toBe(10);
   });
 });

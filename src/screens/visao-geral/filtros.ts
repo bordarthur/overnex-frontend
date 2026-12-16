@@ -27,6 +27,9 @@ export function montarFiltros(sessao: SessaoPayload | undefined, bandeja?: strin
     rotulo: 'Período',
     opcoes: periodos.map((p) => p.rotulo),
     padrao: periodos[0].rotulo,
+    // a API manda os meses do mais recente para o mais antigo
+    setas: { voltar: 'Voltar um mês', avancar: 'Avançar um mês' },
+    meses: periodos.map((p) => p.id),
   };
   if (periodo) defs.push(periodo);
   defs.push(FILTRO_COMPARAR);

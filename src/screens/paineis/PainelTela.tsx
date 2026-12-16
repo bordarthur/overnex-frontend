@@ -74,18 +74,23 @@ export function PainelTela({ tela }: { tela: TelaPainel }) {
     },
     [filtrosDaTela],
   );
-  // o segmento escolhido em cada Matriz RFV (Carteira de clientes): só da tela, não vai para a API
-  const [escolhidos, setEscolhidos] = useState<Record<string, SegmentoEscolhido | null>>({});
-  const segmentos = useMemo(
-    () => ({
-      escolhidos,
-      escolher: (cartao: string, s: SegmentoEscolhido | null) =>
-        setEscolhidos((atual) => ({ ...atual, [cartao]: s })),
-    }),
-    [escolhidos],
-  );
   const consulta = usePainel(tela, filtrosConsulta, negocios.pronta);
   const dados = consulta.data;
+  // o segmento escolhido em cada Matriz RFV (Carteira de clientes), pelo id; o nome e a cor vêm do
+  // cartão `rfv` (o segmento que ele não tem mais fica sem escolha)
+  const [escolhidos, setEscolhidos] = useState<Record<string, string | null>>({});
+  const cartoes = dados?.cartoes;
+  const segmentos = useMemo(() => {
+    const doCartao = (cartao: string, id: string | null): SegmentoEscolhido | null => {
+      const rfv = cartoes?.find((c) => c.id === cartao);
+      const s = id && rfv?.tipo === 'rfv' ? rfv.segmentos.find((x) => x.id === id) : undefined;
+      return s ? { id: s.id, nome: s.nome, estilo: s.estilo } : null;
+    };
+    return {
+      escolhidos: Object.fromEntries(Object.entries(escolhidos).map(([c, id]) => [c, doCartao(c, id)])),
+      escolher: (cartao: string, id: string | null) => setEscolhidos((atual) => ({ ...atual, [cartao]: id })),
+    };
+  }, [escolhidos, cartoes]);
   // Ajuste durante a renderização (padrão do React para estado derivado de props), sem efeito.
   if (dados && dados.filtros !== filtrosDaTela) setFiltrosDaTela(dados.filtros);
 

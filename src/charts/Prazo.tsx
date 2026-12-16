@@ -3,7 +3,7 @@ import type { GraficoPrazo } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarValor } from '../format';
 import { useFoco } from './escala';
-import { passoDosRotulos } from './geometria';
+import { passoDosRotulos, textosSemEncostar } from './geometria';
 import { useLargura } from './useLargura';
 import { GradeY } from './GradeY';
 import './charts.css';
@@ -55,9 +55,12 @@ function Desenho({ grafico, aria, altura = 280, largura }: Props & { largura: nu
   const hi = Math.max(...vals);
   // o ponto mais alto fica a 20 px do topo: o número em cima dele não sai do gráfico
   const py = (v: number) => 20 + (1 - (v - lo) / (hi - lo || 1)) * (FAIXA_LINHA - 28);
-  // com pouco espaço, o número só em meses alternados, contados do último
-  const comNumero = (i: number) => slot >= 26 || (n - 1 - i) % 2 === 0;
   const pts = pontos.map((p, i) => [cx(i), py(p.linha)] as const);
+  // com pouco espaço, só os números que não encostam no vizinho, contados do último mês
+  const numeros = textosSemEncostar(
+    pts.map(([a, b], i) => ({ x: a, y: b - 7, texto: pct(pontos[i]!.linha) })),
+  );
+  const comNumero = (i: number) => numeros[i]!;
   const pontoFoco = foco ? pontos[foco.i] : undefined;
 
   return (

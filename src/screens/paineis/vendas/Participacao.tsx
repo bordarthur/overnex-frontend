@@ -65,7 +65,8 @@ function DesenhoParticipacao({ c, w }: { c: CartaoVdParticipacao; w: number }) {
   const ultima = pilhas[n - 1] ?? [];
   const rot = afastar(
     ultima.map((p) => ({ y: y((p.de + p.ate) / 2) + 4, texto: `${c.series[p.k]?.nome} ${p.v}%`, k: p.k })),
-    16,
+    // 18 px entre os nomes (13,5 px): não encostam (manual 6.7)
+    18,
   );
   const rotuladas = Math.min(ROTULADAS, c.series.length);
   const cadaEixo = passo >= 44 ? 1 : passo >= 26 ? 2 : 4;

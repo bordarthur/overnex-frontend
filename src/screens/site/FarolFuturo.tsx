@@ -1,6 +1,6 @@
 import { useId, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
-import { Gauge } from '../../charts/Gauge';
-import { Pill } from '../../components/Pill';
+import { Acelerador } from '../../components/padrao/Acelerador';
+import { Sinal } from '../../components/padrao/Sinal';
 import { formatarMoeda, formatarPct } from '../../format';
 import { CONTEUDO } from './conteudo';
 import { acumular, escadinha, projetar, VELOCIMETRO_VENDAS } from './farol';
@@ -132,15 +132,19 @@ export function FarolFuturo() {
           </div>
           <div className="s-ff-lado">
             <div className="s-ff-luz" data-status={p.status} aria-live="polite">
-              <span className="s-ff-rot">Vendas contra a meta · projeção</span>
+              <div className="s-ff-topo">
+                <span className="s-ff-rot">Vendas contra a meta · projeção</span>
+                <Sinal status={p.status} />
+              </div>
               <span className="s-ff-grande">{formatarPct(p.pct)}</span>
-              <Pill status={p.status} />
-              <Gauge
-                {...VELOCIMETRO_VENDAS}
-                unidade="pct"
-                ponteiro={Math.max(VELOCIMETRO_VENDAS.min, Math.min(VELOCIMETRO_VENDAS.max, p.pct))}
-                rotuloAria="Velocímetro de vendas contra a meta"
-              />
+              <div className="s-ff-ac">
+                <Acelerador
+                  gauge={VELOCIMETRO_VENDAS}
+                  ponteiro={Math.max(VELOCIMETRO_VENDAS.min, Math.min(VELOCIMETRO_VENDAS.max, p.pct))}
+                  status={p.status}
+                  rotuloMeta="meta"
+                />
+              </div>
               <p className="s-ff-diz">{frase(dia, N, f.meta, p)}</p>
             </div>
           </div>

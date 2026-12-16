@@ -103,7 +103,10 @@ function DesenhoDoze({ meses, legenda: L, fmtValor, fmtDica, linha, w }: PropsDo
   const y = (v: number) => P.t + ih - (v / hi) * ih;
   const stProj = classeDoStatus(meses[n - 1]?.status);
   const hach = useIdListrado(stProj);
-  const mostraValor = passo >= 30;
+  // o valor em cima de cada coluna só quando cabe no passo (Poppins 600 12: ~7 px por caractere); sem
+  // espaço, fica só o do mês atual (manual M3.8, 6.4 e 9)
+  const larguraValor = Math.max(...meses.map((mm) => fmtValor(mm.valor).length)) * 7 + 4;
+  const todosValores = passo >= Math.max(30, larguraValor);
   const cada = passo >= 34 ? 2 : 3;
   const xs = meses.map((_, i) => x(i) + bw / 2);
   const { ponto, eventos } = useDicaPorPonto(xs);
@@ -138,7 +141,7 @@ function DesenhoDoze({ meses, legenda: L, fmtValor, fmtDica, linha, w }: PropsDo
             {ticket(meses[i]?.ticket ?? 0)}
           </text>
         ))}
-        <text className="vd-dz-lt" x={P.l} y={12}>
+        <text className="vd-dz-lt" x={P.l} y={14}>
           {linha}
         </text>
       </g>
@@ -182,20 +185,20 @@ function DesenhoDoze({ meses, legenda: L, fmtValor, fmtDica, linha, w }: PropsDo
             y2={y(mm.meta)}
           />
         ))}
-        {mostraValor &&
-          meses.map((mm, i) => {
-            const texto = fmtValor(mm.valor);
-            return (
-              <text
-                key={`v${i}`}
-                className={`vd-v${mm.projecao ? ' forte' : ''}`}
-                {...centrado(x(i) + bw / 2, texto, w, mm.projecao ? 8.5 : 6.6)}
-                y={Math.min(y(mm.valor), y(mm.meta)) - 7}
-              >
-                {texto}
-              </text>
-            );
-          })}
+        {meses.map((mm, i) => {
+          if (!todosValores && i !== n - 1) return null;
+          const texto = fmtValor(mm.valor);
+          return (
+            <text
+              key={`v${i}`}
+              className={`vd-v${mm.projecao ? ' forte' : ''}`}
+              {...centrado(x(i) + bw / 2, texto, w, mm.projecao ? 8.5 : 6.6)}
+              y={Math.min(y(mm.valor), y(mm.meta)) - 7}
+            >
+              {texto}
+            </text>
+          );
+        })}
         {meses.map((mm, i) => {
           if (i % cada !== (n - 1) % cada) return null;
           const r = mm.projecao ? `${mm.rotulo} proj.` : mm.rotulo;

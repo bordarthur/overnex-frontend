@@ -6,10 +6,11 @@
   gap: 4px 12px;
   margin-bottom: 12px;
 }
+/* número secundário (manual M3.8, seção 3): Saira 800 26 */
 .par-topo > b {
   font-family: 'Saira', sans-serif;
   font-weight: 800;
-  font-size: 30px;
+  font-size: 26px;
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }

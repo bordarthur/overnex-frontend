@@ -11,6 +11,8 @@ import type {
   CartaoRpSafra,
 } from '../../../contracts/receberPagar';
 import { formatarMoeda, formatarPct, formatarValor } from '../../../format';
+import { usePrimeiros } from '../usePrimeiros';
+import { VerMais } from '../VerMais';
 import '../../../components/padrao/Tabela.css';
 import './Tabelas.css';
 
@@ -200,8 +202,12 @@ export function CobrarCartao({ cartao: c }: { cartao: CartaoRpCobrar }) {
   );
 }
 
-/** Clientes acima do limite de crédito (manual 5.20): o excesso em "+R$" 600 vermelho e a nota embaixo. */
+/**
+ * Clientes acima do limite de crédito (manual 5.20): o excesso em "+R$" 600 vermelho e a nota embaixo.
+ * Com `primeiras`, mostra só as primeiras linhas (na ordem da API) e o botão para o resto.
+ */
 export function LimiteCartao({ cartao: c }: { cartao: CartaoRpLimite }) {
+  const { visiveis, escondidos, total, todos, alternar } = usePrimeiros(c.linhas, c.primeiras);
   return (
     <CartaoGrande
       titulo={c.titulo}
@@ -227,7 +233,7 @@ export function LimiteCartao({ cartao: c }: { cartao: CartaoRpLimite }) {
               </tr>
             </thead>
             <tbody>
-              {c.linhas.map((x) => (
+              {visiveis.map((x) => (
                 <tr key={x.nome} className={x.motivo ? 'st-warn' : undefined}>
                   <th scope="row">
                     <span className="rp-nm">{x.nome}</span>
@@ -241,6 +247,15 @@ export function LimiteCartao({ cartao: c }: { cartao: CartaoRpLimite }) {
             </tbody>
           </table>
         </div>
+        <VerMais
+          className="rp-mais"
+          escondidos={escondidos}
+          total={total}
+          todos={todos}
+          onAlternar={alternar}
+          rotuloMais={c.botoes?.todos}
+          rotuloMenos={c.botoes?.menos}
+        />
         <p className="rp-nota">{c.nota}</p>
         <Leitura>
           <Trechos trechos={c.leitura} />

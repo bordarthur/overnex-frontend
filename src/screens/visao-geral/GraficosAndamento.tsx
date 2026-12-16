@@ -3,7 +3,7 @@ import { ticksRedondos } from '../../charts/geometria';
 import { useLargura } from '../../charts/useLargura';
 import { Dica } from '../../components/padrao/Dica';
 import { useDicaPorPonto } from '../../components/padrao/dicaPorPonto';
-import { caminhoSuave, centrado, espalhar, pontosDe } from '../../components/padrao/geometria';
+import { caminhoSuave, centrado, eixoSobOHoje, espalhar, pontosDe } from '../../components/padrao/geometria';
 import { PadraoListrado } from '../../components/padrao/Listrado';
 import { useIdListrado } from '../../components/padrao/idListrado';
 import { classeDoStatus } from '../../components/padrao/status';
@@ -103,7 +103,7 @@ function Acumulado({ a, w, H }: { a: AcumuladoAndamento; w: number; H: number })
           ]
         : []),
     ],
-    36,
+    40,
     P.t + 4,
     y(0) - 20,
   );
@@ -139,14 +139,21 @@ function Acumulado({ a, w, H }: { a: AcumuladoAndamento; w: number; H: number })
               <rect key={`f${k}`} className="vgx-folga" x={x(k)} y={P.t} width={passo} height={ih} />
             ),
         )}
-        {ticks.map((t) => (
-          <g key={t} className="vgx-grade">
-            <line x1={P.l} x2={P.l + iw} y1={y(t)} y2={y(t)} />
-            <text x={P.l + 2} y={y(t) - 5}>
-              {R0(t)}
-            </text>
-          </g>
-        ))}
+        {ticks.map((t) => {
+          // o número do eixo sai quando o rótulo do realizado ("R$ 2,18 mi") cairia em cima dele
+          const yt = y(t) - 5;
+          const tapado = eixoSobOHoje(R0(t), P.l + 2, yt, a.rotulos.hoje, hx, hy);
+          return (
+            <g key={t} className="vgx-grade">
+              <line x1={P.l} x2={P.l + iw} y1={y(t)} y2={y(t)} />
+              {!tapado && (
+                <text x={P.l + 2} y={yt}>
+                  {R0(t)}
+                </text>
+              )}
+            </g>
+          );
+        })}
         <line className="vgx-base" x1={P.l} x2={P.l + iw} y1={y(0)} y2={y(0)} />
         <line className="vgx-hoje" x1={hx} x2={hx} y1={P.t - 6} y2={y(0)} />
         {area && <path className="vgx-a-falta" d={area} />}
@@ -404,7 +411,7 @@ function Mensal({ m, w }: { m: MensalAndamento; w: number }) {
         valor: m.rotuloProjecao,
       },
     ],
-    34,
+    38,
     P.t + 10,
     H - P.b - 14,
   );

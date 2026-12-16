@@ -90,7 +90,7 @@ export function UsuariosTela() {
           </span>
         </div>
         <div className="scroll-x">
-          <table className="tbl gst-tbl">
+          <table className="tbl gst-tbl gst-empilha-larga">
             <thead>
               <tr>
                 <th scope="col" className="l">
@@ -122,23 +122,25 @@ export function UsuariosTela() {
                   <td className="l">
                     <CelulaPessoa usuario={u} />
                   </td>
-                  <td className="l gst-inteira">{u.perfil.rotulo}</td>
-                  <td className="l">
+                  <td className="l gst-quebra" data-rotulo="Perfil">
+                    {u.perfil.rotulo}
+                  </td>
+                  <td className="l" data-rotulo="Empresas">
                     {u.todosOsClientes ? (
                       <span className="gst-vazio">Todas</span>
                     ) : (
                       <Empresas itens={u.clientes} vazio="nenhuma" />
                     )}
                   </td>
-                  <td className="l">
+                  <td className="l" data-rotulo="Ao entrar">
                     <span className={u.aoEntrar.tipo === 'nada' ? 'gst-entra nada' : 'gst-entra'}>
                       {u.aoEntrar.rotulo}
                     </span>
                   </td>
-                  <td className="l">
+                  <td className="l" data-rotulo="Sessão cai após">
                     <SessaoDaPessoa usuario={u} sessoes={sessoes} />
                   </td>
-                  <td className="l">
+                  <td className="l" data-rotulo="Situação">
                     <CelulaSituacao situacao={u.situacao} />
                   </td>
                   <td className="gst-acoes-linha">

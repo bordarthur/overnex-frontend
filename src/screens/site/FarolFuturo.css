@@ -165,19 +165,15 @@
   padding: 28px 26px;
   background: var(--surface);
   color: var(--ink);
-  border-top: 6px solid var(--c, var(--warn-mark));
-  transition: border-color 0.4s;
   display: flex;
   flex-direction: column;
 }
-.s-ff-luz[data-status='saudavel'] {
-  --c: var(--ok);
-}
-.s-ff-luz[data-status='atencao'] {
-  --c: var(--warn-mark);
-}
-.s-ff-luz[data-status='critico'] {
-  --c: var(--crit);
+/* o rótulo e o sinal do status no canto, como no cartão do app */
+.s-ff-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
 .s-ff-rot {
   font-size: 13px;
@@ -192,16 +188,8 @@
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
-.s-ff-luz .pill {
-  margin-top: 12px;
-  align-self: flex-start;
-}
-.s-ff-luz .gauge {
-  max-width: 240px;
-  margin: 14px auto 0;
-}
-.s-ff-luz .gneedle {
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+.s-ff-ac {
+  margin-top: 14px;
 }
 .s-ff-diz {
   margin-top: auto;

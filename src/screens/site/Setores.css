@@ -96,9 +96,8 @@
   color: var(--ink-3);
   font-weight: 400;
 }
-.s-mini .gauge {
-  max-width: 280px;
-  margin: 8px auto 0;
+.s-mini .vgx-ac {
+  margin-top: 10px;
 }
 .s-vg-linha {
   display: grid;

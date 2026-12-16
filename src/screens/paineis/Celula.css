@@ -1,0 +1,10 @@
+/* o farol da célula (manual 5.5 e 5.20): o sinal de 10 px antes do número ou da palavra */
+.cel-num > .vgx-t-st.texto {
+  vertical-align: 0.5px;
+}
+.cel-farol {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+}

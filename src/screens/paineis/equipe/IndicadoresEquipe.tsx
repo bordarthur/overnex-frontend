@@ -51,6 +51,7 @@ export function IndicadoresEquipe({ cartao }: { cartao: CartaoEqIndicadores }) {
           cartao={cartao}
           aviso={cartao.vazio ?? 'Nada para mostrar com esses filtros.'}
           rotulos
+          limite={cartao.limite ?? undefined}
         />
       </div>
     </MolduraEquipe>

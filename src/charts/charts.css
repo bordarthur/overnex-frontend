@@ -134,9 +134,10 @@
   stroke-width: 1.2;
   stroke-dasharray: 3 3;
 }
+/* valor em cima da coluna (manual M3.8, seção 3): Poppins 600 12, --ink-2 */
 .bvl {
   font-family: 'Poppins', sans-serif;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   fill: var(--ink-2);
 }
@@ -153,13 +154,12 @@
   stroke: var(--ink);
   stroke-width: 2;
 }
+/* valor em cima da coluna (manual M3.8, seção 3): Poppins 600 12 em --ink-2; o status não pinta o número */
 .cv {
   font-family: 'Poppins', sans-serif;
-  font-size: 10px;
+  font-size: 12px;
+  font-weight: 600;
   fill: var(--ink-2);
-}
-.cv.warn {
-  fill: var(--warn);
 }
 .cpl {
   fill: none;
@@ -171,31 +171,32 @@
 }
 .cpt {
   font-family: 'Poppins', sans-serif;
-  font-size: 10px;
+  font-size: 12px;
+  font-weight: 600;
   fill: var(--warn);
 }
 
-/* empilhado: paleta categórica */
+/* empilhado: paleta categórica (--cat-1 a --cat-7, na ordem das séries; decisão de 15/12/2026) */
 .sc0 {
-  fill: var(--c0);
+  fill: var(--cat-1);
 }
 .sc1 {
-  fill: var(--c1);
+  fill: var(--cat-2);
 }
 .sc2 {
-  fill: var(--c2);
+  fill: var(--cat-3);
 }
 .sc3 {
-  fill: var(--c3);
+  fill: var(--cat-4);
 }
 .sc4 {
-  fill: var(--c4);
+  fill: var(--cat-5);
 }
 .sc5 {
-  fill: var(--c5);
+  fill: var(--cat-6);
 }
 .sc6 {
-  fill: var(--c6);
+  fill: var(--cat-7);
 }
 
 /* empilhado: paleta de atraso, do amarelo ao vermelho */
@@ -226,9 +227,6 @@
 }
 
 /* cascata */
-.chart-rolavel {
-  overflow-x: auto;
-}
 .wf-bar.total {
   fill: var(--series);
 }
@@ -243,10 +241,11 @@
   stroke-width: 1;
   stroke-dasharray: 3 3;
 }
+/* degraus da cascata (manual M3.8, seção 3): Saira 800 14 */
 .wf-val {
   font-family: 'Saira', sans-serif;
   font-weight: 800;
-  font-size: 13px;
+  font-size: 14px;
   fill: var(--ink);
 }
 .wf-val.positivo {
@@ -419,25 +418,25 @@
   background: var(--ink);
 }
 .legend i.sq.c0 {
-  background: var(--c0);
+  background: var(--cat-1);
 }
 .legend i.sq.c1 {
-  background: var(--c1);
+  background: var(--cat-2);
 }
 .legend i.sq.c2 {
-  background: var(--c2);
+  background: var(--cat-3);
 }
 .legend i.sq.c3 {
-  background: var(--c3);
+  background: var(--cat-4);
 }
 .legend i.sq.c4 {
-  background: var(--c4);
+  background: var(--cat-5);
 }
 .legend i.sq.c5 {
-  background: var(--c5);
+  background: var(--cat-6);
 }
 .legend i.sq.c6 {
-  background: var(--c6);
+  background: var(--cat-7);
 }
 .legend i.media {
   border-top-style: dashed;
@@ -464,7 +463,7 @@
 /* empilhado: número dentro da parte, no tom que contrasta com a cor dela, e o total em cima */
 .stl {
   font-family: 'Poppins', sans-serif;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   pointer-events: none;
 }
@@ -603,7 +602,7 @@
   fill: var(--ink);
 }
 .pc-ax-parcial {
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 .legend i.linha-azul {
   border-top: 2.4px solid var(--c4);
@@ -677,12 +676,12 @@
   stroke-dasharray: 2 1.6;
 }
 .pz-txt {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   fill: var(--ink);
 }
 .pz-marca {
-  font-size: 10px;
+  font-size: 11.5px;
   fill: var(--ink-3);
   font-style: italic;
 }

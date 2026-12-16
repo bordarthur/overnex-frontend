@@ -112,3 +112,102 @@ export function passoDosRotulos(
   const espaco = Math.max(minimo, larguraDoRotulo(rotulos));
   return Math.max(1, Math.ceil(rotulos.length / Math.max(peloMenos, Math.floor(larguraUtil / espaco))));
 }
+
+/** Um número escrito no gráfico: centro em x, linha de base em y. */
+export interface TextoNoGrafico {
+  x: number;
+  y: number;
+  texto: string;
+}
+
+/**
+ * Quais números mostrar para nenhum encostar no outro: do último para o primeiro (o mês mais recente
+ * sempre aparece), cada um entra se a caixa dele não encosta na de um que já entrou. `letra`: largura
+ * média de uma letra no tamanho do texto (padrão: Poppins 600 12, o valor em cima da coluna do manual
+ * M3.8); `altura`: da caixa, acima da linha de base.
+ */
+export function textosSemEncostar(textos: TextoNoGrafico[], letra = 7.2, altura = 12): boolean[] {
+  const VAO = 4;
+  const caixas = textos.map((t) => {
+    const w = t.texto.length * letra;
+    return { esq: t.x - w / 2, dir: t.x + w / 2, topo: t.y - altura, base: t.y };
+  });
+  const mostrar = textos.map(() => false);
+  const postos: number[] = [];
+  for (let i = caixas.length - 1; i >= 0; i--) {
+    if (!textos[i]!.texto) continue;
+    const c = caixas[i]!;
+    const bate = postos.some((j) => {
+      const o = caixas[j]!;
+      return c.esq < o.dir + VAO && o.esq < c.dir + VAO && c.topo < o.base + 2 && o.topo < c.base + 2;
+    });
+    if (!bate) {
+      mostrar[i] = true;
+      postos.push(i);
+    }
+  }
+  return mostrar;
+}
+
+/**
+ * Ticks redondos cujos rótulos, já formatados, não se repetem: com uma casa, o passo de 0,05 daria
+ * "1,8", "1,8", "1,9", "1,9". Tenta de `quantidade` para menos até todos os rótulos (e os dos vizinhos
+ * de fora, para o passo nunca ficar menor que a última casa mostrada) serem diferentes. Devolve só os
+ * ticks de dentro do intervalo aberto (lo, hi); se nenhum passo serve, fica um tick só.
+ */
+export function ticksLegiveis(
+  lo: number,
+  hi: number,
+  quantidade: number,
+  formatar: (v: number) => string,
+): number[] {
+  let dentro: number[] = [];
+  for (let q = quantidade; q >= 1; q--) {
+    dentro = ticksRedondos(lo, hi, q).filter((t) => t > lo && t < hi);
+    if (dentro.length <= 1) return dentro;
+    const passo = dentro[1]! - dentro[0]!;
+    const rotulos = [dentro[0]! - passo, ...dentro, dentro[dentro.length - 1]! + passo].map(formatar);
+    if (new Set(rotulos).size === rotulos.length) return dentro;
+  }
+  return dentro.slice(0, 1);
+}
+
+/** Faixa vertical ocupada por um texto no gráfico (topo e base, com y para baixo como no SVG). */
+export interface FaixaY {
+  topo: number;
+  base: number;
+}
+
+const encosta = (a: FaixaY, b: FaixaY, vao: number) => a.topo < b.base + vao && b.topo < a.base + vao;
+
+/**
+ * Linha de base de um número escrito acima (`embaixo` falso) ou abaixo de um ponto, sem a linha
+ * horizontal de referência em `yLinha` atravessando o texto: se ela passa pela caixa dele, o número vai
+ * para o outro lado da linha, longe do ponto. `altura`: do texto, acima da linha de base.
+ */
+export function longeDaLinha(y: number, yLinha: number | null | undefined, embaixo: boolean, altura = 11) {
+  if (yLinha == null || !encosta({ topo: y - altura, base: y + 3 }, { topo: yLinha, base: yLinha }, 0)) {
+    return y;
+  }
+  return embaixo ? yLinha + altura + 4 : yLinha - 5;
+}
+
+/**
+ * Linha de base do rótulo de duas linhas no fim da referência ("Média" em cima, "1,8" embaixo), à direita
+ * do último ponto. Fica na altura da linha (`yLinha`), a não ser que encoste no número do último ponto
+ * quando ele também está à direita (`valor`: a faixa dele). Aí sai para cima ou para baixo, primeiro
+ * para o lado em que a linha de referência está, sem passar de `limite`.
+ */
+export function yDoRotuloFim(yLinha: number, valor: FaixaY | null, limite: FaixaY): number {
+  const VAO = 4;
+  // o nome tem uns 11 px acima da linha de base; o valor, 17 px abaixo dela e mais 3 de descida
+  const caixa = (yb: number): FaixaY => ({ topo: yb - 11, base: yb + 20 });
+  const cabe = (yb: number) => caixa(yb).topo >= limite.topo && caixa(yb).base <= limite.base;
+  const prender = (yb: number) => Math.max(limite.topo + 11, Math.min(limite.base - 20, yb));
+  const natural = yLinha - 3;
+  if (!valor || !encosta(caixa(natural), valor, VAO)) return prender(natural);
+  const abaixo = valor.base + VAO + 11;
+  const acima = valor.topo - VAO - 20;
+  const ordem = yLinha >= (valor.topo + valor.base) / 2 ? [abaixo, acima] : [acima, abaixo];
+  return ordem.find(cabe) ?? prender(ordem[0]!);
+}

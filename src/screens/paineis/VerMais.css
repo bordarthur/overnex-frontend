@@ -1,0 +1,5 @@
+/* o botão que abre o resto de uma lista cortada nos primeiros (VerMais.tsx) */
+.ver-mais {
+  display: inline-block;
+  margin-top: 10px;
+}

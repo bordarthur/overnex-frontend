@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  longeDaLinha,
+  textosSemEncostar,
+  ticksLegiveis,
+  yDoRotuloFim,
   anguloPonteiro,
   dentroDaLargura,
   dominioComTicks,
@@ -115,5 +119,91 @@ describe('dentroDaLargura', () => {
     // "out-25" tem cerca de 37 px: centrado em 10, sairia pela esquerda
     expect(dentroDaLargura(10, 'out-25', 300)).toEqual({ x: 1, ancora: 'start' });
     expect(dentroDaLargura(290, 'out-25', 300)).toEqual({ x: 299, ancora: 'end' });
+  });
+});
+
+describe('textosSemEncostar', () => {
+  const linha = (n: number, passo: number, y = 50) =>
+    Array.from({ length: n }, (_, i) => ({ x: i * passo, y, texto: '18,8 mi' }));
+
+  it('com espaço, mostra todos', () => {
+    expect(textosSemEncostar(linha(6, 60))).toEqual(Array(6).fill(true));
+  });
+
+  it('apertados na mesma altura, um sim, um não, com o último sempre', () => {
+    expect(textosSemEncostar(linha(5, 30))).toEqual([true, false, true, false, true]);
+  });
+
+  it('em alturas bem diferentes, os vizinhos ficam os dois', () => {
+    const t = [
+      { x: 0, y: 20, texto: '18,8 mi' },
+      { x: 30, y: 80, texto: '18,8 mi' },
+    ];
+    expect(textosSemEncostar(t)).toEqual([true, true]);
+  });
+
+  it('texto vazio não entra nem tira o lugar de outro', () => {
+    const t = [
+      { x: 0, y: 50, texto: '18,8 mi' },
+      { x: 20, y: 50, texto: '' },
+    ];
+    expect(textosSemEncostar(t)).toEqual([true, false]);
+  });
+});
+
+describe('ticksLegiveis', () => {
+  const umaCasa = (v: number) => v.toFixed(1).replace('.', ',');
+
+  it('com uma casa, não repete o rótulo (1,8 e 1,9 uma vez cada)', () => {
+    const ticks = ticksLegiveis(1.74, 1.93, 3, umaCasa);
+    const rotulos = ticks.map(umaCasa);
+    expect(rotulos).toEqual(['1,8', '1,9']);
+  });
+
+  it('com espaço, dá os mesmos ticks de sempre', () => {
+    expect(ticksLegiveis(0, 100, 3, (v) => String(Math.round(v)))).toEqual(
+      ticksRedondos(0, 100, 3).filter((t) => t > 0 && t < 100),
+    );
+  });
+
+  it('amplitude menor que a casa mostrada: um rótulo só', () => {
+    expect(ticksLegiveis(1.801, 1.809, 3, umaCasa).length).toBeLessThanOrEqual(1);
+  });
+});
+
+describe('longeDaLinha', () => {
+  it('sem linha no caminho, fica onde estava', () => {
+    expect(longeDaLinha(100, 50, true)).toBe(100);
+    expect(longeDaLinha(100, null, false)).toBe(100);
+  });
+
+  it('linha atravessando o texto de baixo: ele desce para depois dela', () => {
+    expect(longeDaLinha(100, 95, true)).toBe(110);
+  });
+
+  it('linha atravessando o texto de cima: ele sobe para antes dela', () => {
+    expect(longeDaLinha(100, 95, false)).toBe(90);
+  });
+});
+
+describe('yDoRotuloFim', () => {
+  const limite = { topo: 0, base: 300 };
+
+  it('sem o número do último ponto ao lado, fica na altura da linha', () => {
+    expect(yDoRotuloFim(150, null, limite)).toBe(147);
+  });
+
+  it('encostando no número do último ponto, sai para o lado da linha', () => {
+    // a linha está abaixo do número: o rótulo vai para baixo dele
+    const yb = yDoRotuloFim(152, { topo: 140, base: 153 }, limite);
+    expect(yb - 11).toBeGreaterThanOrEqual(153 + 4);
+    // a linha está acima: vai para cima
+    const yc = yDoRotuloFim(141, { topo: 140, base: 153 }, limite);
+    expect(yc + 20).toBeLessThanOrEqual(140 - 4);
+  });
+
+  it('sem espaço do lado da linha, vai para o outro', () => {
+    const yb = yDoRotuloFim(290, { topo: 280, base: 293 }, limite);
+    expect(yb + 20).toBeLessThanOrEqual(280 - 4);
   });
 });
