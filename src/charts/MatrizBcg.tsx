@@ -14,12 +14,14 @@ interface Props {
   cartao: Pick<CartaoBcg, 'eixoX' | 'eixoY' | 'corteX' | 'corteY' | 'quadrantes'>;
   /** o nível desenhado: as famílias ou os produtos da família aberta */
   pontos: PontoBcg[];
-  /** clicar numa família abre os produtos dela; sem ele (os produtos), as bolhas não são botões */
+  /** clicar numa família abre os produtos dela; sem ele, as bolhas não são botões */
   onAbrir?: (ponto: PontoBcg) => void;
+  /** bolhas menores: os produtos de uma família aberta (as famílias têm bolhas maiores, abram ou não) */
+  produtos?: boolean;
   aria: string;
 }
 
-/** Matriz BCG: giro contra margem, com os cortes nas medianas e um quadrante em cada canto (mockup M3.1.0). */
+/** Matriz BCG: volume contra margem (os eixos vêm da API), com os cortes nas médias e um quadrante em cada canto. */
 export function MatrizBcg(props: Props) {
   const [ref, largura] = useLargura<HTMLDivElement>();
   return (
@@ -44,7 +46,7 @@ interface Foco {
   y: number;
 }
 
-function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: number }) {
+function Desenho({ cartao, pontos, onAbrir, produtos = false, aria, largura }: Props & { largura: number }) {
   const { eixoX, eixoY, corteX, corteY } = cartao;
   const [foco, setFoco] = useState<Foco | null>(null);
   const fx = formatarEixo(eixoX);
@@ -53,8 +55,8 @@ function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: 
 
   // a geometria só muda com os dados e o tamanho: a dica (o foco) não a recalcula
   const { W, H, P, iw, ih, X, Y, xt, yt, xm, ym, cantos, medXEsquerda, yMedX, bolhas, rotulos } = useMemo(
-    () => geometria(cartao, pontos, familias, largura),
-    [cartao, pontos, familias, largura],
+    () => geometria(cartao, pontos, produtos, largura),
+    [cartao, pontos, produtos, largura],
   );
 
   const mostrar = (ponto: PontoBcg) => (e: MouseEvent<SVGCircleElement>) =>
@@ -117,17 +119,6 @@ function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: 
           </text>
           <line className="med" x1={xm} x2={xm} y1={P.t} y2={P.t + ih} />
           <line className="med" x1={P.l} x2={W - P.r} y1={ym} y2={ym} />
-          <text
-            className="medl"
-            x={medXEsquerda ? xm - 5 : xm + 5}
-            y={yMedX}
-            textAnchor={medXEsquerda ? 'end' : undefined}
-          >
-            {corteX.rotulo}
-          </text>
-          <text className="medl" x={W - P.r - 4} y={ym - 6} textAnchor="end">
-            {corteY.rotulo}
-          </text>
           {cantos.map((c) => (
             <g key={c.id} className={`qcanto q-${c.id}`}>
               <IconeQuadrante quadrante={c.id} tamanho={ICONE} x={c.direita ? c.x - ICONE : c.x} y={c.y} />
@@ -172,6 +163,18 @@ function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: 
             />
           ))}
         <g aria-hidden="true">
+          {/* as médias por cima das bolhas, com contorno da cor do fundo: uma bolha não as esconde */}
+          <text
+            className="medl"
+            x={medXEsquerda ? xm - 5 : xm + 5}
+            y={yMedX}
+            textAnchor={medXEsquerda ? 'end' : undefined}
+          >
+            {corteX.rotulo}
+          </text>
+          <text className="medl" x={W - P.r - 4} y={ym - 6} textAnchor="end">
+            {corteY.rotulo}
+          </text>
           {rotulos.map(({ i, caixa, linha }) => {
             const p = pontos[i];
             if (!p) return null;
@@ -201,13 +204,10 @@ function Desenho({ cartao, pontos, onAbrir, aria, largura }: Props & { largura: 
 }
 
 /** Escalas, ticks, os cantos dos quadrantes, as medianas e onde fica o nome de cada bolha. */
-function geometria(cartao: Props['cartao'], pontos: PontoBcg[], familias: boolean, largura: number) {
+function geometria(cartao: Props['cartao'], pontos: PontoBcg[], produtos: boolean, largura: number) {
   const { corteX, corteY, quadrantes } = cartao;
   const W = Math.max(320, largura);
   const H = W < 560 ? 380 : 440;
-  const P = { l: 52, r: 20, t: 18, b: 44 };
-  const iw = W - P.l - P.r;
-  const ih = H - P.t - P.b;
 
   // a escala inclui os cortes, com folga para as bolhas não encostarem na borda
   const xs = [...pontos.map((p) => p.x), corteX.valor];
@@ -222,12 +222,28 @@ function geometria(cartao: Props['cartao'], pontos: PontoBcg[], familias: boolea
   x1 += px;
   y0 = y0 >= 0 ? Math.max(0, y0 - py) : y0 - py;
   y1 += py;
-  const xt = ticksRedondos(x0, x1, 5).filter((t) => t >= x0 && t <= x1);
   const yt = ticksRedondos(y0, y1, 4).filter((t) => t >= y0 && t <= y1);
+  // a margem esquerda cabe o maior rótulo do eixo Y ("R$ 15,00", cerca de 6px por letra) sem encostar
+  // no título do eixo, que fica de pé junto da borda
+  const fy = formatarEixo(cartao.eixoY);
+  const rotuloY = Math.max(0, ...yt.map((t) => fy(t).length * 6));
+  const P = { l: Math.max(52, Math.ceil(34 + rotuloY)), r: 20, t: 18, b: 44 };
+  const iw = W - P.l - P.r;
+  const ih = H - P.t - P.b;
+  // os números do eixo X não se encostam: menos marcas quando o maior não cabe entre duas (no celular,
+  // "10.000" a "70.000" ficavam grudados)
+  const fx = formatarEixo(cartao.eixoX);
+  const marcasX = (q: number) => ticksRedondos(x0, x1, q).filter((t) => t >= x0 && t <= x1);
+  let xt = marcasX(5);
+  for (let q = 4; q >= 1 && xt.length > 1; q--) {
+    const vao = ((xt[1]! - xt[0]!) / (x1 - x0)) * iw;
+    if (vao >= Math.max(...xt.map((t) => fx(t).length * 6.2)) + 10) break;
+    xt = marcasX(q);
+  }
   const X = (v: number) => P.l + ((v - x0) / (x1 - x0)) * iw;
   const Y = (v: number) => P.t + ih - ((v - y0) / (y1 - y0)) * ih;
   const maior = Math.max(...pontos.map((p) => p.tamanho), 1);
-  const R = (t: number) => 6 + (familias ? 19 : 14) * Math.sqrt(Math.max(0, t) / maior);
+  const R = (t: number) => 6 + (produtos ? 14 : 19) * Math.sqrt(Math.max(0, t) / maior);
   const xm = X(corteX.valor);
   const ym = Y(corteY.valor);
 
@@ -242,16 +258,22 @@ function geometria(cartao: Props['cartao'], pontos: PontoBcg[], familias: boolea
   });
   // os rótulos das medianas também (Poppins 10,5px, cerca de 5,9px por letra)
   const larguraMediana = (texto: string) => texto.length * 5.9;
-  // o rótulo da mediana do giro vai à direita do traço; se ali ele encostar no canto da Vaca leiteira
-  // (mediana perto da borda, como num recorte só de Abacaxi), vai para a esquerda
+  // o rótulo da média do eixo X fica embaixo, à direita do traço; se ali ele encostar no canto da Vaca
+  // leiteira ou sair do gráfico (média perto da borda, como num recorte só de Abacaxi), vai para a
+  // esquerda; se encostar dos dois lados (num canto ou no gráfico estreito, no celular), sobe acima
+  // dos cantos, do lado em que cabe
   const wx = larguraMediana(corteX.rotulo);
   const cantoDireito = cantos.find((c) => c.id === 'vaca-leiteira')?.caixa;
   const cantoEsquerdo = cantos.find((c) => c.id === 'abacaxi')?.caixa;
-  const bateDireita = cantoDireito != null && xm + 5 + wx + 6 > cantoDireito.x;
-  const bateEsquerda = cantoEsquerdo != null && xm - 5 - wx - 6 < cantoEsquerdo.x + cantoEsquerdo.w;
-  // encosta nos dois cantos (gráfico estreito, no celular): fica à direita do traço, acima dos cantos
-  const medXAcima = bateDireita && bateEsquerda;
-  const medXEsquerda = bateDireita && !medXAcima;
+  const cabeDireita = xm + 5 + wx <= W - P.r - 2;
+  const cabeEsquerda = xm - 5 - wx >= P.l + 2;
+  const livreDireita = cabeDireita && (cantoDireito == null || xm + 5 + wx + 6 <= cantoDireito.x);
+  const livreEsquerda =
+    cabeEsquerda &&
+    (cantoEsquerdo == null || xm - 5 - wx - 6 >= cantoEsquerdo.x + cantoEsquerdo.w) &&
+    (cantoDireito == null || xm - 5 + 6 <= cantoDireito.x);
+  const medXAcima = !livreDireita && !livreEsquerda;
+  const medXEsquerda = medXAcima ? !cabeDireita && cabeEsquerda : !livreDireita;
   const yMedX = medXAcima ? P.t + ih - 36 : P.t + ih - 6;
   const medianas: Caixa[] = [
     { x: medXEsquerda ? xm - 5 - wx : xm + 5, y: yMedX - 11, w: wx, h: 13 },

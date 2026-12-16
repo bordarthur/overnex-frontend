@@ -80,6 +80,19 @@ describe('Equipe comercial no padrão M3.8', () => {
     // o filtro de Canal só vale no grupo que tem a coluna
     expect(within(ind).queryByRole('combobox', { name: 'Canal' })).toBeNull();
   });
+
+  it('"Indicadores por vendedor": a legenda do farol das células vem da API', async () => {
+    abrir();
+    const ind = await cartao(/^Indicadores por vendedor/);
+    const legenda = ind.querySelector('.legend')!;
+    expect([...legenda.querySelectorAll('span')].map((s) => s.textContent)).toEqual([
+      'No ritmo da meta',
+      'Perto da meta',
+      'Abaixo da meta',
+    ]);
+    expect(legenda.querySelector('i.quadrado-saudavel')).not.toBeNull();
+    expect(legenda.querySelector('i.quadrado-critico')).not.toBeNull();
+  });
 });
 
 describe('linhasDaTela', () => {

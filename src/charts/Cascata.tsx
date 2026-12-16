@@ -30,12 +30,13 @@ function Desenho({ grafico, aria, altura = 290, largura }: Props & { largura: nu
   const eixo = formatarEixo(grafico);
 
   // largura mínima por barra, para os rótulos não se sobreporem: 56 px, ou mais quando dois rótulos
-  // vizinhos longos ("Financiamentos", "Investimentos") não cabem lado a lado (cerca de 6,3 px por letra
-  // no tamanho do rótulo, cada um centrado na sua barra). Mais largo que o cartão, o gráfico rola.
+  // vizinhos longos ("Financiamentos", "Investimentos") não cabem lado a lado (cerca de 6,8 px por letra
+  // no tamanho do rótulo, cada um centrado na sua barra, com 10 px entre eles). Mais largo que o
+  // cartão, o gráfico rola.
   const larguraRotulo = passos.map(
-    (p) => Math.max(...quebrarRotulo(p.rotulo).map((parte) => parte.length)) * 6.3,
+    (p) => Math.max(...quebrarRotulo(p.rotulo).map((parte) => parte.length)) * 6.8,
   );
-  const faixaMinima = Math.max(56, ...larguraRotulo.slice(1).map((w, i) => (w + larguraRotulo[i]!) / 2 + 4));
+  const faixaMinima = Math.max(56, ...larguraRotulo.slice(1).map((w, i) => (w + larguraRotulo[i]!) / 2 + 10));
   const W = Math.max(largura, passos.length * faixaMinima + 16);
   const H = altura;
   const P = { l: 8, r: 8, t: 30, b: 46 };

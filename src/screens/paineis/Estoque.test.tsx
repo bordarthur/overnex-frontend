@@ -6,7 +6,8 @@ import { criarMockClient, fixturesPainel } from '../../api/mockClient';
 import type { CartaoRealIdeal, CartaoTabela, PainelPayload } from '../../contracts/painel';
 import { abrirTela, nomesDoMenu } from '../../test/renderizar';
 
-// O Estoque (EST-01) usa o demo do back: 15 famílias, medianas de 4,2× e 33%, a Picanha sem estoque.
+// O Estoque (EST-01) usa o demo do back, pela regra do Power BI da PJ: 16 famílias vendidas em 12 meses,
+// médias de 26.189 por mês e R$ 7,00 por unidade, a Picanha zerada.
 const abrir = (rota = '/demo/estoque', api?: ApiClient) => abrirTela(rota, api);
 const matriz = () => screen.getByRole('article', { name: /Matriz BCG/ });
 const acoes = () => screen.getByRole('article', { name: /O que fazer em cada quadrante/ });
@@ -27,37 +28,25 @@ describe('Estoque: Matriz BCG', () => {
     expect(menu()).toContain('Estoque');
   });
 
-  it('abre a família no mesmo gráfico e volta pela trilha', async () => {
-    const user = userEvent.setup();
+  it('desenha uma bolha por família, e a família não abre (regra do Power BI da PJ)', async () => {
     abrir();
     await screen.findByRole('heading', { level: 2, name: /Matriz BCG/ });
-    expect(within(matriz()).getByText(/15 famílias · 38 principais produtos/)).toBeInTheDocument();
-    // as legendas dos quadrantes vêm da API
+    expect(within(matriz()).getByText('16 famílias vendidas em 12 meses')).toBeInTheDocument();
+    // as legendas dos quadrantes e os rótulos das médias vêm da API
     for (const q of ['Estrela', 'Vaca leiteira', 'Interrogação', 'Abacaxi'])
       expect(within(matriz()).getAllByText(q).length).toBeGreaterThan(0);
-
-    await user.click(within(matriz()).getByRole('button', { name: 'Cortes nobres: abrir os produtos' }));
-    const voltar = within(matriz()).getByRole('button', { name: 'Todas as famílias' });
-    expect(voltar).toHaveFocus();
-    expect(within(matriz()).getByText('Cortes nobres · 5 produtos')).toBeInTheDocument();
-    expect(within(matriz()).getByText(/Produtos da família Cortes nobres/)).toBeInTheDocument();
-    // os produtos não abrem nada: nenhuma bolha é botão
-    expect(within(matriz()).queryByRole('button', { name: /abrir os produtos/ })).toBeNull();
-    expect(within(matriz()).getByText('Picanha')).toBeInTheDocument();
-
-    await user.click(voltar);
+    expect(within(matriz()).getByText('média 26.189 por mês')).toBeInTheDocument();
+    expect(within(matriz()).getByText('média R$ 7,00')).toBeInTheDocument();
+    // a margem por unidade em reais, com 2 casas, no eixo Y
+    expect(within(matriz()).getAllByText(/^R\$ \d+,00$/).length).toBeGreaterThan(0);
+    expect(within(matriz()).getByText('Cortes nobres')).toBeInTheDocument();
+    // `produtos: null`: nenhuma bolha é botão, sem a fileira "Abrir família" e sem o "voltar"
     expect(
-      within(matriz()).getByRole('button', { name: 'Cortes nobres: abrir os produtos' }),
-    ).toBeInTheDocument();
-  });
-
-  it('a família abre também pelo teclado', async () => {
-    const user = userEvent.setup();
-    abrir();
-    await screen.findByRole('heading', { level: 2, name: /Matriz BCG/ });
-    within(matriz()).getByRole('button', { name: 'Embutidos: abrir os produtos' }).focus();
-    await user.keyboard('{Enter}');
-    expect(within(matriz()).getByRole('button', { name: 'Todas as famílias' })).toHaveFocus();
+      within(matriz()).queryByRole('button', { name: /abrir os produtos|Todas as famílias/ }),
+    ).toBeNull();
+    expect(within(matriz()).queryByRole('group', { name: 'Abrir uma família' })).toBeNull();
+    // sem a nota do produto sem estoque
+    expect(within(matriz()).queryByText(/sem estoque/)).toBeNull();
   });
 
   it('clicar num quadrante filtra pela Classe BCG, e clicar de novo volta a todas', async () => {
@@ -68,7 +57,7 @@ describe('Estoque: Matriz BCG', () => {
     const estrela = () => within(acoes()).getByRole('button', { name: /^Estrela/ });
     expect(estrela()).toHaveAttribute('aria-pressed', 'false');
     // o alerta do estoque das Estrelas vem com status crítico
-    expect(within(estrela()).getByText('R$ 165 mil')).toHaveClass('t-crit');
+    expect(within(estrela()).getByText('R$ 616 mil')).toHaveClass('t-crit');
 
     await user.click(estrela());
     await waitFor(() => expect(estrela()).toHaveAttribute('aria-pressed', 'true'));
@@ -76,11 +65,12 @@ describe('Estoque: Matriz BCG', () => {
     expect(
       within(screen.getByRole('group', { name: 'Filtros' })).getByRole('button', { name: /Classe BCG/ }),
     ).toHaveTextContent('Estrela');
-    // a matriz fica com os produtos da classe, que não abrem nada (mockup M3.2.0)
-    await waitFor(() => expect(within(matriz()).getByText(/^\d+ produtos Estrela$/)).toBeInTheDocument());
-    expect(within(matriz()).queryByRole('button', { name: /abrir os produtos/ })).toBeNull();
-    expect(within(matriz()).queryByRole('group', { name: 'Abrir uma família' })).toBeNull();
-    expect(within(matriz()).getByText('Picanha')).toBeInTheDocument();
+    // a matriz fica com as famílias da classe
+    await waitFor(() => expect(within(matriz()).getByText('3 famílias Estrela')).toBeInTheDocument());
+    expect(
+      within(matriz()).queryByRole('button', { name: /abrir os produtos|Todas as famílias/ }),
+    ).toBeNull();
+    expect(within(matriz()).getByText('Cortes nobres')).toBeInTheDocument();
     // os outros quadrantes ficam apagados
     expect(within(acoes()).getByRole('button', { name: /^Abacaxi/ }).parentElement).toHaveClass(
       'com-escolha',
@@ -104,23 +94,7 @@ describe('Estoque: Matriz BCG', () => {
     await waitFor(() =>
       expect(within(acoes()).queryByRole('button', { name: 'Ver todos os quadrantes' })).toBeNull(),
     );
-    expect(
-      within(matriz()).getByRole('button', { name: 'Cortes nobres: abrir os produtos' }),
-    ).toBeInTheDocument();
-  });
-
-  it('a família abre também pelo botão dela embaixo da matriz, e fecha pelo mesmo botão', async () => {
-    const user = userEvent.setup();
-    abrir();
-    await screen.findByRole('heading', { level: 2, name: /Matriz BCG/ });
-    const familias = () => within(matriz()).getByRole('group', { name: 'Abrir uma família' });
-    const botao = () => within(familias()).getByRole('button', { name: 'Cortes nobres' });
-    await user.click(botao());
-    expect(botao()).toHaveAttribute('aria-pressed', 'true');
-    expect(within(matriz()).getByText('Cortes nobres · 5 produtos')).toBeInTheDocument();
-    await user.click(botao());
-    expect(botao()).toHaveAttribute('aria-pressed', 'false');
-    expect(within(matriz()).getByText(/15 famílias/)).toBeInTheDocument();
+    expect(within(matriz()).getByText('16 famílias vendidas em 12 meses')).toBeInTheDocument();
   });
 
   it('com a Seção, a matriz fica só com as famílias dela', async () => {
@@ -131,13 +105,9 @@ describe('Estoque: Matriz BCG', () => {
       within(screen.getByRole('group', { name: 'Filtros' })).getByRole('button', { name: /Seção/ }),
     );
     await user.click(screen.getByRole('menuitemradio', { name: 'Aves' }));
-    await waitFor(() =>
-      expect(within(matriz()).queryByRole('button', { name: 'Cortes nobres: abrir os produtos' })).toBeNull(),
-    );
-    expect(
-      within(matriz()).getByRole('button', { name: 'Cortes de frango: abrir os produtos' }),
-    ).toBeInTheDocument();
-    expect(within(matriz()).getByText(/^3 famílias/)).toBeInTheDocument();
+    await waitFor(() => expect(within(matriz()).queryByText('Cortes nobres')).toBeNull());
+    expect(within(matriz()).getByText('Cortes de frango')).toBeInTheDocument();
+    expect(within(matriz()).getByText('3 famílias vendidas em 12 meses')).toBeInTheDocument();
   });
 
   it('fica fora do menu da empresa sem unidade da Distribuidora, e a tela responde sem acesso', async () => {
@@ -217,11 +187,15 @@ describe('Estoque: o resto do painel', () => {
     await waitFor(() => expect(within(trilha).getByText('Aves')).toBeInTheDocument());
   });
 
-  it('a saúde do estoque mostra as faixas por grupo', async () => {
+  it('a saúde do estoque mostra as faixas nos dois grupos do Power BI da PJ', async () => {
     abrir();
     const saude = await screen.findByRole('article', { name: /Saúde do estoque/ });
-    for (const g of ['Falta', 'No ponto', 'Sobra'])
-      expect(within(saude).getByRole('region', { name: g })).toBeInTheDocument();
+    expect(
+      within(saude)
+        .getAllByRole('region')
+        .map((r) => r.getAttribute('aria-label')),
+    ).toEqual(['Crítico', 'Excesso']);
+    expect(within(saude).getByText('Abaixo do ideal')).toBeInTheDocument();
     // o zerado não tem valor
     const zerado = within(saude).getByText('Zerado').closest('li')!;
     expect(zerado).toHaveTextContent('—');

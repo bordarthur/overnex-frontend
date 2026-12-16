@@ -4,7 +4,7 @@ import { useLargura } from '../../../charts/useLargura';
 import { CartaoGrande } from '../../../components/padrao/CartaoGrande';
 import { Dica } from '../../../components/padrao/Dica';
 import { useDicaPorPonto } from '../../../components/padrao/dicaPorPonto';
-import { caminhoSuave, espalhar } from '../../../components/padrao/geometria';
+import { caminhoSuave, eixoSobOHoje, espalhar } from '../../../components/padrao/geometria';
 import { ItemLegenda, LegendaGrafico } from '../../../components/padrao/LegendaGrafico';
 import { Segmentado } from '../../../components/Segmentado';
 import type { CartaoVdAndamento, DiaCorrido, ReguaMes, VisaoAndamento } from '../../../contracts/vendas';
@@ -191,9 +191,12 @@ function Acumulado({ cartao, visao, w }: { cartao: CartaoVdAndamento; visao: Vis
         {ticks.map((t) => (
           <g key={t} className="vgx-grade">
             <line x1={P.l} x2={P.l + iw} y1={y(t)} y2={y(t)} />
-            <text x={P.l + 2} y={y(t) - 5}>
-              {eixo(t)}
-            </text>
+            {/* o número do eixo sai quando o rótulo do realizado cairia em cima dele */}
+            {!eixoSobOHoje(eixo(t), P.l + 2, y(t) - 5, r.hoje, hx, hy) && (
+              <text x={P.l + 2} y={y(t) - 5}>
+                {eixo(t)}
+              </text>
+            )}
           </g>
         ))}
         <line className="vgx-base" x1={P.l} x2={P.l + iw} y1={y(0)} y2={y(0)} />

@@ -1,7 +1,7 @@
 import type { EstiloBarra, GraficoBarras } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarEixo, formatarNaDica, margemEixo, useFoco } from './escala';
-import { dominioComTicks, passoDosRotulos } from './geometria';
+import { dominioComTicks, passoDosRotulos, textosSemEncostar } from './geometria';
 import { useLargura } from './useLargura';
 import { GradeY } from './GradeY';
 import './charts.css';
@@ -66,6 +66,25 @@ function Desenho({ grafico, aria, altura = 240, largura }: Props & { largura: nu
     { minimo: 44, peloMenos: 2 },
   );
   const grupoFoco = foco ? grupos[foco.i] : undefined;
+  // onde fica cada barra do grupo (só geometria)
+  const larguraBarra = (k: number) => Math.min(26, (slot * 0.7) / k);
+  const inicioGrupo = (i: number, k: number) =>
+    P.l + slot * i + (slot - larguraBarra(k) * k - 2 * (k - 1)) / 2;
+  // o número em cima de cada barra, só os que não encostam no vizinho (contados da última barra)
+  const numeros = grafico.rotulosNasBarras
+    ? textosSemEncostar(
+        grupos.flatMap((g, i) => {
+          const k = g.barras.length;
+          const bw = larguraBarra(k);
+          return g.barras.map((b, j) => ({
+            x: inicioGrupo(i, k) + j * (bw + 2) + bw / 2,
+            y: y(Math.max(0, b.valor)) - 4,
+            texto: eixo(b.valor),
+          }));
+        }),
+      )
+    : [];
+  const antes = grupos.map((_, i) => grupos.slice(0, i).reduce((a, g) => a + g.barras.length, 0));
 
   return (
     <>
@@ -73,8 +92,8 @@ function Desenho({ grafico, aria, altura = 240, largura }: Props & { largura: nu
         <GradeY ticks={ticks} y={y} x1={P.l} x2={W - P.r} rotulo={eixo} zero />
         {grupos.map((g, i) => {
           const k = g.barras.length;
-          const bw = Math.min(26, (slot * 0.7) / k);
-          const x0 = P.l + slot * i + (slot - bw * k - 2 * (k - 1)) / 2;
+          const bw = larguraBarra(k);
+          const x0 = inicioGrupo(i, k);
           return (
             <g key={i}>
               {g.barras.map((b, j) => {
@@ -91,7 +110,7 @@ function Desenho({ grafico, aria, altura = 240, largura }: Props & { largura: nu
                       height={Math.max(1, base - topo)}
                       rx={3}
                     />
-                    {grafico.rotulosNasBarras && (
+                    {numeros[antes[i]! + j] && (
                       <text className="bvl" x={bx + bw / 2} y={topo - 4} textAnchor="middle">
                         {eixo(b.valor)}
                       </text>

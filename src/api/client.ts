@@ -14,7 +14,9 @@ import type {
 import type {
   MudancaGrupoProvisao,
   MudancaPeriodoProvisoes,
+  PaginaLista,
   PainelPayload,
+  PedidoPaginaLista,
   TabelaNomes,
   TelaPainel,
 } from '../contracts/painel';
@@ -188,6 +190,19 @@ export interface ApiClient {
     filtros?: FiltrosPainel,
     opcoes?: { signal?: AbortSignal },
   ): Promise<TabelaNomes>;
+  /**
+   * Uma página de uma lista `paginada` (a Carteira de clientes): GET /api/telas/{tela}/cartoes/{id}/linhas.
+   * Da tela, só `mes` e `unidades` mudam a lista. A API procura, filtra e ordena a lista inteira;
+   * filtro com valor fora das opções responde 422 "Filtro inválido.".
+   */
+  obterLinhas(
+    cliente: string,
+    tela: TelaPainel,
+    cartao: string,
+    pedido: PedidoPaginaLista,
+    filtros?: Pick<FiltrosVisaoGeral, 'mes' | 'unidades'>,
+    opcoes?: { signal?: AbortSignal },
+  ): Promise<PaginaLista>;
   /**
    * Cartão de provisões: grava o período da média para o cliente (PUT .../cartoes/{cartao}/periodo,
    * responde 204). Vai com as mesmas `unidades` da tela, se houver. Depois, a tela precisa ser pedida de novo.

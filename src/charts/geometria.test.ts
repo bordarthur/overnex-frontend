@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  textosSemEncostar,
   anguloPonteiro,
   dentroDaLargura,
   dominioComTicks,
@@ -115,5 +116,34 @@ describe('dentroDaLargura', () => {
     // "out-25" tem cerca de 37 px: centrado em 10, sairia pela esquerda
     expect(dentroDaLargura(10, 'out-25', 300)).toEqual({ x: 1, ancora: 'start' });
     expect(dentroDaLargura(290, 'out-25', 300)).toEqual({ x: 299, ancora: 'end' });
+  });
+});
+
+describe('textosSemEncostar', () => {
+  const linha = (n: number, passo: number, y = 50) =>
+    Array.from({ length: n }, (_, i) => ({ x: i * passo, y, texto: '18,8 mi' }));
+
+  it('com espaço, mostra todos', () => {
+    expect(textosSemEncostar(linha(6, 60))).toEqual(Array(6).fill(true));
+  });
+
+  it('apertados na mesma altura, um sim, um não, com o último sempre', () => {
+    expect(textosSemEncostar(linha(5, 30))).toEqual([true, false, true, false, true]);
+  });
+
+  it('em alturas bem diferentes, os vizinhos ficam os dois', () => {
+    const t = [
+      { x: 0, y: 20, texto: '18,8 mi' },
+      { x: 30, y: 80, texto: '18,8 mi' },
+    ];
+    expect(textosSemEncostar(t)).toEqual([true, true]);
+  });
+
+  it('texto vazio não entra nem tira o lugar de outro', () => {
+    const t = [
+      { x: 0, y: 50, texto: '18,8 mi' },
+      { x: 20, y: 50, texto: '' },
+    ];
+    expect(textosSemEncostar(t)).toEqual([true, false]);
   });
 });

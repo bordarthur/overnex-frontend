@@ -1150,6 +1150,11 @@
       "largura": 12,
       "titulo": "Indicadores por vendedor",
       "subtitulo": "Metas, vendas, clientes e carteira no período selecionado.",
+      "legenda": [
+        { "nome": "No ritmo da meta", "marca": "quadrado-saudavel" },
+        { "nome": "Perto da meta", "marca": "quadrado-atencao" },
+        { "nome": "Abaixo da meta", "marca": "quadrado-critico" }
+      ],
       "nota": "Os códigos de vendedor sem nome e sem meta (1001 a 1006, 12, 13, 16, 33, 38, 40, 47 e 48 no BI atual) ficam fora da tabela e aparecem na Confiabilidade dos dados.",
       "colunas": [
         {

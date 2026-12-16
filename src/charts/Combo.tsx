@@ -50,6 +50,12 @@ function Desenho({ grafico, aria, altura = 220, largura }: Props & { largura: nu
   );
   const bw = Math.min(26, slot * 0.62);
   const cx = (i: number) => P.l + slot * i + slot / 2;
+  // um número a cada `passo` barras, contado do último mês (que sempre aparece), para dois vizinhos
+  // nunca se encostarem: o passo sai da largura do maior texto (Poppins 10px, ~6 px por letra)
+  const passoDe = (textos: string[]) =>
+    Math.max(1, Math.ceil((Math.max(...textos.map((t) => t.length)) * 6 + 6) / slot));
+  const passoValor = passoDe(pontos.map((p) => rotulo(p.valor)));
+  const mostrarValor = (i: number) => (n - 1 - i) % passoValor === 0;
 
   let linha = null;
   if (temLinha && escalaLinha) {
@@ -57,9 +63,8 @@ function Desenho({ grafico, aria, altura = 220, largura }: Props & { largura: nu
     const vals = pontos.map((p) => p.linha ?? 0);
     const pl = Math.min(...vals);
     const ph = Math.max(...vals);
-    // rótulo de cada ponto só se couber; senão um sim, um não, e o último sempre
-    const largo = Math.max(...vals.map((v) => fmtLinha(v).length)) * 5.6 + 4;
-    const mostrar = (i: number) => slot >= largo || (slot * 2 >= largo && i % 2 === 1) || i === n - 1;
+    const passoLinha = passoDe(vals.map(fmtLinha));
+    const mostrar = (i: number) => (n - 1 - i) % passoLinha === 0;
     // o ponto mais alto fica a 16 px do topo: o número em cima dele não sai do gráfico
     const py = (v: number) => 16 + (1 - (v - pl) / (ph - pl || 1)) * (topo - 32);
     linha = (
@@ -111,7 +116,7 @@ function Desenho({ grafico, aria, altura = 220, largura }: Props & { largura: nu
               {p.referencia != null && (
                 <line className="co" x1={cx(i) - bw / 2 - 3} x2={cx(i) + bw / 2 + 3} y1={yr} y2={yr} />
               )}
-              {(slot > 30 || i % 2 === 1) && (
+              {mostrarValor(i) && (
                 <text
                   className={`cv${cor}`}
                   x={numero.x}

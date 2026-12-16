@@ -6,7 +6,7 @@ import type {
   UsuariosPayload,
 } from '../contracts/gestao';
 import type { NegociosValores } from '../contracts/negocios';
-import type { PainelPayload, TabelaNomes } from '../contracts/painel';
+import type { PaginaLista, PainelPayload, PedidoPaginaLista, TabelaNomes } from '../contracts/painel';
 import type { SessaoPayload } from '../contracts/sessao';
 import type { VisaoGeralPayload } from '../contracts/visaoGeral';
 import { ApiErro, mensagemSemDetalhe, type ApiClient } from './client';
@@ -108,6 +108,12 @@ export function criarHttpClient({
         opcoes?.signal,
       );
     },
+    obterLinhas(cliente, tela, cartao, pedido, filtros = {}, opcoes) {
+      return obter<PaginaLista>(
+        `${caminhoCartao(tela, cartao)}/linhas${consultaDaPagina(cliente, pedido, filtros)}`,
+        opcoes?.signal,
+      );
+    },
     gestao: {
       obterGestao(opcoes) {
         return obter<GestaoPayload>('/admin/gestao', opcoes?.signal);
@@ -202,6 +208,24 @@ function consulta(cliente: string | undefined, filtros: Record<string, string | 
   }
   const texto = params.toString();
   return texto ? `?${texto}` : '';
+}
+
+/**
+ * A query de uma página de lista: `cliente`, `mes` e `unidades`, a página, a busca, a ordem e um
+ * `filtro=id:valor` por filtro escolhido.
+ */
+function consultaDaPagina(
+  cliente: string,
+  { pagina, busca, ordem, direcao, filtros = {} }: PedidoPaginaLista,
+  { mes, unidades }: { mes?: string; unidades?: string },
+): string {
+  const params = new URLSearchParams(consulta(cliente, { mes, unidades }).slice(1));
+  params.set('pagina', String(pagina));
+  if (busca) params.set('busca', busca);
+  if (ordem != null) params.set('ordem', String(ordem));
+  if (direcao) params.set('direcao', direcao);
+  for (const [id, valor] of Object.entries(filtros)) if (valor) params.append('filtro', `${id}:${valor}`);
+  return `?${params.toString()}`;
 }
 
 // A API responde erro como {"detail": "..."}; no 422 de formato o detail é uma lista, que não serve de mensagem.

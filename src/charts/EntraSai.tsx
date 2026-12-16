@@ -2,7 +2,7 @@ import type { GraficoEntraSai } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
 import { formatarValor } from '../format';
 import { formatarEixo, formatarNaDica, margemEixo, useFoco } from './escala';
-import { dominioComTicks, passoDosRotulos } from './geometria';
+import { dominioComTicks, passoDosRotulos, textosSemEncostar } from './geometria';
 import { useLargura } from './useLargura';
 import { GradeY } from './GradeY';
 import './charts.css';
@@ -52,8 +52,13 @@ function Desenho({ grafico, aria, altura = 260, largura }: Props & { largura: nu
     iw,
     { minimo: 44, peloMenos: 2 },
   );
-  // o número em cima e embaixo de cada barra, quando há espaço
-  const comRotulo = slot >= 24;
+  // o número em cima e embaixo de cada barra, só os que não encostam no vizinho (contados do último mês)
+  const emCima = textosSemEncostar(
+    pontos.map((p, i) => ({ x: cx(i), y: y(p.entraram) - 4, texto: eixo(p.entraram) })),
+  );
+  const embaixo = textosSemEncostar(
+    pontos.map((p, i) => ({ x: cx(i), y: y(-p.sairam) + 12, texto: eixo(p.sairam) })),
+  );
   const saldo = pontos.map((p, i) => [cx(i), y(p.saldo)] as const);
   const ultimo = saldo[n - 1];
   const pontoFoco = foco ? pontos[foco.i] : undefined;
@@ -80,15 +85,15 @@ function Desenho({ grafico, aria, altura = 260, largura }: Props & { largura: nu
               height={Math.max(1, y(-p.sairam) - y(0))}
               rx={3}
             />
-            {comRotulo && (
-              <>
-                <text className="bvl" x={cx(i)} y={y(p.entraram) - 4} textAnchor="middle">
-                  {eixo(p.entraram)}
-                </text>
-                <text className="bvl" x={cx(i)} y={y(-p.sairam) + 12} textAnchor="middle">
-                  {eixo(p.sairam)}
-                </text>
-              </>
+            {emCima[i] && (
+              <text className="bvl" x={cx(i)} y={y(p.entraram) - 4} textAnchor="middle">
+                {eixo(p.entraram)}
+              </text>
+            )}
+            {embaixo[i] && (
+              <text className="bvl" x={cx(i)} y={y(-p.sairam) + 12} textAnchor="middle">
+                {eixo(p.sairam)}
+              </text>
             )}
             {i % passo === 0 && (
               <text className="ax" x={cx(i)} y={H - 8} textAnchor="middle">

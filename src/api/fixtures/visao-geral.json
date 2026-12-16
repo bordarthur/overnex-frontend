@@ -914,13 +914,13 @@
           "telaDestino": "clientes",
           "origem": "dw",
           "gauge": {
-            "min": 80.0,
-            "max": 110.0,
+            "min": 75.0,
+            "max": 125.0,
             "meta": 100.0,
             "unidade": "pct",
             "faixas": [
               {
-                "de": 80.0,
+                "de": 75.0,
                 "ate": 90.0,
                 "status": "critico"
               },
@@ -931,8 +931,13 @@
               },
               {
                 "de": 100.0,
-                "ate": 110.0,
+                "ate": 120.0,
                 "status": "saudavel"
+              },
+              {
+                "de": 120.0,
+                "ate": 125.0,
+                "status": "atencao"
               }
             ]
           },
@@ -982,7 +987,7 @@
             }
           },
           "explicacao": "Clientes diferentes que compraram no mês, na projeção para o mês inteiro, contra a meta de positivação. É o que mais explica a meta escorregando.",
-          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa. Longe demais do outro lado pede atenção: no velocímetro, atenção acima de 120,0%."
         },
         {
           "id": "ticket-pedido",
@@ -1007,8 +1012,13 @@
               },
               {
                 "de": 100.0,
-                "ate": 115.0,
+                "ate": 112.5,
                 "status": "saudavel"
+              },
+              {
+                "de": 112.5,
+                "ate": 115.0,
+                "status": "atencao"
               }
             ]
           },
@@ -1060,7 +1070,7 @@
             }
           },
           "explicacao": "Valor médio de cada pedido no mês, contra a meta. Está acima: quem compra está comprando mais.",
-          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa. Longe demais do outro lado pede atenção: no velocímetro, atenção acima de 112,5%."
         },
         {
           "id": "pedidos-cliente",
@@ -1069,7 +1079,7 @@
           "origem": "dw",
           "gauge": {
             "min": 80.0,
-            "max": 110.0,
+            "max": 120.0,
             "meta": 100.0,
             "unidade": "pct",
             "faixas": [
@@ -1085,8 +1095,13 @@
               },
               {
                 "de": 100.0,
-                "ate": 110.0,
+                "ate": 117.5,
                 "status": "saudavel"
+              },
+              {
+                "de": 117.5,
+                "ate": 120.0,
+                "status": "atencao"
               }
             ]
           },
@@ -1130,7 +1145,7 @@
             }
           },
           "explicacao": "Quantos pedidos cada cliente fez no mês, em média, contra a meta.",
-          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa. Longe demais do outro lado pede atenção: no velocímetro, atenção acima de 117,5%."
         }
       ],
       "estiloIndicadores": "linha"
@@ -1295,6 +1310,11 @@
             "faixas": [
               {
                 "de": 66.0,
+                "ate": 66.6,
+                "status": "atencao"
+              },
+              {
+                "de": 66.6,
                 "ate": 70.3,
                 "status": "saudavel"
               },
@@ -1350,7 +1370,7 @@
             "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
             "real": [70.2, 70.6, 71.1, 71.8, 72.4, 72.9],
             "referencia": [70.0, 70.0, 70.0, 70.0, 70.0, 70.0],
-            "faixa": [66.0, 70.3],
+            "faixa": [68.8, 70.3],
             "unidade": "pct",
             "casas": 1,
             "nomes": {
@@ -1359,7 +1379,7 @@
             }
           },
           "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
-          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa. Longe demais do outro lado pede atenção: no velocímetro, atenção abaixo de 66,6%."
         },
         {
           "id": "cmv-aves",
@@ -1374,6 +1394,11 @@
             "faixas": [
               {
                 "de": 61.6,
+                "ate": 62.2,
+                "status": "atencao"
+              },
+              {
+                "de": 62.2,
                 "ate": 65.9,
                 "status": "saudavel"
               },
@@ -1429,7 +1454,7 @@
             "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
             "real": [65.4, 65.7, 65.5, 65.9, 65.8, 66.0],
             "referencia": [65.6, 65.6, 65.6, 65.6, 65.6, 65.6],
-            "faixa": [61.6, 65.9],
+            "faixa": [64.4, 65.9],
             "unidade": "pct",
             "casas": 1,
             "nomes": {
@@ -1438,7 +1463,7 @@
             }
           },
           "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
-          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa. Longe demais do outro lado pede atenção: no velocímetro, atenção abaixo de 62,2%."
         },
         {
           "id": "cmv-embutidos",
@@ -1453,6 +1478,11 @@
             "faixas": [
               {
                 "de": 56.5,
+                "ate": 57.1,
+                "status": "atencao"
+              },
+              {
+                "de": 57.1,
                 "ate": 60.8,
                 "status": "saudavel"
               },
@@ -1508,7 +1538,7 @@
             "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
             "real": [60.9, 60.6, 60.4, 60.3, 60.1, 60.2],
             "referencia": [60.5, 60.5, 60.5, 60.5, 60.5, 60.5],
-            "faixa": [56.5, 60.8],
+            "faixa": [59.3, 60.8],
             "unidade": "pct",
             "casas": 1,
             "nomes": {
@@ -1517,7 +1547,7 @@
             }
           },
           "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
-          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa. Longe demais do outro lado pede atenção: no velocímetro, atenção abaixo de 57,1%."
         },
         {
           "id": "cmv-suinos",
@@ -1532,6 +1562,11 @@
             "faixas": [
               {
                 "de": 60.0,
+                "ate": 60.6,
+                "status": "atencao"
+              },
+              {
+                "de": 60.6,
                 "ate": 64.3,
                 "status": "saudavel"
               },
@@ -1587,7 +1622,7 @@
             "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
             "real": [63.8, 64.0, 64.2, 64.5, 64.6, 64.9],
             "referencia": [64.0, 64.0, 64.0, 64.0, 64.0, 64.0],
-            "faixa": [60.0, 64.3],
+            "faixa": [62.8, 64.3],
             "unidade": "pct",
             "casas": 1,
             "nomes": {
@@ -1596,7 +1631,7 @@
             }
           },
           "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
-          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa. Longe demais do outro lado pede atenção: no velocímetro, atenção abaixo de 60,6%."
         },
         {
           "id": "cmv-peixes",
@@ -1611,6 +1646,11 @@
             "faixas": [
               {
                 "de": 58.0,
+                "ate": 58.6,
+                "status": "atencao"
+              },
+              {
+                "de": 58.6,
                 "ate": 62.3,
                 "status": "saudavel"
               },
@@ -1666,7 +1706,7 @@
             "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
             "real": [62.4, 62.1, 61.9, 61.8, 61.6, 61.5],
             "referencia": [62.0, 62.0, 62.0, 62.0, 62.0, 62.0],
-            "faixa": [58.0, 62.3],
+            "faixa": [60.8, 62.3],
             "unidade": "pct",
             "casas": 1,
             "nomes": {
@@ -1675,7 +1715,7 @@
             }
           },
           "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
-          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa. Longe demais do outro lado pede atenção: no velocímetro, atenção abaixo de 58,6%."
         },
         {
           "id": "cmv-outros",
@@ -1690,6 +1730,11 @@
             "faixas": [
               {
                 "de": 60.7,
+                "ate": 61.3,
+                "status": "atencao"
+              },
+              {
+                "de": 61.3,
                 "ate": 65.0,
                 "status": "saudavel"
               },
@@ -1745,7 +1790,7 @@
             "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
             "real": [64.7, 64.7, 64.7, 64.9, 65.0, 65.1],
             "referencia": [64.7, 64.7, 64.7, 64.7, 64.7, 64.7],
-            "faixa": [60.7, 65.0],
+            "faixa": [63.5, 65.0],
             "unidade": "pct",
             "casas": 1,
             "nomes": {
@@ -1754,7 +1799,7 @@
             }
           },
           "explicacao": "Custo da mercadoria sobre a receita da própria linha, contra o orçado. O gráfico mostra os últimos 6 meses; o tracejado é o orçado.",
-          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa. Longe demais do outro lado pede atenção: no velocímetro, atenção abaixo de 61,3%."
         }
       ],
       "estiloIndicadores": "acelerador",
@@ -1769,7 +1814,7 @@
       "id": "resultado",
       "titulo": "Resultado",
       "modulo": null,
-      "resumo": "Despesas no orçado; o EBITDA e o lucro caem por causa da margem.",
+      "resumo": "Despesas variáveis acima do orçado; o EBITDA e o lucro caem por causa da margem.",
       "kpis": [
         {
           "rotulo": "EBITDA projetado",
@@ -1799,26 +1844,26 @@
           "telaDestino": "resultado"
         },
         {
-          "rotulo": "Despesas fixas de setembro",
+          "rotulo": "Despesas variáveis",
           "valor": {
-            "valor": 1280000.0,
+            "valor": 378000.0,
             "unidade": "brl",
             "compacto": false
           },
-          "curto": "orçado R$ 1,30 mi",
-          "delta": "−R$ 20 mil (−1,5%)",
-          "deltaRuim": false,
-          "status": "saudavel",
-          "explicacao": "Despesas fixas do último mês fechado (aluguel, folha administrativa, energia, sistemas e outras que não dependem das vendas). Cada coluna é um mês fechado; o traço tracejado em cima dela é o orçado daquele mês. Aqui, coluna acima do traço é ruim.",
+          "curto": "orçado R$ 362 mil",
+          "delta": "+R$ 16 mil (+4,4%)",
+          "deltaRuim": true,
+          "status": "atencao",
+          "explicacao": "Despesas variáveis de setembro (último mês fechado): as que sobem e descem junto com as vendas (comissões, fretes, taxas de cartão e outras). Cada coluna é um mês fechado; o traço tracejado em cima dela é o orçado daquele mês. Aqui, coluna acima do traço é ruim.",
           "regra": "Contra o orçado: saudável até 2% acima; atenção de 2% a 10% acima; crítico mais de 10% acima. Regra provisória do mockup.",
           "tendencia": {
             "rotulos": ["abr-26", "mai-26", "jun-26", "jul-26", "ago-26", "set-26"],
-            "real": [1240000.0, 1250000.0, 1270000.0, 1260000.0, 1290000.0, 1280000.0],
-            "referencia": [1270000.0, 1270000.0, 1280000.0, 1280000.0, 1300000.0, 1300000.0],
+            "real": [352000.0, 360000.0, 365000.0, 368000.0, 371000.0, 378000.0],
+            "referencia": [350000.0, 352000.0, 356000.0, 358000.0, 360000.0, 362000.0],
             "unidade": "brl",
             "casas": 2,
             "nomes": {
-              "real": "Despesas fixas",
+              "real": "Despesas variáveis",
               "referencia": "Orçado"
             },
             "estilo": "colunas"
@@ -1862,7 +1907,7 @@
           "origem": "dw",
           "gauge": {
             "min": 5.0,
-            "max": 12.0,
+            "max": 14.6,
             "meta": 9.8,
             "unidade": "pct",
             "faixas": [
@@ -1878,8 +1923,13 @@
               },
               {
                 "de": 9.5,
-                "ate": 12.0,
+                "ate": 14.0,
                 "status": "saudavel"
+              },
+              {
+                "de": 14.0,
+                "ate": 14.6,
+                "status": "atencao"
               }
             ]
           },
@@ -1923,7 +1973,7 @@
             "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
             "real": [10.5, 9.9, 9.5, 9.2, 8.9, 7.7],
             "referencia": [9.8, 9.8, 9.8, 9.8, 9.8, 9.8],
-            "faixa": [9.3, 12.0],
+            "faixa": [9.5, 11.0],
             "unidade": "pct",
             "casas": 1,
             "nomes": {
@@ -1932,7 +1982,7 @@
             }
           },
           "explicacao": "EBITDA sobre a receita bruta. No mês, é a projeção; o tracejado do gráfico é o orçado.",
-          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa."
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Sem orçado, compara com a média dos últimos 12 meses. Regra provisória do mockup: ajustável por empresa. Longe demais do outro lado pede atenção: no velocímetro, atenção acima de 14,0%."
         },
         {
           "id": "margem-desp-variaveis",
@@ -1940,13 +1990,18 @@
           "telaDestino": "resultado",
           "origem": "dw",
           "gauge": {
-            "min": 4.0,
+            "min": 3.0,
             "max": 8.0,
             "meta": 5.5,
             "unidade": "pct",
             "faixas": [
               {
-                "de": 4.0,
+                "de": 3.0,
+                "ate": 3.3,
+                "status": "atencao"
+              },
+              {
+                "de": 3.3,
                 "ate": 5.7,
                 "status": "saudavel"
               },
@@ -2010,7 +2065,7 @@
             }
           },
           "explicacao": "Comissões, fretes, taxas de cartão e outras despesas que sobem e descem junto com as vendas, sobre a receita bruta. No mês, é a projeção.",
-          "regra": "Contra o orçado: saudável até 0,2 p.p. acima; atenção de 0,2 a 0,8 p.p. acima; crítico mais de 0,8 p.p. acima. Regra provisória do mockup."
+          "regra": "Contra o orçado: saudável até 0,2 p.p. acima; atenção de 0,2 a 0,8 p.p. acima; crítico mais de 0,8 p.p. acima. Regra provisória do mockup. Longe demais do outro lado pede atenção: no velocímetro, atenção abaixo de 3,3%."
         },
         {
           "id": "margem-liquida-gerencial",
@@ -2035,8 +2090,13 @@
               },
               {
                 "de": 7.2,
-                "ate": 11.0,
+                "ate": 10.4,
                 "status": "saudavel"
+              },
+              {
+                "de": 10.4,
+                "ate": 11.0,
+                "status": "atencao"
               }
             ]
           },
@@ -2088,7 +2148,7 @@
             }
           },
           "explicacao": "Quanto sobra de lucro líquido gerencial de cada R$ 100 vendidos, no último mês fechado. É o lucro do cartão de cima dividido pela receita bruta: mostra se a empresa está ficando mais ou menos lucrativa, vendendo mais ou menos.",
-          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Regra provisória do mockup."
+          "regra": "Contra o orçado: saudável até 0,3 p.p. pior; atenção de 0,3 a 1,5 p.p. pior; crítico mais de 1,5 p.p. pior. Regra provisória do mockup. Longe demais do outro lado pede atenção: no velocímetro, atenção acima de 10,4%."
         }
       ],
       "rotuloMeta": "orçado",
@@ -2790,7 +2850,7 @@
       "id": "estoque",
       "titulo": "Estoque",
       "modulo": "Distribuidora",
-      "resumo": "R$ 1,21 mi acima do ideal em 52 produtos, enquanto 61 estão abaixo do mínimo.",
+      "resumo": "R$ 1,21 mi acima do ideal em 52 produtos, enquanto 61 estão abaixo do ideal.",
       "kpis": [
         {
           "rotulo": "Valor em estoque",
@@ -2833,7 +2893,7 @@
           "telaDestino": "estoque"
         },
         {
-          "rotulo": "Abaixo do mínimo",
+          "rotulo": "Abaixo do ideal",
           "valor": {
             "valor": 61.0,
             "unidade": "qtd",
@@ -2842,7 +2902,7 @@
           },
           "curto": "38 zerados",
           "status": "atencao",
-          "explicacao": "Produtos com estoque abaixo do mínimo; 38 deles estão zerados e podem perder venda.",
+          "explicacao": "Produtos com estoque para menos que os dias ideais; 38 deles estão zerados e podem perder venda.",
           "tendencia": {
             "rotulos": ["mai-26", "jun-26", "jul-26", "ago-26", "set-26", "out-26"],
             "real": [44.0, 48.0, 52.0, 55.0, 58.0, 61.0],
@@ -2947,53 +3007,22 @@
             {
               "tipo": "saude",
               "titulo": "Saúde do estoque",
-              "explicacao": "Os 412 produtos ativos em três grupos, do cinza mais escuro ao mais claro. Adequado: entre o estoque mínimo e o ideal. Em excesso: acima do ideal (dinheiro parado). Abaixo do mínimo: risco de faltar; 38 deles estão zerados. A barra de cima pesa pelo valor em estoque; a de baixo conta os produtos.",
-              "explicacaoSimples": "Os produtos em três grupos, do cinza mais escuro ao mais claro: na quantidade certa, em excesso (dinheiro parado) e abaixo do mínimo (pode faltar na prateleira). A barra de cima pesa pelo dinheiro; a de baixo conta quantos produtos há em cada grupo.",
+              "explicacao": "Os 412 produtos com estoque ou venda nos últimos 60 dias nos dois grupos do Power BI da PJ, do cinza mais escuro ao mais claro. Em excesso: no ideal ou acima dele, ou parado há 90 dias ou mais (dinheiro parado). Abaixo do ideal: estoque para menos que os dias ideais, risco de faltar; 38 deles estão zerados. A barra conta os produtos, e não o dinheiro, para um item caro não tomar a barra inteira.",
+              "explicacaoSimples": "Os produtos em dois grupos: em excesso (dinheiro parado) e abaixo do ideal (pode faltar na prateleira). A barra conta quantos produtos há em cada grupo.",
               "linhas": [
-                {
-                  "rotulo": "Em valor",
-                  "unidade": "brl",
-                  "totalTexto": "R$ 4,50 mi",
-                  "partes": [
-                    {
-                      "nome": "Adequado",
-                      "valor": 2220000.0,
-                      "percentual": 49.0,
-                      "texto": "R$ 2,22 mi"
-                    },
-                    {
-                      "nome": "Em excesso",
-                      "valor": 2050000.0,
-                      "percentual": 46.0,
-                      "texto": "R$ 2,05 mi · R$ 1,21 mi além do ideal"
-                    },
-                    {
-                      "nome": "Abaixo do mínimo",
-                      "valor": 230000.0,
-                      "percentual": 5.0,
-                      "texto": "R$ 230 mil"
-                    }
-                  ]
-                },
                 {
                   "rotulo": "Em produtos",
                   "unidade": "qtd",
                   "totalTexto": "412 produtos",
                   "partes": [
                     {
-                      "nome": "Adequado",
-                      "valor": 299.0,
-                      "percentual": 73.0,
-                      "texto": "299"
-                    },
-                    {
                       "nome": "Em excesso",
-                      "valor": 52.0,
-                      "percentual": 13.0,
-                      "texto": "52"
+                      "valor": 351.0,
+                      "percentual": 85.0,
+                      "texto": "351"
                     },
                     {
-                      "nome": "Abaixo do mínimo",
+                      "nome": "Abaixo do ideal",
                       "valor": 61.0,
                       "percentual": 15.0,
                       "texto": "61 · 38 zerados"
