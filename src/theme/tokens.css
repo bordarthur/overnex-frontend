@@ -71,7 +71,7 @@
   --bcg-abacaxi: #b3342a;
   /* paleta categórica (decisão de 15/12/2026): uma cor distinta por categoria, sempre na mesma ordem e
      longe do azul, do âmbar e do vermelho do status; degradê só para evolução ou sequência. Usada pela
-     paleta `series` do empilhado (charts.css); os segmentos da Matriz RFV ficam nas cores do mockup. Conferida no
+     paleta `series` do empilhado (charts.css) e pelas curvas A, B e C (Clientes.css); os segmentos da Matriz RFV ficam nas cores do mockup. Conferida no
      validador de paletas (tema claro, todos os pares): faixa de luminosidade e croma ok, visão normal
      ΔE ≥ 15,6, daltonismo ΔE ≥ 6,0 (vale porque o nome vai escrito: no quadro, na lista e na legenda) */
   --cat-1: #1a9aa8;
@@ -81,6 +81,8 @@
   --cat-5: #f093c0;
   --cat-6: #9a5a1e;
   --cat-7: #a8306e;
+  /* número escrito em cima da --cat-1 ou da --cat-3: nem o --surface nem o --ink chegam a 4,5:1 nelas */
+  --sobre-cat: #141414;
   /* bandeja "Negócios" (mockup M3.1.0) */
   --sc-tray: #efefed;
   --sc-tile: #fdfdfc;

@@ -45,6 +45,9 @@
 .vgx-ch text.cl-in.escuro {
   fill: var(--ink);
 }
+.vgx-ch text.cl-in.sobre-cat {
+  fill: var(--sobre-cat);
+}
 .cl-media {
   fill: none;
   stroke: var(--ink-3);
@@ -92,18 +95,6 @@
 }
 .vgx-mk.cl-media {
   border-top: 2px dashed var(--ink-3);
-}
-.vd-card .vgx-leg .vgx-mk.cl-tom-q.k0 {
-  background: var(--series);
-}
-.vd-card .vgx-leg .vgx-mk.cl-tom-q.k1 {
-  background: var(--c1);
-}
-.vd-card .vgx-leg .vgx-mk.cl-tom-q.k2 {
-  background: var(--c2);
-}
-.vd-card .vgx-leg .vgx-mk.cl-tom-q.k3 {
-  background: var(--c3);
 }
 
 /* dica (fixas, como as outras: a dica é sempre escura) */
@@ -160,32 +151,28 @@
   min-height: 220px;
 }
 
-/* ---------- faixas ligadas (composição em degradê de cinza) ---------- */
+/* ---------- faixas ligadas (composição): faixas de ticket em degradê de cinza (k0 a k3) ---------- */
 .cl-seg {
   stroke: var(--surface);
   stroke-width: 1;
 }
 .cl-seg.k0,
 .cl-fx.k0,
-.cl-item.k0,
 .cl-fq-f.k0 {
   fill: var(--series);
 }
 .cl-seg.k1,
 .cl-fx.k1,
-.cl-item.k1,
 .cl-fq-f.k1 {
   fill: var(--c1);
 }
 .cl-seg.k2,
 .cl-fx.k2,
-.cl-item.k2,
 .cl-fq-f.k2 {
   fill: var(--c2);
 }
 .cl-seg.k3,
 .cl-fx.k3,
-.cl-item.k3,
 .cl-fq-f.k3 {
   fill: var(--c3);
 }
@@ -198,6 +185,38 @@
 }
 
 /* ---------- Curva ABC ---------- */
+/* uma cor da paleta de categorias por curva (tarefa 18697), a mesma em barras, itens, quadros, legenda e
+   dica; as cores não dizem status */
+.cl-seg.cv0,
+.cl-fx.cv0,
+.cl-item.cv0 {
+  fill: var(--cat-1);
+}
+.vd-card .vgx-leg .vgx-mk.cl-tom-q.cv0,
+.vgx-tip-l.cl-tom.cv0 i,
+.cl-q-i.cv0::before {
+  background: var(--cat-1);
+}
+.cl-seg.cv1,
+.cl-fx.cv1,
+.cl-item.cv1 {
+  fill: var(--cat-2);
+}
+.vd-card .vgx-leg .vgx-mk.cl-tom-q.cv1,
+.vgx-tip-l.cl-tom.cv1 i,
+.cl-q-i.cv1::before {
+  background: var(--cat-2);
+}
+.cl-seg.cv2,
+.cl-fx.cv2,
+.cl-item.cv2 {
+  fill: var(--cat-3);
+}
+.vd-card .vgx-leg .vgx-mk.cl-tom-q.cv2,
+.vgx-tip-l.cl-tom.cv2 i,
+.cl-q-i.cv2::before {
+  background: var(--cat-3);
+}
 /* proporção dos blocos por variável (manual 9: nunca grid-template-columns no estilo) */
 .cl-abc-b {
   --blocos-cols: minmax(0, 5fr) minmax(0, 7fr);
@@ -255,7 +274,7 @@
   stroke-linejoin: round;
 }
 
-/* quadros A/B/C: o padrão dos quadros de faixa (borda fina, filete no tom da curva, número em tinta) */
+/* quadros A/B/C: o padrão dos quadros de faixa (borda fina, filete na cor da curva, número em tinta) */
 .cl-q {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -296,18 +315,6 @@
   bottom: var(--vgx-filete-recuo);
   width: var(--vgx-filete);
   border-radius: 0 3px 3px 0;
-}
-.cl-q-i.k0::before {
-  background: var(--series);
-}
-.cl-q-i.k1::before {
-  background: var(--c1);
-}
-.cl-q-i.k2::before {
-  background: var(--c2);
-}
-.cl-q-i.k3::before {
-  background: var(--c3);
 }
 .cl-q-h {
   display: flex;
@@ -518,6 +525,10 @@
 .cl-par > .vd-gh {
   align-content: flex-start;
 }
+/* a legenda do dia da semana tem até quatro itens: quebra a linha em vez de sair do cartão */
+.vd-card.cl-par > .vd-gh .vgx-leg {
+  flex-wrap: wrap;
+}
 .cl-par-b {
   display: flex;
   flex-direction: column;
@@ -597,9 +608,6 @@
 
 /* ---------- telas menores ---------- */
 @media (max-width: 1240px) {
-  .vd-card.cl-par > .vd-gh .vgx-leg {
-    flex-wrap: wrap;
-  }
   .vd-card .vgx-leg span.cl-leg-txt {
     white-space: normal;
   }

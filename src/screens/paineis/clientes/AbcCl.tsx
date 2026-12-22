@@ -20,7 +20,8 @@ const CHAVES = { itens: 'pctItens', receita: 'pctReceita', margem: 'pctMargem' }
 /**
  * Curva ABC dos itens: o peso de cada curva em itens, receita e margem (três barras ligadas por faixas),
  * cada item do que mais vende ao que menos vende com a receita acumulada, e os quadros A, B e C, que
- * abrem a lista da curva logo abaixo quando a tela tem essa lista (Clientes; a Carteira não tem).
+ * abrem a lista da curva logo abaixo quando a tela tem essa lista (Clientes; a Carteira não tem). Cada
+ * curva tem a mesma cor em tudo: barras, itens, quadros, legenda e dica.
  */
 export function AbcCl({ cartao: c }: { cartao: CartaoClAbc }) {
   const tons = tonsDasCurvas(c.classes.length);
@@ -133,7 +134,7 @@ function Grafico({ classe, desenho }: { classe: string; desenho: (w: number) => 
 /** Itens → receita → margem: três barras com as curvas, ligadas por faixas. */
 function Peso({ c, tons, w }: { c: CartaoClAbc; tons: Tom[]; w: number }) {
   const H = ALTO;
-  const L = w < 420 ? 98 : 106; // coluna dos nomes ("Margem bruta" cabe)
+  const L = 106; // coluna dos nomes ("Margem bruta" cabe)
   const larg = w - L;
   const alto = 34;
   // três barras (itens, receita, margem) ou duas, quando a fonte não tem custo e a margem não vem

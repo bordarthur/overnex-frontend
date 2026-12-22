@@ -4,7 +4,7 @@
 // Hoje escrito à mão; no futuro estes tipos serão gerados do OpenAPI da API.
 // Como no resto do contrato, tudo vem pronto: número, percentual, status, texto, rótulo, a ordem das linhas
 // e as faixas. O front só formata os números pela unidade e desenha (escala, largura das barras, posição
-// dos rótulos e os tons de cinza de cada curva ou faixa, pela posição na lista).
+// dos rótulos, a cor de cada curva e o tom de cinza de cada faixa de ticket, pela posição na lista).
 
 import type { LarguraCartao } from './painel';
 import type { Status, Trecho, Unidade } from './visaoGeral';
@@ -240,7 +240,8 @@ export interface DiaSemana {
   ticket: number;
   // pronta ("−3,3%"), na dica
   variacao: string;
-  // a exceção (caiu mais de 5%) vem com `atencao`: barra laranja; sem status, cinza
+  // vem em todo dia com base de comparação: `saudavel` (barra azul) ou `atencao` (amarela); sem a base,
+  // null (cinza)
   status?: Status | null;
 }
 
@@ -248,9 +249,13 @@ export interface CartaoClDiaSemana extends CartaoCl {
   tipo: 'cl-dia-semana';
   dias: DiaSemana[];
   legenda: {
-    // "Últimos 3 meses", "Caiu mais de 5%", "3 meses antes"
+    // "Últimos 3 meses": na dica e, na legenda, a barra cinza (dia sem status)
     periodo: string;
+    // o texto da barra azul (`saudavel`); sem ele, o azul fica fora da legenda
+    acima?: string | null;
+    // o texto da barra amarela (`atencao`)
     caiu: string;
+    // "3 meses antes" (o traço)
     antes: string;
     // em cima da linha: "Ticket médio do dia"
     ticket: string;

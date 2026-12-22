@@ -15,7 +15,8 @@ import './Clientes.css';
 /**
  * Movimento por dia da semana (poucas categorias: letra maior, manual 6.9): a média de atendimentos de
  * cada dia nos últimos 3 meses (barra) contra os 3 anteriores (traço) e, numa faixa em cima, a linha do
- * ticket médio do dia. A exceção (o status que vier) fica laranja; os outros dias, cinza.
+ * ticket médio do dia. A cor da barra é o status que vem da API: azul (`saudavel`), amarelo (`atencao`)
+ * ou, no dia sem base de comparação, cinza. A legenda só mostra a cor que está em alguma barra.
  */
 export function DiaSemana({ cartao: c }: { cartao: CartaoClDiaSemana }) {
   const L = c.legenda;
@@ -32,8 +33,11 @@ export function DiaSemana({ cartao: c }: { cartao: CartaoClDiaSemana }) {
       className="cl-card cl-ds cl-par"
       legenda={
         <LegendaGrafico>
-          <ItemLegenda marca="cbar" nome={L.periodo} />
-          {c.dias.some((d) => d.status) && <ItemLegenda marca="warn" nome={L.caiu} />}
+          {L.acima && c.dias.some((d) => d.status === 'saudavel') && (
+            <ItemLegenda marca="ok" nome={L.acima} />
+          )}
+          {c.dias.some((d) => d.status === 'atencao') && <ItemLegenda marca="warn" nome={L.caiu} />}
+          {c.dias.some((d) => !d.status) && <ItemLegenda marca="cbar" nome={L.periodo} />}
           <ItemLegenda marca="vd-tk" nome={L.antes} />
         </LegendaGrafico>
       }
@@ -154,7 +158,7 @@ function Desenho({ c, w }: { c: CartaoClDiaSemana; w: number }) {
         {dias.map((dd, i) => (
           <text
             key={`e${i}`}
-            className={`cl-ds-e${dd.status ? ' forte' : ''}`}
+            className={`cl-ds-e${dd.status && dd.status !== 'saudavel' ? ' forte' : ''}`}
             x={cx(i)}
             y={H - 8}
             textAnchor="middle"

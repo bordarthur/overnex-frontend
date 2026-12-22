@@ -9,6 +9,7 @@ import type {
   CartaoClDiaSemana,
   CartaoClientes,
   CartaoClItens,
+  DiaSemana,
 } from '../../../contracts/clientes';
 import type { PainelPayload } from '../../../contracts/painel';
 import { renderizarApp } from '../../../test/renderizar';
@@ -138,6 +139,14 @@ describe('Clientes e pedidos no padrão M3.8', () => {
     expect(within(abc).getByText('10 primeiros: 52%')).toBeInTheDocument();
     // uma camada de barras por curva (as centenas de itens num caminho só)
     expect(abc.querySelectorAll('path.cl-item')).toHaveLength(3);
+    // cada curva com a sua cor (cv0 a cv2) em barras, itens, quadros e legenda, sem os cinzas das faixas
+    ['cv0', 'cv1', 'cv2'].forEach((cor, i) => {
+      expect(abc.querySelectorAll(`rect.cl-seg.${cor}`)).toHaveLength(3);
+      expect(abc.querySelectorAll(`path.cl-item.${cor}`)).toHaveLength(1);
+      expect(abc.querySelectorAll('.cl-q-i')[i]).toHaveClass(cor);
+      expect(abc.querySelectorAll('.vgx-mk.cl-tom-q')[i]).toHaveClass(cor);
+    });
+    expect(abc.querySelector('.k0, .k1, .k2, .k3')).toBeNull();
 
     expect(await cartao(/^Itens da curva A/)).toBeInTheDocument();
     await user.click(within(abc).getByRole('button', { name: 'Ver os 247 itens: Curva C' }));
@@ -203,21 +212,49 @@ describe('Clientes e pedidos no padrão M3.8', () => {
     expect(legenda(abc)).not.toContain('Receita acumulada');
   });
 
-  it('Dia da semana: a exceção em laranja e na legenda; sem exceção, tudo cinza', async () => {
+  /** O cartão com o status de cada dia, na ordem, e o texto do azul na legenda. */
+  const comStatus = (status: DiaSemana['status'][], acima?: string | null) =>
+    comCartao<CartaoClDiaSemana>('cl-dia-semana', (c) => ({
+      ...c,
+      dias: c.dias.map((d, i) => ({ ...d, status: status[i] ?? null })),
+      legenda: { ...c.legenda, acima, caiu: 'Caiu' },
+    }));
+
+  it('Dia da semana no demo do back: todos abaixo dos 3 meses antes, só o amarelo na legenda', async () => {
     abrir();
     const ds = await cartao(/^Movimento por dia da semana/);
+    expect(ds.querySelectorAll('rect.vd-col.st.warn')).toHaveLength(5);
+    expect(legenda(ds)).toBe('Abaixo dos 3 meses antes3 meses antes');
+  });
+
+  it('Dia da semana: azul e amarelo pelo status, cada um na legenda, e sem cinza', async () => {
+    abrir(comStatus(['saudavel', 'saudavel', 'saudavel', 'atencao', 'atencao'], 'Subiu ou ficou igual'));
+    const ds = await cartao(/^Movimento por dia da semana/);
+    expect(ds.querySelectorAll('rect.vd-col.st.ok')).toHaveLength(3);
     expect(ds.querySelectorAll('rect.vd-col.st.warn')).toHaveLength(2);
-    expect(legenda(ds)).toBe('Últimos 3 mesesCaiu mais de 5%3 meses antes');
+    expect(legenda(ds)).toBe('Subiu ou ficou igualCaiu3 meses antes');
+    // só o dia em atenção fica com o nome forte
+    expect(ds.querySelectorAll('text.cl-ds-e.forte')).toHaveLength(2);
     expect(within(ds).getByText('Ticket médio do dia')).toBeInTheDocument();
   });
 
-  it('Dia da semana sem exceção: sem o laranja na legenda', async () => {
-    abrir(
-      comCartao<CartaoClDiaSemana>('cl-dia-semana', (c) => ({
-        ...c,
-        dias: c.dias.map((d) => ({ ...d, status: null })),
-      })),
-    );
+  it('Dia da semana: a legenda só tem a cor que está em alguma barra', async () => {
+    abrir(comStatus(['saudavel', 'saudavel', 'saudavel', 'saudavel', null], 'Subiu ou ficou igual'));
+    const ds = await cartao(/^Movimento por dia da semana/);
+    expect(ds.querySelector('rect.vd-col.st.warn')).toBeNull();
+    expect(ds.querySelectorAll('rect.vd-col:not(.st)')).toHaveLength(1);
+    expect(legenda(ds)).toBe('Subiu ou ficou igualÚltimos 3 meses3 meses antes');
+  });
+
+  it('Dia da semana sem `legenda.acima` (a API de antes): o azul fica sem item na legenda', async () => {
+    abrir(comStatus(['saudavel', 'atencao', 'atencao', 'atencao', 'atencao']));
+    const ds = await cartao(/^Movimento por dia da semana/);
+    expect(ds.querySelectorAll('rect.vd-col.st.ok')).toHaveLength(1);
+    expect(legenda(ds)).toBe('Caiu3 meses antes');
+  });
+
+  it('Dia da semana sem status em nenhum dia: tudo cinza', async () => {
+    abrir(comStatus([], 'Subiu ou ficou igual'));
     const ds = await cartao(/^Movimento por dia da semana/);
     expect(ds.querySelector('rect.vd-col.st')).toBeNull();
     expect(legenda(ds)).toBe('Últimos 3 meses3 meses antes');
@@ -230,6 +267,9 @@ describe('Clientes e pedidos no padrão M3.8', () => {
     expect(within(fx).getByText('6.975 pedidos')).toBeInTheDocument();
     expect(within(fx).getByText('R$ 20,8 mi')).toBeInTheDocument();
     expect(fx.querySelectorAll('g.cl-fq')).toHaveLength(4);
+    // as faixas continuam em cinza, sem as cores das curvas
+    expect(fx.querySelectorAll('rect.cl-seg.k0')).toHaveLength(2);
+    expect(fx.querySelector('.cv0, .cv1, .cv2')).toBeNull();
     expect(within(fx).getAllByText('do faturamento')).toHaveLength(4);
   });
 

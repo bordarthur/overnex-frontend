@@ -1,4 +1,4 @@
-import { ehClaro, tresMaiores, trechosDe, type Tom } from './tons';
+import { classeDoNumero, tresMaiores, trechosDe, type Tom } from './tons';
 
 interface PropsBarra {
   pcts: number[];
@@ -32,7 +32,7 @@ export function BarraComposta({ pcts, x0, largura, y, alto, tons, aria }: PropsB
           t.ate - t.de >= 34 && (
             <text
               key={`t${i}`}
-              className={`cl-in${ehClaro(tons[i]!) ? ' escuro' : ''}${i === 0 && tons[0] === 'k0' ? ' forte' : ''}`}
+              className={`cl-in${classeDoNumero(tons[i]!)}${i === 0 && tons[0] === 'cv0' ? ' forte' : ''}`}
               x={(t.de + t.ate) / 2}
               y={y + alto / 2 + 4.5}
               textAnchor="middle"
