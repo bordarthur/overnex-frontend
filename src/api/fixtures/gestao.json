@@ -119,7 +119,7 @@
     },
     {
       "codigo": "COM-03",
-      "nome": "Clientes e atendimentos",
+      "nome": "Clientes e pedidos",
       "camada": "comercial",
       "nivel": "basico",
       "exige": ["f_vendas_"],

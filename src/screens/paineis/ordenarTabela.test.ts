@@ -15,6 +15,18 @@ describe('ordenar as tabelas', () => {
     expect(ordenarPor(lojas, (c) => c, true).map((c) => c.valor)).toEqual(['Ágata', 'loja 2', 'Loja 10']);
   });
 
+  it('o "–" (traço curto) da API também é "sem valor": no fim nos dois sentidos e fora do filtro', () => {
+    const numeros = [texto('–'), brl(10), brl(30)];
+    expect(ordenarPor(numeros, (c) => c, true)).toEqual([brl(10), brl(30), texto('–')]);
+    expect(ordenarPor(numeros, (c) => c, false)).toEqual([brl(30), brl(10), texto('–')]);
+
+    const nomes = [texto('–'), texto('Varejo'), texto('—'), texto('Atacado')];
+    expect(ordenarPor(nomes, (c) => c, true).map((c) => c.valor)).toEqual(['Atacado', 'Varejo', '–', '—']);
+    expect(ordenarPor(nomes, (c) => c, false).map((c) => c.valor)).toEqual(['Varejo', 'Atacado', '–', '—']);
+    expect(opcoesDaColuna(nomes)).toEqual(['Atacado', 'Varejo']);
+    expect(primeiroSentido(numeros)).toBe(false);
+  });
+
   it('com o `ordem` da API numa célula, a coluna ordena só por ele', () => {
     const celulas: Celula[] = [
       { pill: { status: 'atencao', rotulo: 'Média' }, ordem: 2 },

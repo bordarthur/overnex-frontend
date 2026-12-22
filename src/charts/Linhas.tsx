@@ -1,5 +1,7 @@
 import type { EstiloLinha, GraficoLinhas } from '../contracts/painel';
 import { LinhaDica, Tooltip } from '../components/Tooltip';
+import type { Status } from '../contracts/visaoGeral';
+import { STATUS } from '../theme/status';
 import { formatarEixo, formatarNaDica, margemEixo, useFoco } from './escala';
 import { dominioComTicks, passoDosRotulos } from './geometria';
 import { colocarRotulos } from './rotulosMarcas';
@@ -80,7 +82,8 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
       if (v == null) return [];
       const linha = caminhos[m.serie] ?? [];
       const proj = series[m.serie]?.estilo === 'projecao';
-      return [{ chave: `${m.serie}-${m.i}`, mx: x(m.i), my: y(v), texto: m.rotulo, linha, proj }];
+      const status = classeDoStatus(series[m.serie]?.statusPontos?.[m.i]);
+      return [{ chave: `${m.serie}-${m.i}`, mx: x(m.i), my: y(v), texto: m.rotulo, linha, proj, status }];
     });
     return { ih, y, caminhos, marcas, rotulosMarcas: colocarRotulos(marcas, P.l, W) };
   };
@@ -185,6 +188,7 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
         {series.map((s, k) => {
           const pts = caminhos[k] ?? [];
           if (pts.length === 0) return null;
+          const status = s.statusPontos?.filter((_, i) => s.valores[i] != null);
           const primeiro = pts[0]!;
           const ultimo = pts[pts.length - 1]!;
           return (
@@ -195,7 +199,15 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
                   d={`${d(pts)}L${ultimo[0].toFixed(1)},${yBase}L${primeiro[0].toFixed(1)},${yBase}Z`}
                 />
               )}
-              <path className={`ln ${CLASSE_LINHA[s.estilo]}`} d={d(pts)} />
+              {trechosPorStatus(pts, status).map((t, i) => (
+                <path
+                  key={i}
+                  className={[`ln ${CLASSE_LINHA[s.estilo]}`, classeDoStatus(t.status)]
+                    .filter(Boolean)
+                    .join(' ')}
+                  d={d(t.pts)}
+                />
+              ))}
             </g>
           );
         })}
@@ -204,7 +216,12 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
           const r = rotulosMarcas[k]!;
           return (
             <g key={m.chave}>
-              <circle className={m.proj ? 'mk mk-proj' : 'mk'} cx={m.mx} cy={m.my} r={4.5} />
+              <circle
+                className={['mk', m.proj && 'mk-proj', m.status].filter(Boolean).join(' ')}
+                cx={m.mx}
+                cy={m.my}
+                r={4.5}
+              />
               <text className="mklabel" x={r.x} y={Math.max(TOPO_ROTULO, r.y)} textAnchor={r.ancora}>
                 {m.texto}
               </text>
@@ -241,6 +258,23 @@ function Desenho({ grafico, aria, altura = 230, largura }: Props & { largura: nu
       </Tooltip>
     </>
   );
+}
+
+const classeDoStatus = (status: Status | null | undefined) => status && `st-${STATUS[status].classe}`;
+
+/**
+ * A linha cortada onde a cor muda: cada trecho tem o status do ponto em que termina, e os seguidos de
+ * mesmo status viram um só (o tracejado não recomeça). Sem `status`, a linha inteira, na cor da série.
+ */
+function trechosPorStatus(pts: [number, number][], status?: (Status | null)[]) {
+  const trechos: { status?: Status | null; pts: [number, number][] }[] = [];
+  if (!status || pts.length < 2) return [{ status: status?.[0], pts }];
+  for (let k = 1; k < pts.length; k++) {
+    const atual = trechos[trechos.length - 1];
+    if (atual && atual.status === status[k]) atual.pts.push(pts[k]!);
+    else trechos.push({ status: status[k], pts: [pts[k - 1]!, pts[k]!] });
+  }
+  return trechos;
 }
 
 /** A caixa de um texto de uma linha (12 px de altura acima da linha de base), pela âncora. */

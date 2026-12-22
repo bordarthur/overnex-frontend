@@ -91,6 +91,16 @@
   stroke-width: 1.5;
   stroke-dasharray: 2 4;
 }
+/* a cor do ponto em que o trecho termina, com `statusPontos` (o traço continua o do estilo) */
+:is(.ln, .mk).st-ok {
+  stroke: var(--ok);
+}
+:is(.ln, .mk).st-warn {
+  stroke: var(--warn);
+}
+:is(.ln, .mk).st-crit {
+  stroke: var(--crit);
+}
 .endlabel {
   font-family: 'Poppins', sans-serif;
   font-size: 12px;

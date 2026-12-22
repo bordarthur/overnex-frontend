@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { GraficoLinhas } from '../contracts/painel';
 import { Linhas } from './Linhas';
@@ -123,5 +123,69 @@ describe('linhas: rótulo da referência', () => {
     const encostam =
       ref.esq < marca.dir && marca.esq < ref.dir && ref.topo < marca.base && marca.topo < ref.base;
     expect(encostam).toBe(false);
+  });
+});
+
+describe('linhas: um status por ponto (saldo projetado)', () => {
+  const saldo = (
+    statusPontos?: GraficoLinhas['series'][number]['statusPontos'],
+    valores: (number | null)[] = [9, 8, 4, 1, 3],
+  ) => {
+    render(
+      <Linhas
+        aria="Saldo"
+        grafico={{
+          tipo: 'linhas',
+          unidade: 'brl',
+          rotulos: valores.map((_, k) => `d${k}`),
+          series: [{ nome: 'Saldo', estilo: 'projecao', area: true, valores, statusPontos }],
+          marcadores: [
+            { serie: 0, i: 0, rotulo: 'hoje' },
+            { serie: 0, i: 3, rotulo: 'o menor' },
+          ],
+        }}
+      />,
+    );
+    const svg = screen.getByRole('img', { name: 'Saldo' });
+    return {
+      linhas: [...svg.querySelectorAll('path.ln')],
+      marcas: [...svg.querySelectorAll('circle.mk')],
+      areas: svg.querySelectorAll('path.area'),
+    };
+  };
+  const pontos = (p: Element) => p.getAttribute('d')!.slice(1).split('L');
+
+  it('cada trecho tem a cor do ponto em que termina, sem furo, e mantém o traço de projeção', () => {
+    const { linhas, marcas, areas } = saldo(['saudavel', 'saudavel', 'atencao', 'critico', 'critico']);
+    expect(linhas.map((l) => l.getAttribute('class'))).toEqual([
+      'ln l-proj st-ok',
+      'ln l-proj st-warn',
+      'ln l-proj st-crit',
+    ]);
+    // os seguidos de mesmo status viram um trecho só, e um começa onde o outro termina
+    expect(linhas.map((l) => pontos(l).length)).toEqual([2, 2, 3]);
+    expect(pontos(linhas[1]!)[0]).toBe(pontos(linhas[0]!).at(-1));
+    expect(pontos(linhas[2]!)[0]).toBe(pontos(linhas[1]!).at(-1));
+    // o ponto marcado, na cor do próprio status
+    expect(marcas.map((m) => m.getAttribute('class'))).toEqual(['mk mk-proj st-ok', 'mk mk-proj st-crit']);
+    expect(areas).toHaveLength(1);
+  });
+
+  it('sem o campo (ou com null), a linha é uma só, na cor da projeção', () => {
+    for (const nada of [undefined, null]) {
+      const { linhas, marcas } = saldo(nada);
+      expect(linhas.map((l) => l.getAttribute('class'))).toEqual(['ln l-proj']);
+      expect(marcas.map((m) => m.getAttribute('class'))).toEqual(['mk mk-proj', 'mk mk-proj']);
+      cleanup();
+    }
+  });
+
+  it('o ponto sem valor não desalinha os status, e o status null fica na cor da série', () => {
+    const { linhas } = saldo(['saudavel', 'critico', 'atencao', null, 'critico'], [9, null, 4, 3, 1]);
+    expect(linhas.map((l) => l.getAttribute('class'))).toEqual([
+      'ln l-proj st-warn',
+      'ln l-proj',
+      'ln l-proj st-crit',
+    ]);
   });
 });

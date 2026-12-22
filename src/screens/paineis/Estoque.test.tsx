@@ -107,6 +107,12 @@ describe('Estoque: Matriz BCG', () => {
     await user.click(screen.getByRole('menuitemradio', { name: 'Aves' }));
     await waitFor(() => expect(within(matriz()).queryByText('Cortes nobres')).toBeNull());
     expect(within(matriz()).getByText('Cortes de frango')).toBeInTheDocument();
+    // os quadrantes continuam do mesmo tamanho
+    const fundos = [...matriz().querySelectorAll('.qbg')];
+    expect(fundos).toHaveLength(4);
+    expect(new Set(fundos.map((q) => `${q.getAttribute('width')} x ${q.getAttribute('height')}`)).size).toBe(
+      1,
+    );
     expect(within(matriz()).getByText('3 famílias vendidas em 12 meses')).toBeInTheDocument();
   });
 

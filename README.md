@@ -1,6 +1,6 @@
 # Overnex · frontend
 
-Painéis da Overnex em React + TypeScript + Vite: a moldura (rail, cabeçalho, filtros), a **Visão geral**, os painéis comerciais (**Vendas**, **Equipe comercial** e **Clientes e atendimentos**) e os financeiros (**Resultado**, **Receber e pagar** e **Fluxo de caixa**), alimentados por dado fictício enquanto a API não os entrega.
+Painéis da Overnex em React + TypeScript + Vite: a moldura (rail, cabeçalho, filtros), a **Visão geral**, os painéis comerciais (**Vendas**, **Equipe comercial** e **Clientes e pedidos**) e os financeiros (**Resultado**, **Receber e pagar** e **Fluxo de caixa**), alimentados por dado fictício enquanto a API não os entrega.
 
 A referência visual e de comportamento é o mockup `overnex-mockup-visao-geral-m2_1_2.html` (Visão geral) e o `overnex-mockup-total-m2_0_1.html` (painéis comerciais e financeiros). Eles não ficam no repositório.
 

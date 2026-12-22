@@ -7,7 +7,7 @@ import type { CartaoGraficos } from '../../../contracts/painel';
 import { MolduraEquipe } from './MolduraEquipe';
 import '../GraficosCartao.css';
 
-/** Os gráficos da Equipe (rampa, mapa de produtividade) no cartão grande, com os gráficos de `src/charts/`. */
+/** Os gráficos da Equipe (a rampa dos vendedores novos) no cartão grande, com os gráficos de `src/charts/`. */
 export function GraficosEquipe({ cartao }: { cartao: CartaoGraficos }) {
   const { visoes = [] } = cartao;
   const [escolhida, setEscolhida] = useState<string | null>(null);

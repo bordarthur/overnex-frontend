@@ -164,6 +164,9 @@ export interface GraficoLinhas extends Escala {
     valores: (number | null)[];
     estilo: EstiloLinha;
     area?: boolean;
+    // um status por ponto, na ordem de `valores` (o saldo projetado): cada trecho da linha fica na cor do
+    // ponto em que termina, e o ponto marcado, na do próprio status; sem ele, a cor do `estilo`
+    statusPontos?: (Status | null)[] | null;
     // rótulo no fim da linha
     rotuloFim?: string;
   }[];
