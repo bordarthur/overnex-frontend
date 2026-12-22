@@ -145,12 +145,10 @@ describe('Painéis comerciais', () => {
     );
   });
 
-  it('Clientes e atendimentos: o topo do padrão M3.8, sem o aviso de painel universal e sem filtro próprio', async () => {
+  it('Clientes e pedidos: o topo do padrão M3.8, sem o aviso de painel universal e sem filtro próprio', async () => {
     renderizarApp('/demo/clientes');
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Clientes e atendimentos' }),
-    ).toBeInTheDocument();
-    expect(await screen.findByText('Projeção de atendimentos')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Clientes e pedidos' })).toBeInTheDocument();
+    expect(await screen.findByText('Projeção de pedidos')).toBeInTheDocument();
     expect(screen.queryByText(/Painel universal/)).toBeNull();
     expect(screen.queryByRole('button', { name: /Canal/ })).toBeNull();
     // os cartões antigos (Cruzamento, Faixas de valor) saíram com o mockup M3.7.0

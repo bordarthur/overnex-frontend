@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { criarMockClient } from '../../../api/mockClient';
+import { criarMockClient, fixturesPainel } from '../../../api/mockClient';
 import type { Cartao } from '../../../contracts/painel';
 import { renderizarApp } from '../../../test/renderizar';
 import { linhasDaTela } from './pares';
@@ -84,8 +84,31 @@ describe('Equipe comercial no padrão M3.8', () => {
     expect(within(ind).queryByRole('combobox', { name: 'Canal' })).toBeNull();
   });
 
-  it('"Indicadores por vendedor": a legenda do farol das células vem da API', async () => {
+  it('o "Mapa de produtividade" saiu da tela: a API não manda mais', async () => {
     abrir();
+    await cartao(/^Indicadores por vendedor/);
+    expect(screen.queryByRole('article', { name: /^Mapa de produtividade/ })).toBeNull();
+  });
+
+  it('"Indicadores por vendedor": a legenda do farol das células vem da API', async () => {
+    // o demo do back não traz a `legenda` que a API manda: entra aqui
+    const base = fixturesPainel['equipe-comercial'];
+    const legendaDaApi = [
+      { nome: 'No ritmo da meta', marca: 'quadrado-saudavel' },
+      { nome: 'Perto da meta', marca: 'quadrado-atencao' },
+      { nome: 'Abaixo da meta', marca: 'quadrado-critico' },
+    ];
+    const cartoes = base.cartoes.map((c) =>
+      c.id === 'report-equipe' ? { ...c, legenda: legendaDaApi } : c,
+    ) as Cartao[];
+    renderizarApp(
+      '/demo/equipe-comercial',
+      undefined,
+      criarMockClient({
+        atrasoMs: 0,
+        paineis: { ...fixturesPainel, 'equipe-comercial': { ...base, cartoes } },
+      }),
+    );
     const ind = await cartao(/^Indicadores por vendedor/);
     const legenda = ind.querySelector('.legend')!;
     expect([...legenda.querySelectorAll('span')].map((s) => s.textContent)).toEqual([

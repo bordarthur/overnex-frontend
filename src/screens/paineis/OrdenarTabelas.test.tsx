@@ -95,6 +95,42 @@ describe('tabelas dos painéis: ordenação e busca', () => {
     expect(within(report).getByRole('status')).toHaveTextContent(/de 6$/);
   });
 
+  it('"Indicadores por vendedor" com "–" da API: no fim nos dois sentidos e fora do filtro', async () => {
+    const base = fixturesPainel['equipe-comercial'];
+    // Carla, a primeira linha, sem canal e sem meta
+    const cartoes = base.cartoes.map((c) => {
+      if (c.id !== 'report-equipe') return c;
+      const tabela = structuredClone(c) as CartaoTabela;
+      const [carla] = tabela.linhas;
+      carla!.celulas[1] = { valor: '–' };
+      carla!.celulas[2] = { valor: '–' };
+      return tabela;
+    });
+    renderizarApp(
+      '/demo/equipe-comercial',
+      undefined,
+      criarMockClient({
+        atrasoMs: 0,
+        paineis: { ...fixturesPainel, 'equipe-comercial': { ...base, cartoes } },
+      }),
+    );
+    const user = userEvent.setup();
+    const report = await cartao(/^Indicadores por vendedor/);
+    const ultima = () => within(linhas(report).at(-1)!).getAllByRole('cell')[0];
+    const meta = within(report).getByRole('button', { name: /^Meta do mês/ });
+    await user.click(meta);
+    expect(ultima()).toHaveTextContent('Carla Mota');
+    await user.click(meta);
+    expect(ultima()).toHaveTextContent('Carla Mota');
+
+    const canal = within(report).getByRole('combobox', { name: 'Canal' });
+    expect(
+      within(canal)
+        .getAllByRole('option')
+        .map((o) => o.textContent),
+    ).toEqual(['Todos os canais', 'Atacado', 'Televendas', 'Varejo']);
+  });
+
   it('"Produtividade por setor" ordena pelo cabeçalho, menos o mês (um indicador por linha), e o gráfico aberto fica', async () => {
     const user = abrir('/demo/pessoas');
     const produtividade = await cartao(/^Produtividade por setor/);

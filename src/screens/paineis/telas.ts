@@ -26,8 +26,8 @@ export const TELAS_PAINEL: Record<
     pergunta: 'Quem está entregando, quem precisa de apoio e os novos estão evoluindo?',
   },
   clientes: {
-    titulo: 'Clientes e atendimentos',
-    pergunta: 'Quantos atendimentos, de quanto, em que dias e o que eles compram?',
+    titulo: 'Clientes e pedidos',
+    pergunta: 'Quantos pedidos, de quanto, em que dias e o que eles compram?',
   },
   // Mockup M3.2.0 (Módulo Distribuidora): a carteira cliente a cliente.
   carteira: {

@@ -13,7 +13,7 @@ import type {
 import type { PainelPayload } from '../../../contracts/painel';
 import { renderizarApp } from '../../../test/renderizar';
 
-// Os cartões de Clientes e atendimentos no padrão M3.8 (mockup M3.7.0): o que é próprio deles. O topo
+// Os cartões de Clientes e pedidos no padrão M3.8 (mockup M3.7.0): o que é próprio deles. O topo
 // (cartões pequenos) e as peças comuns têm os testes da base.
 
 const abrir = (payload?: PainelPayload) => {
@@ -41,10 +41,10 @@ function comCartao<T extends CartaoClientes>(tipo: T['tipo'], mudar: (c: T) => T
   };
 }
 
-describe('Clientes e atendimentos no padrão M3.8', () => {
-  it('Atendimentos e ticket: o mês corrente cheio até hoje e listrado na projeção, a média e o orçado', async () => {
+describe('Clientes e pedidos no padrão M3.8', () => {
+  it('Pedidos e ticket: o mês corrente cheio até hoje e listrado na projeção, a média e o orçado', async () => {
     abrir();
-    const at = await cartao(/^Atendimentos e ticket médio/);
+    const at = await cartao(/^Pedidos e ticket médio/);
     expect(legenda(at)).toBe('Outubro até hojeProjeçãoMédia de 12 mesesOrçado');
     expect(at.querySelectorAll('rect.cl-col-ate')).toHaveLength(1);
     expect(at.querySelectorAll('rect.vd-colp')).toHaveLength(1);
@@ -52,10 +52,10 @@ describe('Clientes e atendimentos no padrão M3.8', () => {
     expect(at.querySelector('polyline.cl-l-orc')).not.toBeNull();
     expect(within(at).getByText('R$ 2.934')).toBeInTheDocument();
     expect(within(at).getByText('2.327')).toBeInTheDocument();
-    expect(within(at).getByText(/Outubro deve fechar com 2.184 atendimentos/)).toBeInTheDocument();
+    expect(within(at).getByText(/Outubro deve fechar com 2.184 pedidos/)).toBeInTheDocument();
   });
 
-  it('Atendimentos e ticket sem orçado, sem média, sem mês corrente e sem leitura', async () => {
+  it('Pedidos e ticket sem orçado, sem média, sem mês corrente e sem leitura', async () => {
     abrir(
       comCartao<CartaoClAtendTicket>('cl-atend-ticket', (c) => ({
         ...c,
@@ -68,7 +68,7 @@ describe('Clientes e atendimentos no padrão M3.8', () => {
         ticket: { ...c.ticket, referencia: null, leitura: [] },
       })),
     );
-    const at = await cartao(/^Atendimentos e ticket médio/);
+    const at = await cartao(/^Pedidos e ticket médio/);
     expect(legenda(at)).toBe('');
     expect(at.querySelector('rect.cl-col-ate')).toBeNull();
     expect(at.querySelector('line.cl-media')).toBeNull();
@@ -76,7 +76,7 @@ describe('Clientes e atendimentos no padrão M3.8', () => {
     expect(at.querySelector('.vd-leitura')).toBeNull();
   });
 
-  it('Atendimentos e ticket com o mês fechado: o mês da tela sem listrado e sem "Projeção"', async () => {
+  it('Pedidos e ticket com o mês fechado: o mês da tela sem listrado e sem "Projeção"', async () => {
     abrir(
       comCartao<CartaoClAtendTicket>('cl-atend-ticket', (c) => ({
         ...c,
@@ -87,7 +87,7 @@ describe('Clientes e atendimentos no padrão M3.8', () => {
         },
       })),
     );
-    const at = await cartao(/^Atendimentos e ticket médio/);
+    const at = await cartao(/^Pedidos e ticket médio/);
     expect(legenda(at)).toBe('Outubro até hojeMédia de 12 mesesOrçado');
     expect(at.querySelectorAll('rect.cl-col-ate')).toHaveLength(1);
   });
@@ -227,7 +227,7 @@ describe('Clientes e atendimentos no padrão M3.8', () => {
     abrir();
     const fx = await cartao(/^Faturamento por faixa de ticket/);
     expect(legenda(fx)).toContain('faixas pelo ticket médio');
-    expect(within(fx).getByText('6.975 atendimentos')).toBeInTheDocument();
+    expect(within(fx).getByText('6.975 pedidos')).toBeInTheDocument();
     expect(within(fx).getByText('R$ 20,8 mi')).toBeInTheDocument();
     expect(fx.querySelectorAll('g.cl-fq')).toHaveLength(4);
     expect(within(fx).getAllByText('do faturamento')).toHaveLength(4);
@@ -235,7 +235,7 @@ describe('Clientes e atendimentos no padrão M3.8', () => {
 
   it('Cesta: as duas linhas, com a média só onde vem', async () => {
     abrir(comCartao<CartaoClCesta>('cl-cesta', (c) => ({ ...c, itens: { ...c.itens, referencia: null } })));
-    const ce = await cartao(/^Itens por atendimento e valor por item/);
+    const ce = await cartao(/^Itens por pedido e valor por item/);
     expect(ce.querySelectorAll('polyline.vgx-l-real')).toHaveLength(2);
     expect(ce.querySelector('polyline.cl-media')).toBeNull();
     expect(legenda(ce)).toBe('Mês fechadoOutubro, até 12/10');
@@ -254,7 +254,7 @@ describe('Clientes e atendimentos no padrão M3.8', () => {
         },
       })),
     );
-    const ce = await cartao(/^Itens por atendimento e valor por item/);
+    const ce = await cartao(/^Itens por pedido e valor por item/);
     const grafico = ce.querySelector('.cl-ln-ch')!;
     const eixo = [...grafico.querySelectorAll('g.vgx-grade text')].map((t) => t.textContent);
     expect(eixo.length).toBeGreaterThan(0);

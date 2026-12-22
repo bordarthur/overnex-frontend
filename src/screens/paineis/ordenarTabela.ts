@@ -12,8 +12,8 @@ export interface OrdemTabela {
   crescente: boolean;
 }
 
-// célula sem conteúdo para ordenar ("—" é o "sem valor" das tabelas)
-const vazio = (texto: string) => texto.trim() === '' || texto.trim() === '—';
+// célula sem conteúdo para ordenar ("—" e "–" são o "sem valor" das tabelas: a API manda os dois)
+const vazio = (texto: string) => ['', '—', '–'].includes(texto.trim());
 
 /**
  * Se alguma célula da coluna traz o `ordem` da API, a coluna ordena só por ele. Senão, pelo número do
